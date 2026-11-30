@@ -48,6 +48,24 @@
                     </div>
                 </div>
 
+                                <!-- Quy cách & hướng dẫn (Mixiang) -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">Quy cách &amp; hướng dẫn thi công</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="mb-3">
+                            <label for="sizes" class="form-label">Quy cách (cách nhau dấu chấm phẩy <code>;</code>)</label>
+                            <input type="text" class="form-control" id="sizes" name="sizes" value="{{ old('sizes') }}" placeholder="VD: 5kg;20kg;25kg">
+                            <small class="text-muted">Khách chọn quy cách này khi thêm vào danh sách báo giá.</small>
+                        </div>
+                        <div class="mb-3">
+                            <label for="guide" class="form-label">Hướng dẫn thi công (mỗi bước một dòng)</label>
+                            <textarea class="form-control" id="guide" name="guide" rows="4">{{ old('guide') }}</textarea>
+                        </div>
+                    </div>
+                </div>
+
                 <!-- SEO -->
                 <div class="card">
                     <div class="card-header">
@@ -206,6 +224,17 @@
                         </div>
 
                         <div class="mb-3">
+                            <label for="thumb" class="form-label">Ảnh tách nền (PNG)</label>
+                            <div class="input-group">
+                                <input type="text" class="form-control" id="thumb" name="thumb" value="{{ old('thumb') }}" readonly>
+                                <button type="button" class="btn btn-outline-secondary" onclick="openFileBrowser('thumb', 'image')"><i class="bi bi-folder2-open"></i> Chọn ảnh</button>
+                                <button type="button" class="btn btn-outline-danger" onclick="document.getElementById('thumb').value='';document.getElementById('thumb_preview').style.display='none'" title="Bỏ ảnh"><i class="bi bi-x"></i></button>
+                            </div>
+                            <small class="text-muted">Ảnh nền trong suốt, dùng cho "bánh xe" Sản phẩm nổi bật trên trang chủ.</small>
+                            <div class="mt-2"><img id="thumb_preview" src="{{ (old('thumb')) ? storage_url(old('thumb')) : '' }}" alt="" class="img-thumbnail" style="max-width: 160px; {{ (old('thumb')) ? '' : 'display:none;' }}"></div>
+                        </div>
+
+                        <div class="mb-3">
                             <label class="form-label">Thư viện ảnh</label>
                             <div class="input-group">
                                 <input type="text" class="form-control" id="gallery_input" placeholder="Chọn nhiều ảnh từ thư viện" readonly>
@@ -232,6 +261,8 @@
                 </div>
             </div>
         </div>
+    
+    @include('admin.partials.translations', ['model' => new \App\Models\Product, 'fields' => \App\Models\Product::TRANSLATABLE])
     </form>
 @endsection
 

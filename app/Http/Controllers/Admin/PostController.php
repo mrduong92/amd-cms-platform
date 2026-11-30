@@ -10,6 +10,8 @@ use Illuminate\Support\Facades\Storage;
 
 class PostController extends Controller
 {
+    use \App\Http\Controllers\Admin\Concerns\HandlesTranslations;
+
     public function index(Request $request)
     {
         $query = Post::with(['category', 'author']);
@@ -63,6 +65,7 @@ class PostController extends Controller
             $validated['image'] = $this->convertUrlToStoragePath($validated['image']);
         }
 
+        $validated = $this->withTranslations($request, $validated, \App\Models\Post::class);
         Post::create($validated);
 
         return redirect()->route('admin.posts.index')
@@ -105,6 +108,7 @@ class PostController extends Controller
             }
         }
 
+        $validated = $this->withTranslations($request, $validated, \App\Models\Post::class);
         $post->update($validated);
 
         return redirect()->route('admin.posts.index')

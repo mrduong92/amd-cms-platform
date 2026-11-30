@@ -3,29 +3,20 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
-use App\Models\Category;
-use App\Models\ContactInquiry;
-use App\Models\NewsletterSubscriber;
-use App\Models\Post;
 use App\Models\Product;
-use App\Models\Service;
+use App\Models\QuoteRequest;
+use Illuminate\Support\Facades\DB;
 
 class DashboardController extends Controller
 {
     public function index()
     {
-        $stats = [
+        return view('admin.dashboard', [
+            'counts' => QuoteRequest::selectRaw('status, count(*) c')->groupBy('status')->pluck('c', 'status'),
+            'today' => QuoteRequest::whereDate('created_at', today())->count(),
+            'latest' => QuoteRequest::with('items')->latest()->limit(8)->get(),
+            'topProducts' => DB::table('quote_request_items')->selectRaw('product_name, sum(quantity) q, count(*) n')->groupBy('product_name')->orderByDesc('n')->limit(5)->get(),
             'products' => Product::count(),
-            'services' => Service::count(),
-            'posts' => Post::count(),
-            'categories' => Category::count(),
-            'new_inquiries' => ContactInquiry::new()->count(),
-            'subscribers' => NewsletterSubscriber::active()->count(),
-        ];
-
-        $recentInquiries = ContactInquiry::latest()->take(5)->get();
-        $recentPosts = Post::with('author')->latest()->take(5)->get();
-
-        return view('admin.dashboard', compact('stats', 'recentInquiries', 'recentPosts'));
+        ]);
     }
 }

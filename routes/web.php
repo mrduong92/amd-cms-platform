@@ -1,41 +1,36 @@
 <?php
 
-use App\Http\Controllers\Frontend\ContactController;
+use App\Http\Controllers\Frontend\DocumentController;
 use App\Http\Controllers\Frontend\HomeController;
 use App\Http\Controllers\Frontend\PageController;
 use App\Http\Controllers\Frontend\PostController;
 use App\Http\Controllers\Frontend\ProductController;
-use App\Http\Controllers\Frontend\SearchController;
-use App\Http\Controllers\Frontend\ServiceController;
+use App\Http\Controllers\Frontend\QuoteController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\ZaloWebhookController;
 use Illuminate\Support\Facades\Route;
 
-// Frontend Routes
+// Zalo Bot gọi vào đây (xác thực bằng header X-Bot-Api-Secret-Token)
+Route::post('/zalo/webhook', ZaloWebhookController::class)->name('zalo.webhook');
+
+// ---------- Website Mixiang ----------
 Route::get('/', [HomeController::class, 'index'])->name('home');
+Route::get('/lang/{locale}', [HomeController::class, 'lang'])->name('lang');
+Route::get('/gioi-thieu', [HomeController::class, 'about'])->name('about');
+Route::get('/lien-he', [HomeController::class, 'contact'])->name('contact');
 
-// Search
-Route::get('/tim-kiem', [SearchController::class, 'index'])->name('search');
+Route::get('/san-pham', [ProductController::class, 'index'])->name('products');
+Route::get('/san-pham/{slug}', [ProductController::class, 'show'])->name('product');
+Route::get('/tu-van', [ProductController::class, 'advisor'])->name('advisor');
+Route::get('/dai-ly', fn () => redirect(route('home').'#dai-ly'))->name('agent');
 
-// Products
-Route::get('/san-pham', [ProductController::class, 'index'])->name('products.index');
-Route::get('/san-pham/danh-muc/{slug}', [ProductController::class, 'category'])->name('products.category');
-Route::get('/san-pham/{slug}', [ProductController::class, 'show'])->name('products.show');
+Route::get('/tai-lieu', [DocumentController::class, 'index'])->name('documents');
+Route::get('/tin-tuc', [PostController::class, 'index'])->name('blog');
+Route::get('/tin-tuc/{slug}', [PostController::class, 'show'])->name('post');
 
-// Services
-Route::get('/dich-vu', [ServiceController::class, 'index'])->name('services.index');
-Route::get('/dich-vu/{slug}', [ServiceController::class, 'show'])->name('services.show');
-
-// Posts
-Route::get('/tin-tuc', [PostController::class, 'index'])->name('posts.index');
-Route::get('/du-an', [PostController::class, 'projects'])->name('posts.projects');
-Route::get('/tin-tuc/{slug}', [PostController::class, 'show'])->name('posts.show');
-
-// Contact
-Route::get('/lien-he', [ContactController::class, 'index'])->name('contact');
-Route::post('/lien-he', [ContactController::class, 'submit'])->name('contact.submit');
-
-// Newsletter
-Route::post('/newsletter', [ContactController::class, 'newsletter'])->name('newsletter.subscribe');
+// Danh sách báo giá nằm ở trình duyệt; form gửi JSON tới /api/lead
+Route::get('/bao-gia', [QuoteController::class, 'show'])->name('quote');
+Route::post('/api/lead', [QuoteController::class, 'lead'])->name('lead')->middleware('throttle:20,1');
 
 // Dashboard redirect
 Route::get('/dashboard', function () {
@@ -49,7 +44,7 @@ Route::middleware('auth')->group(function () {
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 });
 
-// Dynamic Pages (should be last)
-Route::get('/{slug}', [PageController::class, 'show'])->name('pages.show')->where('slug', '^(?!admin|api|login|register|logout|password|profile|storage).*$');
+// Trang tĩnh trong CMS (đặt cuối)
+Route::get('/{slug}', [PageController::class, 'show'])->name('pages.show')->where('slug', '^(?!admin|api|login|register|logout|password|profile|storage|filemanager|zalo).*$');
 
 require __DIR__.'/auth.php';

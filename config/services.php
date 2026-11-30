@@ -35,4 +35,16 @@ return [
         ],
     ],
 
+    'zalo_oa' => ['token' => env('ZALO_OA_TOKEN')],
+
+    // Zalo Bot Platform (https://bot.zaloplatforms.com/docs)
+    'zalo_bot' => [
+        'token' => env('ZALO_BOT_TOKEN'),
+        'secret' => env('ZALO_BOT_WEBHOOK_SECRET'),   // 8-256 ký tự, Zalo gửi kèm header X-Bot-Api-Secret-Token
+        'base' => 'https://bot-api.zaloplatforms.com',
+        'dry_run' => env('ZALO_DRY_RUN', true),       // true: chỉ ghi nhật ký, không gửi
+    ],
+
+    'google_translate' => ['key' => env('GOOGLE_TRANSLATE_KEY')],
+
 ];

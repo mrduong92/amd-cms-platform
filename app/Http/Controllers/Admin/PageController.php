@@ -8,6 +8,8 @@ use Illuminate\Http\Request;
 
 class PageController extends Controller
 {
+    use \App\Http\Controllers\Admin\Concerns\HandlesTranslations;
+
     public function index(Request $request)
     {
         $query = Page::query();
@@ -46,6 +48,7 @@ class PageController extends Controller
             $validated['image'] = $this->convertUrlToStoragePath($validated['image']);
         }
 
+        $validated = $this->withTranslations($request, $validated, \App\Models\Page::class);
         Page::create($validated);
 
         return redirect()->route('admin.pages.index')
@@ -82,6 +85,7 @@ class PageController extends Controller
             }
         }
 
+        $validated = $this->withTranslations($request, $validated, \App\Models\Page::class);
         $page->update($validated);
 
         return redirect()->route('admin.pages.index')

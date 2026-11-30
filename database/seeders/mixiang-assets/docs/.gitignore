@@ -1,0 +1,3 @@
+# Tài liệu PDF của khách (catalogue, MSDS, TDS, bảng giá): không đưa vào git, copy vào đây trước khi seed
+*.pdf
+!.gitignore

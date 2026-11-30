@@ -1,0 +1,141 @@
+# Hướng dẫn sử dụng trang quản trị Mixiang
+
+Dành cho Giám đốc và nhân viên Mixiang. Không cần biết lập trình.
+Địa chỉ trang quản trị: **tên-miền/admin** (ví dụ `mixiangpaint.com/admin`). Đăng nhập tại `tên-miền/login`.
+
+## 1. Đăng nhập
+
+1. Mở `/login`, nhập email và mật khẩu do quản trị cấp.
+2. Có 2 vai trò:
+   - **Quản trị:** làm được mọi việc, kể cả **Cài đặt** và **Người dùng & Zalo**.
+   - **Nhân viên:** xử lý yêu cầu khách và sửa nội dung website; không vào được *Cài đặt* và *Người dùng*.
+3. Quên mật khẩu: bấm "Quên mật khẩu" ở trang đăng nhập, hoặc nhờ quản trị đặt lại ở mục **Người dùng & Zalo**.
+4. Bấm tên của bạn ở góc trên bên phải → **Đăng xuất** khi dùng xong, nhất là trên máy dùng chung.
+
+> **Lưu ý khi bàn giao:** đổi ngay mật khẩu mặc định của mọi tài khoản.
+
+## 2. Xử lý yêu cầu của khách (việc hằng ngày)
+
+Menu **Yêu cầu báo giá**. Con số đỏ là số yêu cầu mới chưa gọi lại (cũng hiện ở biểu tượng chuông phía trên).
+
+Mỗi khi khách bấm "Gửi yêu cầu báo giá" hoặc đăng ký đại lý, hệ thống:
+1. Lưu yêu cầu vào danh sách này.
+2. Gửi tin Zalo cho những người đã bật "Nhận thông báo Zalo" (mục 11).
+
+**Cách làm:**
+1. Mở yêu cầu → xem **số điện thoại**, tên, ghi chú và **các sản phẩm khách đã chọn** (kèm quy cách, số lượng).
+2. Bấm số điện thoại để gọi, hoặc "Mở Zalo".
+3. Ở khung **Xử lý** bên phải: chọn **Trạng thái** (Mới → Đã gọi lại → Đã báo giá → Chốt đơn / Không chốt), chọn **Nhân viên phụ trách**, viết **Ghi chú nội bộ** (khách không thấy), bấm **Lưu**.
+
+Dùng ô lọc phía trên danh sách để tìm theo số điện thoại, tên, trạng thái hoặc nguồn (Danh sách báo giá / Đăng ký đại lý).
+
+## 3. Sản phẩm
+
+Menu **Sản phẩm** → **Thêm sản phẩm** (hoặc biểu tượng bút ở từng dòng).
+
+| Ô | Cách điền |
+|---|---|
+| Tên sản phẩm, Mô tả ngắn, Mô tả chi tiết | Nhập **tiếng Việt** ở phần chính. Mô tả chi tiết dùng trình soạn thảo (mục 8.1). |
+| Quy cách & hướng dẫn thi công | **Quy cách** cách nhau bằng dấu chấm phẩy `;`, ví dụ `5kg;20kg;25kg` — khách chọn các quy cách này khi thêm vào báo giá. **Hướng dẫn thi công**: mỗi bước một dòng. |
+| Thông số kỹ thuật | Thêm từng dòng "Tên thông số / Giá trị". |
+| Danh mục | Chọn nhóm (Sơn & keo chống thấm, Vật tư bơm keo, Màng & lưới). |
+| Tags | Gõ tag rồi Enter. Tag đã đánh dấu **tình huống tư vấn** (mục 6) sẽ gợi ý sản phẩm này ở "Bạn đang gặp vấn đề gì?". |
+| Sản phẩm nổi bật | Bật để đưa vào "bánh xe" trang chủ; kéo thả thứ tự ở danh sách sản phẩm → lọc "nổi bật". Nên để 6–10 sản phẩm. |
+| Kích hoạt | Tắt để ẩn sản phẩm khỏi website (không mất dữ liệu). |
+| Ảnh đại diện | Bấm **Chọn ảnh** → mở File Manager, tải ảnh lên hoặc chọn ảnh có sẵn. Ảnh nền trắng, rõ nét, tối thiểu 600px. |
+| Ảnh tách nền (PNG) | Ảnh sản phẩm **nền trong suốt**, dùng cho "bánh xe" Sản phẩm nổi bật. |
+| Thư viện ảnh | Chọn **nhiều ảnh**; hiện thành dải ảnh nhỏ trong cửa sổ chi tiết sản phẩm. |
+| **Bản dịch (English / 中文)** | Khung ở cuối form: nhập tên, mô tả, hướng dẫn, thông số bằng tiếng Anh/Trung, hoặc bấm **Dịch tự động từ tiếng Việt** (mục 10). Ô nào để trống thì website dùng tiếng Việt. |
+
+Cột **Giá** trong form không dùng: **website không hiển thị giá**, giá do nhân viên báo khi gọi lại khách.
+
+## 4. Danh mục (nhóm sản phẩm, chuyên mục bài viết)
+
+Menu **Danh mục**. Loại *product* = nhóm sản phẩm (hiện ở trang chủ, kèm **ảnh đại diện**); loại *post* = chuyên mục bài viết (Kiến thức, Công trình, Kỹ thuật, Cẩm nang…). Có khung **Bản dịch** cho tên.
+
+## 5. Banner, Video, Đánh giá
+
+- **Banner trang chủ (Sliders):** *Phụ đề* = dòng nhỏ phía trên, *Tiêu đề*, *Mô tả*, ảnh (nên ngang, tỉ lệ khoảng 4:3), thứ tự. Nên có 3 banner. Có khung **Bản dịch**.
+- **Video thi công:** tiêu đề, thời lượng (ví dụ `02:45`), link video (Facebook/YouTube), ảnh bìa; mỗi trường có 3 ô Tiếng Việt / English / 中文.
+- **Đánh giá khách hàng:** tên, chức danh/nơi ở, nội dung, số sao 1–5. Chỉ đăng đánh giá thật.
+
+## 6. Tags và tình huống tư vấn ("Bạn đang gặp vấn đề gì?")
+
+Menu **Tags & tình huống tư vấn**.
+- Muốn một tag hiện thành **tình huống tư vấn** trên trang chủ: bật **"Là tình huống tư vấn"**, điền **icon** (tên icon tại fonts.google.com/icons, ví dụ `roofing`), mô tả ngắn, thứ tự, và bản dịch.
+- Sau đó vào từng sản phẩm phù hợp và gắn tag đó.
+- Muốn ẩn: bỏ tick "Hiển thị".
+
+## 7. Nội dung trang chủ (chính sách đại lý, Về Mixiang…)
+
+Menu **Nội dung trang chủ**. Sửa các đoạn chữ cố định:
+- **Dải 3 điểm mạnh** dưới banner.
+- **Đại lý:** tiêu đề, quyền lợi (chiết khấu, đơn tối thiểu, công nợ, hỗ trợ…), quy trình 4 bước.
+- **Về Mixiang:** đoạn giới thiệu và 4 số liệu.
+
+Mỗi mục có 3 ô (Tiếng Việt / English / 中文). **Để trống** thì website dùng chữ mặc định (hiện mờ trong ô). Các chỗ ghi `[Mixiang bổ sung …]` là chỗ cần điền thông tin thật. Bấm **Lưu nội dung** ở cuối trang.
+
+## 8. Bài viết (Blog)
+
+Menu **Bài viết / Blog** → Thêm bài viết.
+- Nhập **tiêu đề, tóm tắt, nội dung** bằng tiếng Việt; bản English/中文 ở khung **Bản dịch**.
+- **Nội dung** soạn trong trình soạn thảo (mục 8.1). Chọn đoạn chữ rồi chọn **Heading 2 / Heading 3** ở ô định dạng; **mục lục bài viết được tạo tự động** từ các tiêu đề này.
+- Chọn **Danh mục** (chuyên mục), ngày đăng, ảnh đại diện và các ô SEO (Meta title, Meta description).
+
+### 8.1. Dùng trình soạn thảo
+
+- Thanh công cụ: định dạng đoạn/tiêu đề, **đậm**, *nghiêng*, danh sách, liên kết, **chèn ảnh** (từ File Manager), bảng.
+- Dán nội dung từ Word/web: nếu chữ bị lệch kiểu, chọn lại và bấm *Xóa định dạng*.
+- Vì lý do an toàn, hệ thống tự loại bỏ mã lạ (script, iframe, liên kết `javascript:`…) khi lưu.
+
+## 9. Tài liệu (catalogue, MSDS, chứng chỉ, bảng giá đại lý)
+
+Menu **Tài liệu (catalog, MSDS…)**. Bấm **Chọn file** (File Manager) và chọn **Loại**:
+
+| Loại | Hiển thị ở đâu |
+|---|---|
+| Catalogue | Nút "Tải catalog" ở mục Tài liệu kỹ thuật |
+| MSDS | Gắn với **một sản phẩm** (ô "Gắn với sản phẩm"); khách chọn sản phẩm rồi tải |
+| TDS | Trang Tài liệu và cửa sổ chi tiết sản phẩm (gắn sản phẩm) |
+| Chứng chỉ | Dải "Chứng chỉ & hồ sơ chất lượng": **ảnh scan JPG/PNG khổ A4 dọc** (khách bấm để xem lớn); file PDF cũng được, sẽ mở ở thẻ mới |
+| Bảng giá đại lý | Chỉ hiện **sau khi khách đăng ký đại lý** (nhập số điện thoại) |
+
+File Manager chỉ nhận ảnh và PDF; các file có thể chạy mã (.php, .html…) bị chặn.
+
+## 10. Dịch tự động (Việt → Anh, Trung)
+
+- Có nút **Dịch tự động từ tiếng Việt** trong khung Bản dịch (sản phẩm, danh mục, bài viết, banner, tag) và trong Nội dung trang chủ, Video, Đánh giá. Nhập tiếng Việt, bấm nút, hệ thống điền ô English và 中文. **Luôn đọc lại và sửa tay** nếu cần.
+- Hạn mức **500.000 ký tự mỗi tháng**; số đã dùng hiện ở trang **Nội dung trang chủ**. Hết hạn mức, bạn vẫn nhập tay được.
+- Nếu hiện "Chưa cấu hình khóa dịch": nhờ AMD gắn khóa dịch vụ dịch (một lần, biến `GOOGLE_TRANSLATE_KEY`).
+
+## 11. Người dùng và nhận thông báo Zalo (chỉ quản trị)
+
+Menu **Người dùng & Zalo**: thêm nhân viên (tên, email, mật khẩu, vai trò), đổi mật khẩu, xóa.
+
+**Để một người nhận tin Zalo khi có yêu cầu mới:**
+1. Mở người dùng đó, bật **Nhận thông báo Zalo**, lưu.
+2. Ở khung **Liên kết Zalo**, bấm **Tạo mã Zalo** → hiện mã dạng `/noti ABCD1234` (hạn dùng vài ngày).
+3. Người đó mở Zalo, tìm **bot Zalo của Mixiang**, nhắn đúng nội dung `/noti ABCD1234`.
+4. Bot trả lời đã liên kết → từ đó người này nhận tin mỗi khi có yêu cầu mới. Muốn đổi người: bấm **Gỡ Zalo**.
+
+Menu **Nhật ký Zalo** ghi lại mọi tin đã gửi và trạng thái (`sent` đã gửi, `failed` lỗi kèm lý do, `dry-run` chế độ thử chưa gửi thật).
+
+## 12. Cài đặt (chỉ quản trị)
+
+Menu **Cài đặt** chia theo nhóm: tên công ty, MST, **hotline** (nút Gọi và số hiển thị khắp website), hotline phụ (cách nhau dấu `|`), email, địa chỉ kho, số Zalo, link Fanpage, link Google Maps, tên miền, SEO, chân trang. Đổi xong bấm **Lưu**. Nếu website chưa đổi, bấm biểu tượng xóa cache ở thanh trên.
+
+## 13. Việc nên làm định kỳ
+
+- Mỗi ngày: xử lý yêu cầu mới; kiểm tra Nhật ký Zalo nếu nghi ngờ không nhận tin.
+- Khi có sản phẩm/quy cách mới: thêm hoặc sửa ở **Sản phẩm** và cập nhật bảng giá đại lý ở **Tài liệu**.
+- Mỗi tuần/tháng: đăng bài mới ở **Bài viết**, thay banner theo chương trình.
+- Sao lưu dữ liệu: nhờ AMD cài sao lưu tự động (cơ sở dữ liệu và thư mục `storage/app/public`).
+
+## 14. Gặp sự cố?
+
+| Hiện tượng | Cách xử lý |
+|---|---|
+| Tải ảnh/file báo lỗi | Kiểm tra định dạng (ảnh JPG/PNG/WEBP, tài liệu PDF) và dung lượng. |
+| Sửa xong website chưa đổi | Bấm xóa cache (biểu tượng mũi tên vòng ở thanh trên) rồi tải lại trang bằng Ctrl+F5. |
+| Không nhận được tin Zalo | Xem **Nhật ký Zalo**, làm lại bước liên kết ở mục 11. |
+| Vẫn lỗi | Liên hệ AMD AI Solutions: 033 588 9293 · amdnewtech68@gmail.com |

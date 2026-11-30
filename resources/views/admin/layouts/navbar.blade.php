@@ -42,7 +42,7 @@
 
             <!-- Notifications Dropdown -->
             @php
-                $newInquiries = \App\Models\ContactInquiry::new()->count();
+                $newInquiries = \App\Models\QuoteRequest::where('status', 'new')->count();
             @endphp
             <li class="nav-item dropdown">
                 <a class="nav-link" data-bs-toggle="dropdown" href="#">
@@ -52,10 +52,10 @@
                     @endif
                 </a>
                 <div class="dropdown-menu dropdown-menu-lg dropdown-menu-end">
-                    <span class="dropdown-header">{{ $newInquiries }} liên hệ mới</span>
+                    <span class="dropdown-header">{{ $newInquiries }} yêu cầu báo giá mới</span>
                     <div class="dropdown-divider"></div>
-                    <a href="{{ route('admin.inquiries.index') }}" class="dropdown-item">
-                        <i class="bi bi-envelope me-2"></i> Xem tất cả liên hệ
+                    <a href="{{ route('admin.quote-requests.index') }}" class="dropdown-item">
+                        <i class="bi bi-envelope me-2"></i> Xem tất cả yêu cầu
                     </a>
                 </div>
             </li>
@@ -66,7 +66,7 @@
                     @if(auth()->user()->avatar)
                         <img src="{{ asset('storage/' . auth()->user()->avatar) }}" class="user-image rounded-circle shadow" alt="{{ auth()->user()->name }}">
                     @else
-                        <img src="https://ui-avatars.com/api/?name={{ urlencode(auth()->user()->name) }}&background=F97316&color=fff" class="user-image rounded-circle shadow" alt="{{ auth()->user()->name }}">
+                        <img src="https://ui-avatars.com/api/?name={{ urlencode(auth()->user()->name) }}&background=1261A6&color=fff" class="user-image rounded-circle shadow" alt="{{ auth()->user()->name }}">
                     @endif
                     <span class="d-none d-md-inline">{{ auth()->user()->name }}</span>
                 </a>
@@ -75,7 +75,7 @@
                         @if(auth()->user()->avatar)
                             <img src="{{ asset('storage/' . auth()->user()->avatar) }}" class="rounded-circle shadow" alt="{{ auth()->user()->name }}">
                         @else
-                            <img src="https://ui-avatars.com/api/?name={{ urlencode(auth()->user()->name) }}&background=F97316&color=fff&size=100" class="rounded-circle shadow" alt="{{ auth()->user()->name }}">
+                            <img src="https://ui-avatars.com/api/?name={{ urlencode(auth()->user()->name) }}&background=1261A6&color=fff&size=100" class="rounded-circle shadow" alt="{{ auth()->user()->name }}">
                         @endif
                         <p>
                             {{ auth()->user()->name }}

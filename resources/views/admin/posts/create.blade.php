@@ -92,7 +92,9 @@
             </div>
         </div>
     </div>
-</form>
+
+    @include('admin.partials.translations', ['model' => new \App\Models\Post, 'fields' => \App\Models\Post::TRANSLATABLE])
+    </form>
 @endsection
 
 @push('scripts')

@@ -3,55 +3,45 @@
 namespace App\Providers;
 
 use App\Models\Category;
-use App\Models\Page;
-use App\Models\Partner;
-use App\Models\Post;
 use App\Models\Product;
-use App\Models\Service;
-use App\Models\Setting;
-use App\Models\Slider;
-use App\Models\SocialPost;
-use App\Observers\HomepageCacheObserver;
-use Illuminate\Pagination\Paginator;
+use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
 {
-    /**
-     * Register any application services.
-     */
     public function register(): void
     {
         //
     }
 
-    /**
-     * Bootstrap any application services.
-     */
     public function boot(): void
     {
-        // Use Bootstrap 5 pagination for admin routes, Tailwind for frontend
-        if (request()->is('admin*')) {
-            Paginator::useBootstrapFive();
-        } else {
-            Paginator::useTailwind();
-        }
+        // Dữ liệu sản phẩm dùng chung cho danh sách báo giá / popup (JS) và chân trang.
+        // View con (frontend.site.*, frontend.partials.*) được dựng trước layout nên gắn composer cho cả nhóm, dựng một lần mỗi request.
+        $data = null;
+        View::composer(['frontend.layouts.site', 'frontend.site.*', 'frontend.partials.*'], function ($view) use (&$data) {
+            $categories = Category::where('type', 'product')->active()->orderBy('order')->get();
+            $products = Product::with(['documents', 'specs', 'images'])->active()->orderBy('order')->get()->map(fn (Product $p) => [
+                'id' => (string) $p->id,
+                'g' => $categories->firstWhere('id', $p->category_id)?->slug,
+                'name' => $p->t('name'),
+                'sizes' => $p->sizeList() ?: ['—'],
+                'img' => $p->image ? storage_url($p->image) : '',
+                'thumb' => $p->thumb ? storage_url($p->thumb) : '',
+                'url' => route('product', $p->slug),
+                'gallery' => collect([$p->image ?: $p->thumb])->merge($p->images->pluck('image'))->filter()->unique()->map(fn ($i) => storage_url($i))->values()->all(),
+                'cat' => $categories->firstWhere('id', $p->category_id)?->t('name'),
+                'ex' => $p->t('short_description'),
+                'specs' => collect($p->specRows())->map(fn ($v, $k) => [$k, $v])->values()->all(),
+                'guide' => $p->t('guide'),
+                'docs' => $p->documents->map(fn ($d) => ['title' => $d->t('title'), 'url' => $d->url()])->values()->all(),
+            ])->values();
 
-        // Register observer to clear homepage cache when models change
-        $homepageModels = [
-            Slider::class,
-            Service::class,
-            Product::class,
-            Category::class,
-            Post::class,
-            Partner::class,
-            Page::class,
-            Setting::class,
-            SocialPost::class,
-        ];
-
-        foreach ($homepageModels as $model) {
-            $model::observe(HomepageCacheObserver::class);
-        }
+            $data ??= [
+                'mxCategories' => $categories->map(fn (Category $c) => ['slug' => $c->slug, 'name' => $c->t('name'), 'image' => $c->imageUrl()])->values(),
+                'mxProducts' => $products,
+            ];
+            $view->with($data);
+        });
     }
 }

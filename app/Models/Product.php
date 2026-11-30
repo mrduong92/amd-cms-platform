@@ -4,18 +4,26 @@ namespace App\Models;
 
 use Cviebrock\EloquentSluggable\Sluggable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use App\Models\Concerns\HasTranslations;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Product extends Model
 {
-    use HasFactory, SoftDeletes, Sluggable;
+    /** Trường có bản dịch EN/中文 (kiểu ô nhập trong form quản trị). */
+    public const TRANSLATABLE = ['name' => 'text', 'short_description' => 'textarea', 'description' => 'editor', 'guide' => 'textarea', 'specs' => 'textarea'];
+
+    use HasTranslations, HasFactory, SoftDeletes, Sluggable;
 
     protected $fillable = [
+        'translations',
         'category_id',
         'name',
         'slug',
         'sku',
+        'sizes',
+        'thumb',
+        'guide',
         'short_description',
         'description',
         'image',
@@ -31,6 +39,7 @@ class Product extends Model
     ];
 
     protected $casts = [
+        'translations' => 'array',
         'is_featured' => 'boolean',
         'is_active' => 'boolean',
         'price' => 'decimal:2',
@@ -52,6 +61,18 @@ class Product extends Model
     /**
      * Scope for active products
      */
+    public function documents()
+    {
+        return $this->hasMany(Document::class);
+    }
+
+    /** Ảnh đại diện (đường dẫn lưu trong storage). */
+    public function imageUrl(): string
+    {
+        return $this->image ? storage_url($this->image) : asset('images/mixiang/placeholder.svg');
+    }
+
+
     public function scopeActive($query)
     {
         return $query->where('is_active', true);
@@ -130,6 +151,30 @@ class Product extends Model
             return asset('storage/' . $this->image);
         }
         return asset('images/placeholder-product.jpg');
+    }
+
+    /** Quy cách: "5kg;20kg;25kg" -> ['5kg','20kg','25kg'] */
+    public function sizeList(): array
+    {
+        return array_values(array_filter(array_map('trim', explode(';', (string) $this->sizes))));
+    }
+
+    /** Thông số theo ngôn ngữ: tiếng Việt lấy từ bảng product_specs; EN/中文 lấy từ translations[locale][specs] (mỗi dòng "Tên: giá trị"). */
+    public function specRows(): array
+    {
+        $locale = app()->getLocale();
+        $text = $locale === 'vi' ? '' : (string) ($this->translations[$locale]['specs'] ?? '');
+        if ($text === '') {
+            return $this->specs->mapWithKeys(fn ($s) => [$s->spec_name => $s->spec_value])->all();
+        }
+        $rows = [];
+        foreach (preg_split('/\R/', $text) as $line) {
+            if (preg_match('/^(.+?)\s*[:：]\s*(.*)$/u', $line, $m)) {
+                $rows[trim($m[1])] = trim($m[2]);
+            }
+        }
+
+        return $rows;
     }
 
     /**

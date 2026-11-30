@@ -16,6 +16,8 @@ use Maatwebsite\Excel\Facades\Excel;
 
 class ProductController extends Controller
 {
+    use \App\Http\Controllers\Admin\Concerns\HandlesTranslations;
+
     public function index(Request $request)
     {
         $query = Product::with('category');
@@ -62,6 +64,9 @@ class ProductController extends Controller
             'sku' => 'nullable|string|max:100',
             'short_description' => 'nullable|string',
             'description' => 'nullable|string',
+            'sizes' => 'nullable|string|max:500',
+            'thumb' => 'nullable|string|max:500',
+            'guide' => 'nullable|string',
             'badge' => 'nullable|string|max:50',
             'price' => 'nullable|numeric|min:0',
             'sale_price' => 'nullable|numeric|min:0',
@@ -90,6 +95,11 @@ class ProductController extends Controller
             $validated['image'] = $this->convertUrlToStoragePath($validated['image']);
         }
 
+        if (!empty($validated['thumb'])) {
+            $validated['thumb'] = $this->storagePath($validated['thumb']);
+        }
+
+        $validated = $this->withTranslations($request, $validated, \App\Models\Product::class);
         $product = Product::create($validated);
 
         // Handle specs
@@ -146,6 +156,9 @@ class ProductController extends Controller
             'sku' => 'nullable|string|max:100',
             'short_description' => 'nullable|string',
             'description' => 'nullable|string',
+            'sizes' => 'nullable|string|max:500',
+            'thumb' => 'nullable|string|max:500',
+            'guide' => 'nullable|string',
             'badge' => 'nullable|string|max:50',
             'price' => 'nullable|numeric|min:0',
             'sale_price' => 'nullable|numeric|min:0',
@@ -180,6 +193,18 @@ class ProductController extends Controller
             }
         }
 
+        if (!empty($validated['thumb'])) {
+            $newThumb = $this->storagePath($validated['thumb']);
+            if ($newThumb !== $product->thumb) {
+                $validated['thumb'] = $newThumb;
+            } else {
+                unset($validated['thumb']);
+            }
+        } elseif ($request->has('thumb')) {
+            $validated['thumb'] = null;   // bấm "Xóa" ảnh tách nền
+        }
+
+        $validated = $this->withTranslations($request, $validated, \App\Models\Product::class);
         $product->update($validated);
 
         // Update specs

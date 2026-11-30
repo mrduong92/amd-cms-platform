@@ -8,6 +8,8 @@ use Illuminate\Http\Request;
 
 class TagController extends Controller
 {
+    use \App\Http\Controllers\Admin\Concerns\HandlesTranslations;
+
     public function index()
     {
         $tags = Tag::withCount('products')->orderBy('name')->paginate(20);
@@ -23,8 +25,15 @@ class TagController extends Controller
     {
         $validated = $request->validate([
             'name' => 'required|string|max:255|unique:tags,name',
+            'icon' => 'nullable|string|max:60',
+            'hint' => 'nullable|string|max:255',
+            'sort' => 'nullable|integer|min:0',
         ]);
+        $validated['is_problem'] = $request->boolean('is_problem');
+        $validated['is_active'] = $request->boolean('is_active');
+        $validated['sort'] = (int) ($validated['sort'] ?? 0);
 
+        $validated = $this->withTranslations($request, $validated, \App\Models\Tag::class);
         Tag::create($validated);
 
         return redirect()->route('admin.tags.index')
@@ -40,8 +49,15 @@ class TagController extends Controller
     {
         $validated = $request->validate([
             'name' => 'required|string|max:255|unique:tags,name,' . $tag->id,
+            'icon' => 'nullable|string|max:60',
+            'hint' => 'nullable|string|max:255',
+            'sort' => 'nullable|integer|min:0',
         ]);
+        $validated['is_problem'] = $request->boolean('is_problem');
+        $validated['is_active'] = $request->boolean('is_active');
+        $validated['sort'] = (int) ($validated['sort'] ?? 0);
 
+        $validated = $this->withTranslations($request, $validated, \App\Models\Tag::class);
         $tag->update($validated);
 
         return redirect()->route('admin.tags.index')

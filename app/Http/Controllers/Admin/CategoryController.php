@@ -8,6 +8,8 @@ use Illuminate\Http\Request;
 
 class CategoryController extends Controller
 {
+    use \App\Http\Controllers\Admin\Concerns\HandlesTranslations;
+
     public function index(Request $request)
     {
         $query = Category::withCount(['products', 'services', 'posts']);
@@ -36,6 +38,7 @@ class CategoryController extends Controller
         $validated = $request->validate([
             'name' => 'required|string|max:255',
             'icon' => 'nullable|string|max:100',
+            'image' => 'nullable|string|max:500',
             'description' => 'nullable|string',
             'type' => 'required|in:product,service,post',
             'parent_id' => 'nullable|exists:categories,id',
@@ -45,6 +48,10 @@ class CategoryController extends Controller
         $validated['is_active'] = $request->boolean('is_active');
         $validated['order'] = Category::max('order') + 1;
 
+        if ($request->has('image')) {
+            $validated['image'] = $this->storagePath($validated['image'] ?? null);
+        }
+        $validated = $this->withTranslations($request, $validated, \App\Models\Category::class);
         Category::create($validated);
 
         return redirect()->route('admin.categories.index')
@@ -66,6 +73,7 @@ class CategoryController extends Controller
         $validated = $request->validate([
             'name' => 'required|string|max:255',
             'icon' => 'nullable|string|max:100',
+            'image' => 'nullable|string|max:500',
             'description' => 'nullable|string',
             'type' => 'required|in:product,service,post',
             'parent_id' => 'nullable|exists:categories,id',
@@ -74,6 +82,10 @@ class CategoryController extends Controller
 
         $validated['is_active'] = $request->boolean('is_active');
 
+        if ($request->has('image')) {
+            $validated['image'] = $this->storagePath($validated['image'] ?? null);
+        }
+        $validated = $this->withTranslations($request, $validated, \App\Models\Category::class);
         $category->update($validated);
 
         return redirect()->route('admin.categories.index')

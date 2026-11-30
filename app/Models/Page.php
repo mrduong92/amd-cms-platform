@@ -4,14 +4,19 @@ namespace App\Models;
 
 use Cviebrock\EloquentSluggable\Sluggable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use App\Models\Concerns\HasTranslations;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Page extends Model
 {
-    use HasFactory, SoftDeletes, Sluggable;
+    /** Trường có bản dịch EN/中文 (kiểu ô nhập trong form quản trị). */
+    public const TRANSLATABLE = ['title' => 'text', 'content' => 'editor'];
+
+    use HasTranslations, HasFactory, SoftDeletes, Sluggable;
 
     protected $fillable = [
+        'translations',
         'title',
         'slug',
         'content',
@@ -23,6 +28,7 @@ class Page extends Model
     ];
 
     protected $casts = [
+        'translations' => 'array',
         'is_active' => 'boolean',
     ];
 
