@@ -6,13 +6,15 @@
 <form action="{{ $item->exists ? route('admin.certificates.update', $item) : route('admin.certificates.store') }}" method="POST">
     @csrf
     @if ($item->exists) @method('PUT') @endif
-    <div class="row"><div class="col-xl-8 col-lg-10"><div class="card"><div class="card-body">
+    <div class="row"><div class="col-lg-8"><div class="card"><div class="card-body">
         @include('admin.partials.tri-field', ['name' => 'title', 'label' => 'Tên chứng chỉ', 'value' => $item->title, 'required' => true])
         @include('admin.partials.file-picker', ['id' => 'file', 'name' => 'file', 'value' => $item->file, 'type' => 'file', 'label' => 'File chứng chỉ (ảnh scan hoặc PDF)', 'help' => 'Ảnh JPG/PNG khổ A4 dọc hiển thị đẹp nhất. Nếu chọn PDF, khách bấm sẽ mở PDF ở tab mới.'])
         @include('admin.partials.file-picker', ['id' => 'preview', 'name' => 'preview', 'value' => $item->preview, 'type' => 'image', 'label' => 'Ảnh xem trước (dành cho file PDF)', 'help' => 'Nếu file là PDF, chọn một ảnh chụp trang đầu (hoặc trang giấy chứng nhận) để hiện ở trang chủ; khách bấm vào ảnh sẽ có nút "Mở PDF đầy đủ". Bỏ trống: hiện biểu tượng PDF.'])
         <div class="mb-3"><label class="form-label fw-semibold" for="sort">Thứ tự (số nhỏ hiện trước)</label><input type="number" min="0" class="form-control" id="sort" name="sort" value="{{ old('sort', $item->sort ?? 0) }}" style="max-width:120px"></div>
     </div></div></div>
+    <div class="col-lg-4 mx-side">
+        @include('admin.partials.publish-box', ['back' => route('admin.certificates.index'), 'label' => 'Lưu', 'model' => $item])
     </div>
-    @include('admin.partials.form-bar', ['back' => route('admin.certificates.index'), 'label' => 'Lưu'])
+    </div>
 </form>
 @endsection

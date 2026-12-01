@@ -209,15 +209,47 @@ class MixiangSeeder extends Seeder
         // Khóa của CMS gốc không dùng ở website Mixiang: xóa để không gây rối ở màn Cài đặt
         Setting::whereIn('key', ['home_services_title', 'home_products_title', 'home_news_title', 'home_news_description', 'home_partners_title', 'home_social_title', 'recaptcha_site_key', 'recaptcha_secret_key', 'notification_email'])->delete();
         $new = [
-            ['company_tax_code', '0111293471', 'text', 'general', 'Mã số thuế', 20],
-            ['site_domain', 'mixiangpaint.com', 'text', 'general', 'Tên miền', 21],
-            ['about_image', $this->store('images/banners/about.jpg'), 'image', 'general', 'Ảnh khối "Về Mixiang" (trang chủ)', 22],
+            // [key, value mặc định, kiểu, nhóm, nhãn, thứ tự, mô tả]
+            // --- Chung ---
+            ['site_name', 'Mixiang', 'text', 'general', 'Tên website', 1],
+            ['site_description', 'Nhà máy sản xuất và phân phối sơn, vật tư chống thấm cho đại lý, nhà thầu.', 'textarea', 'general', 'Mô tả ngắn website', 2],
+            ['company_name', 'CÔNG TY TNHH THƯƠNG MẠI MIXIANG', 'text', 'general', 'Tên công ty', 3],
+            ['company_tax_code', '0111293471', 'text', 'general', 'Mã số thuế', 4],
+            ['company_legal_rep', '', 'text', 'general', 'Người đại diện theo pháp luật', 5, 'Không bắt buộc. Hiện ở dòng pháp lý cuối footer.'],
+            ['company_license', '', 'text', 'general', 'Giấy chứng nhận đăng ký kinh doanh', 6, 'Không bắt buộc. VD: "GCN ĐKKD số 0111293471 do Sở KH&ĐT Hà Nội cấp ngày 01/01/2024".'],
+            ['site_domain', 'mixiangpaint.com', 'text', 'general', 'Tên miền', 7],
+            ['default_locale', 'vi', 'select', 'general', 'Ngôn ngữ mặc định của website', 8, 'Ngôn ngữ hiển thị cho khách lần đầu vào (khách vẫn tự đổi được ở nút ngôn ngữ).'],
+            ['products_per_page', '12', 'number', 'general', 'Số sản phẩm mỗi trang (danh sách sản phẩm)', 9],
+            ['posts_per_page', '6', 'number', 'general', 'Số bài viết mỗi trang (blog)', 10],
+            // --- Giao diện ---
+            ['site_logo', '', 'image', 'appearance', 'Logo vuông / tròn', 1, 'Hiện cạnh chữ MIXIANG ở header và footer khi chưa có logo header. Để trống = vòng tròn chữ "M".'],
+            ['header_logo', '', 'image', 'appearance', 'Logo header (ảnh ngang)', 2, 'Thay cho cụm "vòng tròn M + chữ MIXIANG" ở header. Nên dùng PNG/SVG nền trong suốt, cao khoảng 44–60px.'],
+            ['footer_logo', '', 'image', 'appearance', 'Logo footer', 3, 'Để trống = dùng logo header (hoặc logo vuông). Footer nền xanh đậm nên chọn logo màu sáng.'],
+            ['site_favicon', '', 'image', 'appearance', 'Favicon (biểu tượng tab trình duyệt)', 4, 'Ảnh vuông, tối thiểu 64×64px.'],
+            ['page_head_image', '', 'image', 'appearance', 'Ảnh nền dải tiêu đề các trang trong', 5, 'Tùy chọn: ảnh ngang sáng (khoảng 1600×400). Website tự phủ lớp màu nhạt để chữ dễ đọc.'],
+            ['about_image', $this->store('images/banners/about.jpg'), 'image', 'appearance', 'Ảnh khối "Về Mixiang" (trang chủ)', 6],
+            // --- Liên hệ ---
             ['contact_hotlines_extra', '0862 659 978|0398 293 881', 'text', 'contact', 'Hotline phụ (cách nhau dấu |)', 20],
             ['contact_zalo_phone', '', 'text', 'contact', 'Số Zalo (để trống = dùng hotline)', 21],
             ['contact_map_url', 'https://maps.google.com/?q=KDT+Splendora+An+Khanh+Hoai+Duc+Ha+Noi', 'text', 'contact', 'Link Google Maps', 22],
+            // --- Mạng xã hội ---
+            ['social_zalo_oa_id', '', 'text', 'social', 'Mã Zalo OA (nếu có)', 20, 'Có thì nút Zalo trỏ tới trang OA: https://zalo.me/<mã>.'],
+            ['social_whatsapp', '', 'text', 'social', 'WhatsApp (số điện thoại quốc tế)', 21, 'VD: 84393265582 (không dấu + hoặc khoảng trắng). Hiện ở footer cho khách nước ngoài.'],
+            ['social_wechat', '', 'text', 'social', 'WeChat ID', 22, 'Hiện ở footer cho khách Trung Quốc.'],
+            // --- SEO & theo dõi ---
+            ['google_site_verification', '', 'text', 'seo', 'Mã xác minh Google Search Console', 20, 'Chỉ dán phần mã trong content="…" của thẻ meta google-site-verification.'],
+            ['ga4_id', '', 'text', 'seo', 'Google Analytics 4 (Measurement ID)', 21, 'VD: G-XXXXXXXXXX. Để trống = không gắn.'],
+            ['fb_pixel_id', '', 'text', 'seo', 'Facebook Pixel ID', 22, 'Chỉ gồm chữ số. Để trống = không gắn.'],
+            ['custom_head_code', '', 'code', 'seo', 'Mã tùy chỉnh trong <head>', 23, 'Dán nguyên đoạn mã (Google Tag Manager, Zalo/Facebook chat plugin…). Chỉ quản trị cấp cao được sửa; mã sai có thể làm hỏng giao diện.'],
+            ['custom_body_code', '', 'code', 'seo', 'Mã tùy chỉnh cuối <body>', 24, 'Ví dụ thẻ noscript của Google Tag Manager hoặc widget chat.'],
         ];
-        foreach ($new as [$key, $value, $type, $group, $label, $order]) {
-            Setting::updateOrCreate(['key' => $key], ['value' => $value, 'type' => $type, 'group' => $group, 'label' => $label, 'order' => $order]);
+        foreach ($new as $row) {
+            [$key, $value, $type, $group, $label, $order] = $row;
+            $attrs = ['value' => $value, 'type' => $type, 'group' => $group, 'label' => $label, 'order' => $order];
+            if (isset($row[6])) {
+                $attrs['description'] = $row[6];
+            }
+            Setting::updateOrCreate(['key' => $key], $attrs);
             Cache::forget("setting_{$key}");
         }
         Cache::flush();   // migrate:fresh không xóa cache: tránh hiện giá trị cài đặt cũ

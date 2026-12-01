@@ -37,6 +37,9 @@ trait HandlesTranslations
     /** URL do lfm trả về -> đường dẫn tương đối trong storage (lưu DB). */
     protected function storagePath(?string $url): ?string
     {
+        if (is_string($url) && str_starts_with($url, '/images/')) {
+            return $url;   // ảnh mẫu nằm trong public/images, không phải file trong storage
+        }
         if (empty($url)) {
             return null;
         }

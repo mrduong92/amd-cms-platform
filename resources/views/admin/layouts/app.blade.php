@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>@yield('title', 'Dashboard') - {{ setting('site_name', 'Mixiang') }} CMS</title>
+    <title>{{ __(trim($__env->yieldContent('title')) ?: 'Dashboard') }} - {{ setting('site_name', 'Mixiang') }} CMS</title>
 
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -81,9 +81,10 @@
         .mx-lang-badge { font-size: .65rem; vertical-align: middle; }
         /* Khoảng cách giữa các thẻ trong nội dung */
         .app-content .card { margin-bottom: 1rem; }
-        /* Thanh Lưu / Hủy cuối form: dính ở đáy màn hình cho tới khi hết form */
-        .mx-form-bar { position: sticky; bottom: 0; z-index: 5; display: flex; gap: .5rem; justify-content: flex-end; align-items: center; margin: 1rem 0 0; padding: .75rem 1rem; background: var(--bs-body-bg, #fff); border: 1px solid var(--bs-border-color, #dee2e6); border-radius: .5rem; box-shadow: 0 -6px 16px rgba(0, 0, 0, .06); }
-        .mx-form-bar .mx-form-hint { margin-right: auto; }
+        /* Cột phải của form (hộp Xuất bản + thiết lập): dính theo khi cuộn, tự cuộn riêng nếu quá cao */
+        .app-main { overflow: visible !important; }   /* AdminLTE đặt overflow:auto khiến position:sticky không hoạt động */
+        .mx-side { position: sticky; top: 4.5rem; align-self: flex-start; max-height: calc(100vh - 5.5rem); overflow-y: auto; scrollbar-width: thin; }
+        .mx-publish .card-footer { border-top: 1px solid var(--bs-border-color); }
         /* Sidebar: menu con thụt lề, chữ nhỏ hơn, nền tối hơn và có vạch dẫn để phân biệt với nhóm cha */
         .app-sidebar .sidebar-menu > .nav-item > .nav-link > p { font-weight: 600; }
         .app-sidebar .nav-treeview { background: rgba(0, 0, 0, .24); border-left: 2px solid rgba(77, 163, 224, .45); margin: 2px 8px 8px 1.25rem; border-radius: 0 8px 8px 0; padding: 4px 0; }
@@ -298,16 +299,16 @@
                 var b = e.target.closest('#mx-auto-tr'); if (!b) return;
                 var l = cur(), msg = document.getElementById('mx-tr-msg'); msg.textContent = '';
                 var jobs = pairs.filter(function (p) { var t = p.t[l]; return t && !val(t).replace(/<[^>]*>/g, '').trim() && (val(p.vi) || p.vi.placeholder || '').replace(/<[^>]*>/g, '').trim(); });
-                if (!jobs.length) { msg.className = 'small text-success'; msg.textContent = 'Không có ô trống nào cần dịch (hoặc chưa có tiếng Việt).'; return; }
+                if (!jobs.length) { msg.className = 'small text-success'; msg.textContent = @json(__('Không có ô trống nào cần dịch (hoặc chưa có tiếng Việt).')); return; }
                 b.disabled = true;
                 try {
                     for (var fmt of ['text', 'html']) {
                         var js = jobs.filter(function (p) { return (p.html ? 'html' : 'text') === fmt; }); if (!js.length) continue;
                         var res = await fetch(@json(route('admin.translate')), { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json', 'X-CSRF-TOKEN': window.csrfToken }, body: JSON.stringify({ texts: js.map(function (p) { return val(p.vi) || p.vi.placeholder; }), format: fmt }) });
-                        var d = await res.json(); if (!res.ok) throw (d.error || 'Lỗi dịch.');
+                        var d = await res.json(); if (!res.ok) throw (d.error || @json(__('Lỗi dịch.')));
                         js.forEach(function (p, i) { setVal(p.t[l], d[l][i]); });
                     }
-                    msg.className = 'small text-success'; msg.textContent = 'Đã dịch ' + jobs.length + ' ô — hãy kiểm tra lại trước khi lưu.';
+                    msg.className = 'small text-success'; msg.textContent = @json(__('Đã dịch :n ô — hãy kiểm tra lại trước khi lưu.', ['n' => '__N__'])).replace('__N__', jobs.length);
                 } catch (err) { msg.className = 'small text-danger'; msg.textContent = String(err); }
                 b.disabled = false;
             });

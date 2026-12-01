@@ -35,7 +35,8 @@
             </div>
             @include('admin.partials.translations', ['model' => $post, 'fields' => \App\Models\Post::TRANSLATABLE])
         </div>
-        <div class="col-lg-4">
+        <div class="col-lg-4 mx-side">
+                @include('admin.partials.publish-box', ['back' => route('admin.posts.index'), 'label' => 'Cập nhật', 'model' => $post])
             <div class="card">
                 <div class="card-header"><h3 class="card-title">Cài đặt</h3></div>
                 <div class="card-body">
@@ -80,7 +81,6 @@
         </div>
     </div>
 
-        @include('admin.partials.form-bar', ['back' => route('admin.posts.index'), 'label' => 'Cập nhật'])
 </form>
 @endsection
 

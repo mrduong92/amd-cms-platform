@@ -9,7 +9,7 @@ class SetLocale
 {
     public function handle(Request $request, Closure $next)
     {
-        $locale = session('locale', 'vi');
+        $locale = session('locale') ?: (setting('default_locale') ?: 'vi');
         app()->setLocale(array_key_exists($locale, config('mixiang.locales')) ? $locale : 'vi');
 
         return $next($request);

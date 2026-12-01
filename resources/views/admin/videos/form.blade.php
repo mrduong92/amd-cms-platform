@@ -3,20 +3,24 @@
 @section('breadcrumb')<li class="breadcrumb-item"><a href="{{ route('admin.videos.index') }}">video</a></li><li class="breadcrumb-item active">{{ $item->exists ? 'Sửa' : 'Thêm mới' }}</li>@endsection
 @push('scripts')
 <script>
-document.getElementById('vid-fetch').addEventListener('click', async function () {
-    var btn = this, url = document.getElementById('url').value.trim(), note = document.getElementById('vid-note');
-    if (!url) { note.textContent = 'Vui lòng dán link video trước.'; return; }
-    btn.disabled = true; var old = btn.innerHTML; btn.innerHTML = '<span class="spinner-border spinner-border-sm me-1"></span> Đang lấy…';
-    try {
-        var r = await fetch(@json(route('admin.videos.meta')), { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json', 'X-CSRF-TOKEN': document.querySelector('meta[name=csrf-token]').content }, body: JSON.stringify({ url: url }) });
-        var m = await r.json(), got = [];
-        if (m.duration) { document.getElementById('duration').value = m.duration; got.push('thời lượng ' + m.duration); }
-        if (m.image) { document.getElementById('image').value = m.image; var pv = document.getElementById('image_preview'); pv.src = m.image_url; pv.style.display = ''; got.push('ảnh bìa'); }
-        var t = document.querySelector('[name="title[vi]"]'); if (m.title && t && !t.value.trim()) { t.value = m.title; got.push('tiêu đề'); }
-        note.innerHTML = (got.length ? '<span class="text-success">Đã điền: ' + got.join(', ') + '.</span> ' : '<span class="text-danger">Không lấy được thông tin nào.</span> ') + (m.notes || []).join(' ');
-    } catch (e) { note.innerHTML = '<span class="text-danger">Lỗi kết nối, thử lại sau.</span>'; }
-    btn.disabled = false; btn.innerHTML = old;
-});
+(function () {
+    var T = { needUrl: @json(__('Vui lòng dán link video trước.')), loading: @json(__('Đang lấy…')), filled: @json(__('Đã điền:')), nothing: @json(__('Không lấy được thông tin nào.')), neterr: @json(__('Lỗi kết nối, thử lại sau.')), duration: @json(__('thời lượng')), cover: @json(__('ảnh bìa')), title: @json(__('tiêu đề')) };
+    function esc(t) { var d = document.createElement('div'); d.textContent = t; return d.innerHTML; }
+    document.getElementById('vid-fetch').addEventListener('click', async function () {
+        var btn = this, url = document.getElementById('url').value.trim(), note = document.getElementById('vid-note');
+        if (!url) { note.textContent = T.needUrl; return; }
+        btn.disabled = true; var old = btn.innerHTML; btn.innerHTML = '<span class="spinner-border spinner-border-sm me-1"></span> ' + esc(T.loading);
+        try {
+            var r = await fetch(@json(route('admin.videos.meta')), { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json', 'X-CSRF-TOKEN': document.querySelector('meta[name=csrf-token]').content }, body: JSON.stringify({ url: url }) });
+            var m = await r.json(), got = [];
+            if (m.duration) { document.getElementById('duration').value = m.duration; got.push(T.duration + ' ' + m.duration); }
+            if (m.image) { document.getElementById('image').value = m.image; var pv = document.getElementById('image_preview'); pv.src = m.image_url; pv.style.display = ''; got.push(T.cover); }
+            var t = document.querySelector('[name="title[vi]"]'); if (m.title && t && !t.value.trim()) { t.value = m.title; got.push(T.title); }
+            note.innerHTML = (got.length ? '<span class="text-success">' + esc(T.filled + ' ' + got.join(', ') + '.') + '</span> ' : '<span class="text-danger">' + esc(T.nothing) + '</span> ') + esc((m.notes || []).join(' '));
+        } catch (e) { note.innerHTML = '<span class="text-danger">' + esc(T.neterr) + '</span>'; }
+        btn.disabled = false; btn.innerHTML = old;
+    });
+})();
 </script>
 @endpush
 
@@ -24,7 +28,7 @@ document.getElementById('vid-fetch').addEventListener('click', async function ()
 <form action="{{ $item->exists ? route('admin.videos.update', $item) : route('admin.videos.store') }}" method="POST">
     @csrf
     @if ($item->exists) @method('PUT') @endif
-    <div class="row"><div class="col-xl-8 col-lg-10"><div class="card"><div class="card-body">
+    <div class="row"><div class="col-lg-8"><div class="card"><div class="card-body">
         @include('admin.partials.tri-field', ['name' => 'title', 'label' => 'Tiêu đề', 'value' => $item->title, 'required' => true])
         @include('admin.partials.tri-field', ['name' => 'description', 'label' => 'Mô tả', 'value' => $item->description, 'type' => 'textarea'])
         <div class="mb-3">
@@ -44,7 +48,9 @@ document.getElementById('vid-fetch').addEventListener('click', async function ()
             <div class="col-md-4 mb-3 d-flex align-items-end"><div class="form-check form-switch"><input class="form-check-input" type="checkbox" id="is_active" name="is_active" value="1" @checked(old('is_active', $item->exists ? $item->is_active : true))><label class="form-check-label" for="is_active">Hiển thị</label></div></div>
         </div>
     </div></div></div>
+    <div class="col-lg-4 mx-side">
+        @include('admin.partials.publish-box', ['back' => route('admin.videos.index'), 'label' => 'Lưu', 'model' => $item])
     </div>
-    @include('admin.partials.form-bar', ['back' => route('admin.videos.index'), 'label' => 'Lưu'])
+    </div>
 </form>
 @endsection

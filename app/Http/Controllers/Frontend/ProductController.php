@@ -29,7 +29,7 @@ class ProductController extends Controller
         }
 
         return view('frontend.site.products', [
-            'products' => $q->orderBy('order')->paginate(12)->withQueryString(),
+            'products' => $q->orderBy('order')->paginate(max(1, (int) (setting('products_per_page') ?: 12)))->withQueryString(),
             'categories' => $categories, 'current' => $current,
             'problems' => Tag::where('is_problem', true)->where('is_active', true)->orderBy('sort')->get(),
         ]);

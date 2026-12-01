@@ -118,7 +118,8 @@
             @include('admin.partials.translations', ['model' => new \App\Models\Product, 'fields' => \App\Models\Product::TRANSLATABLE])
             </div>
 
-            <div class="col-lg-4">
+            <div class="col-lg-4 mx-side">
+                @include('admin.partials.publish-box', ['back' => route('admin.products.index'), 'label' => 'Lưu'])
                 <!-- Settings -->
                 <div class="card">
                     <div class="card-header">
@@ -252,7 +253,6 @@
             </div>
         </div>
     
-        @include('admin.partials.form-bar', ['back' => route('admin.products.index'), 'label' => 'Lưu'])
 </form>
 @endsection
 

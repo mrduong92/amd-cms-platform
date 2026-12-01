@@ -169,5 +169,10 @@ return [
         'cam-nang' => ['vi' => 'Cẩm nang cải tạo', 'en' => 'Renovation tips', 'zh' => '翻新指南'],
     ],
 
+    // Các ô chọn trong màn Cài đặt
+    'setting_options' => [
+        'default_locale' => ['vi' => 'Tiếng Việt', 'en' => 'English', 'zh' => '中文'],
+    ],
+
     'document_types' => ['catalog' => 'Catalogue', 'msds' => 'MSDS', 'tds' => 'TDS / Thông số kỹ thuật', 'cert' => 'Chứng chỉ', 'pricelist' => 'Bảng giá đại lý'],
 ];

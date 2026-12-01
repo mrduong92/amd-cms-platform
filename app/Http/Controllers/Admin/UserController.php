@@ -136,6 +136,9 @@ class UserController extends Controller
     /** URL do File Manager trả về -> đường dẫn tương đối trong storage (ảnh đã chọn trước đó giữ nguyên). */
     private function avatarPath(?string $url): ?string
     {
+        if (is_string($url) && str_starts_with($url, '/images/')) {
+            return $url;   // ảnh mẫu nằm trong public/images, không phải file trong storage
+        }
         if (empty($url)) {
             return null;
         }

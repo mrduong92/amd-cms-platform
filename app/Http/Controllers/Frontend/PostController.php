@@ -14,7 +14,7 @@ class PostController extends Controller
         $sections = Category::where('type', 'post')->active()->orderBy('order')->get();
         $section = $sections->firstWhere('slug', $request->query('muc'));
         $posts = Post::with('category')->active()->published()->when($section, fn ($q) => $q->where('category_id', $section->id))
-            ->latest('published_at')->paginate(6)->withQueryString();
+            ->latest('published_at')->paginate(max(1, (int) (setting('posts_per_page') ?: 6)))->withQueryString();
 
         return view('frontend.site.blog', compact('posts', 'sections', 'section'));
     }

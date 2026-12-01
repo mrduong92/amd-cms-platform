@@ -1,6 +1,7 @@
 {{-- Dải tiêu đề dùng chung cho các trang trong. Tham số: $title (h1, bỏ trống = chỉ breadcrumb), $crumbs [nhãn => link|null], $eyebrow, $sub --}}
 @php $crumbs = $crumbs ?? []; $slim = empty($title); @endphp
-<section class="bg-brand-soft border-b border-outline-variant">
+@php $mxHeadBg = setting('page_head_image') ? storage_url(setting('page_head_image')) : null; @endphp
+<section class="bg-brand-soft border-b border-outline-variant" @if ($mxHeadBg) style="background-image: linear-gradient(90deg, rgba(244,248,251,.96) 0%, rgba(244,248,251,.84) 55%, rgba(244,248,251,.55) 100%), url('{{ $mxHeadBg }}'); background-size: cover; background-position: center;" @endif>
   <div class="max-w-[1440px] mx-auto px-page-margin {{ $slim ? 'py-4' : 'py-8 lg:py-12' }}">
     <nav aria-label="breadcrumb" class="font-label text-label-md text-on-surface-variant {{ $slim ? '' : 'mb-3' }}">
       <a href="{{ route('home') }}" class="hover:text-primary">{{ __('Trang chủ') }}</a>

@@ -5,12 +5,12 @@
 @section('content')
 @php $langs = ['vi' => 'Tiếng Việt', 'en' => 'English', 'zh' => '中文']; @endphp
 <p class="text-muted">Sửa các đoạn chữ cố định trên trang chủ. <b>Để trống</b> ô nào thì website dùng chữ mặc định (hiện mờ trong ô). Ô English/中文 để trống sẽ dùng bản dịch có sẵn hoặc bản tiếng Việt.
-  <span class="ms-2">Dịch tự động đã dùng tháng này: {{ number_format($usage['chars']) }} / {{ number_format($usage['limit']) }} ký tự.</span></p>
+  <span class="ms-2">{{ __('Dịch tự động đã dùng tháng này: :a / :b ký tự.', ['a' => number_format($usage['chars']), 'b' => number_format($usage['limit'])]) }}</span></p>
 <form method="POST" action="{{ route('admin.content.update') }}">@csrf @method('PUT')
   <div class="accordion" id="contentAcc">
   @foreach ($groups as $gname => $items)
     <div class="accordion-item">
-      <h2 class="accordion-header"><button class="accordion-button {{ $loop->first ? '' : 'collapsed' }}" type="button" data-bs-toggle="collapse" data-bs-target="#g{{ $loop->index }}">{{ $gname }} <span class="text-muted ms-2 small">({{ count($items) }} mục)</span></button></h2>
+      <h2 class="accordion-header"><button class="accordion-button {{ $loop->first ? '' : 'collapsed' }}" type="button" data-bs-toggle="collapse" data-bs-target="#g{{ $loop->index }}">{{ $gname }} <span class="text-muted ms-2 small">({{ __(':n mục', ['n' => count($items)]) }})</span></button></h2>
       <div id="g{{ $loop->index }}" class="accordion-collapse collapse {{ $loop->first ? 'show' : '' }}" data-bs-parent="#contentAcc">
         <div class="accordion-body">
         @foreach ($items as $key => [$label, $default, $kind])

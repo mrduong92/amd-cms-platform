@@ -7,7 +7,7 @@
     <div class="col-lg-8">
         <div class="card">
             <div class="card-header d-flex justify-content-between align-items-center">
-                <h3 class="card-title mb-0">Chứng chỉ &amp; hồ sơ chất lượng ({{ $rows->count() }})</h3>
+                <h3 class="card-title mb-0">{{ __('Chứng chỉ & hồ sơ chất lượng') }} ({{ $rows->count() }})</h3>
                 <a href="{{ route('admin.certificates.create') }}" class="btn btn-primary btn-sm"><i class="bi bi-plus-circle me-1"></i> Thêm chứng chỉ</a>
             </div>
             <div class="card-body">
@@ -25,7 +25,7 @@
                             </div>
                             <div class="card-body p-2">
                                 <div class="fw-semibold small">{{ $c->t('title', $adminLang) }}</div>
-                                <div class="text-muted small">Thứ tự: {{ $c->sort }}</div>
+                                <div class="text-muted small">{{ __('Thứ tự: :n', ['n' => $c->sort]) }}</div>
                             </div>
                             <div class="card-footer p-2 d-flex gap-1">
                                 <a href="{{ route('admin.certificates.edit', $c) }}" class="btn btn-sm btn-info flex-fill"><i class="bi bi-pencil"></i> Sửa</a>

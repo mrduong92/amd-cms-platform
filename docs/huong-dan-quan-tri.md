@@ -172,10 +172,14 @@ Ghi chú:
 - **Logo:** ảnh vuông hoặc tròn hiển thị cạnh chữ MIXIANG ở header và footer; để trống = hiện chữ "M".
 - Mạng xã hội (YouTube, TikTok, Instagram, Messenger) chỉ hiện ở footer khi có nhập.
 
-## Bố cục màn hình quản trị và ngôn ngữ nội dung
+## Bố cục màn hình quản trị và ngôn ngữ
 
-- **Công tắc ngôn ngữ VI / EN / 中文** ở thanh trên cùng đổi *ngôn ngữ nội dung* của cả trang. Mỗi trường chỉ có **một ô**: chọn EN thì mọi ô tên, mô tả, nội dung (kể cả trình soạn thảo và thông số sản phẩm) chuyển sang bản English; chọn 中文 thì sang bản tiếng Trung. Các ô không dịch (giá, ảnh, bật/tắt…) giữ nguyên. Ô để trống thì website dùng tiếng Việt.
+- **Công tắc VI / EN / 中文** ở thanh trên cùng đổi ngôn ngữ của **cả trang quản trị**: nhãn, nút, gợi ý (dịch từ `lang/en.json` và `lang/zh.json`) và nội dung đang soạn. Mỗi trường nội dung chỉ có **một ô**: chọn EN thì mọi ô tên, mô tả, nội dung (kể cả trình soạn thảo và thông số sản phẩm) chuyển sang bản English; chọn 中文 thì sang bản tiếng Trung. Các ô không dịch (giá, ảnh, bật/tắt…) giữ nguyên. Ô để trống thì website dùng tiếng Việt. Ở các trang danh sách, tên sản phẩm, danh mục, bài viết… cũng hiển thị theo ngôn ngữ đã chọn.
 - Khi đang ở EN hoặc 中文, thanh xanh phía trên có nút **"Dịch tự động từ tiếng Việt"**: dịch cả trang một lần, chỉ điền các ô đang trống (không ghi đè phần đã soạn tay). Nên đọc lại bản dịch trước khi lưu.
-- Công tắc chỉ đổi nội dung đang soạn, không đổi chữ trên các nút/nhãn của trang quản trị (luôn là tiếng Việt). Ở các trang danh sách, tên sản phẩm, danh mục, bài viết… hiển thị theo ngôn ngữ đã chọn.
-- Mọi form Thêm/Sửa dùng cùng một khuôn: **cột trái** là nội dung (kể cả các khối phụ như Liên kết Zalo), **cột phải** là thiết lập hiển thị, và thanh **Hủy / Lưu ở cuối form** (dính ở đáy màn hình khi form dài nên không cần cuộn xuống).
-- Ảnh đại diện của người dùng chọn qua **File Manager** (nút "Chọn ảnh"), giống các ô ảnh khác.
+- Trang **Hướng dẫn sử dụng** này luôn bằng tiếng Việt. Muốn thêm chữ mới vào giao diện quản trị, thêm cặp "câu tiếng Việt → bản dịch" vào `lang/en.json` và `lang/zh.json` (cùng file với website; chuỗi chưa có bản dịch được ghi vào `storage/logs/untranslated-<ngôn ngữ>.txt` khi bật debug).
+- Mọi form Thêm/Sửa dùng cùng một khuôn như WordPress: **cột trái** là nội dung (kể cả các khối phụ như Liên kết Zalo), **cột phải** bắt đầu bằng hộp **Xuất bản** (ngày tạo/cập nhật, nút Hủy và nút Lưu/Cập nhật) rồi các thiết lập hiển thị. Cột phải dính theo khi cuộn trang nên nút Lưu luôn trong tầm nhìn.
+- Mọi ô ảnh/tệp (kể cả ảnh đại diện người dùng và các ảnh trong Cài đặt) đều mở **File Manager** để chọn hoặc tải lên.
+
+## Cài đặt
+
+Các nhóm: **Chung** (tên website/công ty, MST, người đại diện, giấy phép ĐKKD, tên miền, ngôn ngữ mặc định, số mục mỗi trang), **Giao diện** (logo vuông, **logo header**, logo footer, favicon, ảnh nền dải tiêu đề các trang trong, ảnh khối Về Mixiang), **Liên hệ**, **Mạng xã hội** (thêm WhatsApp, WeChat, Zalo OA), **SEO & theo dõi** (SEO mặc định, ảnh chia sẻ, mã xác minh Search Console, Google Analytics 4, Facebook Pixel, mã tùy chỉnh trong `<head>` và cuối `<body>`) và **Footer**. Chỉ tài khoản "Quản trị" thấy mục Cài đặt; mã tùy chỉnh được chèn nguyên văn vào website nên chỉ dán mã từ nguồn đáng tin.

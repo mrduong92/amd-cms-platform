@@ -6,7 +6,7 @@
     <div class="row">
         <div class="col-lg-8">
             <div class="card">
-                <div class="card-header"><h3 class="card-title">{{ $isEdit ? 'Danh mục: '.$category->name : 'Thông tin danh mục' }}</h3></div>
+                <div class="card-header"><h3 class="card-title">@if ($isEdit){{ __('Danh mục') }}: <b>{{ $category->t('name') }}</b>@else{{ __('Thông tin danh mục') }}@endif</h3></div>
                 <div class="card-body">
                     <div class="mb-3">
                         <label for="name" class="form-label">Tên danh mục <span class="text-danger">*</span></label>
@@ -47,7 +47,8 @@
             @include('admin.partials.translations', ['model' => $category, 'fields' => \App\Models\Category::TRANSLATABLE])
         </div>
 
-        <div class="col-lg-4">
+        <div class="col-lg-4 mx-side">
+                @include('admin.partials.publish-box', ['back' => route('admin.categories.index'), 'label' => $isEdit ? 'Cập nhật' : 'Lưu', 'model' => $category])
             <div class="mx-side-sticky">
                 <div class="card">
                     <div class="card-header"><h3 class="card-title">Hiển thị</h3></div>
@@ -66,12 +67,11 @@
                         </div>
                         @if ($isEdit)
                         <p class="text-muted small mb-1">Slug: <code>{{ $category->slug }}</code></p>
-                        <p class="text-muted small mb-0">Tạo: {{ $category->created_at->format('d/m/Y H:i') }}</p>
+                        <p class="text-muted small mb-0">Tạo: <span>{{ $category->created_at->format('d/m/Y H:i') }}</span></p>
                         @endif
                     </div>
                 </div>
             </div>
         </div>
     </div>
-    @include('admin.partials.form-bar', ['back' => route('admin.categories.index'), 'label' => $isEdit ? 'Cập nhật' : 'Lưu'])
 </form>

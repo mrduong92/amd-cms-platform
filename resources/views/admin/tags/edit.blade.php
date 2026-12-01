@@ -41,7 +41,8 @@
                 </div>
                 @include('admin.partials.translations', ['model' => $t, 'fields' => \App\Models\Tag::TRANSLATABLE])
             </div>
-            <div class="col-lg-4">
+            <div class="col-lg-4 mx-side">
+                @include('admin.partials.publish-box', ['back' => route('admin.tags.index'), 'label' => $isEdit ? 'Cập nhật' : 'Lưu', 'model' => $t])
                 <div class="mx-side-sticky">
                     <div class="card">
                         <div class="card-header"><h3 class="card-title">Hiển thị</h3></div>
@@ -59,6 +60,5 @@
                 </div>
             </div>
         </div>
-        @include('admin.partials.form-bar', ['back' => route('admin.tags.index'), 'label' => $isEdit ? 'Cập nhật' : 'Lưu'])
 </form>
 @endsection

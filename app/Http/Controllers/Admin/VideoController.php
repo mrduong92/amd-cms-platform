@@ -84,6 +84,9 @@ class VideoController extends Controller
     /** URL do lfm trả về -> đường dẫn tương đối trong storage. */
     private function path(?string $url): ?string
     {
+        if (is_string($url) && str_starts_with($url, '/images/')) {
+            return $url;   // ảnh mẫu nằm trong public/images, không phải file trong storage
+        }
         if (empty($url)) {
             return null;
         }

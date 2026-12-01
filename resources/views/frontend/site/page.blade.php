@@ -7,7 +7,8 @@
   $hot = collect([setting('contact_hotline') ?: setting('contact_phone')])->merge(array_filter(array_map('trim', explode('|', (string) setting('contact_hotlines_extra')))))->filter()->unique()->values();
   $mapSrc = map_src();
 @endphp
-<section class="bg-brand-soft border-b border-outline-variant">
+@php $mxHeadBg = setting('page_head_image') ? storage_url(setting('page_head_image')) : null; @endphp
+<section class="bg-brand-soft border-b border-outline-variant" @if ($mxHeadBg) style="background-image: linear-gradient(90deg, rgba(244,248,251,.96) 0%, rgba(244,248,251,.84) 55%, rgba(244,248,251,.55) 100%), url('{{ $mxHeadBg }}'); background-size: cover; background-position: center;" @endif>
   <div class="max-w-[1440px] mx-auto px-page-margin py-10 lg:py-14">
     <nav aria-label="breadcrumb" class="font-label text-label-md text-on-surface-variant mb-3"><a href="{{ route('home') }}" class="hover:text-primary">{{ __('Trang chủ') }}</a> <span aria-hidden="true">/</span> <span class="text-on-surface">{{ $page->t('title') }}</span></nav>
     <h1 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface">{{ $page->t('title') }}</h1>

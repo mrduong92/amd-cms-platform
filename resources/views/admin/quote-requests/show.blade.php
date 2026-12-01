@@ -1,5 +1,5 @@
 @extends('admin.layouts.app')
-@section('title', 'Yêu cầu #'.$r->id)
+@section('title', __('Yêu cầu #:n', ['n' => $r->id]))
 @section('breadcrumb')<li class="breadcrumb-item"><a href="{{ route('admin.quote-requests.index') }}">Yêu cầu báo giá</a></li><li class="breadcrumb-item active">#{{ $r->id }}</li>@endsection
 
 @section('content')
@@ -8,8 +8,8 @@
     <div class="card"><div class="card-header"><h3 class="card-title">Thông tin khách @include('admin.quote-requests.status', ['s' => $r->status])</h3></div>
       <div class="card-body">
         <p><b>SĐT:</b> <a href="tel:{{ $r->phone }}">{{ $r->phone }}</a> · <a target="_blank" href="https://zalo.me/{{ preg_replace('/\D/', '', $r->phone) }}">Mở Zalo</a></p>
-        <p><b>Tên:</b> {{ $r->name ?: '—' }} · <b>Email:</b> {{ $r->email ?: '—' }}</p>
-        <p><b>Nguồn:</b> {{ \App\Models\QuoteRequest::SOURCES[$r->source] ?? $r->source }} · <b>Ngôn ngữ:</b> {{ strtoupper($r->lang) }} · <b>Gửi lúc:</b> {{ $r->created_at->format('d/m/Y H:i') }}</p>
+        <p><b>Tên:</b> <span>{{ $r->name ?: '—' }}</span> · <b>Email:</b> {{ $r->email ?: '—' }}</p>
+        <p><b>Nguồn:</b> <span>{{ \App\Models\QuoteRequest::SOURCES[$r->source] ?? $r->source }}</span> · <b>Ngôn ngữ:</b> {{ strtoupper($r->lang) }} · <b>Gửi lúc:</b> {{ $r->created_at->format('d/m/Y H:i') }}</p>
         @if ($r->note)<p><b>Ghi chú của khách:</b> {{ $r->note }}</p>@endif
         @if ($r->extra)<p><b>Thông tin thêm:</b> @foreach ($r->extra as $k => $v)@if ($v)<span class="badge bg-light text-dark border">{{ ['shop' => 'Cửa hàng', 'province' => 'Tỉnh', 'ctype' => 'Loại khách'][$k] ?? $k }}: {{ $v }}</span> @endif @endforeach</p>@endif
       </div></div>

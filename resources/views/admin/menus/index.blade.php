@@ -45,7 +45,7 @@
                         </h2>
                         <div id="collapseHome" class="accordion-collapse collapse" data-bs-parent="#addMenuAccordion">
                             <div class="accordion-body">
-                                <button type="button" class="btn btn-sm btn-primary" onclick="addHomeLink()">
+                                <button type="button" class="btn btn-sm btn-primary" data-name="Trang chủ" onclick="addHomeLink(this)">
                                     <i class="bi bi-plus"></i> Thêm trang chủ
                                 </button>
                             </div>
@@ -117,7 +117,7 @@
                                     ['Tất cả sản phẩm', '/san-pham'], ['Tư vấn theo vấn đề', '/tu-van'], ['Tài liệu', '/tai-lieu'], ['Cẩm nang (blog)', '/tin-tuc'],
                                     ['Danh sách báo giá', '/bao-gia'], ['Đại lý (khối trên trang chủ)', '/#dai-ly'], ['Hỏi đáp (khối trên trang chủ)', '/#hoi-dap'], ['Chứng chỉ (khối trên trang chủ)', '/#chung-chi'],
                                 ] as [$label, $url])
-                                <button type="button" class="btn btn-sm btn-outline-primary text-start" onclick="addMenuItem({name: @js(Str::before($label, ' (')), link_type: 'custom', url: @js($url), linkable_id: null})"><i class="bi bi-plus"></i> {{ $label }}</button>
+                                <button type="button" class="btn btn-sm btn-outline-primary text-start" data-name="{{ Str::before($label, ' (') }}" data-url="{{ $url }}" onclick="addMenuItem({name: this.dataset.name, link_type: 'custom', url: this.dataset.url, linkable_id: null})"><i class="bi bi-plus"></i> {{ $label }}</button>
                                 @endforeach
                             </div>
                         </div>
@@ -543,9 +543,9 @@
         document.getElementById('custom_url').value = '';
     }
 
-    function addHomeLink() {
+    function addHomeLink(btn) {
         addMenuItem({
-            name: 'Trang chủ',
+            name: btn.dataset.name,
             link_type: 'home',
             url: '/',
             linkable_id: null

@@ -17,6 +17,15 @@
   <meta property="og:title" content="{{ $seoTitle }}"><meta property="og:description" content="{{ $seoDesc }}"><meta property="og:image" content="{{ $seoImg }}"><meta property="og:url" content="{{ url()->current() }}">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="{{ $favicon }}">
+  @if (setting('google_site_verification'))<meta name="google-site-verification" content="{{ setting('google_site_verification') }}">@endif
+  @if (preg_match('/^G-[A-Z0-9]{4,14}$/', (string) setting('ga4_id')))
+  <script async src="https://www.googletagmanager.com/gtag/js?id={{ setting('ga4_id') }}"></script>
+  <script>window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', @json(setting('ga4_id')));</script>
+  @endif
+  @if (preg_match('/^\d{6,20}$/', (string) setting('fb_pixel_id')))
+  <script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init', @json(setting('fb_pixel_id'))); fbq('track', 'PageView');</script>
+  @endif
+  {!! setting('custom_head_code') !!}
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
   <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
 globalThis.tailwind = globalThis.tailwind || {};
@@ -235,6 +244,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 @php
   $h = request()->routeIs('home') ? '' : route('home');
   $zaloNo = preg_replace('/\D/', '', setting('contact_zalo_phone') ?: setting('contact_hotline', '0393265582'));
+  if (trim((string) setting('social_zalo_oa_id')) !== '') { $zaloNo = trim(setting('social_zalo_oa_id')); }
 @endphp
   <script id="mx-core">
     (function () {
@@ -374,8 +384,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     <div class="bg-surface border-b border-outline-variant">
       <div class="max-w-[1440px] mx-auto px-page-margin py-3 flex items-center gap-4 lg:gap-6">
         <a href="{{ route('home') }}" class="flex items-center gap-2.5 shrink-0" aria-label="Mixiang">
+          @if (setting('header_logo'))
+          <img src="{{ storage_url(setting('header_logo')) }}" alt="{{ setting('company_name') }}" class="h-11 sm:h-[52px] w-auto max-w-[240px] object-contain">
+          @else
           @if (setting('site_logo'))<img src="{{ storage_url(setting('site_logo')) }}" alt="{{ setting('company_name') }}" class="w-11 h-11 rounded-full object-contain bg-white">@else<span class="w-11 h-11 rounded-full bg-on-surface text-surface flex items-center justify-center font-display text-title-md">M</span>@endif
           <span class="flex flex-col leading-none"><span class="font-display text-[18px] sm:text-[20px] font-extrabold tracking-widest text-on-surface">MIXIANG</span><span class="font-label text-[10px] tracking-wide text-on-surface-variant mt-1">{{ __('Sơn & vật tư chống thấm') }}</span></span>
+          @endif
         </a>
         <form action="{{ route('products') }}" method="GET" role="search" class="flex-1 min-w-0 hidden md:flex items-center h-12 pl-4 pr-1.5 rounded-full border border-outline-variant bg-surface-container-low focus-within:border-primary focus-within:bg-surface">
           <span class="material-symbols-outlined text-[20px] text-on-surface-variant mr-2" aria-hidden="true">search</span>
@@ -453,11 +467,16 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <div class="flex flex-wrap items-start justify-between gap-gutter-lg">
           <div class="max-w-[520px] flex flex-col gap-3">
             <div class="flex items-center gap-3">
+              @php $flogo = setting('footer_logo') ?: setting('header_logo'); @endphp
+              @if ($flogo)
+              <img src="{{ storage_url($flogo) }}" alt="{{ setting('company_name') }}" class="h-12 w-auto max-w-[240px] object-contain">
+              @else
               @if (setting('site_logo'))<img src="{{ storage_url(setting('site_logo')) }}" alt="{{ setting('company_name') }}" class="w-11 h-11 rounded-full object-contain bg-white shrink-0">@else<span class="w-11 h-11 rounded-full bg-surface text-on-surface flex items-center justify-center font-display text-title-md shrink-0">M</span>@endif
               <div>
                 <p class="font-display text-[18px] font-extrabold tracking-widest leading-none">MIXIANG</p>
                 <p class="font-label text-label-md text-surface/75 mt-1 uppercase">{{ setting('company_name') }}</p>
               </div>
+              @endif
             </div>
             @if (setting('footer_about'))<p class="text-body-md text-surface/75 text-pretty">{{ setting('footer_about') }}</p>@endif
           </div>
@@ -514,9 +533,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             @if (setting('social_facebook'))
             <a href="{{ setting('social_facebook') }}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 self-start px-4 py-2 rounded-full bg-primary text-on-primary font-label text-label-md hover:bg-primary-hover"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">open_in_new</span><span>{{ __('Mở Fanpage') }}</span></a>
             @endif
-            @php $mxSocial = array_filter(['YouTube' => setting('social_youtube'), 'TikTok' => setting('social_tiktok'), 'Instagram' => setting('social_instagram'), 'Messenger' => setting('social_messenger') ? (str_starts_with(setting('social_messenger'), 'http') ? setting('social_messenger') : 'https://m.me/'.setting('social_messenger')) : null]); @endphp
-            @if ($mxSocial)
-            <div class="flex flex-wrap gap-2">@foreach ($mxSocial as $nm => $lk)<a href="{{ $lk }}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-full border border-surface/25 text-surface/85 hover:bg-white/10 font-label text-label-md">{{ $nm }}</a>@endforeach</div>
+            @php $mxSocial = array_filter(['YouTube' => setting('social_youtube'), 'TikTok' => setting('social_tiktok'), 'Instagram' => setting('social_instagram'), 'Messenger' => setting('social_messenger') ? (str_starts_with(setting('social_messenger'), 'http') ? setting('social_messenger') : 'https://m.me/'.setting('social_messenger')) : null, 'WhatsApp' => setting('social_whatsapp') ? 'https://wa.me/'.preg_replace('/\D/', '', setting('social_whatsapp')) : null]); @endphp
+            @if ($mxSocial || setting('social_wechat'))
+            <div class="flex flex-wrap gap-2">@foreach ($mxSocial as $nm => $lk)<a href="{{ $lk }}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-full border border-surface/25 text-surface/85 hover:bg-white/10 font-label text-label-md">{{ $nm }}</a>@endforeach @if (setting('social_wechat'))<span class="px-3 py-1.5 rounded-full border border-surface/25 text-surface/85 font-label text-label-md">WeChat: <b class="select-all">{{ setting('social_wechat') }}</b></span>@endif</div>
             @endif
           </div>
 
@@ -536,7 +555,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
       <div class="border-t border-surface/15">
         <div class="max-w-[1440px] mx-auto px-page-margin py-5 flex flex-wrap items-center justify-between gap-x-gutter-lg gap-y-2 text-surface/65">
-          <p class="font-label text-label-md">{{ setting('footer_copyright') ?: '© '.date('Y').' '.setting('company_name') }}@if (setting('company_tax_code')) · {{ __('Mã số thuế') }}: <span class="tabular-nums">{{ setting('company_tax_code') }}</span>@endif</p>
+          <p class="font-label text-label-md">{{ setting('footer_copyright') ?: '© '.date('Y').' '.setting('company_name') }}@if (setting('company_tax_code')) · {{ __('Mã số thuế') }}: <span class="tabular-nums">{{ setting('company_tax_code') }}</span>@endif @if (setting('company_license')) · {{ setting('company_license') }}@endif @if (setting('company_legal_rep')) · {{ __('Người đại diện') }}: {{ setting('company_legal_rep') }}@endif</p>
           <p class="font-label text-label-md">{{ setting('site_domain') }}</p>
         </div>
       </div>
@@ -710,5 +729,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   </script>
 @include('frontend.partials.product-popup')
 @stack('scripts')
+  {!! setting('custom_body_code') !!}
 </body>
 </html>

@@ -77,11 +77,11 @@
                                 <td><code>{{ $category->slug }}</code></td>
                                 <td>
                                     @if($category->type == 'product')
-                                        {{ $category->products_count }} sản phẩm
+                                        {{ __(':n sản phẩm', ['n' => $category->products_count]) }}
                                     @elseif($category->type == 'service')
                                         {{ $category->services_count }} dịch vụ
                                     @else
-                                        {{ $category->posts_count }} bài viết
+                                        {{ __(':n bài viết', ['n' => $category->posts_count]) }}
                                     @endif
                                 </td>
                                 <td>

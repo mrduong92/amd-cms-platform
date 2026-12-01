@@ -135,7 +135,8 @@
             @include('admin.partials.translations', ['model' => $product, 'fields' => \App\Models\Product::TRANSLATABLE])
             </div>
 
-            <div class="col-lg-4">
+            <div class="col-lg-4 mx-side">
+                @include('admin.partials.publish-box', ['back' => route('admin.products.index'), 'label' => 'Cập nhật', 'model' => $product])
                 <!-- Settings -->
                 <div class="card">
                     <div class="card-header">
@@ -195,7 +196,7 @@
 
                         <div class="mb-3">
                             <p class="text-muted mb-1">Slug: <code>{{ $product->slug }}</code></p>
-                            <p class="text-muted mb-0">Tạo: {{ $product->created_at->format('d/m/Y H:i') }}</p>
+                            <p class="text-muted mb-0">Tạo: <span>{{ $product->created_at->format('d/m/Y H:i') }}</span></p>
                         </div>
                     </div>
                 </div>
@@ -289,7 +290,6 @@
             </div>
         </div>
     
-        @include('admin.partials.form-bar', ['back' => route('admin.products.index'), 'label' => 'Cập nhật'])
 </form>
 @endsection
 

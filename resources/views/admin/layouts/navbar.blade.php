@@ -61,7 +61,7 @@
                     @endif
                 </a>
                 <div class="dropdown-menu dropdown-menu-lg dropdown-menu-end">
-                    <span class="dropdown-header">{{ $newInquiries }} yêu cầu báo giá mới</span>
+                    <span class="dropdown-header">{{ __(':n yêu cầu báo giá mới', ['n' => $newInquiries]) }}</span>
                     <div class="dropdown-divider"></div>
                     <a href="{{ route('admin.quote-requests.index') }}" class="dropdown-item">
                         <i class="bi bi-envelope me-2"></i> Xem tất cả yêu cầu

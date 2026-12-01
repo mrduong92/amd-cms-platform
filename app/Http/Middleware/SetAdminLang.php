@@ -18,6 +18,7 @@ class SetAdminLang
         $lang = in_array($lang, ['vi', 'en', 'zh'], true) ? $lang : 'vi';
         $request->attributes->set('admin_lang', $lang);
         View::share('adminLang', $lang);
+        app()->setLocale($lang);   // __() và ->t() trong trang quản trị dùng ngôn ngữ đã chọn (không ảnh hưởng website)
 
         return $next($request);
     }

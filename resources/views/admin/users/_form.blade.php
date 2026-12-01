@@ -3,7 +3,7 @@
 <div class="row">
     <div class="col-lg-8">
         <div class="card">
-            <div class="card-header"><h3 class="card-title">{{ $isEdit ? 'Thông tin: '.$user->name : 'Thông tin người dùng mới' }}</h3></div>
+            <div class="card-header"><h3 class="card-title">@if ($isEdit){{ __('Thông tin') }}: <b>{{ $user->name }}</b>@else{{ __('Thông tin người dùng mới') }}@endif</h3></div>
             <form id="{{ $fid }}" action="{{ $isEdit ? route('admin.users.update', $user) : route('admin.users.store') }}" method="POST">
                 @csrf
                 @if ($isEdit) @method('PUT') @endif
@@ -38,7 +38,8 @@
         @endif
     </div>
 
-    <div class="col-lg-4">
+    <div class="col-lg-4 mx-side">
+        @include('admin.partials.publish-box', ['back' => route('admin.users.index'), 'label' => $isEdit ? 'Cập nhật' : 'Lưu', 'form' => $fid, 'model' => $user])
         <div>
             <div class="card">
                 <div class="card-header"><h3 class="card-title">Phân quyền &amp; thông báo</h3></div>
@@ -51,4 +52,3 @@
         </div>
     </div>
 </div>
-@include('admin.partials.form-bar', ['back' => route('admin.users.index'), 'label' => $isEdit ? 'Cập nhật' : 'Lưu', 'form' => $fid])
