@@ -1,7 +1,7 @@
 @extends('frontend.layouts.site')
 @section('title', __('Tin tức'))
 @section('content')
-<div class="max-w-[1200px] mx-auto px-4 sm:px-6 py-10 space-y-8">
+<div class="max-w-[1440px] mx-auto px-4 sm:px-6 py-10 space-y-8">
   <h1 class="text-3xl lg:text-4xl font-extrabold tracking-tight">{{ __('Blog & cẩm nang kỹ thuật') }}</h1>
   <div class="flex flex-wrap gap-2">
     <a href="{{ route('blog') }}" class="px-4 py-2 rounded-full text-sm font-semibold {{ $section ? 'bg-white border border-outline-variant text-on-surface-variant' : 'bg-primary text-white' }}">{{ __('Tất cả') }}</a>

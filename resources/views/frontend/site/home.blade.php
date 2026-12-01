@@ -3,13 +3,13 @@
 @section('content')
 @if ($banners->count())
       <section class="hero-pattern text-white relative overflow-hidden">
-        <div class="max-w-[1200px] mx-auto px-page-margin py-12 lg:py-16 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <div class="max-w-[1440px] mx-auto px-page-margin py-12 lg:py-16 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           <div class="lg:col-span-7 flex flex-col gap-6 z-10">
             <div class="flex items-center gap-3">
               <span class="w-10 h-10 rounded-lg bg-white text-brand font-display font-extrabold text-[14px] flex items-center justify-center shrink-0">MX</span>
               <span id="hero-eyebrow" class="font-label text-[12px] font-bold tracking-[0.16em] uppercase text-white/90">{{ $banners[0]->t('subtitle') }}</span>
             </div>
-            <h1 id="hero-title" class="font-display text-[34px] leading-[40px] lg:text-[52px] lg:leading-[58px] font-extrabold tracking-tight text-balance">{!! hl($banners[0]->t('title'), 'hero-hl') !!}</h1>
+            <h1 id="hero-title" class="font-display text-[34px] leading-[40px] lg:text-[52px] lg:leading-[58px] font-extrabold tracking-tight">{!! preg_replace('/([^.<>]+\.)(\s+|$)/u', '<span class="inline-block">$1</span> ', hl($banners[0]->t('title'), 'hero-hl')) !!}</h1>
             <div class="rounded-2xl bg-white/10 border border-white/15 p-5 max-w-[620px]">
               <span class="inline-flex items-center gap-1.5 px-2.5 py-1 mb-2 rounded-full bg-white text-brand font-label text-[11px] font-bold tracking-wider uppercase"><span class="material-symbols-outlined text-[14px]" aria-hidden="true">bolt</span>{{ __('Trả lời nhanh') }}</span>
               <p id="hero-desc" class="text-body-lg text-white/90 text-pretty">{{ $banners[0]->t('description') }}</p>
@@ -41,7 +41,7 @@
               <img id="hero-image" src="{{ $banners[0]->imageUrl() }}" alt="{{ $banners[0]->t('title') }}" class="w-full h-[320px] lg:h-[460px] object-cover">
             </div>
             <span class="absolute -top-3 left-3 lg:-left-4 inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white text-brand shadow-lg font-label text-label-md font-bold"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">sell</span>{{ ct('usp.1') }}</span>
-            <span class="absolute -bottom-3 right-3 lg:-right-4 inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white text-brand shadow-lg font-label text-label-md font-bold"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">local_shipping</span>{{ ct('usp.3') }}</span>
+            <span class="absolute -bottom-3 left-3 lg:left-6 inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white text-brand shadow-lg font-label text-label-md font-bold"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">local_shipping</span>{{ ct('usp.3') }}</span>
           </div>
         </div>
       </section>
@@ -50,7 +50,7 @@
 
       <!-- 3. 3 ô danh mục lớn với ảnh full-width -->
       <section class="bg-surface py-section-sm lg:py-section">
-        <div class="max-w-[1200px] mx-auto px-page-margin flex flex-col gap-gutter-xl">
+        <div class="max-w-[1440px] mx-auto px-page-margin flex flex-col gap-gutter-xl">
           <div class="flex flex-col gap-1"><span class="font-label text-[12px] font-bold tracking-[0.18em] uppercase text-primary">{{ ct('h.cats.e') }}</span><h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface text-balance">{!! hl(ct('h.cats.t')) !!}</h2><svg class="text-primary mt-1" width="64" height="8" viewBox="0 0 64 8" fill="none" aria-hidden="true"><path d="M1 4c5-6 10-6 15 0s10 6 15 0 10-6 15 0 10 6 15 0" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div>
 
           <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
@@ -119,13 +119,13 @@
       <!-- 4b. Toàn bộ sản phẩm theo bảng giá đại lý -->
 @endif
       <section id="tat-ca-san-pham" class="bg-surface py-section-sm lg:py-section border-t border-outline-variant scroll-mt-20">
-        <div class="max-w-[1200px] mx-auto px-page-margin flex flex-col gap-gutter-lg">
+        <div class="max-w-[1440px] mx-auto px-page-margin flex flex-col gap-gutter-lg">
           <div class="flex flex-wrap items-end justify-between gap-gutter-md">
             <div class="flex flex-col gap-1">
               <span class="font-label text-[12px] font-bold tracking-[0.18em] uppercase text-primary">{{ ct('h.all.e') }}</span>
               <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface text-balance">{!! hl(ct('h.all.t')) !!}</h2>
 <svg class="text-primary mt-1" width="64" height="8" viewBox="0 0 64 8" fill="none" aria-hidden="true"><path d="M1 4c5-6 10-6 15 0s10 6 15 0 10-6 15 0 10 6 15 0" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-              <p class="text-on-surface-variant">Chọn quy cách và số lượng, thêm vào danh sách để nhận báo giá theo đơn.</p>
+              <p class="text-on-surface-variant">Chọn quy cách rồi bấm Nhận báo giá — nhân viên Mixiang gọi lại báo giá theo đơn.</p>
             </div>
           </div>
           <div id="cat-tabs" class="flex gap-2 overflow-x-auto pb-1 -mx-1 px-1" role="tablist" aria-label="Nhóm sản phẩm"></div>
@@ -147,26 +147,19 @@
         function card(p) {
           var gname = (MX_GROUPS.filter(function (x) { return x.id === p.g; })[0] || {}).name || '';
           var pic = p.img
-            ? '<img src="' + p.img + '" alt="' + mxEsc(p.name) + '" loading="lazy" class="w-full h-full object-contain p-3 mix-blend-multiply">'
+            ? '<img src="' + p.img + '" alt="' + mxEsc(p.name) + '" loading="lazy" class="max-w-full max-h-full object-contain p-4 mix-blend-multiply">'
             : '<span class="flex flex-col items-center gap-2 text-on-surface-variant"><span class="w-10 h-10 rounded-full bg-on-surface text-surface flex items-center justify-center font-display">M</span><span class="font-label text-label-sm">Ảnh đang cập nhật</span></span>';
           var sizes = p.sizes.map(function (s, k) {
             return '<button type="button" data-s="' + mxEsc(s) + '" aria-pressed="' + (k === 0) + '" class="cat-size px-2.5 py-1 rounded-full border font-label text-label-sm transition-colors ' +
               (k === 0 ? 'bg-primary-container border-primary text-on-surface' : 'bg-surface border-outline-variant text-on-surface-variant hover:border-primary') + '">' + mxEsc(s) + '</button>';
           }).join('');
-          return '<article class="cat-card bg-surface-container-low rounded-2xl border border-outline-variant overflow-hidden flex flex-col" data-id="' + p.id + '">' +
-            '<div class="aspect-square bg-surface flex items-center justify-center border-b border-outline-variant"><a href="' + p.url + '" class="w-full h-full flex items-center justify-center">' + pic + '</a></div>' +
+          return '<article class="cat-card mx-card bg-surface rounded-2xl border border-outline-variant overflow-hidden flex flex-col" data-id="' + p.id + '">' +
+            '<div class="mx-img bg-gradient-to-b from-brand-soft to-white border-b border-outline-variant"><span class="mx-glare" aria-hidden="true"></span><a href="' + p.url + '" tabindex="-1" aria-hidden="true" class="w-full h-full flex items-center justify-center">' + pic + '</a></div>' +
             '<div class="p-3 sm:p-4 flex flex-col gap-2.5 flex-1">' +
               '<div><span class="block font-label text-label-sm text-primary">' + mxEsc(gname) + '</span><h3 class="font-title text-title-md text-on-surface leading-snug"><a href="' + p.url + '" class="hover:text-primary">' + mxEsc(p.name) + '</a></h3></div>' +
               '<div class="flex flex-wrap gap-1.5" role="group" aria-label="Quy cách">' + sizes + '</div>' +
-              '<div class="mt-auto flex flex-col sm:flex-row sm:items-center gap-2 pt-1">' +
-                '<div class="mx-qty flex items-center justify-between rounded-full border border-outline-variant bg-surface h-10 shrink-0">' +
-                  '<button type="button" data-q="-1" aria-label="Giảm số lượng" class="w-8 h-10 text-on-surface-variant hover:text-primary">−</button>' +
-                  '<input type="number" min="1" value="1" inputmode="numeric" aria-label="' + T('Số lượng') + ' ' + mxEsc(p.name) + '" class="w-10 h-10 p-0 border-0 bg-transparent text-center text-body-md tabular-nums focus:ring-0">' +
-                  '<button type="button" data-q="1" aria-label="Tăng số lượng" class="w-8 h-10 text-on-surface-variant hover:text-primary">+</button>' +
-                '</div>' +
-                '<button type="button" data-add aria-label="' + T('Thêm vào báo giá') + ': ' + mxEsc(p.name) + '" class="sm:flex-1 w-full sm:w-auto inline-flex items-center justify-center gap-1 h-10 px-3 rounded-full bg-primary text-on-primary font-label text-label-md hover:bg-primary-hover transition-colors">' +
-                  '<span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span><span>Thêm</span></button>' +
-              '</div>' +
+              '<div class="mt-auto pt-1"><button type="button" data-add aria-label="' + T('Nhận báo giá') + ': ' + mxEsc(p.name) + '" class="w-full inline-flex items-center justify-center gap-2 h-11 px-4 rounded-full bg-brand text-white font-label text-label-md hover:bg-brand-dark transition-colors">' +
+                  '<span class="material-symbols-outlined text-[18px]" aria-hidden="true">shopping_cart</span><span>' + T('Nhận báo giá') + '</span></button></div>' +
             '</div></article>';
         }
         function render() {
@@ -176,21 +169,18 @@
         tabs.addEventListener('click', function (e) { var b = e.target.closest('[data-g]'); if (b) { g = b.dataset.g; render(); } });
         grid.addEventListener('click', function (e) {
           var c = e.target.closest('.cat-card'); if (!c) return;
-          var s = e.target.closest('.cat-size'), q = e.target.closest('[data-q]'), a = e.target.closest('[data-add]'), inp = c.querySelector('input');
+          var s = e.target.closest('.cat-size'), a = e.target.closest('[data-add]');
           if (s) {
             c.querySelectorAll('.cat-size').forEach(function (b) {
               var on = b === s; b.setAttribute('aria-pressed', on);
               b.classList.toggle('bg-primary-container', on); b.classList.toggle('border-primary', on); b.classList.toggle('text-on-surface', on);
               b.classList.toggle('bg-surface', !on); b.classList.toggle('border-outline-variant', !on); b.classList.toggle('text-on-surface-variant', !on);
             });
-          } else if (q) {
-            inp.value = Math.max(1, (parseInt(inp.value, 10) || 1) + (+q.dataset.q));
           } else if (a) {
             var picked = c.querySelector('.cat-size[aria-pressed="true"]');
             a.setAttribute('data-id', c.dataset.id);
             a.setAttribute('data-size', picked ? picked.dataset.s : '');
-            a.setAttribute('data-qty', Math.max(1, parseInt(inp.value, 10) || 1));
-            addToQuote(a);
+            mxQuoteNow(a);
           }
         });
         window.MXCat = { filter: function (id) { g = id; render(); } };
@@ -198,7 +188,7 @@
       })();
       </script>
       <section id="giai-phap-pin" class="bg-surface-container-low py-section-sm lg:py-section border-y border-outline-variant">
-        <div class="max-w-[1200px] mx-auto px-page-margin flex flex-col gap-gutter-xl">
+        <div class="max-w-[1440px] mx-auto px-page-margin flex flex-col gap-gutter-xl">
           <div class="flex flex-col gap-1">
             <span class="font-label text-[12px] font-bold tracking-[0.18em] uppercase text-primary">{{ ct('h.advisor.e') }}</span>
             <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface text-balance">{!! hl(ct('h.advisor.t')) !!}</h2>
@@ -268,7 +258,7 @@
       </script>
       <!-- Vì sao chọn Mixiang -->
       <section class="bg-brand-soft py-section-sm lg:py-section border-y border-outline-variant">
-        <div class="max-w-[1200px] mx-auto px-page-margin flex flex-col gap-gutter-xl">
+        <div class="max-w-[1440px] mx-auto px-page-margin flex flex-col gap-gutter-xl">
           <div class="flex flex-col gap-1 max-w-[720px]"><span class="font-label text-[12px] font-bold tracking-[0.18em] uppercase text-primary">{{ ct('why.e') }}</span><h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface text-balance">{!! hl(ct('why.t')) !!}</h2><svg class="text-primary mt-1" width="64" height="8" viewBox="0 0 64 8" fill="none" aria-hidden="true"><path d="M1 4c5-6 10-6 15 0s10 6 15 0 10-6 15 0 10 6 15 0" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div>
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-gutter-md">
             @foreach ([1 => 'sell', 2 => 'inventory_2', 3 => 'description', 4 => 'support_agent', 5 => 'warehouse', 6 => 'construction'] as $k => $icon)
@@ -283,7 +273,7 @@
       </section>
 
       <section id="dai-ly" class="bg-surface py-section-sm lg:py-section scroll-mt-20">
-        <div class="max-w-[1200px] mx-auto px-page-margin grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+        <div class="max-w-[1440px] mx-auto px-page-margin grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
           <div class="lg:col-span-7 flex flex-col gap-gutter-lg">
             <div class="flex flex-col gap-2">
               <span class="font-label text-[12px] font-bold tracking-[0.18em] uppercase text-primary">{{ ct('dealer.eyebrow') }}</span>
@@ -376,14 +366,14 @@
       </script>
       <!-- Quy trình đặt hàng -->
       <section class="bg-brand-dark text-white py-section-sm lg:py-section">
-        <div class="max-w-[1200px] mx-auto px-page-margin flex flex-col gap-10">
+        <div class="max-w-[1440px] mx-auto px-page-margin flex flex-col gap-10">
           <div class="flex flex-col items-center text-center gap-1">
             <span class="font-label text-[12px] font-bold tracking-[0.18em] uppercase text-accent-light">{{ ct('process.e') }}</span>
             <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-white text-balance">{!! hl(ct('process.t'), 'text-accent-light') !!}</h2>
             <svg class="text-accent-light mt-1" width="64" height="8" viewBox="0 0 64 8" fill="none" aria-hidden="true"><path d="M1 4c5-6 10-6 15 0s10 6 15 0 10-6 15 0 10 6 15 0" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
           </div>
           <ol class="process-line relative grid grid-cols-1 md:grid-cols-5 gap-8 md:gap-4">
-            @foreach ([1 => 'shopping_bag', 2 => 'call', 3 => 'request_quote', 4 => 'handshake', 5 => 'local_shipping'] as $k => $icon)
+            @foreach ([1 => 'shopping_bag', 2 => 'call', 3 => 'description', 4 => 'handshake', 5 => 'local_shipping'] as $k => $icon)
             <li class="relative flex md:flex-col items-start md:items-center gap-4 md:gap-3 md:text-center">
               <span class="relative w-[68px] h-[68px] rounded-full {{ $k <= 2 ? 'bg-white text-brand' : 'bg-brand text-white ring-1 ring-white/40' }} flex items-center justify-center shrink-0 shadow-lg">
                 <span class="material-symbols-outlined text-[28px]" aria-hidden="true">{{ $icon }}</span>
@@ -397,7 +387,7 @@
       </section>
 
       <section id="tai-lieu" class="bg-surface-container-low py-section-sm lg:py-section border-y border-outline-variant scroll-mt-20">
-        <div class="max-w-[1200px] mx-auto px-page-margin flex flex-col gap-gutter-xl">
+        <div class="max-w-[1440px] mx-auto px-page-margin flex flex-col gap-gutter-xl">
           <div class="flex flex-col gap-1">
             <span class="font-label text-[12px] font-bold tracking-[0.18em] uppercase text-primary">{{ ct('h.docs.e') }}</span>
             <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface text-balance">{!! hl(ct('h.docs.t')) !!}</h2>
@@ -510,7 +500,7 @@
       })();
       </script>
       <section id="ve-mixiang" class="bg-surface py-section-sm lg:py-section">
-        <div class="max-w-[1200px] mx-auto px-page-margin grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+        <div class="max-w-[1440px] mx-auto px-page-margin grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
           <div class="lg:col-span-6 rounded-2xl overflow-hidden border border-outline-variant bg-surface-container-low">
             <img src="{{ asset('images/mixiang/factory.svg') }}" alt="Mixiang" class="w-full h-[360px] lg:h-[440px] object-cover">
           </div>
@@ -552,7 +542,7 @@
       <!-- 7. Video thi công thực tế -->
 @if ($videos->count())
       <section id="video-thi-cong" class="bg-surface-container-low py-section-sm lg:py-section border-y border-outline-variant">
-        <div class="max-w-[1200px] mx-auto px-page-margin flex flex-col gap-gutter-xl">
+        <div class="max-w-[1440px] mx-auto px-page-margin flex flex-col gap-gutter-xl">
           <div class="flex flex-wrap items-end justify-between gap-gutter-md">
             <div class="flex flex-col gap-1"><h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface text-balance">{!! hl(ct('h.video.t')) !!}</h2><svg class="text-primary mt-1" width="64" height="8" viewBox="0 0 64 8" fill="none" aria-hidden="true"><path d="M1 4c5-6 10-6 15 0s10 6 15 0 10-6 15 0 10 6 15 0" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div>
             <a href="{{ setting('social_facebook') }}" target="_blank" rel="noopener noreferrer" class="font-label text-label-lg text-primary hover:text-primary-hover inline-flex items-center gap-1 whitespace-nowrap">
@@ -585,7 +575,7 @@
 @endif
 @if ($reviews->count())
       <section class="bg-surface py-section-sm lg:py-section">
-        <div class="max-w-[1200px] mx-auto px-page-margin flex flex-col gap-gutter-xl">
+        <div class="max-w-[1440px] mx-auto px-page-margin flex flex-col gap-gutter-xl">
           <div class="flex flex-col gap-1"><span class="font-label text-[12px] font-bold tracking-[0.18em] uppercase text-primary">{{ ct('h.review.e') }}</span><h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface text-balance">{!! hl(ct('h.review.t')) !!}</h2><svg class="text-primary mt-1" width="64" height="8" viewBox="0 0 64 8" fill="none" aria-hidden="true"><path d="M1 4c5-6 10-6 15 0s10 6 15 0 10-6 15 0 10 6 15 0" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div>
 
           <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
@@ -611,7 +601,7 @@
       <!-- Hỏi đáp (FAQ) + dữ liệu cấu trúc cho tìm kiếm -->
       @if ($faqs->count())
       <section id="hoi-dap" class="bg-surface py-section-sm lg:py-section scroll-mt-20">
-        <div class="max-w-[1200px] mx-auto px-page-margin flex flex-col gap-gutter-xl">
+        <div class="max-w-[1440px] mx-auto px-page-margin flex flex-col gap-gutter-xl">
           <div class="flex flex-col items-center text-center gap-1"><span class="font-label text-[12px] font-bold tracking-[0.18em] uppercase text-primary">{{ ct('faq.e') }}</span><h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface text-balance">{!! hl(ct('faq.t')) !!}</h2><svg class="text-primary mt-1" width="64" height="8" viewBox="0 0 64 8" fill="none" aria-hidden="true"><path d="M1 4c5-6 10-6 15 0s10 6 15 0 10-6 15 0 10 6 15 0" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div>
           <div class="grid grid-cols-1 lg:grid-cols-2 gap-x-8 gap-y-3 items-start">
             @foreach ($faqs as $f)
@@ -631,7 +621,7 @@
       @endif
 
       <section id="tin-tuc" class="bg-surface pb-section-sm lg:pb-section">
-        <div class="max-w-[1200px] mx-auto px-page-margin flex flex-col gap-gutter-xl">
+        <div class="max-w-[1440px] mx-auto px-page-margin flex flex-col gap-gutter-xl">
           <div class="flex flex-wrap items-end justify-between gap-gutter-md">
             <div class="flex flex-col gap-1"><span class="font-label text-[12px] font-bold tracking-[0.18em] uppercase text-primary">{{ ct('h.news.e') }}</span><h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface text-balance">{!! hl(ct('h.news.t')) !!}</h2><svg class="text-primary mt-1" width="64" height="8" viewBox="0 0 64 8" fill="none" aria-hidden="true"><path d="M1 4c5-6 10-6 15 0s10 6 15 0 10-6 15 0 10 6 15 0" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div>
             <a href="{{ route('blog') }}" class="font-label text-label-lg text-primary hover:text-primary-hover inline-flex items-center gap-1 whitespace-nowrap">
@@ -667,7 +657,7 @@
     function renderSlide() {
       var s = slides[currentSlide];
       document.getElementById('hero-eyebrow').textContent = s.eyebrow;
-      document.getElementById('hero-title').innerHTML = mxHl(s.title);
+      document.getElementById('hero-title').innerHTML = mxHl(s.title).replace(/([^.<>]+\.)(\s+|$)/g, '<span class="inline-block">$1</span> ');
       document.getElementById('hero-desc').textContent = s.desc;
       var img = document.getElementById('hero-image');
       img.src = s.image;

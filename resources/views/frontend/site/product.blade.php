@@ -2,7 +2,7 @@
 @section('title', $product->t('name'))
 @section('description', $product->t('short_description'))
 @section('content')
-<div class="max-w-[1200px] mx-auto px-4 sm:px-6 py-10 space-y-12">
+<div class="max-w-[1440px] mx-auto px-4 sm:px-6 py-10 space-y-12">
   <p class="text-sm text-on-surface-variant"><a href="{{ route('home') }}" class="hover:text-primary">{{ __('Trang chủ') }}</a> / <a href="{{ route('products') }}" class="hover:text-primary">{{ __('Sản phẩm') }}</a> / <a href="{{ route('products', ['nhom' => $product->category->slug]) }}" class="hover:text-primary">{{ $product->category->t('name') }}</a></p>
   <div class="grid lg:grid-cols-2 gap-10">
     <div class="space-y-3">
@@ -14,7 +14,7 @@
       <span class="text-sm font-semibold text-primary">{{ $product->category->t('name') }}</span>
       <h1 class="text-3xl lg:text-4xl font-extrabold tracking-tight">{{ $product->t('name') }}</h1>
       <p class="text-lg text-on-surface-variant">{{ $product->t('short_description') }}</p>
-      <div class="rounded-2xl bg-primary-container/60 p-4 flex items-center gap-3"><span class="material-symbols-outlined text-primary">request_quote</span><p class="text-sm font-semibold">{{ __('Giá theo số lượng và khu vực — thêm vào danh sách để nhận báo giá từ nhân viên.') }}</p></div>
+      <div class="rounded-2xl bg-primary-container/60 p-4 flex items-center gap-3"><span class="material-symbols-outlined text-primary">shopping_cart</span><p class="text-sm font-semibold">{{ __('Giá theo số lượng và khu vực — thêm vào danh sách để nhận báo giá từ nhân viên.') }}</p></div>
       @if ($product->sizeList())
       <div><p class="text-sm font-bold mb-2">{{ __('Quy cách') }}</p><div class="flex flex-wrap gap-2" id="sizes">
         @foreach ($product->sizeList() as $i => $sz)<button type="button" data-size="{{ $sz }}" class="size-btn px-4 py-2 rounded-full border text-sm font-semibold {{ $i === 0 ? 'bg-primary text-white border-primary' : 'border-outline-variant hover:border-primary' }}">{{ $sz }}</button>@endforeach</div></div>

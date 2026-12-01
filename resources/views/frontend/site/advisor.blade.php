@@ -1,7 +1,7 @@
 @extends('frontend.layouts.site')
 @section('title', __('Tư vấn theo vấn đề'))
 @section('content')
-<div class="max-w-[1200px] mx-auto px-4 sm:px-6 py-10 space-y-10">
+<div class="max-w-[1440px] mx-auto px-4 sm:px-6 py-10 space-y-10">
   <div class="max-w-2xl space-y-3"><span class="text-sm font-semibold text-primary">{{ __('Tư vấn theo vấn đề') }}</span>
     <h1 class="text-3xl lg:text-4xl font-extrabold tracking-tight">{{ __('Công trình của bạn đang gặp vấn đề gì?') }}</h1>
     <p class="text-on-surface-variant">{{ __('Chọn tình huống, website gợi ý vật tư phù hợp để bạn thêm vào danh sách báo giá.') }}</p></div>

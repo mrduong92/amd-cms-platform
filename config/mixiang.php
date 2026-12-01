@@ -34,8 +34,7 @@ return [
         ],
         'Thanh đầu trang' => [
             'top.msg' => ['Dòng chữ trên cùng (đặt *cụm từ nổi bật* giữa hai dấu *)', 'Nhà máy sản xuất & phân phối *sơn, vật tư chống thấm* · Giá phân phối đại lý, đã gồm VAT', 'line'],
-            'top.ship.t' => ['Ô thông tin giao hàng — dòng nhỏ', 'Kho tại Hà Nội', 'line'],
-            'top.ship.d' => ['Ô thông tin giao hàng — dòng lớn', 'Giao từ Sơn Đồng', 'line'],
+
         ],
         'Tiêu đề các mục trang chủ (đặt *cụm từ nổi bật* giữa hai dấu *)' => [
             'h.cats.e' => ['Danh mục — dòng nhỏ', 'Dòng sản phẩm', 'line'],

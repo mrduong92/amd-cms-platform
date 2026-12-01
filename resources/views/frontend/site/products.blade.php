@@ -1,7 +1,7 @@
 @extends('frontend.layouts.site')
 @section('title', __('Sản phẩm'))
 @section('content')
-<div class="max-w-[1200px] mx-auto px-4 sm:px-6 py-10 space-y-8">
+<div class="max-w-[1440px] mx-auto px-4 sm:px-6 py-10 space-y-8">
   <div><p class="text-sm text-on-surface-variant"><a href="{{ route('home') }}" class="hover:text-primary">{{ __('Trang chủ') }}</a> / {{ __('Sản phẩm') }}@if($current) / {{ $current->t('name') }}@endif</p>
     <h1 class="text-3xl lg:text-4xl font-extrabold tracking-tight mt-2">{{ $current ? $current->t('name') : __('Tất cả sản phẩm') }}</h1></div>
   <form method="GET" class="flex flex-wrap gap-3 items-center">

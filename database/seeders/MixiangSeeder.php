@@ -55,6 +55,16 @@ class MixiangSeeder extends Seeder
             return null;
         }
         $base = basename($path);
+        if (str_starts_with($path, 'images/banners/')) {
+            $src = $this->assets.'/banners/'.$base;
+            if (!is_file($src)) {
+                return null;
+            }
+            $dest = 'photos/shares/mixiang/banners/'.$base;
+            Storage::disk('public')->put($dest, file_get_contents($src));
+
+            return $dest;
+        }
         if (str_starts_with($path, 'images/site/')) {
             return '/images/mixiang/'.$base;
         }

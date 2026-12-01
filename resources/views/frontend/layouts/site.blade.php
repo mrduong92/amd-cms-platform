@@ -58,11 +58,11 @@ globalThis.tailwind.config = {
         'page-margin': '24px',
       },
       fontFamily: {
-        'display': ['"Be Vietnam Pro"', 'sans-serif'],
-        'headline': ['"Be Vietnam Pro"', 'sans-serif'],
-        'title': ['"Be Vietnam Pro"', 'sans-serif'],
-        'body': ['"Be Vietnam Pro"', 'sans-serif'],
-        'label': ['"Be Vietnam Pro"', 'sans-serif'],
+        'display': ['Inter', '"Noto Sans SC"', 'system-ui', 'sans-serif'],
+        'headline': ['Inter', '"Noto Sans SC"', 'system-ui', 'sans-serif'],
+        'title': ['Inter', '"Noto Sans SC"', 'system-ui', 'sans-serif'],
+        'body': ['Inter', '"Noto Sans SC"', 'system-ui', 'sans-serif'],
+        'label': ['Inter', '"Noto Sans SC"', 'system-ui', 'sans-serif'],
       },
       fontSize: {
         'display-lg': ['52px', { lineHeight: '58px', letterSpacing: '-1.5px', fontWeight: '800' }],
@@ -91,7 +91,7 @@ globalThis.tailwind.config = {
 };
 if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 </script>
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
   <style>
     .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
@@ -168,6 +168,18 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 </style>
   <style id="mx-style">
     /* Nút gọi nổi: vòng sóng nháy + chuông rung */
+    /* Thẻ sản phẩm: nâng lên, ảnh phóng nhẹ, vệt sáng chạy theo con trỏ */
+    .mx-card { position: relative; transition: transform .6s cubic-bezier(.2,.8,.2,1), box-shadow .5s, border-color .3s; }
+    .mx-card .mx-img { position: relative; overflow: hidden; height: 232px; }
+    .mx-card .mx-img img { transition: transform .6s cubic-bezier(.2,.8,.2,1); }
+    .mx-glare { position: absolute; inset: 0; z-index: 2; pointer-events: none; opacity: 0; transition: opacity .4s;
+      background: radial-gradient(260px at var(--gx,50%) var(--gy,30%), rgba(255,255,255,.7), rgba(255,255,255,0) 62%); }
+    @media (hover: hover) {
+      .mx-card:hover { transform: translateY(-8px); border-color: rgb(15 76 129 / .35); box-shadow: 0 0 0 1px rgb(15 76 129 / .08), 0 30px 50px -30px rgb(15 76 129 / .45); }
+      .mx-card:hover .mx-img img { transform: scale(1.06); }
+      .mx-card:hover .mx-glare { opacity: 1; }
+    }
+    @media (prefers-reduced-motion: reduce) { .mx-card, .mx-card .mx-img img { transition: none; } .mx-card:hover { transform: none; } .mx-card:hover .mx-img img { transform: none; } }
     .mx-call { position: relative; isolation: isolate; }
     .mx-call::before, .mx-call::after {
       content: ''; position: absolute; inset: 0; border-radius: 9999px; background: #1261A6; z-index: -1;
@@ -270,6 +282,17 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       } catch (e) {}
     };
 
+    // Nhận báo giá: thêm sản phẩm (quy cách đang chọn, SL 1) rồi mở danh sách để nhập số điện thoại / chỉnh số lượng
+    function mxQuoteNow(btn) {
+      var p = MXQ.add(btn.getAttribute('data-id'), btn.getAttribute('data-size'), 1);
+      if (!p) return;
+      mxOpenQuote();
+    }
+    document.addEventListener('pointermove', function (e) {
+      var c = e.target.closest && e.target.closest('.mx-card'); if (!c) return;
+      var r = c.getBoundingClientRect(); c.style.setProperty('--gx', (e.clientX - r.left) + 'px'); c.style.setProperty('--gy', (e.clientY - r.top) + 'px');
+    }, { passive: true });
+
     // Nút "Thêm vào báo giá" dùng chung: data-id, data-size (tuỳ chọn), data-qty (tuỳ chọn)
   
     function addToQuote(btn) {
@@ -291,7 +314,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 <div class="min-h-screen flex flex-col">
     <!-- Tầng 1: thanh thông tin -->
     <div class="bg-brand-dark text-white">
-      <div class="max-w-[1200px] mx-auto px-page-margin py-1.5 flex items-center justify-between gap-4 text-[13px]">
+      <div class="max-w-[1440px] mx-auto px-page-margin py-1.5 flex items-center justify-between gap-4 text-[13px]">
         <p class="hidden md:block truncate text-white/85">{!! hl(ct('top.msg'), 'font-bold text-white') !!}</p>
         <div class="flex items-center gap-3 ml-auto">
           <a href="tel:{{ hotline_tel() }}" class="hidden sm:inline-flex items-center gap-1.5 text-white/90 hover:text-white"><span class="material-symbols-outlined text-[16px]" aria-hidden="true">call</span><span class="tabular-nums">{{ __('Hotline') }}: <b>{{ setting('contact_hotline') ?: setting('contact_phone') }}</b></span></a>
@@ -331,27 +354,19 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
     <!-- Tầng 2: logo, tìm kiếm, hotline, báo giá -->
     <div class="bg-surface border-b border-outline-variant">
-      <div class="max-w-[1200px] mx-auto px-page-margin py-3 flex items-center gap-4 lg:gap-6">
+      <div class="max-w-[1440px] mx-auto px-page-margin py-3 flex items-center gap-4 lg:gap-6">
         <a href="{{ route('home') }}" class="flex items-center gap-2.5 shrink-0" aria-label="Mixiang">
           <span class="w-11 h-11 rounded-full bg-on-surface text-surface flex items-center justify-center font-display text-title-md">M</span>
           <span class="flex flex-col leading-none"><span class="font-display text-[18px] sm:text-[20px] font-extrabold tracking-widest text-on-surface">MIXIANG</span><span class="font-label text-[10px] tracking-wide text-on-surface-variant mt-1">{{ __('Sơn & vật tư chống thấm') }}</span></span>
         </a>
-        <form action="{{ route('products') }}" method="GET" role="search" class="flex-1 min-w-0 max-w-[560px] hidden md:flex items-center h-12 pl-4 pr-1.5 rounded-full border border-outline-variant bg-surface-container-low focus-within:border-primary focus-within:bg-surface">
+        <form action="{{ route('products') }}" method="GET" role="search" class="flex-1 min-w-0 hidden md:flex items-center h-12 pl-4 pr-1.5 rounded-full border border-outline-variant bg-surface-container-low focus-within:border-primary focus-within:bg-surface">
           <span class="material-symbols-outlined text-[20px] text-on-surface-variant mr-2" aria-hidden="true">search</span>
           <input type="search" name="q" value="{{ request('q') }}" placeholder="{{ __('Tìm sơn, keo, màng chống thấm…') }}" aria-label="{{ __('Tìm sản phẩm') }}" class="flex-1 min-w-0 bg-transparent border-0 focus:ring-0 p-0 text-body-md placeholder:text-outline">
           <button type="submit" class="h-9 px-5 rounded-full bg-brand text-white font-label text-label-md hover:bg-brand-dark">{{ __('Tìm kiếm') }}</button>
         </form>
-        <div class="hidden xl:flex items-center gap-3 shrink-0">
-          <span class="w-11 h-11 rounded-full bg-brand-soft text-brand flex items-center justify-center"><span class="material-symbols-outlined" aria-hidden="true">local_shipping</span></span>
-          <span class="leading-tight"><span class="block font-label text-[11px] tracking-wider uppercase text-on-surface-variant">{{ ct('top.ship.t') }}</span><span class="block font-title text-title-md text-on-surface">{{ ct('top.ship.d') }}</span></span>
-        </div>
-        <a href="tel:{{ hotline_tel() }}" class="hidden lg:flex items-center gap-3 shrink-0">
-          <span class="w-11 h-11 rounded-full bg-brand-soft text-brand flex items-center justify-center"><span class="material-symbols-outlined" aria-hidden="true">call</span></span>
-          <span class="leading-tight"><span class="block font-label text-[11px] tracking-wider uppercase text-on-surface-variant">{{ __('Hotline') }}</span><span class="block font-headline text-[20px] text-brand tabular-nums">{{ setting('contact_hotline') ?: setting('contact_phone') }}</span></span>
-        </a>
-        <div class="flex items-center gap-2 ml-auto shrink-0">
+        <div class="flex items-center gap-2 shrink-0">
           <a href="{{ route('quote') }}" onclick="event.preventDefault();mxOpenQuote()" aria-label="Danh sách báo giá" class="inline-flex items-center gap-2 min-h-[44px] px-3.5 py-2 rounded-full bg-surface-container-low text-on-surface hover:bg-primary-container">
-            <span class="material-symbols-outlined text-[20px] text-primary" aria-hidden="true">request_quote</span>
+            <span class="material-symbols-outlined text-[20px] text-primary" aria-hidden="true">shopping_cart</span>
             <span id="quote-count-badge" class="inline-flex items-center justify-center min-w-6 h-6 px-1.5 rounded-full bg-primary text-on-primary font-label text-label-sm tabular-nums">0</span>
           </a>
           <a href="{{ $h }}#lien-he" class="hidden sm:inline-flex items-center justify-center min-h-[48px] px-7 rounded-full bg-brand text-white font-label text-label-lg whitespace-nowrap shadow-md hover:bg-brand-dark">{{ __('Nhận báo giá') }}</a>
@@ -361,7 +376,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
     <!-- Tầng 3: thanh menu màu thương hiệu (dính khi cuộn) -->
     <header class="sticky top-0 z-30 bg-brand text-white shadow-md">
-      <div class="max-w-[1200px] mx-auto px-page-margin">
+      <div class="max-w-[1440px] mx-auto px-page-margin">
         <nav aria-label="Điều hướng chính" class="hidden lg:flex items-center justify-between h-[52px] font-label text-[14px] font-bold uppercase tracking-wide">
           <a href="{{ route('home') }}" class="h-full inline-flex items-center border-b-[3px] {{ request()->routeIs('home') ? 'border-white' : 'border-transparent hover:border-white/50' }}">{{ __('Trang chủ') }}</a>
           <div class="group relative h-full">
@@ -405,7 +420,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 </main>
 
     <footer class="bg-brand-dark text-surface">
-      <div class="max-w-[1200px] mx-auto px-page-margin py-14 grid grid-cols-1 md:grid-cols-12 gap-gutter-xl">
+      <div class="max-w-[1440px] mx-auto px-page-margin py-14 grid grid-cols-1 md:grid-cols-12 gap-gutter-xl">
         <!-- Col 1: Company Info + Fanpage -->
         <div class="md:col-span-4 flex flex-col gap-4">
           <div class="flex items-center gap-3">
@@ -466,7 +481,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       </div>
 
       <div class="border-t border-surface/15">
-        <div class="max-w-[1200px] mx-auto px-page-margin py-5 flex flex-wrap items-center justify-between gap-gutter-md text-surface/65">
+        <div class="max-w-[1440px] mx-auto px-page-margin py-5 flex flex-wrap items-center justify-between gap-gutter-md text-surface/65">
           <p class="font-label text-label-md">© {{ date('Y') }} {{ setting('company_name') }}.</p>
           <p class="font-label text-label-md">{{ setting('site_domain') }}</p>
         </div>
@@ -477,9 +492,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
 </div>
 
-  <!-- Nút nổi bên trái: Gọi (nháy) + Zalo -->
-  <div class="fixed left-3 bottom-4 sm:left-5 sm:bottom-6 z-40 flex flex-col items-start gap-3">
-    <a href="tel:{{ hotline_tel() }}" aria-label="Gọi Mixiang {{ setting('contact_hotline') ?: setting('contact_phone') }}" class="group flex items-center gap-2">
+  <!-- Nút nổi bên phải: Gọi (nháy) + Zalo -->
+  <div class="fixed right-3 bottom-4 sm:right-5 sm:bottom-6 z-40 flex flex-col items-end gap-3">
+    <a href="tel:{{ hotline_tel() }}" aria-label="Gọi Mixiang {{ setting('contact_hotline') ?: setting('contact_phone') }}" class="group flex flex-row-reverse items-center gap-2">
       <span class="mx-call w-[52px] h-[52px] rounded-full bg-surface text-brand ring-2 ring-brand ring-offset-2 ring-offset-white shadow-lg flex items-center justify-center">
         <span class="material-symbols-outlined mx-ring text-[26px]" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">call</span>
       </span>
@@ -547,7 +562,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       }
       function emptyHtml(compact) {
         return '<div class="flex flex-col items-center justify-center text-center gap-2 ' + (compact ? 'py-4' : 'py-12') + ' text-on-surface-variant">' +
-          '<span class="material-symbols-outlined text-[32px]" aria-hidden="true">request_quote</span>' +
+          '<span class="material-symbols-outlined text-[32px]" aria-hidden="true">shopping_cart</span>' +
           '<span class="text-body-md">' + T('Chưa chọn sản phẩm nào.') + (compact ? ' ' + T('Bạn có thể ghi nhu cầu vào ô Ghi chú.') : '') + '</span>' +
           '<a href="' + MX_HOME + '#tat-ca-san-pham" ' + (compact ? '' : 'data-qd-close ') + 'class="font-label text-label-md text-primary hover:underline">Xem tất cả sản phẩm</a></div>';
       }
