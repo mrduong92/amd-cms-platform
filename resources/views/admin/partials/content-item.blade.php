@@ -31,6 +31,7 @@
             <div class="input-group">
               <span class="input-group-text"><span class="material-symbols-outlined mx-ic" style="font-size:22px;line-height:1">{{ $item[$f] ?? '' }}</span></span>
               <input type="text" class="form-control mx-icon-in" list="mx-icons" name="{{ $pfx }}[{{ $f }}]" value="{{ $item[$f] ?? '' }}" placeholder="sell" autocomplete="off">
+              <button type="button" class="btn btn-outline-secondary" data-mx-icon-pick title="{{ __('Chọn icon') }}"><i class="bi bi-grid-3x3-gap"></i></button>
             </div>
           </div>
         @endif

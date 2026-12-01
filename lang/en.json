@@ -945,5 +945,9 @@
     "Nhãn trên ảnh banner": "Label on banner image",
     "Nhãn nổi trên ảnh banner": "Label floating on the banner image",
     "Dòng chữ thanh trên cùng (đặt *cụm từ nổi bật* giữa hai dấu *)": "Top bar text (put the *highlighted phrase* between two *)",
-    "Trang chủ & menu → Nội dung trang chủ": "Homepage & menus → Homepage content"
+    "Trang chủ & menu → Nội dung trang chủ": "Homepage & menus → Homepage content",
+    "Chọn icon": "Choose icon",
+    "Tìm icon bằng tiếng Anh, ví dụ: truck, shield, phone, water…": "Search icons in English, e.g. truck, shield, phone, water…",
+    "Bộ icon Material Symbols (Google) — cùng bộ đang dùng trên website.": "Material Symbols icon set (Google) — the same set used on the website.",
+    "gõ thêm từ khóa để thu hẹp": "type more to narrow down"
 }

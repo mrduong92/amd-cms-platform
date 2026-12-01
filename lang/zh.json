@@ -949,5 +949,9 @@
     "Nhãn trên ảnh banner": "横幅图片上的标签",
     "Nhãn nổi trên ảnh banner": "浮于横幅图片上的标签",
     "Dòng chữ thanh trên cùng (đặt *cụm từ nổi bật* giữa hai dấu *)": "顶部栏文字（将*高亮词句*放在两个*之间）",
-    "Trang chủ & menu → Nội dung trang chủ": "首页与菜单 → 首页内容"
+    "Trang chủ & menu → Nội dung trang chủ": "首页与菜单 → 首页内容",
+    "Chọn icon": "选择图标",
+    "Tìm icon bằng tiếng Anh, ví dụ: truck, shield, phone, water…": "用英文搜索图标，例如 truck、shield、phone、water…",
+    "Bộ icon Material Symbols (Google) — cùng bộ đang dùng trên website.": "Material Symbols（Google）图标库——与网站使用的相同。",
+    "gõ thêm từ khóa để thu hẹp": "输入更多关键词以缩小范围"
 }

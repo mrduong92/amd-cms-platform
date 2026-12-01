@@ -4,7 +4,7 @@
 
 @section('content')
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet">
-<datalist id="mx-icons">@foreach (['sell','inventory_2','description','support_agent','warehouse','construction','percent','local_shipping','account_balance_wallet','shopping_bag','call','handshake','verified','category','star','thumb_up','shield','water_drop','roofing','format_paint','build','payments','schedule','public','groups','workspace_premium','handyman','inventory','recycling','science'] as $ic)<option value="{{ $ic }}">@endforeach</datalist>
+<style>.mx-icg{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:.4rem}.mx-icb{display:flex;flex-direction:column;align-items:center;gap:.25rem;padding:.55rem .25rem;border:1px solid var(--bs-border-color);border-radius:.5rem;background:var(--bs-body-bg);cursor:pointer;min-width:0}.mx-icb:hover,.mx-icb.on{border-color:#0F4C81;background:#e8f0f8}.mx-icb .material-symbols-outlined{font-size:28px;color:#0F4C81}.mx-icb small{font-size:.68rem;line-height:1.1;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#667}</style>
 <style>
   .mx-sec { scroll-margin-top: 5rem; }
   .mx-sec > .card-header { background: #e8f0f8; border-bottom: 1px solid #c9d8e8; }
@@ -94,6 +94,26 @@
   @include('admin.partials.publish-box', ['back' => route('admin.dashboard'), 'label' => 'Lưu nội dung', 'form' => 'content-form'])
 </form>
 
+<div class="modal fade" id="mx-icon-modal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-xl modal-dialog-scrollable">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title"><i class="bi bi-grid-3x3-gap me-2"></i>{{ __('Chọn icon') }}</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <input type="search" class="form-control mb-2" id="mx-icon-q" placeholder="{{ __('Tìm icon bằng tiếng Anh, ví dụ: truck, shield, phone, water…') }}" autocomplete="off">
+        <div class="small text-muted mb-2" id="mx-icon-info"></div>
+        <div class="mx-icg" id="mx-icon-grid"></div>
+      </div>
+      <div class="modal-footer small text-muted justify-content-between">
+        <span>{{ __('Bộ icon Material Symbols (Google) — cùng bộ đang dùng trên website.') }}</span>
+        <button type="button" class="btn btn-outline-secondary btn-sm" data-bs-dismiss="modal">{{ __('Đóng') }}</button>
+      </div>
+    </div>
+  </div>
+</div>
+
 <script>
 (function () {
   var uidN = 0;
@@ -141,6 +161,35 @@
     if (ic) { ic.closest('.input-group').querySelector('.mx-ic').textContent = ic.value.trim(); return; }
     var it = e.target.closest('[data-mx-item]'); if (it) refresh(it.closest('[data-mx-list]'));
   });
+
+  // ===== Bộ chọn icon (Material Symbols) =====
+  var iconNames = null, iconTarget = null, iconModal = null;
+  function renderIcons() {
+    var q = document.getElementById('mx-icon-q').value.trim().toLowerCase().replace(/\s+/g, '_'), g = document.getElementById('mx-icon-grid');
+    var cur = iconTarget ? iconTarget.value.trim() : '';
+    var hit = (iconNames || []).filter(function (n) { return !q || n.indexOf(q) !== -1; });
+    var show = hit.slice(0, 240);
+    g.innerHTML = show.map(function (n) { return '<button type="button" class="mx-icb' + (n === cur ? ' on' : '') + '" data-name="' + n + '" title="' + n + '"><span class="material-symbols-outlined">' + n + '</span><small>' + n + '</small></button>'; }).join('');
+    document.getElementById('mx-icon-info').textContent = hit.length > show.length ? (show.length + ' / ' + hit.length + ' — ' + @json(__('gõ thêm từ khóa để thu hẹp'))) : (hit.length + ' icon');
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-mx-icon-pick]');
+    if (b) {
+      iconTarget = b.closest('.input-group').querySelector('.mx-icon-in');
+      iconModal = iconModal || new bootstrap.Modal(document.getElementById('mx-icon-modal'));
+      iconModal.show();
+      document.getElementById('mx-icon-q').value = '';
+      (iconNames ? Promise.resolve() : fetch('/js/material-symbols.json').then(function (r) { return r.json(); }).then(function (j) { iconNames = j; })).then(renderIcons);
+      return;
+    }
+    var p = e.target.closest('.mx-icb');
+    if (p && iconTarget) {
+      iconTarget.value = p.dataset.name; iconTarget.dispatchEvent(new Event('input', { bubbles: true }));
+      iconModal.hide();
+    }
+  });
+  document.getElementById('mx-icon-q').addEventListener('input', renderIcons);
+  document.getElementById('mx-icon-modal').addEventListener('shown.bs.modal', function () { document.getElementById('mx-icon-q').focus(); });
   // Menu bên trái: tô sáng khối đang xem
   var links = document.querySelectorAll('.mx-secnav a');
   function spy() {
