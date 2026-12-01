@@ -93,6 +93,7 @@ Route::prefix('admin')->middleware(['auth', 'admin'])->name('admin.')->group(fun
     Route::resource('documents', \App\Http\Controllers\Admin\DocumentController::class)->except('show');
     Route::resource('videos', \App\Http\Controllers\Admin\VideoController::class)->except('show');
     Route::resource('reviews', \App\Http\Controllers\Admin\ReviewController::class)->except('show');
+    Route::resource('faqs', \App\Http\Controllers\Admin\FaqController::class)->except('show');
     Route::get('content', [\App\Http\Controllers\Admin\ContentController::class, 'index'])->name('content');
     Route::put('content', [\App\Http\Controllers\Admin\ContentController::class, 'update'])->name('content.update');
     Route::get('zalo-logs', [\App\Http\Controllers\Admin\ZaloLogController::class, 'index'])->name('zalo-logs');

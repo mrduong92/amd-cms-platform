@@ -15,6 +15,9 @@ globalThis.tailwind.config = {
   theme: {
     extend: {
       colors: {
+        'brand': '#0F4C81',
+        'brand-dark': '#0A3A64',
+        'brand-soft': '#F4F8FB',
         'primary': '#1261A6',
         'on-primary': '#FFFFFF',
         'primary-hover': '#126DA6',
@@ -188,6 +191,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     .mx-qty input { -moz-appearance: textfield; }
   </style>
   <style>
+    .hero-pattern{background-color:#0F4C81;background-image:radial-gradient(circle at 88% 15%,rgba(115,198,217,.28),transparent 42%),radial-gradient(circle at 8% 95%,rgba(255,255,255,.07),transparent 38%),repeating-radial-gradient(circle at 50% 135%,rgba(255,255,255,.05) 0 2px,transparent 2px 30px)}
+    .hero-hl{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:10px;text-decoration-color:rgba(255,255,255,.75)}
+    .process-line::before{content:'';position:absolute;left:8%;right:8%;top:34px;height:2px;background:rgba(255,255,255,.35)}
+    .faq-item summary{list-style:none}.faq-item summary::-webkit-details-marker{display:none}
+    .faq-item[open] .faq-ico:before{content:'remove'}.faq-ico:before{content:'add'}
     .prose-mx h2{font-size:1.5rem;font-weight:800;margin:1.6rem 0 .6rem}.prose-mx h3{font-size:1.15rem;font-weight:700;margin:1.2rem 0 .4rem}
     .prose-mx p{margin:.7rem 0;line-height:1.8;color:#34404a}.prose-mx ul{list-style:disc;padding-left:1.4rem}
     .prose-mx ol{list-style:decimal;padding-left:1.4rem;margin:.7rem 0}.prose-mx li{margin:.25rem 0;line-height:1.75}.prose-mx a{color:#1261A6;text-decoration:underline}
@@ -281,33 +289,19 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 </head>
 <body class="bg-surface text-on-surface font-body antialiased">
 <div class="min-h-screen flex flex-col">
-    <header class="sticky top-0 z-30 bg-surface/95 border-b border-outline-variant">
-      <div class="max-w-[1200px] mx-auto px-page-margin h-20 flex items-center justify-between gap-gutter-md">
-        <!-- Logo: Black circle with stylized M + MIXIANG below -->
-        <a href="{{ route('home') }}" class="flex flex-col items-center shrink-0">
-          <span class="w-9 h-9 rounded-full bg-on-surface text-surface flex items-center justify-center font-display text-title-md tracking-tight">M</span>
-          <span class="font-display text-label-sm text-on-surface tracking-widest mt-0.5">MIXIANG</span>
-        </a>
-
-        <!-- Navigation -->
-        <nav aria-label="Điều hướng chính" class="hidden lg:flex items-center gap-6">
-          <a href="{{ $h }}#tat-ca-san-pham" class="font-label text-label-md text-on-surface hover:text-primary whitespace-nowrap">Sản phẩm</a>
-          <a href="{{ $h }}#ve-mixiang" class="font-label text-label-md text-on-surface-variant hover:text-primary whitespace-nowrap">Về Mixiang</a>
-          <a href="{{ $h }}#giai-phap-pin" class="font-label text-label-md text-on-surface-variant hover:text-primary whitespace-nowrap">Giải pháp</a>
-          <a href="{{ $h }}#dai-ly" class="font-label text-label-md text-on-surface-variant hover:text-primary whitespace-nowrap">Đại lý</a>
-          <a href="{{ $h }}#tai-lieu" class="font-label text-label-md text-on-surface-variant hover:text-primary whitespace-nowrap">Tài liệu</a>
-          <a href="{{ route('blog') }}" class="font-label text-label-md text-on-surface-variant hover:text-primary whitespace-nowrap">Tin tức</a>
-          <a href="{{ $h }}#lien-he" class="font-label text-label-md text-on-surface-variant hover:text-primary whitespace-nowrap">Liên hệ</a>
-        </nav>
-
-        <!-- Right Actions -->
-        <div class="flex items-center gap-gutter-sm shrink-0">
+    <!-- Tầng 1: thanh thông tin -->
+    <div class="bg-brand-dark text-white">
+      <div class="max-w-[1200px] mx-auto px-page-margin py-1.5 flex items-center justify-between gap-4 text-[13px]">
+        <p class="hidden md:block truncate text-white/85">{!! hl(ct('top.msg'), 'font-bold text-white') !!}</p>
+        <div class="flex items-center gap-3 ml-auto">
+          <a href="tel:{{ hotline_tel() }}" class="hidden sm:inline-flex items-center gap-1.5 text-white/90 hover:text-white"><span class="material-symbols-outlined text-[16px]" aria-hidden="true">call</span><span class="tabular-nums">{{ __('Hotline') }}: <b>{{ setting('contact_hotline') ?: setting('contact_phone') }}</b></span></a>
+          @if (!empty($mxCatalog))<a href="{{ $mxCatalog }}" target="_blank" rel="noopener" class="hidden sm:inline-flex items-center gap-1.5 min-h-[30px] px-3 rounded-full border border-white/25 bg-white/10 hover:bg-white/20 font-label text-label-md"><span class="material-symbols-outlined text-[16px]" aria-hidden="true">download</span>Catalogue</a>@endif
           <!-- Language select (dropdown) -->
           <div class="relative" id="lang-box">
-            <button type="button" id="lang-btn" aria-haspopup="listbox" aria-expanded="false" aria-label="Chọn ngôn ngữ" class="inline-flex items-center gap-1.5 min-h-[44px] pl-2.5 pr-2 rounded-full border border-outline-variant bg-surface font-label text-label-md text-on-surface hover:bg-surface-container-low transition-colors duration-state-change">
+            <button type="button" id="lang-btn" aria-haspopup="listbox" aria-expanded="false" aria-label="Chọn ngôn ngữ" class="inline-flex items-center gap-1.5 min-h-[30px] pl-2 pr-1.5 rounded-full border border-white/25 bg-white/10 font-label text-label-md text-white hover:bg-white/20">
               <span id="lang-flag" class="inline-flex">@switch(app()->getLocale())@case('en')<svg class="w-5 h-5 rounded-full shrink-0" viewBox="0 0 24 24" aria-hidden="true"><clipPath id="uk-clip"><circle cx="12" cy="12" r="12"></circle></clipPath><g clip-path="url(#uk-clip)"><rect width="24" height="24" fill="#012169"></rect><path d="M0,0 L24,24 M24,0 L0,24" stroke="#FFFFFF" stroke-width="4"></path><path d="M0,0 L24,24 M24,0 L0,24" stroke="#C8102E" stroke-width="2"></path><path d="M12,0 V24 M0,12 H24" stroke="#FFFFFF" stroke-width="6"></path><path d="M12,0 V24 M0,12 H24" stroke="#C8102E" stroke-width="3.5"></path></g></svg>@break @case('zh')<svg class="w-5 h-5 rounded-full shrink-0" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#DE2910"></circle><polygon points="7,5.5 7.9,8.2 10.7,8.2 8.4,9.8 9.3,12.5 7,10.8 4.7,12.5 5.6,9.8 3.3,8.2 6.1,8.2" fill="#FFDE00"></polygon></svg>@break @default <svg class="w-5 h-5 rounded-full shrink-0" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#DA251D"></circle><polygon points="12,5 13.8,10.5 19.6,10.5 14.9,13.9 16.7,19.4 12,16 7.3,19.4 9.1,13.9 4.4,10.5 10.2,10.5" fill="#FFFF00"></polygon></svg>@endswitch</span>
               <span id="lang-code" class="hidden sm:inline">{{ config('mixiang.locales')[app()->getLocale()] }}</span>
-              <span class="material-symbols-outlined text-[18px] text-on-surface-variant" aria-hidden="true">expand_more</span>
+              <span class="material-symbols-outlined text-[18px] text-white/80" aria-hidden="true">expand_more</span>
             </button>
             <ul id="lang-menu" role="listbox" aria-label="Ngôn ngữ" hidden class="absolute right-0 top-[calc(100%+6px)] w-44 p-1.5 rounded-xl border border-outline-variant bg-surface shadow-lg z-40">
               @foreach (['vi' => 'Tiếng Việt', 'en' => 'English', 'zh' => '中文'] as $code => $label)
@@ -330,25 +324,87 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           })();
           </script>
 
-          <!-- Quote List Icon + Badge -->
+          
+        </div>
+      </div>
+    </div>
+
+    <!-- Tầng 2: logo, tìm kiếm, hotline, báo giá -->
+    <div class="bg-surface border-b border-outline-variant">
+      <div class="max-w-[1200px] mx-auto px-page-margin py-3 flex items-center gap-4 lg:gap-6">
+        <a href="{{ route('home') }}" class="flex items-center gap-2.5 shrink-0" aria-label="Mixiang">
+          <span class="w-11 h-11 rounded-full bg-on-surface text-surface flex items-center justify-center font-display text-title-md">M</span>
+          <span class="flex flex-col leading-none"><span class="font-display text-[18px] sm:text-[20px] font-extrabold tracking-widest text-on-surface">MIXIANG</span><span class="font-label text-[10px] tracking-wide text-on-surface-variant mt-1">{{ __('Sơn & vật tư chống thấm') }}</span></span>
+        </a>
+        <form action="{{ route('products') }}" method="GET" role="search" class="flex-1 min-w-0 max-w-[560px] hidden md:flex items-center h-12 pl-4 pr-1.5 rounded-full border border-outline-variant bg-surface-container-low focus-within:border-primary focus-within:bg-surface">
+          <span class="material-symbols-outlined text-[20px] text-on-surface-variant mr-2" aria-hidden="true">search</span>
+          <input type="search" name="q" value="{{ request('q') }}" placeholder="{{ __('Tìm sơn, keo, màng chống thấm…') }}" aria-label="{{ __('Tìm sản phẩm') }}" class="flex-1 min-w-0 bg-transparent border-0 focus:ring-0 p-0 text-body-md placeholder:text-outline">
+          <button type="submit" class="h-9 px-5 rounded-full bg-brand text-white font-label text-label-md hover:bg-brand-dark">{{ __('Tìm kiếm') }}</button>
+        </form>
+        <div class="hidden xl:flex items-center gap-3 shrink-0">
+          <span class="w-11 h-11 rounded-full bg-brand-soft text-brand flex items-center justify-center"><span class="material-symbols-outlined" aria-hidden="true">local_shipping</span></span>
+          <span class="leading-tight"><span class="block font-label text-[11px] tracking-wider uppercase text-on-surface-variant">{{ ct('top.ship.t') }}</span><span class="block font-title text-title-md text-on-surface">{{ ct('top.ship.d') }}</span></span>
+        </div>
+        <a href="tel:{{ hotline_tel() }}" class="hidden lg:flex items-center gap-3 shrink-0">
+          <span class="w-11 h-11 rounded-full bg-brand-soft text-brand flex items-center justify-center"><span class="material-symbols-outlined" aria-hidden="true">call</span></span>
+          <span class="leading-tight"><span class="block font-label text-[11px] tracking-wider uppercase text-on-surface-variant">{{ __('Hotline') }}</span><span class="block font-headline text-[20px] text-brand tabular-nums">{{ setting('contact_hotline') ?: setting('contact_phone') }}</span></span>
+        </a>
+        <div class="flex items-center gap-2 ml-auto shrink-0">
           <a href="{{ route('quote') }}" onclick="event.preventDefault();mxOpenQuote()" aria-label="Danh sách báo giá" class="inline-flex items-center gap-2 min-h-[44px] px-3.5 py-2 rounded-full bg-surface-container-low text-on-surface hover:bg-primary-container">
             <span class="material-symbols-outlined text-[20px] text-primary" aria-hidden="true">request_quote</span>
             <span id="quote-count-badge" class="inline-flex items-center justify-center min-w-6 h-6 px-1.5 rounded-full bg-primary text-on-primary font-label text-label-sm tabular-nums">0</span>
           </a>
+          <a href="{{ $h }}#lien-he" class="hidden sm:inline-flex items-center justify-center min-h-[48px] px-7 rounded-full bg-brand text-white font-label text-label-lg whitespace-nowrap shadow-md hover:bg-brand-dark">{{ __('Nhận báo giá') }}</a>
+        </div>
+      </div>
+    </div>
 
-          <!-- Primary Pill CTA -->
-          <a href="{{ $h }}#lien-he" class="hidden sm:inline-flex items-center justify-center min-h-[44px] px-6 py-2.5 rounded-full bg-primary text-on-primary font-label text-label-lg whitespace-nowrap hover:bg-primary-hover">
-            <span>Nhận báo giá</span>
-          </a>
+    <!-- Tầng 3: thanh menu màu thương hiệu (dính khi cuộn) -->
+    <header class="sticky top-0 z-30 bg-brand text-white shadow-md">
+      <div class="max-w-[1200px] mx-auto px-page-margin">
+        <nav aria-label="Điều hướng chính" class="hidden lg:flex items-center justify-between h-[52px] font-label text-[14px] font-bold uppercase tracking-wide">
+          <a href="{{ route('home') }}" class="h-full inline-flex items-center border-b-[3px] {{ request()->routeIs('home') ? 'border-white' : 'border-transparent hover:border-white/50' }}">{{ __('Trang chủ') }}</a>
+          <div class="group relative h-full">
+            <a href="{{ $h }}#tat-ca-san-pham" class="h-full inline-flex items-center gap-1 border-b-[3px] {{ request()->routeIs('products','product') ? 'border-white' : 'border-transparent group-hover:border-white/50' }}">{{ __('Sản phẩm') }}<span class="material-symbols-outlined text-[18px]" aria-hidden="true">expand_more</span></a>
+            <div class="invisible opacity-0 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100 transition absolute left-0 top-full min-w-[280px] bg-surface text-on-surface rounded-b-xl shadow-xl border border-outline-variant py-2 normal-case tracking-normal font-normal">
+              @foreach ($mxCategories as $c)
+              <a href="{{ route('products', ['nhom' => $c['slug']]) }}" class="flex items-center gap-3 px-4 py-2.5 hover:bg-brand-soft"><img src="{{ $c['image'] }}" alt="" class="w-9 h-9 rounded-lg object-cover bg-surface-container-low"><span class="font-label text-label-lg">{{ $c['name'] }}</span></a>
+              @endforeach
+              <a href="{{ route('products') }}" class="flex items-center gap-1 px-4 py-2.5 mt-1 border-t border-outline-variant text-primary font-label text-label-md hover:bg-brand-soft">{{ __('Xem tất cả sản phẩm') }}<span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span></a>
+            </div>
+          </div>
+          <a href="{{ route('advisor') }}" class="h-full inline-flex items-center border-b-[3px] {{ request()->routeIs('advisor') ? 'border-white' : 'border-transparent hover:border-white/50' }}">{{ __('Tư vấn theo vấn đề') }}</a>
+          <a href="{{ $h }}#dai-ly" class="h-full inline-flex items-center border-b-[3px] border-transparent hover:border-white/50">{{ __('Đại lý') }}</a>
+          <a href="{{ route('documents') }}" class="h-full inline-flex items-center border-b-[3px] {{ request()->routeIs('documents') ? 'border-white' : 'border-transparent hover:border-white/50' }}">{{ __('Tài liệu') }}</a>
+          <a href="{{ route('blog') }}" class="h-full inline-flex items-center border-b-[3px] {{ request()->routeIs('blog','post') ? 'border-white' : 'border-transparent hover:border-white/50' }}">{{ __('Cẩm nang') }}</a>
+          <a href="{{ $h }}#ve-mixiang" class="h-full inline-flex items-center border-b-[3px] border-transparent hover:border-white/50">{{ __('Về Mixiang') }}</a>
+          <a href="{{ $h }}#lien-he" class="h-full inline-flex items-center border-b-[3px] border-transparent hover:border-white/50">{{ __('Liên hệ') }}</a>
+        </nav>
+        <!-- Mobile -->
+        <div class="lg:hidden flex items-center justify-between h-12">
+          <button type="button" id="mnav-btn" aria-expanded="false" aria-controls="mnav" class="inline-flex items-center gap-2 font-label text-label-lg font-bold uppercase"><span class="material-symbols-outlined" aria-hidden="true">menu</span>Menu</button>
+          <form action="{{ route('products') }}" method="GET" role="search" class="flex items-center h-9 pl-3 pr-1 rounded-full bg-white/15"><input type="search" name="q" placeholder="{{ __('Tìm sản phẩm') }}" aria-label="{{ __('Tìm sản phẩm') }}" class="w-32 bg-transparent border-0 focus:ring-0 p-0 text-[14px] text-white placeholder:text-white/70"><button class="w-8 h-8 flex items-center justify-center" aria-label="{{ __('Tìm kiếm') }}"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">search</span></button></form>
+        </div>
+        <div id="mnav" hidden class="lg:hidden pb-3 grid gap-1 font-label text-label-lg font-bold uppercase">
+          <a href="{{ route('home') }}" class="py-2.5 border-t border-white/15">{{ __('Trang chủ') }}</a>
+          @foreach ($mxCategories as $c)<a href="{{ route('products', ['nhom' => $c['slug']]) }}" class="py-2.5 border-t border-white/15 pl-4 font-normal normal-case">{{ $c['name'] }}</a>@endforeach
+          <a href="{{ route('advisor') }}" class="py-2.5 border-t border-white/15">{{ __('Tư vấn theo vấn đề') }}</a>
+          <a href="{{ $h }}#dai-ly" class="py-2.5 border-t border-white/15">{{ __('Đại lý') }}</a>
+          <a href="{{ route('documents') }}" class="py-2.5 border-t border-white/15">{{ __('Tài liệu') }}</a>
+          <a href="{{ route('blog') }}" class="py-2.5 border-t border-white/15">{{ __('Cẩm nang') }}</a>
+          <a href="{{ $h }}#lien-he" class="py-2.5 border-t border-white/15">{{ __('Liên hệ') }}</a>
         </div>
       </div>
     </header>
+    <script>
+      (function () { var b = document.getElementById('mnav-btn'), m = document.getElementById('mnav'); if (!b) return; b.addEventListener('click', function () { m.hidden = !m.hidden; b.setAttribute('aria-expanded', !m.hidden); }); })();
+    </script>
 
 <main id="top" class="flex-1">
 @yield('content')
 </main>
 
-    <footer class="bg-on-surface text-surface">
+    <footer class="bg-brand-dark text-surface">
       <div class="max-w-[1200px] mx-auto px-page-margin py-14 grid grid-cols-1 md:grid-cols-12 gap-gutter-xl">
         <!-- Col 1: Company Info + Fanpage -->
         <div class="md:col-span-4 flex flex-col gap-4">
@@ -421,15 +477,15 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
 </div>
 
-  <!-- Nút nổi: Zalo + Gọi điện (nháy) -->
-  <div class="fixed right-4 bottom-4 sm:right-6 sm:bottom-6 z-40 flex flex-col items-end gap-3">
-    <a href="https://zalo.me/{{ $zaloNo }}" target="_blank" rel="noopener" aria-label="Nhắn Zalo Mixiang" class="w-14 h-14 rounded-full bg-[#0068FF] text-white shadow-lg flex items-center justify-center font-display text-[13px] font-bold tracking-tight hover:scale-105 transition-transform">Zalo</a>
+  <!-- Nút nổi bên trái: Gọi (nháy) + Zalo -->
+  <div class="fixed left-3 bottom-4 sm:left-5 sm:bottom-6 z-40 flex flex-col items-start gap-3">
     <a href="tel:{{ hotline_tel() }}" aria-label="Gọi Mixiang {{ setting('contact_hotline') ?: setting('contact_phone') }}" class="group flex items-center gap-2">
-      <span class="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-surface text-on-surface border border-outline-variant shadow-md font-label text-label-lg tabular-nums"><span class="w-2 h-2 rounded-full bg-error mx-blink" aria-hidden="true"></span>{{ setting('contact_hotline') ?: setting('contact_phone') }}</span>
-      <span class="mx-call w-14 h-14 rounded-full bg-primary text-on-primary shadow-lg flex items-center justify-center">
+      <span class="mx-call w-[52px] h-[52px] rounded-full bg-surface text-brand ring-2 ring-brand ring-offset-2 ring-offset-white shadow-lg flex items-center justify-center">
         <span class="material-symbols-outlined mx-ring text-[26px]" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">call</span>
       </span>
+      <span class="hidden group-hover:sm:inline-flex group-focus-visible:sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-surface text-on-surface border border-outline-variant shadow-md font-label text-label-lg tabular-nums"><span class="w-2 h-2 rounded-full bg-error mx-blink" aria-hidden="true"></span>{{ setting('contact_hotline') ?: setting('contact_phone') }}</span>
     </a>
+    <a href="https://zalo.me/{{ $zaloNo }}" target="_blank" rel="noopener" aria-label="Nhắn Zalo Mixiang" class="w-[52px] h-[52px] rounded-full bg-surface text-[#0068FF] ring-2 ring-[#0068FF] ring-offset-2 ring-offset-white shadow-lg flex items-center justify-center font-display text-[13px] font-bold tracking-tight hover:scale-105 transition-transform">Zalo</a>
   </div>
 
   <!-- Thông báo nhỏ khi thêm vào báo giá -->

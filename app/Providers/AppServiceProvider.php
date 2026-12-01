@@ -40,6 +40,7 @@ class AppServiceProvider extends ServiceProvider
             $data ??= [
                 'mxCategories' => $categories->map(fn (Category $c) => ['slug' => $c->slug, 'name' => $c->t('name'), 'image' => $c->imageUrl()])->values(),
                 'mxProducts' => $products,
+                'mxCatalog' => optional(\App\Models\Document::where('type', 'catalog')->orderBy('sort')->first())->url(),
             ];
             $view->with($data);
         });

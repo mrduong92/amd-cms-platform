@@ -88,6 +88,12 @@
                     </a>
                 </li>
                 <li class="nav-item">
+                    <a href="{{ route('admin.faqs.index') }}" class="nav-link {{ request()->routeIs('admin.faqs.*') ? 'active' : '' }}">
+                        <i class="nav-icon bi bi-question-circle"></i>
+                        <p>Hỏi đáp (FAQ)</p>
+                    </a>
+                </li>
+                <li class="nav-item">
                     <a href="{{ route('admin.pages.index') }}" class="nav-link {{ request()->routeIs('admin.pages.*') ? 'active' : '' }}">
                         <i class="nav-icon bi bi-file-earmark-text"></i>
                         <p>Trang tĩnh</p>

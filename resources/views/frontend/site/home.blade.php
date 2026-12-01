@@ -2,83 +2,56 @@
 @section('title', 'Mixiang Paint — '.__('Chống thấm. Bảo vệ. Giá tận xưởng.'))
 @section('content')
 @if ($banners->count())
-      <section class="bg-surface">
-        <div class="relative w-full overflow-hidden bg-surface-container-low border-b border-outline-variant">
-          <div class="max-w-[1200px] mx-auto px-page-margin py-10 lg:py-16 grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
-            <!-- Slide Text Content -->
-            <div class="lg:col-span-6 flex flex-col gap-gutter-lg z-10">
-              <div class="flex flex-col gap-gutter-md">
-                <span id="hero-eyebrow" class="font-label text-label-md text-primary">{{ $banners[0]->t('subtitle') ?? '' }}</span>
-                <h1 id="hero-title" class="font-display text-display-lg-mobile lg:text-display-lg text-on-surface text-balance">{{ $banners[0]->t('title') ?? '' }}</h1>
-                <p id="hero-desc" class="font-body text-body-lg text-on-surface-variant text-pretty max-w-lg">{{ $banners[0]->t('description') ?? '' }}</p>
-              </div>
-
-              <div class="flex flex-wrap items-center gap-gutter-md">
-                <a href="#san-pham" class="inline-flex items-center justify-center min-h-[44px] px-6 py-2.5 rounded-full bg-primary text-on-primary font-label text-label-lg whitespace-nowrap hover:bg-primary-hover">
-                  <span>Xem sản phẩm</span>
-                </a>
-                <a href="tel:{{ hotline_tel() }}" class="inline-flex items-center justify-center gap-2 min-h-[44px] px-6 py-2.5 rounded-full border border-outline-variant bg-surface text-on-surface font-label text-label-lg whitespace-nowrap hover:bg-primary-container">
-                  <span class="material-symbols-outlined text-[20px] text-primary" aria-hidden="true">call</span>
-                  <span class="tabular-nums">{{ __('Gọi') }} {{ setting('contact_hotline') ?: setting('contact_phone') }}</span>
-                </a>
-              </div>
-
-              <!-- Slider Controls -->
-              <div class="flex items-center gap-4 pt-2">
-                <div class="flex items-center gap-2">
-                  <button type="button" onclick="prevSlide()" aria-label="Slide trước" class="w-10 h-10 rounded-full bg-surface border border-outline-variant text-on-surface flex items-center justify-center hover:border-primary">
-                    <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
-                  </button>
-                  <button type="button" onclick="nextSlide()" aria-label="Slide tiếp theo" class="w-10 h-10 rounded-full bg-surface border border-outline-variant text-on-surface flex items-center justify-center hover:border-primary">
-                    <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_forward</span>
-                  </button>
-                </div>
-                <div class="flex items-center gap-2" role="tablist" aria-label="Chọn slide">
-                  @foreach ($banners as $i => $b)
-                  <button type="button" onclick="goToSlide({{ $i }})" aria-label="Slide {{ $i + 1 }}" class="hero-dot {{ $i === 0 ? 'w-7 bg-primary' : 'w-2.5 bg-outline/40' }} h-2.5 rounded-full"></button>
-                  @endforeach
-                </div>
-              </div>
+      <section class="hero-pattern text-white relative overflow-hidden">
+        <div class="max-w-[1200px] mx-auto px-page-margin py-12 lg:py-16 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          <div class="lg:col-span-7 flex flex-col gap-6 z-10">
+            <div class="flex items-center gap-3">
+              <span class="w-10 h-10 rounded-lg bg-white text-brand font-display font-extrabold text-[14px] flex items-center justify-center shrink-0">MX</span>
+              <span id="hero-eyebrow" class="font-label text-[12px] font-bold tracking-[0.16em] uppercase text-white/90">{{ $banners[0]->t('subtitle') }}</span>
             </div>
-
-            <!-- Slide Full-Width Image -->
-            <div class="lg:col-span-6">
-              <div class="rounded-2xl overflow-hidden bg-primary-container border border-outline-variant">
-                <img id="hero-image" src="{{ $banners[0]->imageUrl() }}" alt="{{ $banners[0]->t('title') }}" class="w-full h-[340px] lg:h-[420px] object-cover">
+            <h1 id="hero-title" class="font-display text-[34px] leading-[40px] lg:text-[52px] lg:leading-[58px] font-extrabold tracking-tight text-balance">{!! hl($banners[0]->t('title'), 'hero-hl') !!}</h1>
+            <div class="rounded-2xl bg-white/10 border border-white/15 p-5 max-w-[620px]">
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 mb-2 rounded-full bg-white text-brand font-label text-[11px] font-bold tracking-wider uppercase"><span class="material-symbols-outlined text-[14px]" aria-hidden="true">bolt</span>{{ __('Trả lời nhanh') }}</span>
+              <p id="hero-desc" class="text-body-lg text-white/90 text-pretty">{{ $banners[0]->t('description') }}</p>
+            </div>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-3 max-w-[620px]">
+              @foreach ([1, 2, 3, 4] as $k)
+              <div class="rounded-xl bg-white/10 border border-white/15 px-3 py-2.5"><p class="font-label text-[11px] leading-4 text-white/75">{{ ct('about.k'.$k.'.l') }}</p><p class="font-headline text-[15px] leading-5 text-white tabular-nums mt-0.5">{{ ct('about.k'.$k.'.v', ['n' => $mxProducts->count()]) }}</p></div>
+              @endforeach
+            </div>
+            <div class="flex flex-wrap items-center gap-3">
+              <a href="#lien-he" class="inline-flex items-center justify-center gap-2 min-h-[52px] px-7 rounded-full bg-white text-brand font-label text-label-lg font-bold shadow-lg hover:bg-brand-soft">{{ __('Nhận báo giá') }}<span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_forward</span></a>
+              <a href="tel:{{ hotline_tel() }}" class="inline-flex items-center justify-center gap-2 min-h-[52px] px-6 rounded-full border border-white/50 text-white font-label text-label-lg hover:bg-white/10"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">call</span><span class="tabular-nums">{{ setting('contact_hotline') ?: setting('contact_phone') }}</span></a>
+              <a href="#san-pham" class="font-label text-label-lg text-white/90 underline underline-offset-4 hover:text-white">{{ __('Xem sản phẩm') }}</a>
+            </div>
+            <div class="flex items-center gap-4">
+              <div class="flex items-center gap-2">
+                <button type="button" onclick="prevSlide()" aria-label="Slide trước" class="w-10 h-10 rounded-full border border-white/40 text-white flex items-center justify-center hover:bg-white/10"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span></button>
+                <button type="button" onclick="nextSlide()" aria-label="Slide tiếp theo" class="w-10 h-10 rounded-full border border-white/40 text-white flex items-center justify-center hover:bg-white/10"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_forward</span></button>
+              </div>
+              <div class="flex items-center gap-2" role="tablist" aria-label="Chọn slide">
+                @foreach ($banners as $i => $b)
+                <button type="button" onclick="goToSlide({{ $i }})" aria-label="Slide {{ $i + 1 }}" class="hero-dot {{ $i === 0 ? 'w-7 bg-white' : 'w-2.5 bg-white/40' }} h-2.5 rounded-full"></button>
+                @endforeach
               </div>
             </div>
           </div>
+          <div class="lg:col-span-5 relative">
+            <div class="rounded-3xl overflow-hidden ring-1 ring-white/25 shadow-2xl bg-white/10">
+              <img id="hero-image" src="{{ $banners[0]->imageUrl() }}" alt="{{ $banners[0]->t('title') }}" class="w-full h-[320px] lg:h-[460px] object-cover">
+            </div>
+            <span class="absolute -top-3 left-3 lg:-left-4 inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white text-brand shadow-lg font-label text-label-md font-bold"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">sell</span>{{ ct('usp.1') }}</span>
+            <span class="absolute -bottom-3 right-3 lg:-right-4 inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white text-brand shadow-lg font-label text-label-md font-bold"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">local_shipping</span>{{ ct('usp.3') }}</span>
+          </div>
         </div>
       </section>
-
 @endif
-      <section class="bg-surface border-b border-outline-variant">
-        <div class="max-w-[1200px] mx-auto px-page-margin py-6 grid grid-cols-1 sm:grid-cols-3 gap-gutter-md">
-          <div class="flex items-center justify-center sm:justify-start gap-3">
-            <span class="w-10 h-10 rounded-full bg-primary-container text-primary flex items-center justify-center shrink-0">
-              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">sell</span>
-            </span>
-            <span class="font-title text-title-md text-on-surface whitespace-nowrap">{{ ct('usp.1') }}</span>
-          </div>
-          <div class="flex items-center justify-center gap-3">
-            <span class="w-10 h-10 rounded-full bg-primary-container text-primary flex items-center justify-center shrink-0">
-              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">inventory_2</span>
-            </span>
-            <span class="font-title text-title-md text-on-surface whitespace-nowrap">{{ ct('usp.2', ['n' => $mxProducts->count()]) }}</span>
-          </div>
-          <div class="flex items-center justify-center sm:justify-end gap-3">
-            <span class="w-10 h-10 rounded-full bg-primary-container text-primary flex items-center justify-center shrink-0">
-              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">local_shipping</span>
-            </span>
-            <span class="font-title text-title-md text-on-surface whitespace-nowrap">{{ ct('usp.3') }}</span>
-          </div>
-        </div>
-      </section>
+
 
       <!-- 3. 3 ô danh mục lớn với ảnh full-width -->
       <section class="bg-surface py-section-sm lg:py-section">
         <div class="max-w-[1200px] mx-auto px-page-margin flex flex-col gap-gutter-xl">
-          <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface text-balance">Danh mục sản phẩm</h2>
+          <div class="flex flex-col gap-1"><span class="font-label text-[12px] font-bold tracking-[0.18em] uppercase text-primary">{{ ct('h.cats.e') }}</span><h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface text-balance">{!! hl(ct('h.cats.t')) !!}</h2><svg class="text-primary mt-1" width="64" height="8" viewBox="0 0 64 8" fill="none" aria-hidden="true"><path d="M1 4c5-6 10-6 15 0s10 6 15 0 10-6 15 0 10 6 15 0" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div>
 
           <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
             @foreach ($mxCategories as $c)
@@ -149,8 +122,9 @@
         <div class="max-w-[1200px] mx-auto px-page-margin flex flex-col gap-gutter-lg">
           <div class="flex flex-wrap items-end justify-between gap-gutter-md">
             <div class="flex flex-col gap-1">
-              <span class="font-label text-label-md text-primary">Đủ quy cách cho đại lý</span>
-              <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface text-balance">Tất cả sản phẩm</h2>
+              <span class="font-label text-[12px] font-bold tracking-[0.18em] uppercase text-primary">{{ ct('h.all.e') }}</span>
+              <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface text-balance">{!! hl(ct('h.all.t')) !!}</h2>
+<svg class="text-primary mt-1" width="64" height="8" viewBox="0 0 64 8" fill="none" aria-hidden="true"><path d="M1 4c5-6 10-6 15 0s10 6 15 0 10-6 15 0 10 6 15 0" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
               <p class="text-on-surface-variant">Chọn quy cách và số lượng, thêm vào danh sách để nhận báo giá theo đơn.</p>
             </div>
           </div>
@@ -226,8 +200,9 @@
       <section id="giai-phap-pin" class="bg-surface-container-low py-section-sm lg:py-section border-y border-outline-variant">
         <div class="max-w-[1200px] mx-auto px-page-margin flex flex-col gap-gutter-xl">
           <div class="flex flex-col gap-1">
-            <span class="font-label text-label-md text-primary">Tư vấn nhanh</span>
-            <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface text-balance">Bạn đang gặp vấn đề gì?</h2>
+            <span class="font-label text-[12px] font-bold tracking-[0.18em] uppercase text-primary">{{ ct('h.advisor.e') }}</span>
+            <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface text-balance">{!! hl(ct('h.advisor.t')) !!}</h2>
+<svg class="text-primary mt-1" width="64" height="8" viewBox="0 0 64 8" fill="none" aria-hidden="true"><path d="M1 4c5-6 10-6 15 0s10 6 15 0 10-6 15 0 10 6 15 0" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
             <p class="text-on-surface-variant max-w-[560px]">Chọn tình huống, Mixiang gợi ý vật tư phù hợp để thêm thẳng vào danh sách báo giá.</p>
           </div>
 
@@ -291,12 +266,29 @@
         renderList(); renderItems();
       })();
       </script>
+      <!-- Vì sao chọn Mixiang -->
+      <section class="bg-brand-soft py-section-sm lg:py-section border-y border-outline-variant">
+        <div class="max-w-[1200px] mx-auto px-page-margin flex flex-col gap-gutter-xl">
+          <div class="flex flex-col gap-1 max-w-[720px]"><span class="font-label text-[12px] font-bold tracking-[0.18em] uppercase text-primary">{{ ct('why.e') }}</span><h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface text-balance">{!! hl(ct('why.t')) !!}</h2><svg class="text-primary mt-1" width="64" height="8" viewBox="0 0 64 8" fill="none" aria-hidden="true"><path d="M1 4c5-6 10-6 15 0s10 6 15 0 10-6 15 0 10 6 15 0" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-gutter-md">
+            @foreach ([1 => 'sell', 2 => 'inventory_2', 3 => 'description', 4 => 'support_agent', 5 => 'warehouse', 6 => 'construction'] as $k => $icon)
+            <article class="bg-surface rounded-2xl border border-outline-variant p-6 flex flex-col gap-3 shadow-sm hover:shadow-md transition">
+              <span class="w-12 h-12 rounded-xl bg-brand text-white flex items-center justify-center"><span class="material-symbols-outlined" aria-hidden="true">{{ $icon }}</span></span>
+              <h3 class="font-title text-title-md text-on-surface">{{ ct('why.c'.$k.'.t') }}</h3>
+              <p class="text-body-md text-on-surface-variant">{{ ct('why.c'.$k.'.d') }}</p>
+            </article>
+            @endforeach
+          </div>
+        </div>
+      </section>
+
       <section id="dai-ly" class="bg-surface py-section-sm lg:py-section scroll-mt-20">
         <div class="max-w-[1200px] mx-auto px-page-margin grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
           <div class="lg:col-span-7 flex flex-col gap-gutter-lg">
             <div class="flex flex-col gap-2">
-              <span class="font-label text-label-md text-primary">{{ ct('dealer.eyebrow') }}</span>
-              <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface text-balance">{{ ct('dealer.title') }}</h2>
+              <span class="font-label text-[12px] font-bold tracking-[0.18em] uppercase text-primary">{{ ct('dealer.eyebrow') }}</span>
+              <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface text-balance">{!! hl(ct('dealer.title')) !!}</h2>
+<svg class="text-primary mt-1" width="64" height="8" viewBox="0 0 64 8" fill="none" aria-hidden="true"><path d="M1 4c5-6 10-6 15 0s10 6 15 0 10-6 15 0 10 6 15 0" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
               <p class="text-body-lg text-on-surface-variant text-pretty">{{ ct('dealer.intro') }}</p>
             </div>
 
@@ -327,12 +319,7 @@
               </div>
             </dl>
 
-            <ol class="grid grid-cols-2 md:grid-cols-4 gap-3" aria-label="Quy trình làm đại lý">
-              <li class="flex flex-col gap-1"><span class="font-headline text-headline-md text-primary tabular-nums">01</span><span class="font-title text-title-md text-on-surface">{{ ct('dealer.s1.t') }}</span><span class="text-label-md text-on-surface-variant">{{ ct('dealer.s1.d') }}</span></li>
-              <li class="flex flex-col gap-1"><span class="font-headline text-headline-md text-primary tabular-nums">02</span><span class="font-title text-title-md text-on-surface">{{ ct('dealer.s2.t') }}</span><span class="text-label-md text-on-surface-variant">{{ ct('dealer.s2.d') }}</span></li>
-              <li class="flex flex-col gap-1"><span class="font-headline text-headline-md text-primary tabular-nums">03</span><span class="font-title text-title-md text-on-surface">{{ ct('dealer.s3.t') }}</span><span class="text-label-md text-on-surface-variant">{{ ct('dealer.s3.d') }}</span></li>
-              <li class="flex flex-col gap-1"><span class="font-headline text-headline-md text-primary tabular-nums">04</span><span class="font-title text-title-md text-on-surface">{{ ct('dealer.s4.t') }}</span><span class="text-label-md text-on-surface-variant">{{ ct('dealer.s4.d') }}</span></li>
-            </ol>
+            
           </div>
 
           <div class="lg:col-span-5 lg:sticky lg:top-24">
@@ -387,11 +374,34 @@
         });
       })();
       </script>
+      <!-- Quy trình đặt hàng -->
+      <section class="bg-brand-dark text-white py-section-sm lg:py-section">
+        <div class="max-w-[1200px] mx-auto px-page-margin flex flex-col gap-10">
+          <div class="flex flex-col items-center text-center gap-1">
+            <span class="font-label text-[12px] font-bold tracking-[0.18em] uppercase text-accent-light">{{ ct('process.e') }}</span>
+            <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-white text-balance">{!! hl(ct('process.t'), 'text-accent-light') !!}</h2>
+            <svg class="text-accent-light mt-1" width="64" height="8" viewBox="0 0 64 8" fill="none" aria-hidden="true"><path d="M1 4c5-6 10-6 15 0s10 6 15 0 10-6 15 0 10 6 15 0" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          </div>
+          <ol class="process-line relative grid grid-cols-1 md:grid-cols-5 gap-8 md:gap-4">
+            @foreach ([1 => 'shopping_bag', 2 => 'call', 3 => 'request_quote', 4 => 'handshake', 5 => 'local_shipping'] as $k => $icon)
+            <li class="relative flex md:flex-col items-start md:items-center gap-4 md:gap-3 md:text-center">
+              <span class="relative w-[68px] h-[68px] rounded-full {{ $k <= 2 ? 'bg-white text-brand' : 'bg-brand text-white ring-1 ring-white/40' }} flex items-center justify-center shrink-0 shadow-lg">
+                <span class="material-symbols-outlined text-[28px]" aria-hidden="true">{{ $icon }}</span>
+                <span class="absolute -top-1 -right-1 w-6 h-6 rounded-full bg-white text-brand text-[12px] font-bold flex items-center justify-center shadow">{{ $k }}</span>
+              </span>
+              <div><h3 class="font-title text-title-md">{{ ct('process.s'.$k.'.t') }}</h3><p class="text-body-md text-white/80 mt-1">{{ ct('process.s'.$k.'.d') }}</p></div>
+            </li>
+            @endforeach
+          </ol>
+        </div>
+      </section>
+
       <section id="tai-lieu" class="bg-surface-container-low py-section-sm lg:py-section border-y border-outline-variant scroll-mt-20">
         <div class="max-w-[1200px] mx-auto px-page-margin flex flex-col gap-gutter-xl">
           <div class="flex flex-col gap-1">
-            <span class="font-label text-label-md text-primary">Tài liệu kỹ thuật</span>
-            <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface text-balance">Catalog, MSDS &amp; chứng chỉ</h2>
+            <span class="font-label text-[12px] font-bold tracking-[0.18em] uppercase text-primary">{{ ct('h.docs.e') }}</span>
+            <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface text-balance">{!! hl(ct('h.docs.t')) !!}</h2>
+<svg class="text-primary mt-1" width="64" height="8" viewBox="0 0 64 8" fill="none" aria-hidden="true"><path d="M1 4c5-6 10-6 15 0s10 6 15 0 10-6 15 0 10 6 15 0" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
             <p class="text-on-surface-variant max-w-[640px]">Hồ sơ để đại lý tư vấn, bán lại và nộp kèm hồ sơ công trình.</p>
           </div>
 
@@ -506,8 +516,9 @@
           </div>
 
           <div class="lg:col-span-6 flex flex-col gap-gutter-md">
-            <span class="font-label text-label-md text-primary">{{ ct('about.eyebrow') }}</span>
-            <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface text-balance">{{ ct('about.title') }}</h2>
+            <span class="font-label text-[12px] font-bold tracking-[0.18em] uppercase text-primary">{{ ct('about.eyebrow') }}</span>
+            <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface text-balance">{!! hl(ct('about.title')) !!}</h2>
+<svg class="text-primary mt-1" width="64" height="8" viewBox="0 0 64 8" fill="none" aria-hidden="true"><path d="M1 4c5-6 10-6 15 0s10 6 15 0 10-6 15 0 10 6 15 0" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
             <p class="font-body text-body-lg text-on-surface-variant text-pretty">{{ ct('about.text') }}</p>
 
             <div class="grid grid-cols-2 gap-gutter-md pt-2">
@@ -543,7 +554,7 @@
       <section id="video-thi-cong" class="bg-surface-container-low py-section-sm lg:py-section border-y border-outline-variant">
         <div class="max-w-[1200px] mx-auto px-page-margin flex flex-col gap-gutter-xl">
           <div class="flex flex-wrap items-end justify-between gap-gutter-md">
-            <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface text-balance">Video thi công thực tế</h2>
+            <div class="flex flex-col gap-1"><h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface text-balance">{!! hl(ct('h.video.t')) !!}</h2><svg class="text-primary mt-1" width="64" height="8" viewBox="0 0 64 8" fill="none" aria-hidden="true"><path d="M1 4c5-6 10-6 15 0s10 6 15 0 10-6 15 0 10 6 15 0" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div>
             <a href="{{ setting('social_facebook') }}" target="_blank" rel="noopener noreferrer" class="font-label text-label-lg text-primary hover:text-primary-hover inline-flex items-center gap-1 whitespace-nowrap">
               Xem thêm trên Fanpage
               <span class="material-symbols-outlined text-[18px]" aria-hidden="true">open_in_new</span>
@@ -575,18 +586,19 @@
 @if ($reviews->count())
       <section class="bg-surface py-section-sm lg:py-section">
         <div class="max-w-[1200px] mx-auto px-page-margin flex flex-col gap-gutter-xl">
-          <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface text-balance">Khách hàng &amp; đối tác đánh giá</h2>
+          <div class="flex flex-col gap-1"><span class="font-label text-[12px] font-bold tracking-[0.18em] uppercase text-primary">{{ ct('h.review.e') }}</span><h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface text-balance">{!! hl(ct('h.review.t')) !!}</h2><svg class="text-primary mt-1" width="64" height="8" viewBox="0 0 64 8" fill="none" aria-hidden="true"><path d="M1 4c5-6 10-6 15 0s10 6 15 0 10-6 15 0 10 6 15 0" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div>
 
           <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
             @foreach ($reviews as $r)
-<article class="bg-surface-container-low rounded-xl p-6 flex flex-col justify-between gap-4 border border-outline-variant">
+<article class="bg-surface rounded-2xl p-6 flex flex-col justify-between gap-4 border border-outline-variant shadow-sm hover:shadow-md transition">
               <div class="flex flex-col gap-3">
                 <div class="flex items-center gap-0.5 text-primary" aria-label="{{ $r->rating }}/5">@for ($i = 0; $i < $r->rating; $i++)<span class="material-symbols-outlined" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>@endfor</div>
                 <p class="font-body text-body-md text-on-surface text-pretty">“{{ $r->t('content') }}”</p>
               </div>
-              <div class="pt-3 border-t border-outline-variant">
-                <p class="font-title text-title-md text-on-surface">{{ $r->author }}</p>
-                <p class="font-label text-label-md text-on-surface-variant">{{ $r->t('role') }}</p>
+              <div class="pt-3 border-t border-outline-variant flex items-center gap-3">
+                <span class="w-11 h-11 rounded-full bg-brand text-white font-title text-title-md flex items-center justify-center shrink-0">{{ mb_strtoupper(mb_substr(preg_replace('/^(Ông|Bà|Anh|Chị|Mr\.?|Ms\.?)\s+/u', '', $r->author), 0, 1)) }}</span>
+                <div><p class="font-title text-title-md text-on-surface">{{ $r->author }}</p>
+                <p class="font-label text-label-md text-on-surface-variant">{{ $r->t('role') }}</p></div>
               </div>
             </article>
 @endforeach
@@ -596,10 +608,32 @@
 
       <!-- 9. Tin tức & Công trình -->
 @endif
+      <!-- Hỏi đáp (FAQ) + dữ liệu cấu trúc cho tìm kiếm -->
+      @if ($faqs->count())
+      <section id="hoi-dap" class="bg-surface py-section-sm lg:py-section scroll-mt-20">
+        <div class="max-w-[1200px] mx-auto px-page-margin flex flex-col gap-gutter-xl">
+          <div class="flex flex-col items-center text-center gap-1"><span class="font-label text-[12px] font-bold tracking-[0.18em] uppercase text-primary">{{ ct('faq.e') }}</span><h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface text-balance">{!! hl(ct('faq.t')) !!}</h2><svg class="text-primary mt-1" width="64" height="8" viewBox="0 0 64 8" fill="none" aria-hidden="true"><path d="M1 4c5-6 10-6 15 0s10 6 15 0 10-6 15 0 10 6 15 0" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div>
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-x-8 gap-y-3 items-start">
+            @foreach ($faqs as $f)
+            <details class="faq-item group rounded-2xl border border-outline-variant bg-surface px-5 py-1 hover:border-primary" @if ($loop->first) open @endif>
+              <summary class="flex items-center justify-between gap-4 py-4 cursor-pointer font-title text-title-md text-on-surface">
+                <span>{{ $f->t('question') }}</span><span class="faq-ico material-symbols-outlined shrink-0 w-8 h-8 rounded-full bg-brand-soft text-brand flex items-center justify-center text-[20px]" aria-hidden="true"></span>
+              </summary>
+              <div class="pb-4 text-body-md text-on-surface-variant whitespace-pre-line">{{ $f->t('answer') }}</div>
+            </details>
+            @endforeach
+          </div>
+        </div>
+      </section>
+      @push('head')
+      <script type="application/ld+json">{!! json_encode(['@context' => 'https://schema.org', '@type' => 'FAQPage', 'mainEntity' => $faqs->map(fn ($f) => ['@type' => 'Question', 'name' => $f->t('question'), 'acceptedAnswer' => ['@type' => 'Answer', 'text' => $f->t('answer')]])->values()], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) !!}</script>
+      @endpush
+      @endif
+
       <section id="tin-tuc" class="bg-surface pb-section-sm lg:pb-section">
         <div class="max-w-[1200px] mx-auto px-page-margin flex flex-col gap-gutter-xl">
           <div class="flex flex-wrap items-end justify-between gap-gutter-md">
-            <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface text-balance">Tin tức &amp; Công trình</h2>
+            <div class="flex flex-col gap-1"><span class="font-label text-[12px] font-bold tracking-[0.18em] uppercase text-primary">{{ ct('h.news.e') }}</span><h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface text-balance">{!! hl(ct('h.news.t')) !!}</h2><svg class="text-primary mt-1" width="64" height="8" viewBox="0 0 64 8" fill="none" aria-hidden="true"><path d="M1 4c5-6 10-6 15 0s10 6 15 0 10-6 15 0 10 6 15 0" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div>
             <a href="{{ route('blog') }}" class="font-label text-label-lg text-primary hover:text-primary-hover inline-flex items-center gap-1 whitespace-nowrap">
               Xem tất cả bài viết
               <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
@@ -626,13 +660,14 @@
 @endsection
 @push('scripts')
 <script>
+  function mxHl(t) { return mxEsc(t || '').replace(/\*(.+?)\*/g, '<span class="hero-hl">$1</span>'); }
   var currentSlide = 0;
   var slides = {!! $slides->toJson(JSON_UNESCAPED_UNICODE|JSON_UNESCAPED_SLASHES) !!};
   var FEATURED_URLS = {!! $featured->map(fn ($f) => route('product', $f->slug))->values()->toJson(JSON_UNESCAPED_SLASHES) !!};
     function renderSlide() {
       var s = slides[currentSlide];
       document.getElementById('hero-eyebrow').textContent = s.eyebrow;
-      document.getElementById('hero-title').textContent = s.title;
+      document.getElementById('hero-title').innerHTML = mxHl(s.title);
       document.getElementById('hero-desc').textContent = s.desc;
       var img = document.getElementById('hero-image');
       img.src = s.image;

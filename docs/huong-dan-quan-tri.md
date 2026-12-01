@@ -58,6 +58,7 @@ Menu **Danh mục**. Loại *product* = nhóm sản phẩm (hiện ở trang ch�
 - **Banner trang chủ (Sliders):** *Phụ đề* = dòng nhỏ phía trên, *Tiêu đề*, *Mô tả*, ảnh (nên ngang, tỉ lệ khoảng 4:3), thứ tự. Nên có 3 banner. Có khung **Bản dịch**.
 - **Video thi công:** tiêu đề, thời lượng (ví dụ `02:45`), link video (Facebook/YouTube), ảnh bìa; mỗi trường có 3 ô Tiếng Việt / English / 中文.
 - **Đánh giá khách hàng:** tên, chức danh/nơi ở, nội dung, số sao 1–5. Chỉ đăng đánh giá thật.
+- **Hỏi đáp (FAQ):** câu hỏi và câu trả lời (3 ngôn ngữ), thứ tự, bật/tắt hiển thị. Hiện ở mục "Câu hỏi thường gặp" trên trang chủ và tự sinh dữ liệu cấu trúc FAQ cho Google. Tiêu đề mục sửa ở **Nội dung trang chủ → Hỏi đáp (FAQ)**. Chỉ ghi nội dung đúng với chính sách thật của Mixiang.
 
 ## 6. Tags và tình huống tư vấn ("Bạn đang gặp vấn đề gì?")
 

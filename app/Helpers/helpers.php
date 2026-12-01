@@ -82,3 +82,14 @@ if (!function_exists('ct')) {
         return $text;
     }
 }
+
+
+if (!function_exists('hl')) {
+    /** Làm nổi cụm từ khóa: "Gốm sứ in logo *cho từng mục đích*" -> <span class="text-primary">…</span> (đã escape HTML). */
+    function hl(?string $text, string $class = 'text-primary'): \Illuminate\Support\HtmlString
+    {
+        $safe = e((string) $text);
+
+        return new \Illuminate\Support\HtmlString(preg_replace('/\*(.+?)\*/u', '<span class="'.e($class).'">$1</span>', $safe));
+    }
+}

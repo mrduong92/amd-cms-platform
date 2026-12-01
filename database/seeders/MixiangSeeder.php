@@ -152,6 +152,9 @@ class MixiangSeeder extends Seeder
         foreach ($this->data['reviews'] as $r) {
             Review::create(['author' => $r['author'], 'role' => $r['role'], 'content' => $r['content'], 'rating' => $r['rating'], 'sort' => $r['sort']]);
         }
+        foreach ($this->data['faqs'] ?? [] as $f) {
+            \App\Models\Faq::create(['question' => $f['question'], 'answer' => $f['answer'], 'sort' => $f['sort']]);
+        }
         foreach ($this->data['posts'] as $p) {
             $tr = $this->trans(['title' => $p['title'], 'excerpt' => $p['excerpt'], 'content' => $p['content']]);
             Post::create(['category_id' => $sections[$p['section']]->id ?? null, 'title' => $p['title']['vi'], 'slug' => $p['slug'], 'excerpt' => $p['excerpt']['vi'], 'content' => $p['content']['vi'],

@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Frontend;
 
 use App\Http\Controllers\Controller;
 use App\Models\Document;
+use App\Models\Faq;
 use App\Models\Post;
 use App\Models\Product;
 use App\Models\Review;
@@ -23,6 +24,7 @@ class HomeController extends Controller
             'slides' => $banners->map(fn ($b) => ['eyebrow' => $b->t('subtitle'), 'title' => $b->t('title'), 'desc' => $b->t('description'), 'image' => $b->imageUrl(), 'alt' => $b->t('title')])->values(),
             'featured' => $featured,
             'videos' => Video::where('is_active', true)->orderBy('sort')->get(),
+            'faqs' => Faq::where('is_active', true)->orderBy('sort')->get(),
             'reviews' => Review::where('is_active', true)->orderBy('sort')->get(),
             'posts' => Post::with('category')->active()->published()->latest('published_at')->limit(3)->get(),
             'advisor' => $this->advisor(),
