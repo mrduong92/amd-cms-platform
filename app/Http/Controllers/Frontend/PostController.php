@@ -16,13 +16,21 @@ class PostController extends Controller
         $posts = Post::with('category')->active()->published()->when($section, fn ($q) => $q->where('category_id', $section->id))
             ->latest('published_at')->paginate(max(1, (int) (setting('posts_per_page') ?: 6)))->withQueryString();
 
-        return view('frontend.site.blog', compact('posts', 'sections', 'section'));
+        $latest = Post::active()->published()->when($section, fn ($q) => $q->where('category_id', $section->id))->max('published_at');
+
+        return view('frontend.site.blog', compact('posts', 'sections', 'section', 'latest'));
     }
 
     public function show(string $slug)
     {
         $post = Post::with('category')->active()->published()->where('slug', $slug)->firstOrFail();
-        $more = Post::with('category')->active()->published()->where('id', '!=', $post->id)->latest('published_at')->limit(3)->get();
+        // Bài liên quan: cùng chuyên mục trước, thiếu thì bù bằng bài mới nhất
+        $base = Post::with('category')->active()->published()->where('id', '!=', $post->id);
+        $more = (clone $base)->where('category_id', $post->category_id)->latest('published_at')->limit(3)->get();
+        if ($more->count() < 3) {
+            $more = $more->concat((clone $base)->whereNotIn('id', $more->pluck('id'))->latest('published_at')->limit(3 - $more->count())->get());
+        }
+        $groups = Category::where('type', 'product')->active()->whereNull('parent_id')->orderBy('order')->get();
 
         // Mục lục tự động từ thẻ <h2>/<h3> trong nội dung
         $html = $post->t('content');
@@ -34,6 +42,8 @@ class PostController extends Controller
             return "<h{$m[1]} id=\"{$id}\">{$m[2]}</h{$m[1]}>";
         }, $html);
 
-        return view('frontend.site.post', compact('post', 'more', 'toc', 'html'));
+        $minutes = max(1, (int) ceil(count(preg_split('/\s+/u', trim(strip_tags($html)), -1, PREG_SPLIT_NO_EMPTY)) / 200));
+
+        return view('frontend.site.post', compact('post', 'more', 'toc', 'html', 'groups', 'minutes'));
     }
 }

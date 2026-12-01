@@ -1,6 +1,7 @@
 @extends('frontend.layouts.site')
 @section('title', __('Danh sách báo giá'))
 @section('content')
-@include('frontend.partials.page-head', ['title' => __('Danh sách báo giá'), 'crumbs' => [__('Danh sách báo giá') => null], 'eyebrow' => ct('h.lead.e')])
+@include('frontend.partials.page-head', ['crumbs' => [__('Danh sách báo giá') => null]])
+<h1 class="sr-only">{{ __('Danh sách báo giá') }}</h1>
 @include('frontend.partials.lead-form')
 @endsection
