@@ -69,6 +69,10 @@
 
     @stack('styles')
     <style>
+
+        /* Cột phải của form: thẻ Lưu / Hủy dính khi cuộn */
+        .mx-side-sticky { position: sticky; top: 4.5rem; z-index: 2; }
+        .mx-side-sticky > .card { margin-bottom: 1rem; }
         /* Sidebar: menu con thụt lề, chữ nhỏ hơn, nền tối hơn và có vạch dẫn để phân biệt với nhóm cha */
         .app-sidebar .sidebar-menu > .nav-item > .nav-link > p { font-weight: 600; }
         .app-sidebar .nav-treeview { background: rgba(0, 0, 0, .24); border-left: 2px solid rgba(77, 163, 224, .45); margin: 2px 8px 8px 1.25rem; border-radius: 0 8px 8px 0; padding: 4px 0; }

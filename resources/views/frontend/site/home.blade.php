@@ -451,6 +451,7 @@
         <figure class="max-w-[min(92vw,720px)] max-h-[90vh] flex flex-col items-center gap-3">
           <img id="cert-box-img" src="" alt="" class="max-h-[80vh] w-auto rounded-lg bg-white">
           <figcaption id="cert-box-title" class="text-white font-title text-title-md text-center"></figcaption>
+          <a id="cert-box-pdf" hidden href="#" target="_blank" rel="noopener" class="inline-flex items-center gap-2 min-h-[44px] px-5 rounded-full bg-white text-brand font-label text-label-lg font-bold hover:bg-brand-soft"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">picture_as_pdf</span>{{ __('Mở PDF đầy đủ') }}</a>
         </figure>
       </div>
 
@@ -480,12 +481,12 @@
         DOCS.certs = Object.keys(DOCS.certs || {}).map(function (k) { return DOCS.certs[k]; });
         track.innerHTML = DOCS.certs.map(function (c, i) {
           var inner = c.img
-            ? '<img src="' + c.img + '" alt="' + mxEsc(c.title) + '" loading="lazy" class="w-full h-full object-cover">'
+            ? '<img src="' + c.img + '" alt="' + mxEsc(c.title) + '" loading="lazy" class="w-full h-full object-cover">' + (c.pdf ? '<span class="absolute top-2 right-2 px-2 py-0.5 rounded-full bg-brand text-white font-label text-label-sm">PDF</span>' : '')
             : c.pdf
             ? '<span class="flex flex-col items-center justify-center gap-2 h-full text-on-surface-variant p-4 text-center"><span class="material-symbols-outlined text-[40px] text-primary" aria-hidden="true">picture_as_pdf</span><span class="font-label text-label-sm">PDF</span></span>'
             : '<span class="flex flex-col items-center justify-center gap-2 h-full text-on-surface-variant p-4 text-center"><span class="material-symbols-outlined text-[40px]" aria-hidden="true">workspace_premium</span><span class="font-label text-label-sm">Ảnh scan A4</span></span>';
           return '<button type="button" data-cert="' + i + '" class="snap-start shrink-0 w-[62%] sm:w-[38%] md:w-[28%] lg:w-[calc(25%-18px)] text-left flex flex-col gap-2 group">' +
-            '<span class="block aspect-[210/297] rounded-xl overflow-hidden bg-surface border border-outline-variant shadow-sm group-hover:border-primary transition-colors">' + inner + '</span>' +
+            '<span class="relative block aspect-[210/297] rounded-xl overflow-hidden bg-surface border border-outline-variant shadow-sm group-hover:border-primary transition-colors">' + inner + '</span>' +
             '<span class="font-label text-label-md text-on-surface">' + mxEsc(c.title) + '</span></button>';
         }).join('');
         track.addEventListener('click', function (e) {
@@ -494,6 +495,7 @@
           if (!c.img && c.pdf) { window.open(c.pdf, '_blank', 'noopener'); return; }
           if (!c.img) { mxToast('Chứng chỉ đang cập nhật', true); return; }
           last = b; bImg.src = c.img; bImg.alt = c.title; bTitle.textContent = c.title;
+          var pl = document.getElementById('cert-box-pdf'); if (c.pdf) { pl.href = c.pdf; pl.hidden = false; } else { pl.hidden = true; }
           box.hidden = false; box.querySelector('[data-cert-close]').focus();
         });
         function closeBox() { box.hidden = true; if (last) last.focus(); }

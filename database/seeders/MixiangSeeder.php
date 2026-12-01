@@ -149,7 +149,12 @@ class MixiangSeeder extends Seeder
             $dest = 'photos/shares/mixiang/docs/'.basename($d['file']);
             Storage::disk('public')->put($dest, file_get_contents($src));
             [$vi] = $this->split($d['title']);
-            Document::create(['type' => $d['type'], 'title' => $d['title'], 'file' => $dest, 'sort' => $d['sort'], 'product_id' => ($products[$d['product']] ?? null)?->id]);
+            $preview = null;
+            if (!empty($d['preview']) && is_file($pv = $this->assets.'/docs/previews/'.basename($d['preview']))) {
+                $preview = 'photos/shares/mixiang/docs/previews/'.basename($d['preview']);
+                Storage::disk('public')->put($preview, file_get_contents($pv));
+            }
+            Document::create(['type' => $d['type'], 'title' => $d['title'], 'file' => $dest, 'preview' => $preview, 'sort' => $d['sort'], 'product_id' => ($products[$d['product']] ?? null)?->id]);
         }
 
         // ---- Banner (slider), video, đánh giá, bài viết ----

@@ -16,7 +16,7 @@
         @csrf
         @method('PUT')
         <div class="row">
-            <div class="col-md-8">
+            <div class="col-lg-8">
                 <!-- Basic Info -->
                 <div class="card">
                     <div class="card-header">
@@ -132,9 +132,11 @@
                         </button>
                     </div>
                 </div>
+            @include('admin.partials.translations', ['model' => $product, 'fields' => \App\Models\Product::TRANSLATABLE])
             </div>
 
-            <div class="col-md-4">
+            <div class="col-lg-4">
+                @include('admin.partials.save-card', ['sticky' => false, 'back' => route('admin.products.index'), 'label' => 'Cập nhật'])
                 <!-- Settings -->
                 <div class="card">
                     <div class="card-header">
@@ -285,21 +287,9 @@
                     </div>
                 </div>
 
-                <!-- Actions -->
-                <div class="card">
-                    <div class="card-body">
-                        <button type="submit" class="btn btn-primary w-100 mb-2">
-                            <i class="bi bi-check-circle me-1"></i> Cập nhật
-                        </button>
-                        <a href="{{ route('admin.products.index') }}" class="btn btn-secondary w-100">
-                            <i class="bi bi-x-circle me-1"></i> Hủy
-                        </a>
-                    </div>
-                </div>
             </div>
         </div>
     
-    @include('admin.partials.translations', ['model' => $product, 'fields' => \App\Models\Product::TRANSLATABLE])
     </form>
 @endsection
 

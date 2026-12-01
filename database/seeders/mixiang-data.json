@@ -1201,6 +1201,42 @@
       "file": "files/bang-gia-mang-luoi-dai-ly.pdf",
       "product": null,
       "sort": 6
+    },
+    {
+      "type": "tds",
+      "title": {
+        "vi": "TDS & COA Keo chít mạch (báo cáo kiểm nghiệm số 20265109)",
+        "en": "TDS & COA Crack-repair mortar (test report No. 20265109)",
+        "zh": "裂缝修补砂浆 TDS & COA（报告编号 20265109）"
+      },
+      "file": "files/tds-keo-chit-mach.pdf",
+      "preview": "images/docs/tds-keo-chit-mach.jpg",
+      "product": "keo-tram-vet-nut",
+      "sort": 7
+    },
+    {
+      "type": "cert",
+      "title": {
+        "vi": "Giấy chứng nhận đạt chất lượng & báo cáo kiểm nghiệm — Màng PE–Polyester FS2 0.7mm",
+        "en": "Quality certificate & test report — PE–polyester membrane FS2 0.7mm",
+        "zh": "合格证及检验报告 — 聚乙烯涤纶复合防水卷材 FS2 0.7mm"
+      },
+      "file": "files/chung-nhan-mang-pe-polyester.pdf",
+      "preview": "images/docs/chung-nhan-mang-pe-polyester.jpg",
+      "product": "mang-chong-tham-ppe-3-lop",
+      "sort": 1
+    },
+    {
+      "type": "cert",
+      "title": {
+        "vi": "Báo cáo kiểm nghiệm — Màng PE–Polyester FS2 0.7mm (số 2026W12342)",
+        "en": "Test report — PE–polyester membrane FS2 0.7mm (No. 2026W12342)",
+        "zh": "检验报告 — 聚乙烯涤纶复合防水卷材 FS2 0.7mm（№2026W12342）"
+      },
+      "file": "files/bao-cao-kiem-nghiem-mang-pe-polyester.pdf",
+      "preview": "images/docs/bao-cao-kiem-nghiem-mang-pe-polyester.jpg",
+      "product": "mang-chong-tham-ppe-3-lop",
+      "sort": 2
     }
   ],
   "faqs": [

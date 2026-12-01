@@ -148,7 +148,7 @@ Menu **Cài đặt** chia theo nhóm: tên công ty, MST, **hotline** (nút Gọ
 - **Fanpage:** nhập link trang ở Cài đặt → Mạng xã hội → Facebook, **dạng `https://www.facebook.com/profile.php?id=...` hoặc `https://www.facebook.com/<tên trang>`** (link dạng `/share/...` không nhúng được). Khung Page plugin tự dựng; muốn tự chọn kiểu hiển thị thì dán mã nhúng vào ô "Facebook Fanpage Embed".
 - **Bản đồ:** tự dựng từ địa chỉ kho (Cài đặt → Liên hệ). Muốn ghim đúng vị trí thì dán mã nhúng hoặc link nhúng của Google Maps vào ô "Google Map Embed". Chỉ chấp nhận link https của Facebook/Google.
 - **Video thi công:** bấm vào thẻ video sẽ mở cửa sổ phát ngay trên trang (link YouTube, Vimeo, Facebook video/reel hoặc file `.mp4`; reel và YouTube Shorts phát khung dọc). Ở form video, dán link rồi bấm **"Lấy thông tin tự động"**: hệ thống điền thời lượng và tải ảnh bìa (YouTube/Vimeo còn lấy cả tiêu đề; Facebook chỉ gợi ý tiêu đề từ dòng đầu chú thích, cần chỉnh lại). Nếu quên, hệ thống cũng thử lấy khi bấm Lưu. Video riêng tư hoặc bị giới hạn thì Facebook không trả thông tin — khi đó tự chọn ảnh bìa và nhập thời lượng (không bắt buộc).
-- **Chứng chỉ:** menu **Sản phẩm → Chứng chỉ**. Tải nhiều ảnh scan/PDF cùng lúc (tối đa 30 file, mỗi file 12MB), rồi bấm "Sửa" để đặt tên chuẩn 3 ngôn ngữ và thứ tự. Chứng chỉ hiện ở khối "Chứng chỉ & hồ sơ chất lượng" trên trang chủ; mẫu hiện chưa có chứng chỉ nào nên website đang hiển thị khung giữ chỗ.
+- **Chứng chỉ:** menu **Sản phẩm → Chứng chỉ**. Tải nhiều ảnh scan/PDF cùng lúc (tối đa 30 file, mỗi file 12MB), rồi bấm "Sửa" để đặt tên chuẩn 3 ngôn ngữ và thứ tự. Chứng chỉ hiện ở khối "Chứng chỉ & hồ sơ chất lượng" trên trang chủ. Với file **PDF**, chọn thêm **ảnh xem trước** (ảnh chụp trang giấy chứng nhận) ở form Sửa: trang chủ hiện ảnh đó kèm nhãn PDF, khách bấm vào ảnh sẽ xem lớn và có nút "Mở PDF đầy đủ". Không có ảnh xem trước thì hiện biểu tượng PDF.
 - **Đơn tối thiểu (MOQ), chiết khấu, điều kiện công nợ:** Nội dung trang chủ → nhóm "Đại lý — tiêu đề và chính sách" → các ô "Quyền lợi 2/3/5". Các mô tả dưới tiêu đề mục, khối Catalog/MSDS/Chứng chỉ và nhãn dưới banner cũng sửa tại Nội dung trang chủ. Ảnh khối "Về Mixiang" ở trang chủ: Cài đặt → Chung → "Ảnh khối Về Mixiang".
 - **Trang chi tiết sản phẩm:** gallery lấy ảnh chính + ảnh phụ của sản phẩm (có nút phóng to, mũi tên, vuốt trên điện thoại). Ô "Quy cách" lấy từ trường quy cách; "Thông số sản phẩm" lấy từ bảng thông số; **mỗi dòng của ô "Hướng dẫn thi công" thành một bước** (đánh số tự động). Hai ô "Giá" và "Giao hàng" và dải 4 điểm mạnh dưới gallery sửa ở Nội dung trang chủ → nhóm "Trang chi tiết sản phẩm". Nút "Nhận báo giá sỉ" thêm sản phẩm với quy cách và số lượng đã chọn rồi mở danh sách báo giá; nút Zalo dùng số Zalo ở Cài đặt (để trống = dùng hotline).
 
@@ -171,4 +171,8 @@ Ghi chú:
 - **Menu** nếu để trống toàn bộ thì website tự dùng menu mặc định. Liên kết nội bộ nhập dạng `/tu-van`, `/tai-lieu`, `/tin-tuc`, `/#dai-ly`; mục gắn với danh mục/trang/bài viết tự lấy tên theo ngôn ngữ đang xem.
 - **Logo:** ảnh vuông hoặc tròn hiển thị cạnh chữ MIXIANG ở header và footer; để trống = hiện chữ "M".
 - Mạng xã hội (YouTube, TikTok, Instagram, Messenger) chỉ hiện ở footer khi có nhập.
+
+## Bố cục màn hình quản trị
+
+Mọi form Thêm/Sửa dùng cùng một khuôn: **cột trái** chứa nội dung (kể cả khối "Bản dịch" và các khối phụ như Liên kết Zalo), **cột phải** chứa nút **Lưu / Hủy** ở trên cùng cùng các thiết lập hiển thị. Ở các form ngắn (người dùng, danh mục, tag, tài liệu, video…) cột phải dính theo khi cuộn trang.
 

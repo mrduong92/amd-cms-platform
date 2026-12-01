@@ -6,7 +6,7 @@
 <form action="{{ route('admin.sliders.update', $slider) }}" method="POST" enctype="multipart/form-data">
     @csrf @method('PUT')
     <div class="row">
-        <div class="col-md-8">
+        <div class="col-lg-8">
             <div class="card">
                 <div class="card-header"><h3 class="card-title">Thông tin slider</h3></div>
                 <div class="card-body">
@@ -19,8 +19,10 @@
                     </div>
                 </div>
             </div>
+            @include('admin.partials.translations', ['model' => $slider, 'fields' => \App\Models\Slider::TRANSLATABLE])
         </div>
-        <div class="col-md-4">
+        <div class="col-lg-4">
+            @include('admin.partials.save-card', ['sticky' => false, 'back' => route('admin.sliders.index'), 'label' => 'Cập nhật'])
             <div class="card">
                 <div class="card-header"><h3 class="card-title">Hình ảnh</h3></div>
                 <div class="card-body">
@@ -40,10 +42,8 @@
                     <div class="mb-3"><div class="form-check form-switch"><input class="form-check-input" type="checkbox" id="is_active" name="is_active" value="1" {{ old('is_active', $slider->is_active) ? 'checked' : '' }}><label class="form-check-label" for="is_active">Kích hoạt</label></div></div>
                 </div>
             </div>
-            <div class="card"><div class="card-body"><button type="submit" class="btn btn-primary w-100 mb-2"><i class="bi bi-check-circle me-1"></i> Cập nhật</button><a href="{{ route('admin.sliders.index') }}" class="btn btn-secondary w-100">Hủy</a></div></div>
         </div>
     </div>
 
-    @include('admin.partials.translations', ['model' => $slider, 'fields' => \App\Models\Slider::TRANSLATABLE])
     </form>
 @endsection

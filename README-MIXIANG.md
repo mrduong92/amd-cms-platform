@@ -37,3 +37,7 @@ docker compose run --rm node sh -c "npm install && npm run build"   # chỉ cầ
 - Nội dung đại lý (chiết khấu, MOQ, công nợ), ảnh chứng chỉ, ảnh cho vài sản phẩm; Zalo OA/Bot và danh sách nhân viên nhận tin.
 - Module NMT AUTO cũ (Dịch vụ, Đối tác, Mạng xã hội, Menu, Liên hệ) vẫn còn trong code nhưng đã ẩn khỏi menu và không dùng ở frontend.
 - TinyMCE trong layout admin đang dùng API key Tiny Cloud của base; nên thay bằng key riêng của dự án.
+
+## Thêm tài liệu PDF vào dữ liệu mẫu
+File PDF không đưa vào git. Copy PDF vào `database/seeders/mixiang-assets/docs/`, khai báo trong `mixiang-data.json` (mục `documents`: loại, tiêu đề 3 ngôn ngữ, `file`, sản phẩm gắn kèm) rồi seed. Với chứng chỉ/TDS nên tạo ảnh xem trước JPG vào `docs/previews/` (ví dụ `pdftoppm -r 110 -jpeg -f 1 -l 1 -singlefile file.pdf previews/ten`) và khai báo `preview`.
+

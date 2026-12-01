@@ -20,8 +20,8 @@
                     <div class="col">
                         <div class="card h-100 border">
                             <div class="bg-light d-flex align-items-center justify-content-center" style="height:190px;overflow:hidden">
-                                @if ($pdf)<a href="{{ $c->url() }}" target="_blank" class="text-center text-danger text-decoration-none"><i class="bi bi-file-earmark-pdf" style="font-size:3.5rem"></i><div class="small">PDF</div></a>
-                                @else<a href="{{ $c->url() }}" target="_blank"><img src="{{ $c->url() }}" alt="" style="max-height:190px;max-width:100%;object-fit:contain"></a>@endif
+                                @if ($c->previewUrl())<a href="{{ $c->url() }}" target="_blank" class="position-relative"><img src="{{ $c->previewUrl() }}" alt="" style="max-height:190px;max-width:100%;object-fit:contain">@if ($pdf)<span class="badge text-bg-danger position-absolute top-0 end-0 m-1">PDF</span>@endif</a>
+                                @else<a href="{{ $c->url() }}" target="_blank" class="text-center text-danger text-decoration-none"><i class="bi bi-file-earmark-pdf" style="font-size:3.5rem"></i><div class="small">PDF — chưa có ảnh xem trước</div></a>@endif
                             </div>
                             <div class="card-body p-2">
                                 <div class="fw-semibold small">{{ $c->t('title') }}</div>

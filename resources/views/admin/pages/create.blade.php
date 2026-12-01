@@ -6,7 +6,7 @@
 <form action="{{ route('admin.pages.store') }}" method="POST">
     @csrf
     <div class="row">
-        <div class="col-md-8">
+        <div class="col-lg-8">
             <div class="card">
                 <div class="card-header"><h3 class="card-title">Nội dung</h3></div>
                 <div class="card-body">
@@ -29,8 +29,10 @@
                     <div class="mb-3"><label for="meta_description" class="form-label">Meta Description</label><textarea class="form-control" id="meta_description" name="meta_description" rows="2">{{ old('meta_description') }}</textarea></div>
                 </div>
             </div>
+            @include('admin.partials.translations', ['model' => new \App\Models\Page, 'fields' => \App\Models\Page::TRANSLATABLE])
         </div>
-        <div class="col-md-4">
+        <div class="col-lg-4">
+                @include('admin.partials.save-card', ['sticky' => false, 'back' => route('admin.pages.index'), 'label' => 'Lưu'])
             <div class="card">
                 <div class="card-header"><h3 class="card-title">Cài đặt</h3></div>
                 <div class="card-body">
@@ -51,11 +53,9 @@
                     <div class="mb-3"><div class="form-check form-switch"><input class="form-check-input" type="checkbox" id="is_active" name="is_active" value="1" {{ old('is_active', true) ? 'checked' : '' }}><label class="form-check-label" for="is_active">Kích hoạt</label></div></div>
                 </div>
             </div>
-            <div class="card"><div class="card-body"><button type="submit" class="btn btn-primary w-100 mb-2"><i class="bi bi-check-circle me-1"></i> Lưu</button><a href="{{ route('admin.pages.index') }}" class="btn btn-secondary w-100">Hủy</a></div></div>
         </div>
     </div>
 
-    @include('admin.partials.translations', ['model' => new \App\Models\Page, 'fields' => \App\Models\Page::TRANSLATABLE])
     </form>
 @endsection
 

@@ -45,9 +45,7 @@ class HomeController extends Controller
     {
         $all = Document::orderBy('sort')->get();
         $certs = $all->where('type', 'cert')->map(function ($d) {
-            $pdf = str_ends_with(strtolower($d->file), '.pdf');
-
-            return ['title' => $d->t('title'), 'img' => $pdf ? '' : $d->url(), 'pdf' => $pdf ? $d->url() : ''];
+            return ['title' => $d->t('title'), 'img' => $d->previewUrl(), 'pdf' => $d->isPdf() ? $d->url() : ''];
         })->values();
 
         return collect([

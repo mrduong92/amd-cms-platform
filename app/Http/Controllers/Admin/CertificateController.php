@@ -81,6 +81,7 @@ class CertificateController extends Controller
         return [
             'title' => array_intersect_key(array_map(fn ($x) => trim((string) $x), (array) $request->input('title', [])), array_flip(['vi', 'en', 'zh'])),
             'file' => $this->path($request->input('file')),
+            'preview' => $this->path($request->input('preview')),
             'sort' => (int) $request->input('sort', 0),
         ];
     }
