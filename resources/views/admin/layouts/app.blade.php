@@ -329,7 +329,7 @@
                 try {
                     for (var fmt of ['text', 'html']) {
                         var js = jobs.filter(function (p) { return (p.html ? 'html' : 'text') === fmt; }); if (!js.length) continue;
-                        var res = await fetch(@json(route('admin.translate')), { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json', 'X-CSRF-TOKEN': window.csrfToken }, body: JSON.stringify({ texts: js.map(function (p) { return val(p.vi) || p.vi.placeholder; }), format: fmt }) });
+                        var res = await fetch(@json(route('admin.translate')), { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json', 'X-CSRF-TOKEN': window.csrfToken }, body: JSON.stringify({ texts: js.map(function (p) { return val(p.vi) || p.vi.placeholder; }), format: fmt, langs: [l] }) });
                         var d = await res.json(); if (!res.ok) throw (d.error || @json(__('Lỗi dịch.')));
                         js.forEach(function (p, i) { setVal(p.t[l], d[l][i]); });
                     }

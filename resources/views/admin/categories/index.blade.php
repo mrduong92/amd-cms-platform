@@ -22,9 +22,8 @@
                 <div class="col-md-3">
                     <select name="type" class="form-select">
                         <option value="">Tất cả loại</option>
-                        <option value="product" {{ request('type') == 'product' ? 'selected' : '' }}>Sản phẩm</option>
-                        <option value="service" {{ request('type') == 'service' ? 'selected' : '' }}>Dịch vụ</option>
-                        <option value="post" {{ request('type') == 'post' ? 'selected' : '' }}>Bài viết</option>
+                        <option value="product" {{ request('type') == 'product' ? 'selected' : '' }}>Nhóm sản phẩm</option>
+                        <option value="post" {{ request('type') == 'post' ? 'selected' : '' }}>Chuyên mục bài viết</option>
                     </select>
                 </div>
                 <div class="col-md-4">
@@ -64,13 +63,10 @@
                                 <td>
                                     @switch($category->type)
                                         @case('product')
-                                            <span class="badge bg-primary">Sản phẩm</span>
-                                            @break
-                                        @case('service')
-                                            <span class="badge bg-success">Dịch vụ</span>
+                                            <span class="badge bg-primary">Nhóm sản phẩm</span>
                                             @break
                                         @case('post')
-                                            <span class="badge bg-info">Bài viết</span>
+                                            <span class="badge bg-info">Chuyên mục bài viết</span>
                                             @break
                                     @endswitch
                                 </td>
@@ -78,8 +74,6 @@
                                 <td>
                                     @if($category->type == 'product')
                                         {{ __(':n sản phẩm', ['n' => $category->products_count]) }}
-                                    @elseif($category->type == 'service')
-                                        {{ $category->services_count }} dịch vụ
                                     @else
                                         {{ __(':n bài viết', ['n' => $category->posts_count]) }}
                                     @endif

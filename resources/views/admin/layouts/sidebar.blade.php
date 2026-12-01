@@ -10,7 +10,6 @@
         ]],
         'Sản phẩm' => ['bi-box-seam', [
             ['Danh sách sản phẩm', 'admin.products.index', 'admin.products.*', 'bi-box'],
-            ['Danh mục', 'admin.categories.index', 'admin.categories.*', 'bi-folder'],
             ['Tags & tình huống', 'admin.tags.index', 'admin.tags.*', 'bi-tags'],
             ['Tài liệu & MSDS', 'admin.documents.index', 'admin.documents.*', 'bi-file-earmark-pdf'],
             ['Chứng chỉ', 'admin.certificates.index', 'admin.certificates.*', 'bi-patch-check'],
@@ -49,6 +48,14 @@
                     <a href="{{ route('admin.dashboard') }}" class="nav-link {{ request()->routeIs('admin.dashboard') ? 'active' : '' }}">
                         <i class="nav-icon bi bi-speedometer2"></i>
                         <p>Dashboard</p>
+                    </a>
+                </li>
+
+                {{-- Danh mục dùng chung: nhóm sản phẩm và chuyên mục bài viết --}}
+                <li class="nav-item">
+                    <a href="{{ route('admin.categories.index') }}" class="nav-link {{ request()->routeIs('admin.categories.*') ? 'active' : '' }}">
+                        <i class="nav-icon bi bi-folder"></i>
+                        <p>Danh mục</p>
                     </a>
                 </li>
 

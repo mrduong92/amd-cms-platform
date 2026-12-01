@@ -22,7 +22,7 @@
                         <div class="col-md-6 mb-3">
                             <label for="type" class="form-label">Loại danh mục <span class="text-danger">*</span></label>
                             <select class="form-select @error('type') is-invalid @enderror" id="type" name="type" required>
-                                @foreach (['product' => 'Sản phẩm (nhóm sản phẩm)', 'post' => 'Bài viết (chuyên mục)', 'service' => 'Dịch vụ'] as $k => $l)<option value="{{ $k }}" @selected(old('type', $category->type ?: 'product') == $k)>{{ $l }}</option>@endforeach
+                                @foreach (['product' => 'Nhóm sản phẩm', 'post' => 'Chuyên mục bài viết'] as $k => $l)<option value="{{ $k }}" @selected(old('type', $category->type ?: 'product') == $k)>{{ $l }}</option>@endforeach
                             </select>
                             @error('type')<div class="invalid-feedback">{{ $message }}</div>@enderror
                         </div>

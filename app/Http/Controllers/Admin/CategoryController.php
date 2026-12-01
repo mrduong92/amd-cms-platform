@@ -40,7 +40,7 @@ class CategoryController extends Controller
             'icon' => 'nullable|string|max:100',
             'image' => 'nullable|string|max:500',
             'description' => 'nullable|string',
-            'type' => 'required|in:product,service,post',
+            'type' => 'required|in:product,post',
             'parent_id' => 'nullable|exists:categories,id',
             'is_active' => 'boolean',
         ]);
@@ -75,7 +75,7 @@ class CategoryController extends Controller
             'icon' => 'nullable|string|max:100',
             'image' => 'nullable|string|max:500',
             'description' => 'nullable|string',
-            'type' => 'required|in:product,service,post',
+            'type' => 'required|in:product,post',
             'parent_id' => 'nullable|exists:categories,id',
             'is_active' => 'boolean',
         ]);

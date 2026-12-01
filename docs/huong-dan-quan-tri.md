@@ -183,3 +183,9 @@ Ghi chú:
 ## Cài đặt
 
 Các nhóm: **Chung** (tên website/công ty, MST, người đại diện, giấy phép ĐKKD, tên miền, ngôn ngữ mặc định, số mục mỗi trang), **Giao diện** (logo vuông, **logo header**, logo footer, favicon, ảnh nền dải tiêu đề các trang trong, ảnh khối Về Mixiang), **Liên hệ**, **Mạng xã hội** (thêm WhatsApp, WeChat, Zalo OA), **SEO & theo dõi** (SEO mặc định, ảnh chia sẻ, mã xác minh Search Console, Google Analytics 4, Facebook Pixel, mã tùy chỉnh trong `<head>` và cuối `<body>`) và **Footer**. Chỉ tài khoản "Quản trị" thấy mục Cài đặt; mã tùy chỉnh được chèn nguyên văn vào website nên chỉ dán mã từ nguồn đáng tin.
+
+## Danh mục và dịch tự động
+
+- **Danh mục** là mục riêng ngay dưới Dashboard vì dùng chung cho hai nơi, phân biệt bằng **Loại**: *Nhóm sản phẩm* (hiện ở menu Sản phẩm, trang chủ, lọc sản phẩm) và *Chuyên mục bài viết* (hiện ở blog). Form sản phẩm chỉ cho chọn nhóm sản phẩm; form bài viết chỉ cho chọn chuyên mục bài viết.
+- **Dịch tự động** dùng Google Cloud Translation. Để bật: tạo khóa API (Cloud Translation API v2, nhớ bật thanh toán), điền vào `.env` dòng `GOOGLE_TRANSLATE_KEY=<khóa>` rồi chạy `php artisan config:clear`. Hệ thống chỉ dịch ngôn ngữ đang chọn, chỉ điền ô trống và giới hạn 500.000 ký tự mỗi tháng (số đã dùng hiện ở màn Nội dung chữ). Chưa có khóa thì nút báo rõ và bạn nhập tay bản EN/中文.
+
