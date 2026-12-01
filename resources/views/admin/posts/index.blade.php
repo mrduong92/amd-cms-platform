@@ -23,7 +23,7 @@
             <div class="col-md-3">
                 <select name="category_id" class="form-select">
                     <option value="">Tất cả danh mục</option>
-                    @foreach($categories as $cat)<option value="{{ $cat->id }}" {{ request('category_id') == $cat->id ? 'selected' : '' }}>{{ $cat->name }}</option>@endforeach
+                    @foreach($categories as $cat)<option value="{{ $cat->id }}" {{ request('category_id') == $cat->id ? 'selected' : '' }}>{{ $cat->t('name', $adminLang) }}</option>@endforeach
                 </select>
             </div>
             <div class="col-md-4"><input type="text" name="search" class="form-control" placeholder="Tìm kiếm..." value="{{ request('search') }}"></div>
@@ -37,7 +37,7 @@
                     @forelse($posts as $post)
                     <tr>
                         <td>@if($post->image)<img src="{{ asset('storage/' . $post->image) }}" class="img-thumbnail" style="width:60px;height:60px;object-fit:cover;">@else<div class="bg-secondary d-flex align-items-center justify-content-center" style="width:60px;height:60px;"><i class="bi bi-image text-white"></i></div>@endif</td>
-                        <td><strong>{{ Str::limit($post->title, 40) }}</strong>@if($post->is_featured)<span class="badge bg-info ms-1">Nổi bật</span>@endif<br><small class="text-muted">{{ $post->created_at->format('d/m/Y') }}</small></td>
+                        <td><strong>{{ Str::limit($post->t('title', $adminLang), 40) }}</strong>@if($post->is_featured)<span class="badge bg-info ms-1">Nổi bật</span>@endif<br><small class="text-muted">{{ $post->created_at->format('d/m/Y') }}</small></td>
                         <td><span class="badge bg-{{ $post->type == 'news' ? 'primary' : ($post->type == 'project' ? 'success' : 'warning') }}">{{ $post->type == 'news' ? 'Tin tức' : ($post->type == 'project' ? 'Dự án' : 'Câu chuyện') }}</span></td>
                         <td>{{ $post->author?->name ?? '-' }}</td>
                         <td>@if($post->is_active)<span class="badge bg-success">Đã đăng</span>@else<span class="badge bg-secondary">Nháp</span>@endif</td>

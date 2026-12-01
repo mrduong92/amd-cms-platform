@@ -43,16 +43,14 @@ class UserController extends Controller
             'is_admin' => 'boolean',
             'role' => 'required|in:admin,staff',
             'notify_zalo' => 'boolean',
-            'avatar' => 'nullable|image|max:2048',
+            'avatar' => 'nullable|string|max:500',
         ]);
 
         $validated['is_admin'] = $request->boolean('is_admin');
         $validated['notify_zalo'] = $request->boolean('notify_zalo');
         $validated['password'] = Hash::make($validated['password']);
 
-        if ($request->hasFile('avatar')) {
-            $validated['avatar'] = $request->file('avatar')->store('avatars', 'public');
-        }
+        $validated['avatar'] = $this->avatarPath($request->input('avatar'));
 
         User::create($validated);
 
@@ -75,7 +73,7 @@ class UserController extends Controller
             'is_admin' => 'boolean',
             'role' => 'required|in:admin,staff',
             'notify_zalo' => 'boolean',
-            'avatar' => 'nullable|image|max:2048',
+            'avatar' => 'nullable|string|max:500',
         ]);
 
         $validated['is_admin'] = $request->boolean('is_admin');
@@ -88,11 +86,9 @@ class UserController extends Controller
             $validated['password'] = Hash::make($validated['password']);
         }
 
-        if ($request->hasFile('avatar')) {
-            if ($user->avatar) {
-                Storage::disk('public')->delete($user->avatar);
-            }
-            $validated['avatar'] = $request->file('avatar')->store('avatars', 'public');
+        $validated['avatar'] = $this->avatarPath($request->input('avatar'));
+        if ($user->avatar && $user->avatar !== $validated['avatar'] && str_starts_with($user->avatar, 'avatars/')) {
+            Storage::disk('public')->delete($user->avatar);   // chỉ xóa ảnh do chức năng tải lên cũ tạo ra; ảnh chọn từ thư viện giữ nguyên
         }
 
         $user->update($validated);
@@ -109,7 +105,7 @@ class UserController extends Controller
                 ->with('error', 'Bạn không thể xóa tài khoản của chính mình.');
         }
 
-        if ($user->avatar) {
+        if ($user->avatar && str_starts_with($user->avatar, 'avatars/')) {
             Storage::disk('public')->delete($user->avatar);
         }
 
@@ -135,5 +131,18 @@ class UserController extends Controller
         $user->update(['zalo_id' => null, 'zalo_bind_code' => null, 'zalo_bind_expires_at' => null]);
 
         return back()->with('success', 'Đã gỡ Zalo của '.$user->name.'.');
+    }
+
+    /** URL do File Manager trả về -> đường dẫn tương đối trong storage (ảnh đã chọn trước đó giữ nguyên). */
+    private function avatarPath(?string $url): ?string
+    {
+        if (empty($url)) {
+            return null;
+        }
+        if (!str_starts_with($url, 'http')) {
+            return ltrim(preg_replace('#^/?storage/#', '', $url), '/');
+        }
+
+        return ltrim(preg_replace('#^/storage/#', '', parse_url($url)['path'] ?? ''), '/');
     }
 }

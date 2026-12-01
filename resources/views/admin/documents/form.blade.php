@@ -6,7 +6,7 @@
 <form action="{{ $item->exists ? route('admin.documents.update', $item) : route('admin.documents.store') }}" method="POST">
     @csrf
     @if ($item->exists) @method('PUT') @endif
-    <div class="row"><div class="col-lg-8"><div class="card"><div class="card-body">
+    <div class="row"><div class="col-xl-8 col-lg-10"><div class="card"><div class="card-body">
         @include('admin.partials.tri-field', ['name' => 'title', 'label' => 'Tên tài liệu', 'value' => $item->title, 'required' => true])
         <div class="mb-3">
             <label class="form-label fw-semibold" for="type">Loại</label>
@@ -25,9 +25,7 @@
         </div>
         <div class="mb-3"><label class="form-label fw-semibold" for="sort">Thứ tự</label><input type="number" min="0" class="form-control" id="sort" name="sort" value="{{ old('sort', $item->sort ?? 0) }}" style="max-width:120px"></div>
     </div></div></div>
-    <div class="col-lg-4"><div class="card mx-side-sticky"><div class="card-body">
-        <button type="submit" class="btn btn-primary w-100 mb-2"><i class="bi bi-check-circle me-1"></i> Lưu</button>
-        <a href="{{ route('admin.documents.index') }}" class="btn btn-secondary w-100"><i class="bi bi-x-circle me-1"></i> Hủy</a>
-    </div></div></div></div>
+    </div>
+    @include('admin.partials.form-bar', ['back' => route('admin.documents.index'), 'label' => 'Lưu'])
 </form>
 @endsection

@@ -24,7 +24,7 @@
                                 @else<a href="{{ $c->url() }}" target="_blank" class="text-center text-danger text-decoration-none"><i class="bi bi-file-earmark-pdf" style="font-size:3.5rem"></i><div class="small">PDF — chưa có ảnh xem trước</div></a>@endif
                             </div>
                             <div class="card-body p-2">
-                                <div class="fw-semibold small">{{ $c->t('title') }}</div>
+                                <div class="fw-semibold small">{{ $c->t('title', $adminLang) }}</div>
                                 <div class="text-muted small">Thứ tự: {{ $c->sort }}</div>
                             </div>
                             <div class="card-footer p-2 d-flex gap-1">

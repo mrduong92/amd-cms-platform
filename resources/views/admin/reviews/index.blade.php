@@ -17,8 +17,8 @@
                 <tbody>
                     @forelse($rows as $row)
                     <tr>
-                        <td><strong>{{ $row->author }}</strong><div class="small text-muted">{{ \Illuminate\Support\Str::limit($row->t('content'), 80) }}</div></td>
-                        <td>{{ $row->t('role') }}</td><td>{{ $row->rating }} ★</td><td>{{ $row->sort }}</td>
+                        <td><strong>{{ $row->author }}</strong><div class="small text-muted">{{ \Illuminate\Support\Str::limit($row->t('content', $adminLang), 80) }}</div></td>
+                        <td>{{ $row->t('role', $adminLang) }}</td><td>{{ $row->rating }} ★</td><td>{{ $row->sort }}</td>
                         <td>@if($row->is_active)<span class="badge bg-success">Hiện</span>@else<span class="badge bg-secondary">Ẩn</span>@endif</td>
                         <td>
                             <a href="{{ route('admin.reviews.edit', $row) }}" class="btn btn-sm btn-info"><i class="bi bi-pencil"></i></a>

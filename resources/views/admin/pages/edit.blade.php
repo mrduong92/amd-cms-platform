@@ -32,7 +32,6 @@
             @include('admin.partials.translations', ['model' => $page, 'fields' => \App\Models\Page::TRANSLATABLE])
         </div>
         <div class="col-lg-4">
-                @include('admin.partials.save-card', ['sticky' => false, 'back' => route('admin.pages.index'), 'label' => 'Cập nhật'])
             <div class="card">
                 <div class="card-header"><h3 class="card-title">Cài đặt</h3></div>
                 <div class="card-body">
@@ -57,7 +56,8 @@
         </div>
     </div>
 
-    </form>
+        @include('admin.partials.form-bar', ['back' => route('admin.pages.index'), 'label' => 'Cập nhật'])
+</form>
 @endsection
 
 @push('scripts')

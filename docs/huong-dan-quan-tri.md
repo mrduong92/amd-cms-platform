@@ -172,7 +172,10 @@ Ghi chú:
 - **Logo:** ảnh vuông hoặc tròn hiển thị cạnh chữ MIXIANG ở header và footer; để trống = hiện chữ "M".
 - Mạng xã hội (YouTube, TikTok, Instagram, Messenger) chỉ hiện ở footer khi có nhập.
 
-## Bố cục màn hình quản trị
+## Bố cục màn hình quản trị và ngôn ngữ nội dung
 
-Mọi form Thêm/Sửa dùng cùng một khuôn: **cột trái** chứa nội dung (kể cả khối "Bản dịch" và các khối phụ như Liên kết Zalo), **cột phải** chứa nút **Lưu / Hủy** ở trên cùng cùng các thiết lập hiển thị. Ở các form ngắn (người dùng, danh mục, tag, tài liệu, video…) cột phải dính theo khi cuộn trang.
-
+- **Công tắc ngôn ngữ VI / EN / 中文** ở thanh trên cùng đổi *ngôn ngữ nội dung* của cả trang. Mỗi trường chỉ có **một ô**: chọn EN thì mọi ô tên, mô tả, nội dung (kể cả trình soạn thảo và thông số sản phẩm) chuyển sang bản English; chọn 中文 thì sang bản tiếng Trung. Các ô không dịch (giá, ảnh, bật/tắt…) giữ nguyên. Ô để trống thì website dùng tiếng Việt.
+- Khi đang ở EN hoặc 中文, thanh xanh phía trên có nút **"Dịch tự động từ tiếng Việt"**: dịch cả trang một lần, chỉ điền các ô đang trống (không ghi đè phần đã soạn tay). Nên đọc lại bản dịch trước khi lưu.
+- Công tắc chỉ đổi nội dung đang soạn, không đổi chữ trên các nút/nhãn của trang quản trị (luôn là tiếng Việt). Ở các trang danh sách, tên sản phẩm, danh mục, bài viết… hiển thị theo ngôn ngữ đã chọn.
+- Mọi form Thêm/Sửa dùng cùng một khuôn: **cột trái** là nội dung (kể cả các khối phụ như Liên kết Zalo), **cột phải** là thiết lập hiển thị, và thanh **Hủy / Lưu ở cuối form** (dính ở đáy màn hình khi form dài nên không cần cuộn xuống).
+- Ảnh đại diện của người dùng chọn qua **File Manager** (nút "Chọn ảnh"), giống các ô ảnh khác.

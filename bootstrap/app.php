@@ -20,7 +20,9 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->alias([
             'admin' => \App\Http\Middleware\AdminMiddleware::class,
             'super' => \App\Http\Middleware\SuperAdminOnly::class,
+            'admin.lang' => \App\Http\Middleware\SetAdminLang::class,
         ]);
+        $middleware->encryptCookies(except: ['mx_admin_lang']);   // cookie do JS đặt (công tắc ngôn ngữ nội dung ở trang quản trị)
         $middleware->web(append: [
             \App\Http\Middleware\SetLocale::class,
             \App\Http\Middleware\TranslateHtml::class,

@@ -17,9 +17,9 @@
                 <tbody>
                     @forelse($rows as $row)
                     <tr>
-                        <td><strong>{{ $row->t('title') }}</strong></td>
+                        <td><strong>{{ $row->t('title', $adminLang) }}</strong></td>
                         <td><span class="badge bg-info">{{ config('mixiang.document_types')[$row->type] ?? $row->type }}</span></td>
-                        <td>{{ $row->product?->t('name') ?: '—' }}</td>
+                        <td>{{ $row->product?->t('name', $adminLang) ?: '—' }}</td>
                         <td><a href="{{ $row->url() }}" target="_blank"><i class="bi bi-file-earmark-arrow-down"></i> Xem</a></td>
                         <td>{{ $row->sort }}</td>
                         <td>

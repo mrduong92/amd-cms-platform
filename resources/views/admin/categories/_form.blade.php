@@ -49,7 +49,6 @@
 
         <div class="col-lg-4">
             <div class="mx-side-sticky">
-                @include('admin.partials.save-card', ['sticky' => false, 'back' => route('admin.categories.index'), 'label' => $isEdit ? 'Cập nhật' : 'Lưu'])
                 <div class="card">
                     <div class="card-header"><h3 class="card-title">Hiển thị</h3></div>
                     <div class="card-body">
@@ -74,4 +73,5 @@
             </div>
         </div>
     </div>
+    @include('admin.partials.form-bar', ['back' => route('admin.categories.index'), 'label' => $isEdit ? 'Cập nhật' : 'Lưu'])
 </form>

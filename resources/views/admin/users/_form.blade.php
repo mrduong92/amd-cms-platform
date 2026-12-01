@@ -4,7 +4,7 @@
     <div class="col-lg-8">
         <div class="card">
             <div class="card-header"><h3 class="card-title">{{ $isEdit ? 'Thông tin: '.$user->name : 'Thông tin người dùng mới' }}</h3></div>
-            <form id="{{ $fid }}" action="{{ $isEdit ? route('admin.users.update', $user) : route('admin.users.store') }}" method="POST" enctype="multipart/form-data">
+            <form id="{{ $fid }}" action="{{ $isEdit ? route('admin.users.update', $user) : route('admin.users.store') }}" method="POST">
                 @csrf
                 @if ($isEdit) @method('PUT') @endif
                 <div class="card-body">
@@ -14,13 +14,7 @@
                         <div class="col-12 mb-3"><label for="email" class="form-label">Email đăng nhập <span class="text-danger">*</span></label><input type="email" class="form-control @error('email') is-invalid @enderror" id="email" name="email" value="{{ old('email', $user->email) }}" required>@error('email')<div class="invalid-feedback">{{ $message }}</div>@enderror</div>
                         <div class="col-md-6 mb-3"><label for="password" class="form-label">{{ $isEdit ? 'Mật khẩu mới' : 'Mật khẩu' }} @unless ($isEdit)<span class="text-danger">*</span>@endunless</label><input type="password" class="form-control @error('password') is-invalid @enderror" id="password" name="password" autocomplete="new-password" @required(!$isEdit)>@if ($isEdit)<small class="text-muted">Để trống nếu không đổi</small>@endif @error('password')<div class="invalid-feedback">{{ $message }}</div>@enderror</div>
                         <div class="col-md-6 mb-3"><label for="password_confirmation" class="form-label">Xác nhận mật khẩu @unless ($isEdit)<span class="text-danger">*</span>@endunless</label><input type="password" class="form-control" id="password_confirmation" name="password_confirmation" autocomplete="new-password" @required(!$isEdit)></div>
-                        <div class="col-12">
-                            <label for="avatar" class="form-label">Ảnh đại diện</label>
-                            <div class="d-flex align-items-center gap-3">
-                                @if ($user->avatar)<img src="{{ asset('storage/'.$user->avatar) }}" alt="" class="rounded-circle" style="width:64px;height:64px;object-fit:cover">@endif
-                                <input type="file" class="form-control" id="avatar" name="avatar" accept="image/*">
-                            </div>
-                        </div>
+                        <div class="col-12">@include('admin.partials.file-picker', ['id' => 'avatar', 'name' => 'avatar', 'value' => $user->avatar, 'type' => 'image', 'label' => 'Ảnh đại diện', 'help' => 'Bấm "Chọn ảnh" để mở thư viện (File Manager) và chọn hoặc tải ảnh lên.'])</div>
                     </div>
                 </div>
             </form>
@@ -45,8 +39,7 @@
     </div>
 
     <div class="col-lg-4">
-        <div class="mx-side-sticky">
-            @include('admin.partials.save-card', ['sticky' => false, 'back' => route('admin.users.index'), 'label' => $isEdit ? 'Cập nhật' : 'Lưu', 'form' => $fid])
+        <div>
             <div class="card">
                 <div class="card-header"><h3 class="card-title">Phân quyền &amp; thông báo</h3></div>
                 <div class="card-body">
@@ -58,3 +51,4 @@
         </div>
     </div>
 </div>
+@include('admin.partials.form-bar', ['back' => route('admin.users.index'), 'label' => $isEdit ? 'Cập nhật' : 'Lưu', 'form' => $fid])

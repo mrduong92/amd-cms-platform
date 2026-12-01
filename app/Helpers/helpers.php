@@ -153,3 +153,11 @@ if (!function_exists('map_src')) {
     }
 }
 
+if (!function_exists('admin_lang')) {
+    /** Ngôn ngữ nội dung đang soạn trong trang quản trị: vi | en | zh. */
+    function admin_lang(): string
+    {
+        return (string) (request()->attributes->get('admin_lang') ?: 'vi');
+    }
+}
+

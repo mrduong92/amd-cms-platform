@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="vi">
+<html lang="vi" data-mx-lang="{{ $adminLang ?? 'vi' }}">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -73,6 +73,17 @@
         /* Cột phải của form: thẻ Lưu / Hủy dính khi cuộn */
         .mx-side-sticky { position: sticky; top: 4.5rem; z-index: 2; }
         .mx-side-sticky > .card { margin-bottom: 1rem; }
+
+        /* Ngôn ngữ nội dung đang soạn: chỉ hiện ô của ngôn ngữ được chọn ở công tắc trên thanh đầu trang */
+        html[data-mx-lang="vi"] [data-mx-l="en"], html[data-mx-lang="vi"] [data-mx-l="zh"],
+        html[data-mx-lang="en"] [data-mx-l="vi"], html[data-mx-lang="en"] [data-mx-l="zh"],
+        html[data-mx-lang="zh"] [data-mx-l="vi"], html[data-mx-lang="zh"] [data-mx-l="en"] { display: none !important; }
+        .mx-lang-badge { font-size: .65rem; vertical-align: middle; }
+        /* Khoảng cách giữa các thẻ trong nội dung */
+        .app-content .card { margin-bottom: 1rem; }
+        /* Thanh Lưu / Hủy cuối form: dính ở đáy màn hình cho tới khi hết form */
+        .mx-form-bar { position: sticky; bottom: 0; z-index: 5; display: flex; gap: .5rem; justify-content: flex-end; align-items: center; margin: 1rem 0 0; padding: .75rem 1rem; background: var(--bs-body-bg, #fff); border: 1px solid var(--bs-border-color, #dee2e6); border-radius: .5rem; box-shadow: 0 -6px 16px rgba(0, 0, 0, .06); }
+        .mx-form-bar .mx-form-hint { margin-right: auto; }
         /* Sidebar: menu con thụt lề, chữ nhỏ hơn, nền tối hơn và có vạch dẫn để phân biệt với nhóm cha */
         .app-sidebar .sidebar-menu > .nav-item > .nav-link > p { font-weight: 600; }
         .app-sidebar .nav-treeview { background: rgba(0, 0, 0, .24); border-left: 2px solid rgba(77, 163, 224, .45); margin: 2px 8px 8px 1.25rem; border-radius: 0 8px 8px 0; padding: 4px 0; }
@@ -112,6 +123,13 @@
             <!-- Main Content -->
             <div class="app-content">
                 <div class="container-fluid">
+                    <!-- Thanh ngôn ngữ nội dung (hiện khi chọn English / 中文 và trang có ô đa ngôn ngữ) -->
+                    <div id="mx-lang-bar" class="alert alert-info py-2 d-none align-items-center gap-2 flex-wrap" role="status">
+                        <i class="bi bi-translate"></i>
+                        <span>Đang soạn bản <b id="mx-lang-name"></b>. Ô để trống thì website dùng tiếng Việt.</span>
+                        <button type="button" id="mx-auto-tr" class="btn btn-sm btn-outline-primary ms-auto"><i class="bi bi-magic me-1"></i> Dịch tự động từ tiếng Việt (chỉ điền ô trống)</button>
+                        <span id="mx-tr-msg" class="small text-danger"></span>
+                    </div>
                     <!-- Flash Messages -->
                     @if(session('success'))
                         <div class="alert alert-success alert-dismissible fade show" role="alert">
@@ -209,6 +227,99 @@
                 content_style: 'body { font-family: Inter, sans-serif; font-size: 14px; }',
             });
         }
+
+
+        // ===== Ngôn ngữ nội dung: một ô cho mỗi trường, đổi bằng công tắc VI / EN / 中文 ở thanh trên =====
+        (function () {
+            var NAMES = { vi: 'Tiếng Việt', en: 'English', zh: '中文' }, pairs = [];
+            function cur() { return document.documentElement.dataset.mxLang || 'vi'; }
+            function ctl(el) { return el && (el.matches('input,textarea,select') ? el : el.querySelector('input,textarea,select')); }
+            function val(el) { if (!el) return ''; if (window.tinymce && el.id && tinymce.get(el.id)) return tinymce.get(el.id).getContent(); return el.value; }
+            function setVal(el, v) { if (window.tinymce && el.id && tinymce.get(el.id)) tinymce.get(el.id).setContent(v); else el.value = v; }
+
+            function merge() {
+                document.querySelectorAll('[data-mx-translations]').forEach(function (box) {
+                    var scope = box.closest('form') || document, last = {};
+                    box.querySelectorAll('.mx-tr-block').forEach(function (b) {
+                        var f = b.dataset.mxField, lang = b.dataset.mxL, tgt = b.querySelector('[data-lang]');
+                        b.querySelector('label').insertAdjacentHTML('beforeend', ' <span class="badge text-bg-info mx-lang-badge">' + (lang === 'zh' ? '中文' : 'EN') + '</span>');
+                        var base = scope.querySelector('[name="' + f + '"]'), baseBlock = base && base.closest('.mb-3');
+                        if (baseBlock) {
+                            baseBlock.dataset.mxL = 'vi';
+                            (last[f] || baseBlock).after(b); last[f] = b;
+                            var p = pairs.find(function (x) { return x.field === f && x.form === scope; });
+                            if (!p) { p = { field: f, form: scope, vi: base, t: {}, html: tgt.dataset.type === 'editor' }; pairs.push(p); }
+                            p.t[lang] = tgt;
+                        } else if (f === 'specs') {   // sản phẩm: tiếng Việt nhập bằng bảng thông số, EN/中文 nhập theo dòng "Tên: giá trị"
+                            var sc = document.getElementById('specs-container'), body = sc && sc.closest('.card-body');
+                            if (body) {
+                                if (!body.querySelector(':scope > [data-mx-specs-vi]')) {
+                                    var wrap = document.createElement('div'); wrap.dataset.mxL = 'vi'; wrap.dataset.mxSpecsVi = '1';
+                                    while (body.firstChild) wrap.appendChild(body.firstChild);
+                                    body.appendChild(wrap);
+                                }
+                                body.appendChild(b);
+                            }
+                        }
+                    });
+                });
+                document.querySelectorAll('[data-mx-group]').forEach(function (g) {
+                    var vi = g.querySelector('[data-lang=vi]'), en = g.querySelector('[data-lang=en]'), zh = g.querySelector('[data-lang=zh]');
+                    if (vi && en && zh) pairs.push({ field: 'tri', form: g, vi: vi, t: { en: en, zh: zh }, html: false });
+                });
+            }
+
+            function initEditors() {
+                if (!window.tinymce) return;
+                document.querySelectorAll('textarea.tr-editor').forEach(function (t) {
+                    if (!tinymce.get(t.id) && t.offsetParent !== null) initTinyMCE('#' + t.id);
+                });
+            }
+
+            function apply(l, fromUser) {
+                document.documentElement.dataset.mxLang = l;
+                document.cookie = 'mx_admin_lang=' + l + '; path=/; max-age=31536000; SameSite=Lax';
+                document.querySelectorAll('[data-mx-set]').forEach(function (b) {
+                    var on = b.dataset.mxSet === l; b.classList.toggle('btn-primary', on); b.classList.toggle('btn-outline-secondary', !on);
+                });
+                var bar = document.getElementById('mx-lang-bar');
+                if (bar) { bar.classList.toggle('d-none', !(pairs.length && l !== 'vi')); bar.classList.toggle('d-flex', pairs.length && l !== 'vi'); document.getElementById('mx-lang-name').textContent = NAMES[l]; }
+                setTimeout(initEditors, 0);
+            }
+
+            document.addEventListener('click', function (e) {
+                var b = e.target.closest('[data-mx-set]'); if (!b) return;
+                var l = b.dataset.mxSet; if (l === cur()) return;
+                if (pairs.length) apply(l, true);          // trang có form: đổi tại chỗ, không mất dữ liệu đang nhập
+                else { document.cookie = 'mx_admin_lang=' + l + '; path=/; max-age=31536000; SameSite=Lax'; location.reload(); }   // trang danh sách: tải lại để tên hiện theo ngôn ngữ
+            });
+
+            document.addEventListener('click', async function (e) {
+                var b = e.target.closest('#mx-auto-tr'); if (!b) return;
+                var l = cur(), msg = document.getElementById('mx-tr-msg'); msg.textContent = '';
+                var jobs = pairs.filter(function (p) { var t = p.t[l]; return t && !val(t).replace(/<[^>]*>/g, '').trim() && (val(p.vi) || p.vi.placeholder || '').replace(/<[^>]*>/g, '').trim(); });
+                if (!jobs.length) { msg.className = 'small text-success'; msg.textContent = 'Không có ô trống nào cần dịch (hoặc chưa có tiếng Việt).'; return; }
+                b.disabled = true;
+                try {
+                    for (var fmt of ['text', 'html']) {
+                        var js = jobs.filter(function (p) { return (p.html ? 'html' : 'text') === fmt; }); if (!js.length) continue;
+                        var res = await fetch(@json(route('admin.translate')), { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json', 'X-CSRF-TOKEN': window.csrfToken }, body: JSON.stringify({ texts: js.map(function (p) { return val(p.vi) || p.vi.placeholder; }), format: fmt }) });
+                        var d = await res.json(); if (!res.ok) throw (d.error || 'Lỗi dịch.');
+                        js.forEach(function (p, i) { setVal(p.t[l], d[l][i]); });
+                    }
+                    msg.className = 'small text-success'; msg.textContent = 'Đã dịch ' + jobs.length + ' ô — hãy kiểm tra lại trước khi lưu.';
+                } catch (err) { msg.className = 'small text-danger'; msg.textContent = String(err); }
+                b.disabled = false;
+            });
+
+            // Ô bắt buộc (tiếng Việt) đang bị ẩn vì đang soạn EN/中文: quay về tiếng Việt để trình duyệt báo lỗi đúng ô
+            document.addEventListener('invalid', function (e) {
+                var el = e.target;
+                if (cur() !== 'vi' && el.closest && el.closest('[data-mx-l="vi"]')) apply('vi');
+            }, true);
+
+            document.addEventListener('DOMContentLoaded', function () { merge(); apply(cur()); });
+        })();
 
         // Common AJAX setup
         document.addEventListener('DOMContentLoaded', function() {

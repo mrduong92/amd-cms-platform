@@ -119,7 +119,6 @@
             </div>
 
             <div class="col-lg-4">
-                @include('admin.partials.save-card', ['sticky' => false, 'back' => route('admin.products.index'), 'label' => 'Lưu'])
                 <!-- Settings -->
                 <div class="card">
                     <div class="card-header">
@@ -253,7 +252,8 @@
             </div>
         </div>
     
-    </form>
+        @include('admin.partials.form-bar', ['back' => route('admin.products.index'), 'label' => 'Lưu'])
+</form>
 @endsection
 
 @push('scripts')

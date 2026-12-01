@@ -56,7 +56,7 @@
                             <tr>
                                 <td>{{ $category->id }}</td>
                                 <td>
-                                    {{ $category->name }}
+                                    {{ $category->t('name', $adminLang) }}
                                     @if($category->parent)
                                         <br><small class="text-muted">Thuộc: {{ $category->parent->name }}</small>
                                     @endif

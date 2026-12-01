@@ -18,7 +18,7 @@
                     @forelse($rows as $row)
                     <tr>
                         <td><img src="{{ $row->imageUrl() }}" class="img-thumbnail" style="width:110px;height:64px;object-fit:cover"></td>
-                        <td><strong>{{ $row->t('title') }}</strong></td><td>{{ $row->duration }}</td><td>{{ $row->sort }}</td>
+                        <td><strong>{{ $row->t('title', $adminLang) }}</strong></td><td>{{ $row->duration }}</td><td>{{ $row->sort }}</td>
                         <td>@if($row->is_active)<span class="badge bg-success">Hiện</span>@else<span class="badge bg-secondary">Ẩn</span>@endif</td>
                         <td>
                             <a href="{{ route('admin.videos.edit', $row) }}" class="btn btn-sm btn-info"><i class="bi bi-pencil"></i></a>

@@ -17,7 +17,7 @@
                 <tbody>
                     @forelse($rows as $row)
                     <tr>
-                        <td><strong>{{ $row->t('question') }}</strong><div class="small text-muted">{{ \Illuminate\Support\Str::limit($row->t('answer'), 100) }}</div></td>
+                        <td><strong>{{ $row->t('question', $adminLang) }}</strong><div class="small text-muted">{{ \Illuminate\Support\Str::limit($row->t('answer', $adminLang), 100) }}</div></td>
                         <td>{{ $row->sort }}</td>
                         <td>@if($row->is_active)<span class="badge bg-success">Hiện</span>@else<span class="badge bg-secondary">Ẩn</span>@endif</td>
                         <td>

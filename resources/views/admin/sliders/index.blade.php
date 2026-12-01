@@ -18,7 +18,7 @@
                     @forelse($sliders as $slider)
                     <tr>
                         <td>@if($slider->image)<img src="{{ asset('storage/' . $slider->image) }}" class="img-thumbnail" style="width:120px;height:70px;object-fit:cover;">@else<div class="bg-secondary d-flex align-items-center justify-content-center" style="width:120px;height:70px;"><i class="bi bi-image text-white"></i></div>@endif</td>
-                        <td><strong>{{ $slider->title ?: '-' }}</strong></td>
+                        <td><strong>{{ $slider->t('title', $adminLang) ?: '-' }}</strong></td>
                         <td>{{ $slider->subtitle ?: '-' }}</td>
                         <td>@if($slider->button_text)<a href="{{ $slider->button_url }}" target="_blank">{{ $slider->button_text }}</a>@else - @endif</td>
                         <td>@if($slider->is_active)<span class="badge bg-success">Hoạt động</span>@else<span class="badge bg-secondary">Ẩn</span>@endif</td>

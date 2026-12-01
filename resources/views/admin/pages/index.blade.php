@@ -17,7 +17,7 @@
                 <tbody>
                     @forelse($pages as $page)
                     <tr>
-                        <td><strong>{{ $page->title }}</strong></td>
+                        <td><strong>{{ $page->t('title', $adminLang) }}</strong></td>
                         <td><code>/{{ $page->slug }}</code></td>
                         <td>{{ $page->template }}</td>
                         <td>@if($page->is_active)<span class="badge bg-success">Hoạt động</span>@else<span class="badge bg-secondary">Ẩn</span>@endif</td>

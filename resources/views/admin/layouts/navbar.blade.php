@@ -17,6 +17,15 @@
 
         <!-- End navbar links -->
         <ul class="navbar-nav ms-auto">
+            <!-- Ngôn ngữ nội dung đang soạn -->
+            <li class="nav-item d-flex align-items-center me-2">
+                <div class="btn-group btn-group-sm" role="group" aria-label="Ngôn ngữ nội dung" title="Ngôn ngữ nội dung đang soạn / hiển thị trong trang quản trị">
+                    <span class="input-group-text py-0"><i class="bi bi-translate"></i></span>
+                    @foreach (['vi' => 'VI', 'en' => 'EN', 'zh' => '中文'] as $code => $lb)
+                        <button type="button" data-mx-set="{{ $code }}" class="btn {{ ($adminLang ?? 'vi') === $code ? 'btn-primary' : 'btn-outline-secondary' }}">{{ $lb }}</button>
+                    @endforeach
+                </div>
+            </li>
             <!-- Cache Clear Dropdown -->
             <li class="nav-item dropdown">
                 <a class="nav-link" data-bs-toggle="dropdown" href="#" title="Xóa Cache">

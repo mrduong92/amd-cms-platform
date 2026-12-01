@@ -22,7 +22,6 @@
             @include('admin.partials.translations', ['model' => new \App\Models\Slider, 'fields' => \App\Models\Slider::TRANSLATABLE])
         </div>
         <div class="col-lg-4">
-            @include('admin.partials.save-card', ['sticky' => false, 'back' => route('admin.sliders.index'), 'label' => 'Lưu'])
             <div class="card">
                 <div class="card-header"><h3 class="card-title">Hình ảnh</h3></div>
                 <div class="card-body">
@@ -46,5 +45,6 @@
         </div>
     </div>
 
-    </form>
+        @include('admin.partials.form-bar', ['back' => route('admin.sliders.index'), 'label' => 'Lưu'])
+</form>
 @endsection

@@ -29,7 +29,7 @@
                         <option value="">Tất cả danh mục</option>
                         @foreach($categories as $category)
                             <option value="{{ $category->id }}" {{ request('category_id') == $category->id ? 'selected' : '' }}>
-                                {{ $category->name }}
+                                {{ $category->t('name', $adminLang) }}
                             </option>
                         @endforeach
                     </select>
@@ -89,7 +89,7 @@
                                 @endif
                                 <td>
                                     @if($product->image)
-                                        <img src="{{ asset('storage/' . $product->image) }}" alt="{{ $product->name }}" class="img-thumbnail" style="width: 60px; height: 60px; object-fit: cover;">
+                                        <img src="{{ asset('storage/' . $product->image) }}" alt="{{ $product->t('name', $adminLang) }}" class="img-thumbnail" style="width: 60px; height: 60px; object-fit: cover;">
                                     @else
                                         <div class="bg-secondary d-flex align-items-center justify-content-center" style="width: 60px; height: 60px;">
                                             <i class="bi bi-image text-white"></i>
@@ -97,7 +97,7 @@
                                     @endif
                                 </td>
                                 <td>
-                                    <strong>{{ $product->name }}</strong>
+                                    <strong>{{ $product->t('name', $adminLang) }}</strong>
                                     @if($product->sku)
                                         <br><small class="text-muted">SKU: {{ $product->sku }}</small>
                                     @endif
