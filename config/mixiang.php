@@ -114,6 +114,18 @@ return [
             'dealer.form.t' => ['Tiêu đề form', 'Nhận bảng giá đại lý', 'line'],
             'dealer.form.d' => ['Mô tả form', 'Điền số điện thoại để tải 3 bảng giá (PDF).', 'text'],
         ],
+        'Trang chi tiết sản phẩm' => [
+            'pd.price' => ['Ô thông tin "Giá"', 'Báo giá theo đơn, đã gồm VAT', 'line'],
+            'pd.ship' => ['Ô thông tin "Giao hàng"', 'Xuất từ kho Hà Nội', 'line'],
+            'pd.u1.t' => ['Điểm mạnh 1 — tiêu đề', 'Giá phân phối đại lý', 'line'],
+            'pd.u1.d' => ['Điểm mạnh 1 — mô tả', 'Báo giá theo số lượng và khu vực', 'line'],
+            'pd.u2.t' => ['Điểm mạnh 2 — tiêu đề', 'Đủ quy cách', 'line'],
+            'pd.u2.d' => ['Điểm mạnh 2 — mô tả', 'Từ bán lẻ đến thùng lớn', 'line'],
+            'pd.u3.t' => ['Điểm mạnh 3 — tiêu đề', 'Hồ sơ kỹ thuật đầy đủ', 'line'],
+            'pd.u3.d' => ['Điểm mạnh 3 — mô tả', 'Catalogue, MSDS, TDS, chứng chỉ', 'line'],
+            'pd.u4.t' => ['Điểm mạnh 4 — tiêu đề', 'Hỗ trợ kỹ thuật thi công', 'line'],
+            'pd.u4.d' => ['Điểm mạnh 4 — mô tả', 'Tư vấn theo từng công trình', 'line'],
+        ],
         'Đại lý — tiêu đề và chính sách' => [
             'dealer.eyebrow' => ['Dòng nhỏ phía trên', 'Dành cho đại lý, cửa hàng VLXD, nhà thầu', 'line'],
             'dealer.title' => ['Tiêu đề', 'Trở thành *đại lý* Mixiang', 'line'],
