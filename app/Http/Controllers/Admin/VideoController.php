@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Video;
+use App\Support\VideoMeta;
 use Illuminate\Http\Request;
 
 class VideoController extends Controller
@@ -13,6 +14,16 @@ class VideoController extends Controller
         $rows = Video::orderBy('sort')->paginate(20);
 
         return view('admin.videos.index', compact('rows'));
+    }
+
+    /** Nút "Lấy thông tin tự động" ở form: trả tiêu đề / thời lượng / ảnh bìa của link video. */
+    public function meta(Request $request, VideoMeta $meta)
+    {
+        $request->validate(['url' => 'required|string|max:500']);
+        $m = $meta->fetch($request->input('url'));
+        $m['image_url'] = $m['image'] ? storage_url($m['image']) : null;
+
+        return response()->json($m);
     }
 
     public function create()
@@ -50,12 +61,21 @@ class VideoController extends Controller
     {
         $request->validate(['title.vi' => 'required|string|max:255', 'url' => 'nullable|string|max:500', 'duration' => 'nullable|string|max:20'], ['title.vi.required' => 'Vui lòng nhập tiêu đề bằng tiếng Việt.']);
 
+        $image = $this->path($request->input('image'));
+        $duration = $request->input('duration');
+        // Chưa có ảnh bìa / thời lượng mà có link video: thử lấy tự động khi lưu (không báo lỗi nếu không lấy được)
+        if ($request->input('url') && (!$image || !$duration)) {
+            $m = app(VideoMeta::class)->fetch($request->input('url'));
+            $image = $image ?: $m['image'];
+            $duration = $duration ?: $m['duration'];
+        }
+
         return [
             'title' => array_intersect_key(array_map(fn ($x) => trim((string) $x), (array) $request->input('title', [])), array_flip(['vi', 'en', 'zh'])),
             'description' => array_intersect_key(array_map(fn ($x) => trim((string) $x), (array) $request->input('description', [])), array_flip(['vi', 'en', 'zh'])),
-            'duration' => $request->input('duration'),
+            'duration' => $duration,
             'url' => $request->input('url'),
-            'image' => $this->path($request->input('image')),
+            'image' => $image,
             'sort' => (int) $request->input('sort', 0),
             'is_active' => $request->boolean('is_active'),
         ];

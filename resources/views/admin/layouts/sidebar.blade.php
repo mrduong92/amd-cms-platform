@@ -11,8 +11,9 @@
         'Sản phẩm' => ['bi-box-seam', [
             ['Danh sách sản phẩm', 'admin.products.index', 'admin.products.*', 'bi-box'],
             ['Danh mục', 'admin.categories.index', 'admin.categories.*', 'bi-folder'],
-            ['Tags & tình huống tư vấn', 'admin.tags.index', 'admin.tags.*', 'bi-tags'],
-            ['Tài liệu (catalog, MSDS…)', 'admin.documents.index', 'admin.documents.*', 'bi-file-earmark-pdf'],
+            ['Tags & tình huống', 'admin.tags.index', 'admin.tags.*', 'bi-tags'],
+            ['Tài liệu & MSDS', 'admin.documents.index', 'admin.documents.*', 'bi-file-earmark-pdf'],
+            ['Chứng chỉ', 'admin.certificates.index', 'admin.certificates.*', 'bi-patch-check'],
         ]],
         'Trang chủ & menu' => ['bi-house-door', [
             ['Banner trang chủ', 'admin.sliders.index', 'admin.sliders.*', 'bi-images'],
@@ -24,12 +25,12 @@
         ]],
         'Bài viết & trang' => ['bi-journal-text', [
             ['Bài viết / Blog', 'admin.posts.index', 'admin.posts.*', 'bi-newspaper'],
-            ['Trang tĩnh (Về Mixiang, Liên hệ…)', 'admin.pages.index', 'admin.pages.*', 'bi-file-earmark-text'],
-            ['Thư viện ảnh (Media)', 'admin.media.index', 'admin.media.*', 'bi-image'],
+            ['Trang tĩnh', 'admin.pages.index', 'admin.pages.*', 'bi-file-earmark-text'],
+            ['Thư viện ảnh', 'admin.media.index', 'admin.media.*', 'bi-image'],
         ]],
         'Hệ thống' => ['bi-gear', array_values(array_filter([
             $isSuper ? ['Người dùng & Zalo', 'admin.users.index', 'admin.users.*', 'bi-person-circle'] : null,
-            $isSuper ? ['Cài đặt (logo, SEO, liên hệ…)', 'admin.settings.index', 'admin.settings.*', 'bi-sliders'] : null,
+            $isSuper ? ['Cài đặt chung', 'admin.settings.index', 'admin.settings.*', 'bi-sliders'] : null,
             ['Hướng dẫn sử dụng', 'admin.guide', 'admin.guide', 'bi-book'],
         ]))],
     ];

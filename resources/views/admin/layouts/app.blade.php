@@ -68,6 +68,15 @@
     </style>
 
     @stack('styles')
+    <style>
+        /* Sidebar: menu con thụt lề, chữ nhỏ hơn, nền tối hơn và có vạch dẫn để phân biệt với nhóm cha */
+        .app-sidebar .sidebar-menu > .nav-item > .nav-link > p { font-weight: 600; }
+        .app-sidebar .nav-treeview { background: rgba(0, 0, 0, .24); border-left: 2px solid rgba(77, 163, 224, .45); margin: 2px 8px 8px 1.25rem; border-radius: 0 8px 8px 0; padding: 4px 0; }
+        .app-sidebar .nav-treeview > .nav-item > .nav-link { font-size: .85rem; padding: .4rem .75rem .4rem .9rem; color: rgba(255, 255, 255, .72); }
+        .app-sidebar .nav-treeview > .nav-item > .nav-link .nav-icon { font-size: .8rem; width: 1.15rem; opacity: .8; }
+        .app-sidebar .nav-treeview > .nav-item > .nav-link:hover { color: #fff; background: rgba(255, 255, 255, .07); }
+        .app-sidebar .nav-treeview > .nav-item > .nav-link.active { color: #fff; background: rgba(77, 163, 224, .28); box-shadow: inset 3px 0 0 #4DA3E0; }
+    </style>
 </head>
 <body class="layout-fixed sidebar-expand-lg bg-body-tertiary">
     <div class="app-wrapper">
@@ -134,7 +143,7 @@
         <!-- Footer -->
         <footer class="app-footer">
             <div class="float-end d-none d-sm-inline">
-                NMT AUTO CMS
+                {{ setting('site_name', 'Mixiang') }} CMS
             </div>
             <strong>&copy; {{ date('Y') }} <a href="{{ url('/') }}">{{ setting('site_name', 'Mixiang') }}</a>.</strong> All rights reserved.
         </footer>

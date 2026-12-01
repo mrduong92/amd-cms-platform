@@ -90,7 +90,10 @@ Route::prefix('admin')->middleware(['auth', 'admin'])->name('admin.')->group(fun
 
     // ---- Mixiang ----
     Route::resource('quote-requests', \App\Http\Controllers\Admin\QuoteRequestController::class)->only(['index', 'show', 'update', 'destroy']);
+    Route::post('certificates/bulk', [\App\Http\Controllers\Admin\CertificateController::class, 'bulk'])->name('certificates.bulk');
+    Route::resource('certificates', \App\Http\Controllers\Admin\CertificateController::class)->except('show');
     Route::resource('documents', \App\Http\Controllers\Admin\DocumentController::class)->except('show');
+    Route::post('videos/meta', [\App\Http\Controllers\Admin\VideoController::class, 'meta'])->name('videos.meta');
     Route::resource('videos', \App\Http\Controllers\Admin\VideoController::class)->except('show');
     Route::resource('reviews', \App\Http\Controllers\Admin\ReviewController::class)->except('show');
     Route::resource('faqs', \App\Http\Controllers\Admin\FaqController::class)->except('show');

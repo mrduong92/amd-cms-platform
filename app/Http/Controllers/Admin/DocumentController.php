@@ -10,7 +10,7 @@ class DocumentController extends Controller
 {
     public function index()
     {
-        $rows = Document::orderBy('sort')->paginate(20);
+        $rows = Document::where('type', '!=', 'cert')->orderBy('sort')->paginate(20);   // chứng chỉ quản lý ở màn riêng
 
         return view('admin.documents.index', compact('rows'));
     }

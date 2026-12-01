@@ -954,51 +954,19 @@
   "videos": [
     {
       "title": {
-        "vi": "Bơm keo PU 668 chống thấm nứt",
-        "en": "PU 668 grouting for cracks",
-        "zh": "PU 668 灌浆止裂防水"
+        "vi": "Quy trình xuất kho của Mixiang",
+        "en": "How Mixiang ships orders from the warehouse",
+        "zh": "Mixiang 仓库发货流程"
       },
       "description": {
-        "vi": "Quy trình khoan cấy kim A8 và bơm keo áp lực cao.",
-        "en": "A8 packer drilling and high-pressure grouting.",
-        "zh": "A8 针头钻孔与高压灌浆工艺。"
+        "vi": "Đếm đủ số lượng, đối chiếu từng mã hàng và niêm phong bao bì trước khi xếp xe.",
+        "en": "Quantities counted, every item code checked and packaging sealed before loading.",
+        "zh": "装车前清点数量、核对每个货号并封好包装。"
       },
-      "duration": "02:45",
-      "url": "https://www.facebook.com/profile.php?id=61584317206396",
-      "image": "images/site/vid-1.svg",
-      "sort": 0
-    },
-    {
-      "title": {
-        "vi": "Thi công sơn sàn Epoxy xưởng",
-        "en": "Epoxy floor application",
-        "zh": "厂房环氧地坪施工"
-      },
-      "description": {
-        "vi": "Xử lý bề mặt bê tông và phủ bóng chống mài mòn.",
-        "en": "Concrete preparation and abrasion-resistant gloss coat.",
-        "zh": "混凝土基面处理与耐磨光亮面涂层。"
-      },
-      "duration": "03:18",
-      "url": "https://www.facebook.com/profile.php?id=61584317206396",
-      "image": "images/site/vid-2.svg",
+      "duration": "00:48",
+      "url": "https://www.facebook.com/reel/1671580901127263",
+      "image": "images/videos/reel-xuat-kho.jpg",
       "sort": 1
-    },
-    {
-      "title": {
-        "vi": "Dán màng PPE 3 lớp sân thượng",
-        "en": "Rooftop PPE membrane install",
-        "zh": "屋顶 PPE 三层卷材铺贴"
-      },
-      "description": {
-        "vi": "Cách trải màng 100m² và ghép mí chống thấm tuyệt đối.",
-        "en": "Laying a 100m² roll and sealing the laps.",
-        "zh": "100m² 卷材铺设与搭接密封。"
-      },
-      "duration": "02:10",
-      "url": "https://www.facebook.com/profile.php?id=61584317206396",
-      "image": "images/site/vid-3.svg",
-      "sort": 2
     }
   ],
   "reviews": [

@@ -11,9 +11,9 @@
         <div class="mb-3">
             <label class="form-label fw-semibold" for="type">Loại</label>
             <select class="form-select" id="type" name="type">
-                @foreach (config('mixiang.document_types') as $k => $l)<option value="{{ $k }}" @selected(old('type', $item->type) === $k)>{{ $l }}</option>@endforeach
+                @foreach (collect(config('mixiang.document_types'))->except('cert') as $k => $l)<option value="{{ $k }}" @selected(old('type', $item->type) === $k)>{{ $l }}</option>@endforeach
             </select>
-            <small class="text-muted">Chứng chỉ: chọn ảnh scan (JPG/PNG, khổ A4 dọc) — hiện trong "Chứng chỉ &amp; hồ sơ chất lượng". Bảng giá đại lý chỉ hiện sau khi khách đăng ký đại lý.</small>
+            <small class="text-muted">Chứng chỉ có màn riêng ở menu <b>Sản phẩm → Chứng chỉ</b>. Bảng giá đại lý chỉ hiện sau khi khách đăng ký đại lý.</small>
         </div>
         @include('admin.partials.file-picker', ['id' => 'file', 'name' => 'file', 'value' => $item->file, 'type' => 'file', 'label' => 'File (PDF hoặc ảnh scan)'])
         <div class="mb-3">

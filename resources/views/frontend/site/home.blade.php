@@ -565,7 +565,7 @@
                 <span class="w-12 h-12 rounded-full bg-primary text-on-primary flex items-center justify-center absolute inset-0 m-auto shadow-md">
                   <span class="material-symbols-outlined text-[26px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">play_arrow</span>
                 </span>
-                <span class="absolute bottom-3 right-3 px-2.5 py-1 rounded-full bg-on-surface/80 text-surface font-label text-label-sm tabular-nums">{{ $v->duration }}</span>
+                @if ($v->duration)<span class="absolute bottom-3 right-3 px-2.5 py-1 rounded-full bg-on-surface/80 text-surface font-label text-label-sm tabular-nums">{{ $v->duration }}</span>@endif
               </div>
               <div class="p-5 flex flex-col gap-1">
                 <h3 class="font-title text-title-md text-on-surface">{{ $v->t('title') }}</h3>
@@ -581,7 +581,7 @@
         <div data-vid-close class="absolute inset-0 bg-black/80"></div>
         <div class="relative w-full max-w-[960px]">
           <button type="button" data-vid-close aria-label="{{ __('Đóng') }}" class="absolute -top-12 right-0 w-10 h-10 rounded-full bg-white/15 text-white flex items-center justify-center hover:bg-white/25"><span class="material-symbols-outlined" aria-hidden="true">close</span></button>
-          <div id="vid-box" class="aspect-video w-full rounded-2xl overflow-hidden bg-black shadow-2xl"></div>
+          <div id="vid-box" class="aspect-video w-full max-h-[78vh] mx-auto rounded-2xl overflow-hidden bg-black shadow-2xl"></div>
           <p id="vid-title" class="mt-3 text-white font-title text-title-md"></p>
         </div>
       </div>
@@ -603,6 +603,8 @@
           var el;
           if (e.t === 'v') { el = document.createElement('video'); el.controls = true; el.autoplay = true; el.playsInline = true; el.src = e.src; }
           else { el = document.createElement('iframe'); el.src = e.src; el.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; el.allowFullscreen = true; el.referrerPolicy = 'strict-origin-when-cross-origin'; el.title = a.getAttribute('data-video-title') || ''; }
+          var portrait = /facebook\.com\/reel\/|\/shorts\//i.test(u);
+          box.style.aspectRatio = portrait ? '9 / 16' : '16 / 9'; box.style.width = portrait ? 'min(100%, calc(78vh * 9 / 16))' : '';
           el.className = 'w-full h-full border-0'; box.appendChild(el);
           ttl.textContent = a.getAttribute('data-video-title') || '';
           last = a; modal.hidden = false; document.body.style.overflow = 'hidden';
