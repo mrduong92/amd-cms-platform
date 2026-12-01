@@ -434,89 +434,94 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       $mxAddr = setting('contact_address'); $mxWh = setting('contact_warehouse_address');
     @endphp
     <footer class="bg-brand-dark text-surface">
-      <div class="max-w-[1440px] mx-auto px-page-margin py-14 grid grid-cols-1 md:grid-cols-12 gap-gutter-xl">
-        <!-- Cột 1: thông tin công ty -->
-        <div class="md:col-span-4 flex flex-col gap-4">
-          <div class="flex items-center gap-3">
-            <span class="w-11 h-11 rounded-full bg-surface text-on-surface flex items-center justify-center font-display text-title-md shrink-0">M</span>
-            <div>
-              <p class="font-display text-[18px] font-extrabold tracking-widest leading-none">MIXIANG</p>
-              <p class="font-label text-label-md text-surface/75 mt-1 uppercase">{{ setting('company_name') }}</p>
+      <!-- Hàng 1: thông tin công ty (ngang) -->
+      <div class="max-w-[1440px] mx-auto px-page-margin pt-14 pb-10 flex flex-col gap-gutter-xl">
+        <div class="flex flex-wrap items-start justify-between gap-gutter-lg">
+          <div class="max-w-[520px] flex flex-col gap-3">
+            <div class="flex items-center gap-3">
+              <span class="w-11 h-11 rounded-full bg-surface text-on-surface flex items-center justify-center font-display text-title-md shrink-0">M</span>
+              <div>
+                <p class="font-display text-[18px] font-extrabold tracking-widest leading-none">MIXIANG</p>
+                <p class="font-label text-label-md text-surface/75 mt-1 uppercase">{{ setting('company_name') }}</p>
+              </div>
             </div>
+            @if (setting('footer_about'))<p class="text-body-md text-surface/75 text-pretty">{{ setting('footer_about') }}</p>@endif
           </div>
-          @if (setting('footer_about'))<p class="text-body-md text-surface/75 text-pretty">{{ setting('footer_about') }}</p>@endif
-          <ul class="flex flex-col gap-3 text-surface/85">
-            @if (setting('company_tax_code'))<li class="flex items-start gap-2.5"><span class="material-symbols-outlined text-[20px] text-accent-light shrink-0" aria-hidden="true">badge</span><span class="font-label text-label-md tabular-nums">{{ __('Mã số thuế') }}: <b class="font-semibold">{{ setting('company_tax_code') }}</b></span></li>@endif
-            @if ($mxAddr)<li class="flex items-start gap-2.5"><span class="material-symbols-outlined text-[20px] text-accent-light shrink-0" aria-hidden="true">location_on</span><span class="font-label text-label-md">{{ __('Địa chỉ') }}: <b class="font-semibold">{{ $mxAddr }}</b></span></li>@endif
-            @if ($mxWh && $mxWh !== $mxAddr)<li class="flex items-start gap-2.5"><span class="material-symbols-outlined text-[20px] text-accent-light shrink-0" aria-hidden="true">warehouse</span><span class="font-label text-label-md">{{ __('Kho') }}: <b class="font-semibold">{{ $mxWh }}</b></span></li>@endif
-            @foreach ($mxHot as $hn)
-            <li class="flex items-center gap-2.5"><span class="material-symbols-outlined text-[20px] text-accent-light shrink-0" aria-hidden="true">call</span><a href="tel:{{ preg_replace('/[^0-9+]/', '', $hn) }}" class="font-label text-label-md tabular-nums hover:text-white hover:underline">{{ $loop->first ? 'Hotline' : __('Hotline phụ') }}: <b class="font-bold">{{ $hn }}</b></a></li>
+          <div class="flex items-center gap-2" aria-label="{{ __('Liên hệ') }}">
+            <a href="tel:{{ preg_replace('/[^0-9+]/', '', (string) $mxHot->first()) }}" aria-label="{{ __('Gọi') }} {{ $mxHot->first() }}" class="w-11 h-11 rounded-xl bg-white/10 hover:bg-white/20 flex items-center justify-center"><span class="material-symbols-outlined text-[22px]" aria-hidden="true">call</span></a>
+            <a href="https://zalo.me/{{ $zaloNo }}" target="_blank" rel="noopener" aria-label="Zalo" class="w-11 h-11 rounded-xl bg-white/10 hover:bg-white/20 flex items-center justify-center font-display text-[13px] font-bold">Zalo</a>
+            @if (setting('contact_email'))<a href="mailto:{{ setting('contact_email') }}" aria-label="Email" class="w-11 h-11 rounded-xl bg-white/10 hover:bg-white/20 flex items-center justify-center"><span class="material-symbols-outlined text-[22px]" aria-hidden="true">mail</span></a>@endif
+            @if ($mxCatalog ?? null)<a href="{{ $mxCatalog }}" target="_blank" rel="noopener" aria-label="Catalogue" class="w-11 h-11 rounded-xl bg-white/10 hover:bg-white/20 flex items-center justify-center"><span class="material-symbols-outlined text-[22px]" aria-hidden="true">download</span></a>@endif
+          </div>
+        </div>
+
+        <ul class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-gutter-lg gap-y-gutter-md border-t border-surface/15 pt-gutter-xl">
+          <li class="flex items-start gap-3"><span class="w-10 h-10 rounded-full bg-white/10 text-accent-light flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">call</span></span><span class="flex flex-col gap-1"><span class="font-label text-label-sm text-surface/65">Hotline</span>@foreach ($mxHot as $hn)<a href="tel:{{ preg_replace('/[^0-9+]/', '', $hn) }}" class="font-title text-title-md tabular-nums hover:underline">{{ $hn }}</a>@endforeach</span></li>
+          <li class="flex items-start gap-3"><span class="w-10 h-10 rounded-full bg-white/10 text-accent-light flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">mail</span></span><span class="flex flex-col gap-1 min-w-0"><span class="font-label text-label-sm text-surface/65">Email &amp; Zalo</span>@if (setting('contact_email'))<a href="mailto:{{ setting('contact_email') }}" class="font-title text-title-md hover:underline break-all">{{ setting('contact_email') }}</a>@endif<a href="https://zalo.me/{{ $zaloNo }}" target="_blank" rel="noopener" class="font-title text-title-md tabular-nums hover:underline">Zalo: {{ setting('contact_zalo_phone') ?: $mxHot->first() }}</a></span></li>
+          <li class="flex items-start gap-3"><span class="w-10 h-10 rounded-full bg-white/10 text-accent-light flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">location_on</span></span><span class="flex flex-col gap-1"><span class="font-label text-label-sm text-surface/65">{{ __('Địa chỉ') }}</span>@if ($mxAddr)<span class="font-label text-label-lg text-surface">{{ $mxAddr }}</span>@endif @if ($mxWh && $mxWh !== $mxAddr)<span class="font-label text-label-md text-surface/80"><span class="text-surface/65">{{ __('Kho') }}:</span> {{ $mxWh }}</span>@endif</span></li>
+          <li class="flex items-start gap-3"><span class="w-10 h-10 rounded-full bg-white/10 text-accent-light flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">schedule</span></span><span class="flex flex-col gap-1"><span class="font-label text-label-sm text-surface/65">{{ __('Giờ làm việc') }}</span><span class="font-title text-title-md tabular-nums">{{ setting('contact_working_hours') }}</span></span></li>
+        </ul>
+      </div>
+
+      <!-- Hàng 2: Danh mục | Chính sách | Fanpage | Bản đồ -->
+      <div class="border-t border-surface/15">
+        <div class="max-w-[1440px] mx-auto px-page-margin py-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-[1fr_1fr_1.35fr_1.35fr] gap-gutter-xl items-start">
+          <div class="flex flex-col gap-2.5">
+            <h3 class="font-label text-label-lg text-surface mb-1 uppercase tracking-wider">Danh mục</h3>
+            @foreach ($mxCategories as $c)
+            <a href="{{ route('products', ['nhom' => $c['slug']]) }}" class="text-body-md text-surface/75 hover:text-surface">{{ $c['name'] }}</a>
             @endforeach
-            <li class="flex items-center gap-2.5"><span class="material-symbols-outlined text-[20px] text-accent-light shrink-0" aria-hidden="true">chat</span><a href="https://zalo.me/{{ $zaloNo }}" target="_blank" rel="noopener" class="font-label text-label-md tabular-nums hover:text-white hover:underline">Zalo: <b class="font-bold">{{ setting('contact_zalo_phone') ?: $mxHot->first() }}</b></a></li>
-            @if (setting('contact_email'))<li class="flex items-center gap-2.5"><span class="material-symbols-outlined text-[20px] text-accent-light shrink-0" aria-hidden="true">mail</span><a href="mailto:{{ setting('contact_email') }}" class="font-label text-label-md hover:text-white hover:underline break-all">Email: {{ setting('contact_email') }}</a></li>@endif
-            @if (setting('contact_working_hours'))<li class="flex items-center gap-2.5"><span class="material-symbols-outlined text-[20px] text-accent-light shrink-0" aria-hidden="true">schedule</span><span class="font-label text-label-md tabular-nums">{{ __('Giờ làm việc') }}: <b class="font-semibold">{{ setting('contact_working_hours') }}</b></span></li>@endif
-          </ul>
-        </div>
-
-        <!-- Cột 2: danh mục -->
-        <div class="md:col-span-2 flex flex-col gap-2.5">
-          <h3 class="font-label text-label-lg text-surface mb-1">Danh mục</h3>
-          @foreach ($mxCategories as $c)
-          <a href="{{ route('products', ['nhom' => $c['slug']]) }}" class="text-body-md text-surface/75 hover:text-surface">{{ $c['name'] }}</a>
-          @endforeach
-          <a href="{{ route('documents') }}" class="text-body-md text-surface/75 hover:text-surface">Catalog &amp; MSDS</a>
-          <a href="{{ $h }}#chung-chi" class="text-body-md text-surface/75 hover:text-surface">Chứng chỉ</a>
-        </div>
-
-        <!-- Cột 3: trang & chính sách -->
-        <div class="md:col-span-2 flex flex-col gap-2.5">
-          <h3 class="font-label text-label-lg text-surface mb-1">Chính sách &amp; Hỗ trợ</h3>
-          <a href="{{ route('about') }}" class="text-body-md text-surface/75 hover:text-surface">{{ __('Về Mixiang') }}</a>
-          <a href="{{ route('contact') }}" class="text-body-md text-surface/75 hover:text-surface">{{ __('Liên hệ') }}</a>
-          <a href="{{ $h }}#dai-ly" class="text-body-md text-surface/75 hover:text-surface">Chính sách đại lý &amp; sỉ</a>
-          <a href="{{ $h }}#hoi-dap" class="text-body-md text-surface/75 hover:text-surface">{{ __('Hỏi đáp') }}</a>
-        </div>
-
-        <!-- Cột 4: Fanpage (Facebook Page plugin) -->
-        <div class="md:col-span-4 flex flex-col gap-3">
-          <h3 class="font-label text-label-lg text-surface mb-1">Fanpage Mixiang</h3>
-          @if ($mxFan)
-          <div id="fb-box" class="rounded-xl overflow-hidden bg-surface/10 border border-surface/20 max-w-[500px] min-h-[120px]">
-            <iframe id="fb-frame" title="Facebook Fanpage Mixiang" data-src="{{ $mxFan }}" height="380" class="block border-0" style="max-width:100%;overflow:hidden" scrolling="no" allow="encrypted-media" referrerpolicy="origin-when-cross-origin"></iframe>
+            <a href="{{ route('documents') }}" class="text-body-md text-surface/75 hover:text-surface">Catalog &amp; MSDS</a>
+            <a href="{{ $h }}#chung-chi" class="text-body-md text-surface/75 hover:text-surface">Chứng chỉ</a>
           </div>
-          <script>
-          (function () {
-            var f = document.getElementById('fb-frame'); if (!f) return;
-            function load() {
-              var w = Math.min(500, Math.max(180, Math.floor(f.parentElement.clientWidth))), u = new URL(f.getAttribute('data-src'));
-              u.searchParams.set('width', w); f.width = w; f.src = u.toString();
-            }
-            if ('IntersectionObserver' in window) { new IntersectionObserver(function (e, o) { if (e[0].isIntersecting) { o.disconnect(); load(); } }, { rootMargin: '400px' }).observe(f); } else { load(); }
-          })();
-          </script>
-          @endif
-          @if (setting('social_facebook'))
-          <a href="{{ setting('social_facebook') }}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 self-start px-4 py-2 rounded-full bg-primary text-on-primary font-label text-label-md hover:bg-primary-hover"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">open_in_new</span><span>{{ __('Mở Fanpage') }}</span></a>
-          @endif
-        </div>
-      </div>
 
-      @if ($mxMap)
-      <!-- Bản đồ Google Maps -->
-      <div class="max-w-[1440px] mx-auto px-page-margin pb-14">
-        <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
-          <h3 class="font-label text-label-lg text-surface">{{ __('Bản đồ kho Hà Nội') }}</h3>
-          @if (setting('contact_map_url'))<a href="{{ setting('contact_map_url') }}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 font-label text-label-md text-surface/85 hover:text-white"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">map</span>{{ __('Mở Google Maps') }}</a>@endif
-        </div>
-        <div class="rounded-2xl overflow-hidden border border-surface/20">
-          <iframe title="{{ __('Bản đồ') }}" src="{{ $mxMap }}" class="block w-full h-[280px] lg:h-[340px] border-0" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+          <div class="flex flex-col gap-2.5">
+            <h3 class="font-label text-label-lg text-surface mb-1 uppercase tracking-wider">Chính sách &amp; Hỗ trợ</h3>
+            <a href="{{ route('about') }}" class="text-body-md text-surface/75 hover:text-surface">{{ __('Về Mixiang') }}</a>
+            <a href="{{ route('contact') }}" class="text-body-md text-surface/75 hover:text-surface">{{ __('Liên hệ') }}</a>
+            <a href="{{ $h }}#dai-ly" class="text-body-md text-surface/75 hover:text-surface">Chính sách đại lý &amp; sỉ</a>
+            <a href="{{ $h }}#hoi-dap" class="text-body-md text-surface/75 hover:text-surface">{{ __('Hỏi đáp') }}</a>
+          </div>
+
+          <div class="flex flex-col gap-3 min-w-0">
+            <h3 class="font-label text-label-lg text-surface mb-1 uppercase tracking-wider">Fanpage Mixiang</h3>
+            @if ($mxFan)
+            <div id="fb-box" class="rounded-xl overflow-hidden bg-surface/10 border border-surface/20 h-[380px]">
+              <iframe id="fb-frame" title="Facebook Fanpage Mixiang" data-src="{{ $mxFan }}" height="380" class="block border-0" style="max-width:100%;overflow:hidden" scrolling="no" allow="encrypted-media" referrerpolicy="origin-when-cross-origin"></iframe>
+            </div>
+            <script>
+            (function () {
+              var f = document.getElementById('fb-frame'); if (!f) return;
+              function load() {
+                var w = Math.min(500, Math.max(180, Math.floor(f.parentElement.clientWidth))), u = new URL(f.getAttribute('data-src'));
+                u.searchParams.set('width', w); f.width = w; f.src = u.toString();
+              }
+              if ('IntersectionObserver' in window) { new IntersectionObserver(function (e, o) { if (e[0].isIntersecting) { o.disconnect(); load(); } }, { rootMargin: '400px' }).observe(f); } else { load(); }
+            })();
+            </script>
+            @endif
+            @if (setting('social_facebook'))
+            <a href="{{ setting('social_facebook') }}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 self-start px-4 py-2 rounded-full bg-primary text-on-primary font-label text-label-md hover:bg-primary-hover"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">open_in_new</span><span>{{ __('Mở Fanpage') }}</span></a>
+            @endif
+          </div>
+
+          <div class="flex flex-col gap-3 min-w-0">
+            <h3 class="font-label text-label-lg text-surface mb-1 uppercase tracking-wider">{{ __('Bản đồ kho Hà Nội') }}</h3>
+            @if ($mxMap)
+            <div class="rounded-xl overflow-hidden border border-surface/20 h-[380px]">
+              <iframe title="{{ __('Bản đồ') }}" src="{{ $mxMap }}" class="block w-full h-full border-0" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+            </div>
+            @endif
+            @if (setting('contact_map_url'))
+            <a href="{{ setting('contact_map_url') }}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 self-start px-4 py-2 rounded-full bg-surface text-on-surface font-label text-label-md hover:bg-primary-container"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">map</span><span>{{ __('Mở Google Maps') }}</span></a>
+            @endif
+          </div>
         </div>
       </div>
-      @endif
 
       <div class="border-t border-surface/15">
-        <div class="max-w-[1440px] mx-auto px-page-margin py-5 flex flex-wrap items-center justify-between gap-gutter-md text-surface/65">
-          <p class="font-label text-label-md">© {{ date('Y') }} {{ setting('company_name') }}.</p>
+        <div class="max-w-[1440px] mx-auto px-page-margin py-5 flex flex-wrap items-center justify-between gap-x-gutter-lg gap-y-2 text-surface/65">
+          <p class="font-label text-label-md">© {{ date('Y') }} {{ setting('company_name') }}@if (setting('company_tax_code')) · {{ __('Mã số thuế') }}: <span class="tabular-nums">{{ setting('company_tax_code') }}</span>@endif</p>
           <p class="font-label text-label-md">{{ setting('site_domain') }}</p>
         </div>
       </div>

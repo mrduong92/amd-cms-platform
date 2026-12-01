@@ -5,10 +5,8 @@
 <script type="application/ld+json">{!! json_encode(['@context' => 'https://schema.org', '@type' => 'Article', 'headline' => $post->t('title'), 'description' => $post->t('excerpt'), 'image' => $post->imageUrl(), 'datePublished' => $post->published_at?->toIso8601String(), 'inLanguage' => app()->getLocale(), 'publisher' => ['@type' => 'Organization', 'name' => setting('company_name')], 'mainEntityOfPage' => url()->current()], JSON_UNESCAPED_UNICODE|JSON_UNESCAPED_SLASHES) !!}</script>
 @endpush
 @section('content')
-<article class="max-w-[1000px] mx-auto px-4 sm:px-6 py-10 space-y-8">
-  <p class="text-sm text-on-surface-variant"><a href="{{ route('home') }}" class="hover:text-primary">{{ __('Trang chủ') }}</a> / <a href="{{ route('blog') }}" class="hover:text-primary">{{ __('Tin tức') }}</a></p>
-  <header class="space-y-3"><span class="text-sm font-semibold text-primary">{{ $post->category?->t('name') }} · {{ $post->published_at?->format('d/m/Y') }}</span>
-    <h1 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface">{{ $post->t('title') }}</h1></header>
+@include('frontend.partials.page-head', ['title' => $post->t('title'), 'crumbs' => [__('Tin tức') => route('blog'), $post->t('title') => null], 'eyebrow' => trim(($post->category?->t('name') ?? '').' · '.($post->published_at?->format('d/m/Y') ?? ''), ' ·')])
+<article class="max-w-[1000px] mx-auto px-page-margin py-10 space-y-8">
   <img src="{{ $post->imageUrl() }}" alt="{{ $post->t('title') }}" class="w-full max-h-[420px] object-cover rounded-2xl border border-outline-variant">
   <div class="grid lg:grid-cols-4 gap-8">
     @if ($toc)<aside class="lg:order-2 lg:sticky lg:top-28 self-start rounded-2xl bg-surface-container-low border border-outline-variant p-5"><p class="font-bold mb-3">{{ __('Mục lục') }}</p>

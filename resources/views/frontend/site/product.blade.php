@@ -2,8 +2,8 @@
 @section('title', $product->t('name'))
 @section('description', $product->t('short_description'))
 @section('content')
-<div class="max-w-[1440px] mx-auto px-4 sm:px-6 py-10 space-y-12">
-  <p class="text-sm text-on-surface-variant"><a href="{{ route('home') }}" class="hover:text-primary">{{ __('Trang chủ') }}</a> / <a href="{{ route('products') }}" class="hover:text-primary">{{ __('Sản phẩm') }}</a> / <a href="{{ route('products', ['nhom' => $product->category->slug]) }}" class="hover:text-primary">{{ $product->category->t('name') }}</a></p>
+@include('frontend.partials.page-head', ['crumbs' => array_filter([__('Sản phẩm') => route('products'), ($product->category?->t('name')) => $product->category ? route('products', ['nhom' => $product->category->slug]) : null, $product->t('name') => null], fn ($v, $k) => $k !== '', ARRAY_FILTER_USE_BOTH)])
+<div class="max-w-[1440px] mx-auto px-page-margin py-10 space-y-12">
   <div class="grid lg:grid-cols-2 gap-10">
     <div class="space-y-3">
       <div class="rounded-2xl bg-surface-container-low border border-outline-variant p-6"><img id="main-img" src="{{ $product->imageUrl() }}" alt="{{ $product->t('name') }}" class="w-full h-[420px] object-contain"></div>
@@ -21,7 +21,7 @@
       @endif
       <div class="flex items-center gap-3">
         <div class="flex items-center rounded-full border border-outline-variant"><button type="button" onclick="qty(-1)" class="w-10 h-10 text-xl">−</button><input id="qty" value="1" class="w-12 text-center border-0 focus:ring-0 p-0 tabular-nums"><button type="button" onclick="qty(1)" class="w-10 h-10 text-xl">+</button></div>
-        <button type="button" onclick="addNow(this)" class="flex-1 min-h-[48px] rounded-full bg-primary text-white font-semibold hover:bg-primary-hover"><span>{{ __('Thêm vào báo giá') }}</span></button>
+        <button type="button" onclick="addNow(this)" class="flex-1 min-h-[48px] rounded-full bg-brand text-white font-semibold hover:bg-brand-dark inline-flex items-center justify-center gap-2"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">shopping_cart</span><span>{{ __('Nhận báo giá') }}</span></button>
       </div>
       <div class="flex gap-3"><a href="tel:{{ hotline_tel() }}" class="inline-flex items-center gap-2 text-sm font-semibold text-primary"><span class="material-symbols-outlined">call</span>{{ setting('contact_hotline') ?: setting('contact_phone') }}</a>
         <a href="{{ route('quote') }}" onclick="event.preventDefault();mxOpenQuote()" class="inline-flex items-center gap-2 text-sm font-semibold text-primary"><span class="material-symbols-outlined">list_alt</span>{{ __('Xem danh sách báo giá') }}</a></div>
@@ -49,6 +49,6 @@
   let size = document.querySelector('.size-btn')?.dataset.size || null;
   document.querySelectorAll('.size-btn').forEach(b => b.onclick = () => { size = b.dataset.size; document.querySelectorAll('.size-btn').forEach(x => x.className = 'size-btn px-4 py-2 rounded-full border text-sm font-semibold ' + (x === b ? 'bg-primary text-white border-primary' : 'border-outline-variant hover:border-primary')); });
   function qty(d) { const i = document.getElementById('qty'); i.value = Math.max(1, (+i.value || 1) + d); }
-  function addNow(btn) { var p = MXQ.add('{{ $product->id }}', size, +document.getElementById('qty').value || 1); if (p && window.mxToast) mxToast(p.name); }
+  function addNow(btn) { var p = MXQ.add('{{ $product->id }}', size, +document.getElementById('qty').value || 1); if (p) mxOpenQuote(); }
 </script>
 @endpush

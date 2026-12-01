@@ -1,13 +1,11 @@
 @extends('frontend.layouts.site')
 @section('title', __('Tư vấn theo vấn đề'))
 @section('content')
-<div class="max-w-[1440px] mx-auto px-4 sm:px-6 py-10 space-y-10">
-  <div class="max-w-2xl space-y-3"><span class="text-sm font-semibold text-primary">{{ __('Tư vấn theo vấn đề') }}</span>
-    <h1 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface">{{ __('Công trình của bạn đang gặp vấn đề gì?') }}</h1>
-    <p class="text-on-surface-variant">{{ __('Chọn tình huống, website gợi ý vật tư phù hợp để bạn thêm vào danh sách báo giá.') }}</p></div>
+@include('frontend.partials.page-head', ['title' => __('Công trình của bạn đang gặp vấn đề gì?'), 'crumbs' => [__('Tư vấn theo vấn đề') => null], 'eyebrow' => __('Tư vấn theo vấn đề'), 'sub' => __('Chọn tình huống, website gợi ý vật tư phù hợp để bạn thêm vào danh sách báo giá.')])
+<div class="max-w-[1440px] mx-auto px-page-margin py-10 space-y-10">
   <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
     @foreach ($problems as $pr) @php $k = $pr->slug; @endphp
-    <a href="{{ route('advisor', ['van-de' => $k]) }}" class="rounded-2xl border p-5 transition flex flex-col gap-3 {{ $key === $k ? 'bg-primary text-white border-primary' : 'border-outline-variant hover:bg-primary-container' }}">
+    <a href="{{ route('advisor', ['van-de' => $k]) }}" class="mx-card rounded-2xl border p-5 flex flex-col gap-3 {{ $key === $k ? 'bg-brand text-white border-brand' : 'bg-surface border-outline-variant' }}">
       <span class="w-11 h-11 rounded-full flex items-center justify-center {{ $key === $k ? 'bg-white/20' : 'bg-primary-container text-primary' }}"><span class="material-symbols-outlined">{{ $pr->icon ?: 'help' }}</span></span>
       <span class="font-bold">{{ $pr->t('name') }}</span><span class="text-sm {{ $key === $k ? 'text-white/80' : 'text-on-surface-variant' }}">{{ $pr->t('hint') }}</span></a>
     @endforeach

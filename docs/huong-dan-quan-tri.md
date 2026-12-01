@@ -144,7 +144,7 @@ Menu **Cài đặt** chia theo nhóm: tên công ty, MST, **hotline** (nút Gọ
 ## Trang tĩnh, footer, Fanpage và bản đồ
 
 - **Menu "Về Mixiang" và "Liên hệ"** trỏ tới hai trang trong **Trang tĩnh** có slug `ve-mixiang` và `lien-he`. Sửa nội dung (3 ngôn ngữ) ngay trong trang đó; **không đổi slug** vì menu dùng slug để tìm trang. Template "Giới thiệu" tự thêm bảng thông tin công ty; template "Liên hệ" tự thêm thông tin liên hệ, bản đồ và form nhận báo giá.
-- **Footer** lấy từ **Cài đặt**: tên công ty, MST, địa chỉ, kho, email, giờ làm việc, hotline chính (`Hotline`), hotline phụ (nhiều số cách nhau dấu `|`) và đoạn giới thiệu ở mục Footer. Mỗi hotline là một dòng bấm gọi được.
+- **Footer** lấy từ **Cài đặt**: hàng trên cùng là thông tin công ty (tên, đoạn giới thiệu ở mục Footer, hotline chính và hotline phụ nhiều số cách nhau dấu `|` — mỗi số một dòng bấm gọi được, email, Zalo, địa chỉ, kho, giờ làm việc); hàng dưới gồm Danh mục, Chính sách & Hỗ trợ, Fanpage và Bản đồ; MST nằm ở dòng bản quyền cuối trang.
 - **Fanpage:** nhập link trang ở Cài đặt → Mạng xã hội → Facebook, **dạng `https://www.facebook.com/profile.php?id=...` hoặc `https://www.facebook.com/<tên trang>`** (link dạng `/share/...` không nhúng được). Khung Page plugin tự dựng; muốn tự chọn kiểu hiển thị thì dán mã nhúng vào ô "Facebook Fanpage Embed".
 - **Bản đồ:** tự dựng từ địa chỉ kho (Cài đặt → Liên hệ). Muốn ghim đúng vị trí thì dán mã nhúng hoặc link nhúng của Google Maps vào ô "Google Map Embed". Chỉ chấp nhận link https của Facebook/Google.
 - **Video thi công:** bấm vào thẻ video sẽ mở cửa sổ phát ngay trên trang với link YouTube, Vimeo, Facebook hoặc file `.mp4`. Các video mẫu đang trỏ về Fanpage nên cần thay bằng link video thật.
