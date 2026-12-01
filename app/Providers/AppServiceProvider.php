@@ -5,6 +5,7 @@ namespace App\Providers;
 use App\Models\Category;
 use App\Models\Menu;
 use App\Models\Product;
+use Illuminate\Pagination\Paginator;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
 
@@ -17,6 +18,7 @@ class AppServiceProvider extends ServiceProvider
 
     public function boot(): void
     {
+        Paginator::useBootstrapFive();   // trang quản trị (AdminLTE/Bootstrap 5); website truyền view phân trang riêng
         // Dữ liệu sản phẩm dùng chung cho danh sách báo giá / popup (JS) và chân trang.
         // View con (frontend.site.*, frontend.partials.*) được dựng trước layout nên gắn composer cho cả nhóm, dựng một lần mỗi request.
         $data = null;

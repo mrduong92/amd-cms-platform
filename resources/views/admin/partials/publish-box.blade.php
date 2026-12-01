@@ -7,6 +7,14 @@
         <button type="submit" @if (!empty($form)) form="{{ $form }}" @endif class="btn btn-primary"><i class="bi bi-check-circle me-1"></i> {{ $label }}</button>
         <a href="{{ $back }}" class="link-secondary">Hủy</a>
     </div>
+@elseif (!($m && $m->exists))
+    {{-- Tạo mới: chưa có gì để "xuất bản" → thanh Lưu / Hủy dính ở cuối form (layout in ra cuối nội dung) --}}
+    @push('mx-formbar')
+    <div class="mx-form-bar">
+        <button type="button" data-mx-submit @if (!empty($form)) data-form="{{ $form }}" @endif class="btn btn-primary"><i class="bi bi-check-circle me-1"></i> {{ $label }}</button>
+        <a href="{{ $back }}" class="btn btn-outline-secondary">{{ __('Hủy') }}</a>
+    </div>
+    @endpush
 @else
     <div class="card mx-publish">
         <div class="card-header"><h3 class="card-title"><i class="bi bi-send me-1"></i> Xuất bản</h3></div>

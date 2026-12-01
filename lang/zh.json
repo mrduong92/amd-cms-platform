@@ -893,5 +893,9 @@
     "Có lỗi xảy ra": "发生错误",
     "<i class=\"bi bi-check-circle me-1\"></i> Lưu thứ tự": "<i class=\"bi bi-check-circle me-1\"></i> 保存顺序",
     "https://www.facebook.com/reel/…  hoặc  https://www.youtube.com/watch?v=…": "https://www.facebook.com/reel/…  或  https://www.youtube.com/watch?v=…",
-    "Bạn có thay đổi chưa lưu. Đổi ngôn ngữ sẽ tải lại trang và mất các thay đổi này. Tiếp tục?": "您有未保存的更改。切换语言将重新加载页面并丢弃这些更改。是否继续？"
+    "Bạn có thay đổi chưa lưu. Đổi ngôn ngữ sẽ tải lại trang và mất các thay đổi này. Tiếp tục?": "您有未保存的更改。切换语言将重新加载页面并丢弃这些更改。是否继续？",
+    "Showing": "显示第",
+    "to": "至",
+    "of": "条，共",
+    "results": "条结果"
 }

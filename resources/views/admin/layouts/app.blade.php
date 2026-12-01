@@ -84,6 +84,8 @@
         /* Cột phải của form (hộp Xuất bản + thiết lập): dính theo khi cuộn, tự cuộn riêng nếu quá cao */
         .app-main { overflow: visible !important; }   /* AdminLTE đặt overflow:auto khiến position:sticky không hoạt động */
         .mx-side { position: sticky; top: 4.5rem; align-self: flex-start; max-height: calc(100vh - 5.5rem); overflow-y: auto; scrollbar-width: thin; }
+        /* Thanh Lưu / Hủy khi TẠO MỚI: dính đáy màn hình, cùng bề rộng và căn trái với nội dung form */
+        .mx-form-bar { position: sticky; bottom: 0; z-index: 5; display: flex; gap: .5rem; align-items: center; padding: .75rem 0; margin-top: .5rem; background: var(--bs-body-tertiary-bg, #f8f9fa); border-top: 1px solid var(--bs-border-color, #dee2e6); }
         .mx-publish .card-footer { border-top: 1px solid var(--bs-border-color); }
         /* Sidebar: menu con thụt lề, chữ nhỏ hơn, nền tối hơn và có vạch dẫn để phân biệt với nhóm cha */
         .app-sidebar .sidebar-menu > .nav-item > .nav-link > p { font-weight: 600; }
@@ -159,6 +161,7 @@
                     @endif
 
                     @yield('content')
+                    @stack('mx-formbar')
                 </div>
             </div>
         </main>
@@ -308,6 +311,13 @@
                 if (baseline !== null && snap() !== baseline && !confirm(@json(__('Bạn có thay đổi chưa lưu. Đổi ngôn ngữ sẽ tải lại trang và mất các thay đổi này. Tiếp tục?')))) return;
                 document.cookie = 'mx_admin_lang=' + l + '; path=/; max-age=31536000; SameSite=Lax';
                 location.reload();
+            });
+
+            // Nút Lưu ở thanh cuối form (tạo mới): gửi form chính (có kiểm tra dữ liệu bắt buộc)
+            document.addEventListener('click', function (e) {
+                var b = e.target.closest('[data-mx-submit]'); if (!b) return;
+                var f = b.dataset.form ? document.getElementById(b.dataset.form) : document.querySelector('.app-content form:not([method="get" i])');
+                if (f) f.requestSubmit();
             });
 
             document.addEventListener('click', async function (e) {
