@@ -1,0 +1,917 @@
+@extends('frontend.layouts.site')
+@section('title', 'Mixiang Paint — '.__('Chống thấm. Bảo vệ. Giá tận xưởng.'))
+@section('content')
+@if ($banners->count())
+      <section class="bg-surface">
+        <div class="relative w-full overflow-hidden bg-surface-container-low border-b border-outline-variant">
+          <div class="max-w-[1200px] mx-auto px-page-margin py-10 lg:py-16 grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+            <!-- Slide Text Content -->
+            <div class="lg:col-span-6 flex flex-col gap-gutter-lg z-10">
+              <div class="flex flex-col gap-gutter-md">
+                <span id="hero-eyebrow" class="font-label text-label-md text-primary">{{ $banners[0]->t('subtitle') ?? '' }}</span>
+                <h1 id="hero-title" class="font-display text-display-lg-mobile lg:text-display-lg text-on-surface text-balance">{{ $banners[0]->t('title') ?? '' }}</h1>
+                <p id="hero-desc" class="font-body text-body-lg text-on-surface-variant text-pretty max-w-lg">{{ $banners[0]->t('description') ?? '' }}</p>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-gutter-md">
+                <a href="#san-pham" class="inline-flex items-center justify-center min-h-[44px] px-6 py-2.5 rounded-full bg-primary text-on-primary font-label text-label-lg whitespace-nowrap hover:bg-primary-hover">
+                  <span>Xem sản phẩm</span>
+                </a>
+                <a href="tel:{{ hotline_tel() }}" class="inline-flex items-center justify-center gap-2 min-h-[44px] px-6 py-2.5 rounded-full border border-outline-variant bg-surface text-on-surface font-label text-label-lg whitespace-nowrap hover:bg-primary-container">
+                  <span class="material-symbols-outlined text-[20px] text-primary" aria-hidden="true">call</span>
+                  <span class="tabular-nums">{{ __('Gọi') }} {{ setting('contact_hotline') ?: setting('contact_phone') }}</span>
+                </a>
+              </div>
+
+              <!-- Slider Controls -->
+              <div class="flex items-center gap-4 pt-2">
+                <div class="flex items-center gap-2">
+                  <button type="button" onclick="prevSlide()" aria-label="Slide trước" class="w-10 h-10 rounded-full bg-surface border border-outline-variant text-on-surface flex items-center justify-center hover:border-primary">
+                    <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
+                  </button>
+                  <button type="button" onclick="nextSlide()" aria-label="Slide tiếp theo" class="w-10 h-10 rounded-full bg-surface border border-outline-variant text-on-surface flex items-center justify-center hover:border-primary">
+                    <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_forward</span>
+                  </button>
+                </div>
+                <div class="flex items-center gap-2" role="tablist" aria-label="Chọn slide">
+                  @foreach ($banners as $i => $b)
+                  <button type="button" onclick="goToSlide({{ $i }})" aria-label="Slide {{ $i + 1 }}" class="hero-dot {{ $i === 0 ? 'w-7 bg-primary' : 'w-2.5 bg-outline/40' }} h-2.5 rounded-full"></button>
+                  @endforeach
+                </div>
+              </div>
+            </div>
+
+            <!-- Slide Full-Width Image -->
+            <div class="lg:col-span-6">
+              <div class="rounded-2xl overflow-hidden bg-primary-container border border-outline-variant">
+                <img id="hero-image" src="{{ $banners[0]->imageUrl() }}" alt="{{ $banners[0]->t('title') }}" class="w-full h-[340px] lg:h-[420px] object-cover">
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+@endif
+      <section class="bg-surface border-b border-outline-variant">
+        <div class="max-w-[1200px] mx-auto px-page-margin py-6 grid grid-cols-1 sm:grid-cols-3 gap-gutter-md">
+          <div class="flex items-center justify-center sm:justify-start gap-3">
+            <span class="w-10 h-10 rounded-full bg-primary-container text-primary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">sell</span>
+            </span>
+            <span class="font-title text-title-md text-on-surface whitespace-nowrap">{{ ct('usp.1') }}</span>
+          </div>
+          <div class="flex items-center justify-center gap-3">
+            <span class="w-10 h-10 rounded-full bg-primary-container text-primary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">inventory_2</span>
+            </span>
+            <span class="font-title text-title-md text-on-surface whitespace-nowrap">{{ ct('usp.2', ['n' => $mxProducts->count()]) }}</span>
+          </div>
+          <div class="flex items-center justify-center sm:justify-end gap-3">
+            <span class="w-10 h-10 rounded-full bg-primary-container text-primary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">local_shipping</span>
+            </span>
+            <span class="font-title text-title-md text-on-surface whitespace-nowrap">{{ ct('usp.3') }}</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. 3 ô danh mục lớn với ảnh full-width -->
+      <section class="bg-surface py-section-sm lg:py-section">
+        <div class="max-w-[1200px] mx-auto px-page-margin flex flex-col gap-gutter-xl">
+          <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface text-balance">Danh mục sản phẩm</h2>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+            @foreach ($mxCategories as $c)
+<a href="#tat-ca-san-pham" onclick="MXCat.filter('{{ $c['slug'] }}')" class="group bg-surface-container-low rounded-2xl overflow-hidden flex flex-col justify-between hover:bg-primary-container border border-outline-variant">
+              <div class="p-6 pb-4">
+                <h3 class="font-headline text-headline-md text-on-surface">{{ $c['name'] }}</h3>
+              </div>
+              <img src="{{ $c['image'] }}" alt="{{ $c['name'] }}" class="w-full h-60 object-cover">
+            </a>
+@endforeach
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Sản phẩm nổi bật — Orbit: sản phẩm bay trên cung tròn, kéo "bánh xe" để xoay (kiểu Runway / Nike Orbit) -->
+@if ($featured->count())
+      <section id="san-pham" class="so-sec" aria-labelledby="so-heading">
+        <h2 id="so-heading" class="sr-only">Sản phẩm nổi bật</h2>
+        <div class="so-rings" data-so-rings aria-hidden="true">
+          <div class="so-ring" data-so-ring></div>
+          <div class="so-ring so-ring-in" data-so-ring2></div>
+        </div>
+        <div class="so-stage" data-so-stage>
+          @foreach ($featured as $f)
+<button type="button" class="so-shoe" data-so-shoe data-name="{{ $f->t('name') }}" data-tag="{{ $f->category?->t('name') }}" aria-label="{{ $f->t('name') }}" tabindex="-1">
+            <img class="so-img" src="{{ storage_url($f->thumb ?: $f->image) ?: asset('images/mixiang/hero-1.svg') }}" alt="{{ $f->t('name') }}" draggable="false">
+          </button>
+@endforeach
+        </div>
+
+        <div class="so-ui">
+          <div class="so-info" aria-live="polite">
+            <div class="so-meta"><span data-so-idx></span><span class="so-meta-line" aria-hidden="true"></span><span data-so-tag></span></div>
+            <h3 class="so-name" data-so-name></h3>
+            <div class="so-spec" data-so-spec></div>
+            <a class="so-view" href="#tat-ca-san-pham" id="so-view-link">Xem chi tiết
+              <svg viewBox="0 0 16 10" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M1 5h13M10 1l4 4-4 4"/></svg></a>
+          </div>
+
+          <div class="so-bottom">
+            <div class="so-wheel-wrap">
+              <div class="so-wheel" data-so-wheel role="slider" tabindex="0" aria-label="Kéo bánh xe để đổi sản phẩm" aria-valuemin="1" aria-valuemax="{{ $featured->count() }}" aria-valuenow="1">
+                <div class="so-roller">
+                  <div class="so-ridges" data-so-ridges></div>
+                  <div class="so-roller-shade"></div>
+                  <div class="so-roller-gloss"></div>
+                </div>
+                <span class="so-notch" aria-hidden="true"></span>
+              </div>
+              <div class="so-wheel-labels" aria-hidden="true"><span>01</span><span>Kéo bánh xe</span><span>{{ str_pad($featured->count(), 2, '0', STR_PAD_LEFT) }}</span></div>
+            </div>
+
+            <div class="so-buy">
+              <div class="so-buy-label">Quy cách</div>
+              <div class="so-sizes" data-so-sizes role="group" aria-label="Chọn quy cách"></div>
+              <button type="button" id="wheel-add-btn" data-id="{{ $featured->first()?->id }}" onclick="addToQuote(this)" class="so-add inline-flex items-center justify-center gap-2 min-h-[48px] px-6 rounded-full bg-primary text-on-primary font-label text-label-lg hover:bg-primary-hover">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">add</span>
+                <span>Thêm vào báo giá</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4b. Toàn bộ sản phẩm theo bảng giá đại lý -->
+@endif
+      <section id="tat-ca-san-pham" class="bg-surface py-section-sm lg:py-section border-t border-outline-variant scroll-mt-20">
+        <div class="max-w-[1200px] mx-auto px-page-margin flex flex-col gap-gutter-lg">
+          <div class="flex flex-wrap items-end justify-between gap-gutter-md">
+            <div class="flex flex-col gap-1">
+              <span class="font-label text-label-md text-primary">Đủ quy cách cho đại lý</span>
+              <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface text-balance">Tất cả sản phẩm</h2>
+              <p class="text-on-surface-variant">Chọn quy cách và số lượng, thêm vào danh sách để nhận báo giá theo đơn.</p>
+            </div>
+          </div>
+          <div id="cat-tabs" class="flex gap-2 overflow-x-auto pb-1 -mx-1 px-1" role="tablist" aria-label="Nhóm sản phẩm"></div>
+          <div id="cat-grid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-gutter-md"></div>
+        </div>
+      </section>
+      <script>
+      (function () {
+        var tabs = document.getElementById('cat-tabs'), grid = document.getElementById('cat-grid'), g = 'all';
+        function tabsHtml() {
+          var defs = [{ id: 'all', name: 'Tất cả' }].concat(MX_GROUPS);
+          return defs.map(function (d) {
+            var n = d.id === 'all' ? MX_PRODUCTS.length : MX_PRODUCTS.filter(function (p) { return p.g === d.id; }).length, on = d.id === g;
+            return '<button type="button" role="tab" aria-selected="' + on + '" data-g="' + d.id + '" class="shrink-0 inline-flex items-center gap-2 min-h-[40px] px-4 rounded-full font-label text-label-md whitespace-nowrap border ' +
+              (on ? 'bg-primary text-on-primary border-primary' : 'bg-surface text-on-surface border-outline-variant hover:border-primary') + '">' + mxEsc(d.name) +
+              ' <span class="tabular-nums ' + (on ? 'text-on-primary/80' : 'text-on-surface-variant') + '">' + n + '</span></button>';
+          }).join('');
+        }
+        function card(p) {
+          var gname = (MX_GROUPS.filter(function (x) { return x.id === p.g; })[0] || {}).name || '';
+          var pic = p.img
+            ? '<img src="' + p.img + '" alt="' + mxEsc(p.name) + '" loading="lazy" class="w-full h-full object-contain p-3 mix-blend-multiply">'
+            : '<span class="flex flex-col items-center gap-2 text-on-surface-variant"><span class="w-10 h-10 rounded-full bg-on-surface text-surface flex items-center justify-center font-display">M</span><span class="font-label text-label-sm">Ảnh đang cập nhật</span></span>';
+          var sizes = p.sizes.map(function (s, k) {
+            return '<button type="button" data-s="' + mxEsc(s) + '" aria-pressed="' + (k === 0) + '" class="cat-size px-2.5 py-1 rounded-full border font-label text-label-sm transition-colors ' +
+              (k === 0 ? 'bg-primary-container border-primary text-on-surface' : 'bg-surface border-outline-variant text-on-surface-variant hover:border-primary') + '">' + mxEsc(s) + '</button>';
+          }).join('');
+          return '<article class="cat-card bg-surface-container-low rounded-2xl border border-outline-variant overflow-hidden flex flex-col" data-id="' + p.id + '">' +
+            '<div class="aspect-square bg-surface flex items-center justify-center border-b border-outline-variant"><a href="' + p.url + '" class="w-full h-full flex items-center justify-center">' + pic + '</a></div>' +
+            '<div class="p-3 sm:p-4 flex flex-col gap-2.5 flex-1">' +
+              '<div><span class="block font-label text-label-sm text-primary">' + mxEsc(gname) + '</span><h3 class="font-title text-title-md text-on-surface leading-snug"><a href="' + p.url + '" class="hover:text-primary">' + mxEsc(p.name) + '</a></h3></div>' +
+              '<div class="flex flex-wrap gap-1.5" role="group" aria-label="Quy cách">' + sizes + '</div>' +
+              '<div class="mt-auto flex flex-col sm:flex-row sm:items-center gap-2 pt-1">' +
+                '<div class="mx-qty flex items-center justify-between rounded-full border border-outline-variant bg-surface h-10 shrink-0">' +
+                  '<button type="button" data-q="-1" aria-label="Giảm số lượng" class="w-8 h-10 text-on-surface-variant hover:text-primary">−</button>' +
+                  '<input type="number" min="1" value="1" inputmode="numeric" aria-label="' + T('Số lượng') + ' ' + mxEsc(p.name) + '" class="w-10 h-10 p-0 border-0 bg-transparent text-center text-body-md tabular-nums focus:ring-0">' +
+                  '<button type="button" data-q="1" aria-label="Tăng số lượng" class="w-8 h-10 text-on-surface-variant hover:text-primary">+</button>' +
+                '</div>' +
+                '<button type="button" data-add aria-label="' + T('Thêm vào báo giá') + ': ' + mxEsc(p.name) + '" class="sm:flex-1 w-full sm:w-auto inline-flex items-center justify-center gap-1 h-10 px-3 rounded-full bg-primary text-on-primary font-label text-label-md hover:bg-primary-hover transition-colors">' +
+                  '<span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span><span>Thêm</span></button>' +
+              '</div>' +
+            '</div></article>';
+        }
+        function render() {
+          tabs.innerHTML = tabsHtml();
+          grid.innerHTML = MX_PRODUCTS.filter(function (p) { return g === 'all' || p.g === g; }).map(card).join('');
+        }
+        tabs.addEventListener('click', function (e) { var b = e.target.closest('[data-g]'); if (b) { g = b.dataset.g; render(); } });
+        grid.addEventListener('click', function (e) {
+          var c = e.target.closest('.cat-card'); if (!c) return;
+          var s = e.target.closest('.cat-size'), q = e.target.closest('[data-q]'), a = e.target.closest('[data-add]'), inp = c.querySelector('input');
+          if (s) {
+            c.querySelectorAll('.cat-size').forEach(function (b) {
+              var on = b === s; b.setAttribute('aria-pressed', on);
+              b.classList.toggle('bg-primary-container', on); b.classList.toggle('border-primary', on); b.classList.toggle('text-on-surface', on);
+              b.classList.toggle('bg-surface', !on); b.classList.toggle('border-outline-variant', !on); b.classList.toggle('text-on-surface-variant', !on);
+            });
+          } else if (q) {
+            inp.value = Math.max(1, (parseInt(inp.value, 10) || 1) + (+q.dataset.q));
+          } else if (a) {
+            var picked = c.querySelector('.cat-size[aria-pressed="true"]');
+            a.setAttribute('data-id', c.dataset.id);
+            a.setAttribute('data-size', picked ? picked.dataset.s : '');
+            a.setAttribute('data-qty', Math.max(1, parseInt(inp.value, 10) || 1));
+            addToQuote(a);
+          }
+        });
+        window.MXCat = { filter: function (id) { g = id; render(); } };
+        render();
+      })();
+      </script>
+      <section id="giai-phap-pin" class="bg-surface-container-low py-section-sm lg:py-section border-y border-outline-variant">
+        <div class="max-w-[1200px] mx-auto px-page-margin flex flex-col gap-gutter-xl">
+          <div class="flex flex-col gap-1">
+            <span class="font-label text-label-md text-primary">Tư vấn nhanh</span>
+            <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface text-balance">Bạn đang gặp vấn đề gì?</h2>
+            <p class="text-on-surface-variant max-w-[560px]">Chọn tình huống, Mixiang gợi ý vật tư phù hợp để thêm thẳng vào danh sách báo giá.</p>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+            <div id="pb-list" class="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-3" role="tablist" aria-label="Vấn đề thường gặp"></div>
+
+            <div class="lg:col-span-6 lg:sticky lg:top-24 bg-surface rounded-2xl border border-outline-variant p-6 flex flex-col gap-4">
+              <div class="flex items-center justify-between gap-3">
+                <span id="pb-label" class="font-label text-label-md text-primary"></span>
+                <span class="font-label text-label-sm text-on-surface-variant">Gợi ý tham khảo</span>
+              </div>
+              <div id="pb-items" class="flex flex-col gap-3" aria-live="polite"></div>
+              <div class="flex flex-col sm:flex-row gap-3">
+                <button type="button" id="pb-bundle" onclick="pbAddAll(this)" class="flex-1 inline-flex items-center justify-center min-h-[44px] px-6 py-2.5 rounded-full bg-primary text-on-primary font-label text-label-lg hover:bg-primary-hover"><span></span></button>
+                <a href="#lien-he" class="inline-flex items-center justify-center min-h-[44px] px-6 py-2.5 rounded-full border border-outline-variant text-on-surface font-label text-label-lg hover:bg-surface-container-low">Hỏi kỹ thuật</a>
+              </div>
+              <p class="font-label text-label-sm text-on-surface-variant">Định mức và cách thi công do kỹ thuật Mixiang tư vấn khi báo giá.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <script>
+      (function () {
+        var Q = {!! $advisor->toJson(JSON_UNESCAPED_UNICODE) !!};
+        var cur = 0, list = document.getElementById('pb-list'), box = document.getElementById('pb-items'),
+            lab = document.getElementById('pb-label'), bun = document.getElementById('pb-bundle');
+        function renderList() {
+          list.innerHTML = Q.map(function (q, i) {
+            var on = i === cur;
+            return '<button type="button" role="tab" aria-selected="' + on + '" data-i="' + i + '" class="text-left flex items-center gap-3 p-3.5 rounded-xl border ' +
+              (on ? 'bg-primary-container border-primary' : 'bg-surface border-outline-variant hover:border-primary') + '">' +
+              '<span class="w-10 h-10 rounded-full flex items-center justify-center shrink-0 ' + (on ? 'bg-primary text-on-primary' : 'bg-surface-container-low text-primary') + '"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">' + q.ic + '</span></span>' +
+              '<span><span class="block font-title text-title-md text-on-surface">' + mxEsc(q.t) + '</span><span class="block font-label text-label-sm text-on-surface-variant">' + mxEsc(q.d) + '</span></span></button>';
+          }).join('');
+        }
+        function renderItems() {
+          var q = Q[cur];
+          lab.textContent = @json(__(':n vật tư gợi ý cho: :t')).replace(':n', q.k.length).replace(':t', q.t.toLowerCase());
+          box.innerHTML = q.k.map(function (id) {
+            var p = mxProduct(id), pic = p.thumb || p.img;
+            return '<div class="p-3.5 rounded-xl bg-surface-container-low border border-outline-variant flex items-center justify-between gap-3">' +
+              '<div class="flex items-center gap-3 min-w-0"><span class="w-14 h-14 rounded-lg bg-surface border border-outline-variant flex items-center justify-center shrink-0 overflow-hidden">' +
+              (pic ? '<img src="' + pic + '" alt="" class="max-w-[85%] max-h-[85%] object-contain">' : '<span class="font-display text-on-surface-variant">M</span>') + '</span>' +
+              '<div class="min-w-0"><a href="' + p.url + '" class="block font-title text-title-md text-on-surface hover:text-primary">' + mxEsc(p.name) + '</a><p class="font-label text-label-sm text-on-surface-variant">' + mxEsc(p.sizes.join(' · ')) + '</p></div></div>' +
+              '<button type="button" onclick="addToQuote(this)" data-id="' + p.id + '" aria-label="' + T('Thêm vào báo giá') + ': ' + mxEsc(p.name) + '" class="w-9 h-9 rounded-full bg-primary text-on-primary flex items-center justify-center shrink-0 hover:bg-primary-hover"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span></button></div>';
+          }).join('');
+          bun.classList.remove('bg-success');
+          bun.firstChild.textContent = q.k.length > 1 ? @json(__('Thêm trọn bộ :n vật tư vào báo giá')).replace(':n', q.k.length) : @json(__('Thêm vật tư vào báo giá'));
+        }
+        window.pbAddAll = function (btn) {
+          var ids = Q[cur].k;
+          ids.forEach(function (id) { MXQ.add(id, null, 1); });
+          if (window.mxToast) mxToast(ids.length + ' ' + @json(__('vật tư')));
+          btn.firstChild.textContent = @json(__('Đã thêm :n vật tư')).replace(':n', ids.length);
+          btn.classList.add('bg-success');
+        };
+        list.addEventListener('click', function (e) {
+          var b = e.target.closest('[data-i]'); if (!b) return;
+          cur = +b.dataset.i; renderList(); renderItems();
+        });
+        renderList(); renderItems();
+      })();
+      </script>
+      <section id="dai-ly" class="bg-surface py-section-sm lg:py-section scroll-mt-20">
+        <div class="max-w-[1200px] mx-auto px-page-margin grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+          <div class="lg:col-span-7 flex flex-col gap-gutter-lg">
+            <div class="flex flex-col gap-2">
+              <span class="font-label text-label-md text-primary">{{ ct('dealer.eyebrow') }}</span>
+              <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface text-balance">{{ ct('dealer.title') }}</h2>
+              <p class="text-body-lg text-on-surface-variant text-pretty">{{ ct('dealer.intro') }}</p>
+            </div>
+
+            <dl class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div class="p-4 rounded-xl bg-surface-container-low border border-outline-variant">
+                <dt class="flex items-center gap-2 font-title text-title-md text-on-surface"><span class="material-symbols-outlined text-[20px] text-primary" aria-hidden="true">sell</span>{{ ct('dealer.b1.t') }}</dt>
+                <dd class="mt-1 text-body-md text-on-surface-variant">{{ ct('dealer.b1.d') }}</dd>
+              </div>
+              <div class="p-4 rounded-xl bg-surface-container-low border border-outline-variant">
+                <dt class="flex items-center gap-2 font-title text-title-md text-on-surface"><span class="material-symbols-outlined text-[20px] text-primary" aria-hidden="true">percent</span>{{ ct('dealer.b2.t') }}</dt>
+                <dd class="mt-1 text-body-md text-on-surface-variant">{{ ct('dealer.b2.d') }}</dd>
+              </div>
+              <div class="p-4 rounded-xl bg-surface-container-low border border-outline-variant">
+                <dt class="flex items-center gap-2 font-title text-title-md text-on-surface"><span class="material-symbols-outlined text-[20px] text-primary" aria-hidden="true">inventory_2</span>{{ ct('dealer.b3.t') }}</dt>
+                <dd class="mt-1 text-body-md text-on-surface-variant">{{ ct('dealer.b3.d') }}</dd>
+              </div>
+              <div class="p-4 rounded-xl bg-surface-container-low border border-outline-variant">
+                <dt class="flex items-center gap-2 font-title text-title-md text-on-surface"><span class="material-symbols-outlined text-[20px] text-primary" aria-hidden="true">local_shipping</span>{{ ct('dealer.b4.t') }}</dt>
+                <dd class="mt-1 text-body-md text-on-surface-variant">{{ ct('dealer.b4.d') }}</dd>
+              </div>
+              <div class="p-4 rounded-xl bg-surface-container-low border border-outline-variant">
+                <dt class="flex items-center gap-2 font-title text-title-md text-on-surface"><span class="material-symbols-outlined text-[20px] text-primary" aria-hidden="true">account_balance_wallet</span>{{ ct('dealer.b5.t') }}</dt>
+                <dd class="mt-1 text-body-md text-on-surface-variant">{{ ct('dealer.b5.d') }}</dd>
+              </div>
+              <div class="p-4 rounded-xl bg-surface-container-low border border-outline-variant">
+                <dt class="flex items-center gap-2 font-title text-title-md text-on-surface"><span class="material-symbols-outlined text-[20px] text-primary" aria-hidden="true">support_agent</span>{{ ct('dealer.b6.t') }}</dt>
+                <dd class="mt-1 text-body-md text-on-surface-variant">{{ ct('dealer.b6.d') }}</dd>
+              </div>
+            </dl>
+
+            <ol class="grid grid-cols-2 md:grid-cols-4 gap-3" aria-label="Quy trình làm đại lý">
+              <li class="flex flex-col gap-1"><span class="font-headline text-headline-md text-primary tabular-nums">01</span><span class="font-title text-title-md text-on-surface">{{ ct('dealer.s1.t') }}</span><span class="text-label-md text-on-surface-variant">{{ ct('dealer.s1.d') }}</span></li>
+              <li class="flex flex-col gap-1"><span class="font-headline text-headline-md text-primary tabular-nums">02</span><span class="font-title text-title-md text-on-surface">{{ ct('dealer.s2.t') }}</span><span class="text-label-md text-on-surface-variant">{{ ct('dealer.s2.d') }}</span></li>
+              <li class="flex flex-col gap-1"><span class="font-headline text-headline-md text-primary tabular-nums">03</span><span class="font-title text-title-md text-on-surface">{{ ct('dealer.s3.t') }}</span><span class="text-label-md text-on-surface-variant">{{ ct('dealer.s3.d') }}</span></li>
+              <li class="flex flex-col gap-1"><span class="font-headline text-headline-md text-primary tabular-nums">04</span><span class="font-title text-title-md text-on-surface">{{ ct('dealer.s4.t') }}</span><span class="text-label-md text-on-surface-variant">{{ ct('dealer.s4.d') }}</span></li>
+            </ol>
+          </div>
+
+          <div class="lg:col-span-5 lg:sticky lg:top-24">
+            <form id="dl-form" novalidate class="bg-surface-container-low rounded-2xl border border-outline-variant p-6 flex flex-col gap-gutter-md">
+              <div>
+                <h3 class="font-headline text-headline-md text-on-surface">Nhận bảng giá đại lý</h3>
+                <p class="text-body-md text-on-surface-variant mt-1">Điền số điện thoại để tải 3 bảng giá (PDF).</p>
+              </div>
+              <label class="flex flex-col gap-1.5">
+                <span class="font-label text-label-md text-on-surface">Số điện thoại *</span>
+                <input name="phone" type="tel" required inputmode="tel" autocomplete="tel" placeholder="09xx xxx xxx" class="w-full min-h-[44px] px-4 py-2.5 rounded-full border border-outline-variant bg-surface text-body-md tabular-nums focus:border-primary focus:ring-1 focus:ring-primary">
+                <span class="dl-err hidden font-label text-label-sm text-error">Số điện thoại chưa hợp lệ.</span>
+              </label>
+              <label class="flex flex-col gap-1.5">
+                <span class="font-label text-label-md text-on-surface">Tên cửa hàng / công ty</span>
+                <input name="shop" type="text" autocomplete="organization" placeholder="Ví dụ: VLXD Minh Phát" class="w-full min-h-[44px] px-4 py-2.5 rounded-full border border-outline-variant bg-surface text-body-md focus:border-primary focus:ring-1 focus:ring-primary">
+              </label>
+              <label class="flex flex-col gap-1.5">
+                <span class="font-label text-label-md text-on-surface">Tỉnh / thành phố</span>
+                <input name="province" type="text" autocomplete="address-level1" placeholder="Ví dụ: Bắc Ninh" class="w-full min-h-[44px] px-4 py-2.5 rounded-full border border-outline-variant bg-surface text-body-md focus:border-primary focus:ring-1 focus:ring-primary">
+              </label>
+              <button type="submit" class="w-full inline-flex items-center justify-center gap-2 min-h-[48px] px-6 rounded-full bg-primary text-on-primary font-label text-label-lg hover:bg-primary-hover transition-colors">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">download</span>Đăng ký &amp; tải bảng giá
+              </button>
+              <div id="dl-files" hidden class="flex flex-col gap-2 pt-1">
+                <p class="font-label text-label-md text-success">Cảm ơn! Mixiang sẽ gọi lại tư vấn. Tải bảng giá:</p>
+                @foreach ($docs['pricelists'] as $d)
+<a href="{{ $d['url'] }}" download class="flex items-center gap-3 p-3 rounded-xl bg-surface border border-outline-variant hover:border-primary"><span class="material-symbols-outlined text-primary" aria-hidden="true">picture_as_pdf</span><span class="flex-1 font-title text-title-md">{{ $d['title'] }}</span><span class="material-symbols-outlined text-on-surface-variant" aria-hidden="true">download</span></a>
+@endforeach
+                
+                
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+
+
+      <script>
+      (function () {
+        // Đăng ký đại lý -> hiện link tải bảng giá
+        var f = document.getElementById('dl-form');
+        f.addEventListener('submit', function (e) {
+          e.preventDefault();
+          var ph = f.elements['phone'], ok = mxPhoneOk(ph.value);
+          f.querySelector('.dl-err').classList.toggle('hidden', ok);
+          ph.classList.toggle('border-error', !ok);
+          if (!ok) { ph.focus(); return; }
+          mxSend({ type: 'dang-ky-dai-ly', phone: ph.value.trim(), shop: f.elements['shop'].value.trim(), province: f.elements['province'].value.trim() });
+          document.getElementById('dl-files').hidden = false;
+          f.querySelector('button[type=submit]').hidden = true;
+        });
+      })();
+      </script>
+      <section id="tai-lieu" class="bg-surface-container-low py-section-sm lg:py-section border-y border-outline-variant scroll-mt-20">
+        <div class="max-w-[1200px] mx-auto px-page-margin flex flex-col gap-gutter-xl">
+          <div class="flex flex-col gap-1">
+            <span class="font-label text-label-md text-primary">Tài liệu kỹ thuật</span>
+            <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface text-balance">Catalog, MSDS &amp; chứng chỉ</h2>
+            <p class="text-on-surface-variant max-w-[640px]">Hồ sơ để đại lý tư vấn, bán lại và nộp kèm hồ sơ công trình.</p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md">
+            <!-- Catalog -->
+            <article class="bg-surface rounded-2xl border border-outline-variant p-5 flex flex-col gap-3">
+              <span class="w-11 h-11 rounded-xl bg-primary-container text-primary flex items-center justify-center"><span class="material-symbols-outlined" aria-hidden="true">menu_book</span></span>
+              <h3 class="font-title text-title-md text-on-surface">Catalog sản phẩm</h3>
+              <p class="text-body-md text-on-surface-variant flex-1">{{ __(':n sản phẩm, 3 nhóm vật tư, đầy đủ quy cách đóng gói.', ['n' => $mxProducts->count()]) }}</p>
+              <a href="#" id="doc-catalog" class="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 rounded-full bg-primary text-on-primary font-label text-label-lg hover:bg-primary-hover"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">download</span>Tải catalog (PDF)</a>
+            </article>
+
+            <!-- MSDS theo sản phẩm -->
+            <article class="bg-surface rounded-2xl border border-outline-variant p-5 flex flex-col gap-3">
+              <span class="w-11 h-11 rounded-xl bg-primary-container text-primary flex items-center justify-center"><span class="material-symbols-outlined" aria-hidden="true">health_and_safety</span></span>
+              <h3 class="font-title text-title-md text-on-surface">Phiếu an toàn hóa chất (MSDS)</h3>
+              <p class="text-body-md text-on-surface-variant">Thành phần, cảnh báo, xử lý sự cố, vận chuyển và lưu kho.</p>
+              <label class="sr-only" for="msds-pick">Chọn sản phẩm</label>
+              <select id="msds-pick" class="w-full h-11 pl-4 pr-9 rounded-full border border-outline-variant bg-surface text-body-md focus:border-primary focus:ring-1 focus:ring-primary"></select>
+              <a href="#" id="msds-dl" class="mt-auto inline-flex items-center justify-center gap-2 min-h-[44px] px-5 rounded-full border border-primary text-primary font-label text-label-lg hover:bg-primary-container"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">download</span>Tải MSDS</a>
+            </article>
+
+            <!-- Hướng dẫn thi công -->
+            <article class="bg-surface rounded-2xl border border-outline-variant p-5 flex flex-col gap-3">
+              <span class="w-11 h-11 rounded-xl bg-primary-container text-primary flex items-center justify-center"><span class="material-symbols-outlined" aria-hidden="true">construction</span></span>
+              <h3 class="font-title text-title-md text-on-surface">Hướng dẫn thi công</h3>
+              <p class="text-body-md text-on-surface-variant flex-1">Xử lý bề mặt, pha trộn, số lớp và lưu ý cho từng sản phẩm.</p>
+              <a href="#video-thi-cong" class="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 rounded-full border border-outline-variant text-on-surface font-label text-label-lg hover:border-primary"><span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">play_circle</span>Xem video thi công</a>
+            </article>
+          </div>
+
+          <!-- Chứng chỉ: dạng thư viện ảnh A4 như Zukoplast (ảnh upload vào 1 thư mục, tự hiện) -->
+          <div id="chung-chi" class="flex flex-col gap-gutter-md scroll-mt-24">
+            <div class="flex flex-wrap items-end justify-between gap-3">
+              <div>
+                <h3 class="font-headline text-headline-md text-on-surface">Chứng chỉ &amp; hồ sơ chất lượng</h3>
+                <p class="text-body-md text-on-surface-variant">Bấm vào ảnh để xem lớn.</p>
+              </div>
+              <div class="hidden sm:flex gap-2">
+                <button type="button" data-cert-scroll="-1" aria-label="Xem chứng chỉ trước" class="w-11 h-11 rounded-full border border-outline-variant bg-surface flex items-center justify-center hover:border-primary"><span class="material-symbols-outlined" aria-hidden="true">arrow_back</span></button>
+                <button type="button" data-cert-scroll="1" aria-label="Xem chứng chỉ tiếp" class="w-11 h-11 rounded-full border border-outline-variant bg-surface flex items-center justify-center hover:border-primary"><span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></button>
+              </div>
+            </div>
+            <div id="cert-track" class="flex gap-gutter-md overflow-x-auto snap-x snap-mandatory pb-2 -mx-1 px-1" tabindex="0" aria-label="Danh sách chứng chỉ"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Xem chứng chỉ phóng to -->
+      <div id="cert-box" hidden class="fixed inset-0 z-[70] bg-black/80 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="cert-box-title">
+        <button type="button" data-cert-close aria-label="Đóng" class="absolute top-4 right-4 w-11 h-11 rounded-full bg-white/15 text-white flex items-center justify-center hover:bg-white/25"><span class="material-symbols-outlined" aria-hidden="true">close</span></button>
+        <figure class="max-w-[min(92vw,720px)] max-h-[90vh] flex flex-col items-center gap-3">
+          <img id="cert-box-img" src="" alt="" class="max-h-[80vh] w-auto rounded-lg bg-white">
+          <figcaption id="cert-box-title" class="text-white font-title text-title-md text-center"></figcaption>
+        </figure>
+      </div>
+
+      <script>
+      (function () {
+        // ===== Dữ liệu tài liệu — điền khi Mixiang gửi file (sau này lấy từ CMS) =====
+        var DOCS = {!! json_encode($docs->except('pricelists'), JSON_UNESCAPED_UNICODE|JSON_UNESCAPED_SLASHES|JSON_FORCE_OBJECT) !!};
+        if (Array.isArray(DOCS.msds)) DOCS.msds = {};
+        var MISSING = @json(__('Tài liệu đang cập nhật — nhắn Zalo :n để nhận file', ['n' => setting('contact_hotline')]));
+
+        function bindDoc(a, url) {
+          if (url) { a.href = url; a.setAttribute('download', ''); a.onclick = null; }
+          else { a.removeAttribute('download'); a.href = '#'; a.onclick = function (e) { e.preventDefault(); mxToast(MISSING, true); }; }
+        }
+        bindDoc(document.getElementById('doc-catalog'), DOCS.catalog);
+
+        // MSDS: sản phẩm hóa chất (nhóm sơn & keo, keo PU)
+        var pick = document.getElementById('msds-pick'), dl = document.getElementById('msds-dl');
+        var chem = MX_PRODUCTS.filter(function (p) { return p.g === 'son' || /^(Keo )?PU/i.test(p.name); });
+        pick.innerHTML = chem.map(function (p) { return '<option value="' + p.id + '">' + mxEsc(p.name) + '</option>'; }).join('');
+        function syncMsds() { bindDoc(dl, DOCS.msds[pick.value]); }
+        pick.addEventListener('change', syncMsds); syncMsds();
+
+        // Chứng chỉ
+        var track = document.getElementById('cert-track'), box = document.getElementById('cert-box'),
+            bImg = document.getElementById('cert-box-img'), bTitle = document.getElementById('cert-box-title'), last;
+        DOCS.certs = Object.keys(DOCS.certs || {}).map(function (k) { return DOCS.certs[k]; });
+        track.innerHTML = DOCS.certs.map(function (c, i) {
+          var inner = c.img
+            ? '<img src="' + c.img + '" alt="' + mxEsc(c.title) + '" loading="lazy" class="w-full h-full object-cover">'
+            : c.pdf
+            ? '<span class="flex flex-col items-center justify-center gap-2 h-full text-on-surface-variant p-4 text-center"><span class="material-symbols-outlined text-[40px] text-primary" aria-hidden="true">picture_as_pdf</span><span class="font-label text-label-sm">PDF</span></span>'
+            : '<span class="flex flex-col items-center justify-center gap-2 h-full text-on-surface-variant p-4 text-center"><span class="material-symbols-outlined text-[40px]" aria-hidden="true">workspace_premium</span><span class="font-label text-label-sm">Ảnh scan A4</span></span>';
+          return '<button type="button" data-cert="' + i + '" class="snap-start shrink-0 w-[62%] sm:w-[38%] md:w-[28%] lg:w-[calc(25%-18px)] text-left flex flex-col gap-2 group">' +
+            '<span class="block aspect-[210/297] rounded-xl overflow-hidden bg-surface border border-outline-variant shadow-sm group-hover:border-primary transition-colors">' + inner + '</span>' +
+            '<span class="font-label text-label-md text-on-surface">' + mxEsc(c.title) + '</span></button>';
+        }).join('');
+        track.addEventListener('click', function (e) {
+          var b = e.target.closest('[data-cert]'); if (!b) return;
+          var c = DOCS.certs[+b.dataset.cert];
+          if (!c.img && c.pdf) { window.open(c.pdf, '_blank', 'noopener'); return; }
+          if (!c.img) { mxToast('Chứng chỉ đang cập nhật', true); return; }
+          last = b; bImg.src = c.img; bImg.alt = c.title; bTitle.textContent = c.title;
+          box.hidden = false; box.querySelector('[data-cert-close]').focus();
+        });
+        function closeBox() { box.hidden = true; if (last) last.focus(); }
+        box.addEventListener('click', function (e) { if (e.target === box || e.target.closest('[data-cert-close]')) closeBox(); });
+        document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !box.hidden) closeBox(); });
+        document.querySelectorAll('[data-cert-scroll]').forEach(function (b) {
+          b.addEventListener('click', function () { track.scrollBy({ left: +b.dataset.certScroll * track.clientWidth * 0.8, behavior: 'smooth' }); });
+        });
+      })();
+      </script>
+      <section id="ve-mixiang" class="bg-surface py-section-sm lg:py-section">
+        <div class="max-w-[1200px] mx-auto px-page-margin grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+          <div class="lg:col-span-6 rounded-2xl overflow-hidden border border-outline-variant bg-surface-container-low">
+            <img src="{{ asset('images/mixiang/factory.svg') }}" alt="Mixiang" class="w-full h-[360px] lg:h-[440px] object-cover">
+          </div>
+
+          <div class="lg:col-span-6 flex flex-col gap-gutter-md">
+            <span class="font-label text-label-md text-primary">{{ ct('about.eyebrow') }}</span>
+            <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface text-balance">{{ ct('about.title') }}</h2>
+            <p class="font-body text-body-lg text-on-surface-variant text-pretty">{{ ct('about.text') }}</p>
+
+            <div class="grid grid-cols-2 gap-gutter-md pt-2">
+              <div class="bg-surface-container-low rounded-xl p-4 border border-outline-variant">
+                <p class="font-headline text-headline-md text-primary tabular-nums">{{ ct('about.k1.v', ['n' => $mxProducts->count()]) }}</p>
+                <p class="font-label text-label-md text-on-surface-variant mt-1">{{ ct('about.k1.l') }}</p>
+              </div>
+              <div class="bg-surface-container-low rounded-xl p-4 border border-outline-variant">
+                <p class="font-headline text-headline-md text-primary">{{ ct('about.k2.v') }}</p>
+                <p class="font-label text-label-md text-on-surface-variant mt-1">{{ ct('about.k2.l') }}</p>
+              </div>
+              <div class="bg-surface-container-low rounded-xl p-4 border border-outline-variant">
+                <p class="font-headline text-headline-md text-primary">{{ ct('about.k3.v') }}</p>
+                <p class="font-label text-label-md text-on-surface-variant mt-1">{{ ct('about.k3.l') }}</p>
+              </div>
+              <div class="bg-surface-container-low rounded-xl p-4 border border-outline-variant">
+                <p class="font-headline text-headline-md text-primary">{{ ct('about.k4.v') }}</p>
+                <p class="font-label text-label-md text-on-surface-variant mt-1">{{ ct('about.k4.l') }}</p>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-gutter-md pt-2">
+              <a href="#dai-ly" class="inline-flex items-center justify-center min-h-[44px] px-6 py-2.5 rounded-full bg-primary text-on-primary font-label text-label-lg whitespace-nowrap hover:bg-primary-hover">
+                <span>Nhận bảng giá đại lý</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. Video thi công thực tế -->
+@if ($videos->count())
+      <section id="video-thi-cong" class="bg-surface-container-low py-section-sm lg:py-section border-y border-outline-variant">
+        <div class="max-w-[1200px] mx-auto px-page-margin flex flex-col gap-gutter-xl">
+          <div class="flex flex-wrap items-end justify-between gap-gutter-md">
+            <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface text-balance">Video thi công thực tế</h2>
+            <a href="{{ setting('social_facebook') }}" target="_blank" rel="noopener noreferrer" class="font-label text-label-lg text-primary hover:text-primary-hover inline-flex items-center gap-1 whitespace-nowrap">
+              Xem thêm trên Fanpage
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">open_in_new</span>
+            </a>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+            @foreach ($videos as $v)
+<a href="{{ $v->url ?: '#' }}" target="_blank" rel="noopener" class="bg-surface rounded-xl overflow-hidden border border-outline-variant flex flex-col hover:border-primary">
+              <div class="relative h-52 overflow-hidden bg-primary-container">
+                <img src="{{ $v->imageUrl() }}" alt="{{ $v->t('title') }}" class="w-full h-full object-cover">
+                <span class="w-12 h-12 rounded-full bg-primary text-on-primary flex items-center justify-center absolute inset-0 m-auto shadow-md">
+                  <span class="material-symbols-outlined text-[26px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">play_arrow</span>
+                </span>
+                <span class="absolute bottom-3 right-3 px-2.5 py-1 rounded-full bg-on-surface/80 text-surface font-label text-label-sm tabular-nums">{{ $v->duration }}</span>
+              </div>
+              <div class="p-5 flex flex-col gap-1">
+                <h3 class="font-title text-title-md text-on-surface">{{ $v->t('title') }}</h3>
+                <p class="font-body text-body-md text-on-surface-variant text-pretty">{{ $v->t('description') }}</p>
+              </div>
+            </a>
+@endforeach
+          </div>
+        </div>
+      </section>
+
+      <!-- 8. Đánh giá từ khách hàng & đối tác sỉ (Review) -->
+@endif
+@if ($reviews->count())
+      <section class="bg-surface py-section-sm lg:py-section">
+        <div class="max-w-[1200px] mx-auto px-page-margin flex flex-col gap-gutter-xl">
+          <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface text-balance">Khách hàng &amp; đối tác đánh giá</h2>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+            @foreach ($reviews as $r)
+<article class="bg-surface-container-low rounded-xl p-6 flex flex-col justify-between gap-4 border border-outline-variant">
+              <div class="flex flex-col gap-3">
+                <div class="flex items-center gap-0.5 text-primary" aria-label="{{ $r->rating }}/5">@for ($i = 0; $i < $r->rating; $i++)<span class="material-symbols-outlined" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>@endfor</div>
+                <p class="font-body text-body-md text-on-surface text-pretty">“{{ $r->t('content') }}”</p>
+              </div>
+              <div class="pt-3 border-t border-outline-variant">
+                <p class="font-title text-title-md text-on-surface">{{ $r->author }}</p>
+                <p class="font-label text-label-md text-on-surface-variant">{{ $r->t('role') }}</p>
+              </div>
+            </article>
+@endforeach
+          </div>
+        </div>
+      </section>
+
+      <!-- 9. Tin tức & Công trình -->
+@endif
+      <section id="tin-tuc" class="bg-surface pb-section-sm lg:pb-section">
+        <div class="max-w-[1200px] mx-auto px-page-margin flex flex-col gap-gutter-xl">
+          <div class="flex flex-wrap items-end justify-between gap-gutter-md">
+            <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface text-balance">Tin tức &amp; Công trình</h2>
+            <a href="{{ route('blog') }}" class="font-label text-label-lg text-primary hover:text-primary-hover inline-flex items-center gap-1 whitespace-nowrap">
+              Xem tất cả bài viết
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+            </a>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+            @foreach ($posts as $po)
+<a href="{{ route('post', $po->slug) }}" class="bg-surface-container-low rounded-xl overflow-hidden border border-outline-variant flex flex-col hover:border-primary">
+              <img src="{{ $po->imageUrl() }}" alt="{{ $po->t('title') }}" class="w-full h-52 object-cover">
+              <div class="p-5 flex flex-col gap-2">
+                <span class="font-label text-label-sm text-primary">{{ $po->category?->t('name') }} · {{ $po->published_at?->format('d/m/Y') }}</span>
+                <h3 class="font-title text-title-md text-on-surface">{{ $po->t('title') }}</h3>
+                <p class="font-body text-body-md text-on-surface-variant text-pretty">{{ $po->t('excerpt') }}</p>
+              </div>
+            </a>
+@endforeach
+          </div>
+        </div>
+      </section>
+
+      <!-- 10. Form nhận báo giá: kèm danh sách sản phẩm đang chọn + ghi chú -->
+@include('frontend.partials.lead-form')
+@endsection
+@push('scripts')
+<script>
+  var currentSlide = 0;
+  var slides = {!! $slides->toJson(JSON_UNESCAPED_UNICODE|JSON_UNESCAPED_SLASHES) !!};
+  var FEATURED_URLS = {!! $featured->map(fn ($f) => route('product', $f->slug))->values()->toJson(JSON_UNESCAPED_SLASHES) !!};
+    function renderSlide() {
+      var s = slides[currentSlide];
+      document.getElementById('hero-eyebrow').textContent = s.eyebrow;
+      document.getElementById('hero-title').textContent = s.title;
+      document.getElementById('hero-desc').textContent = s.desc;
+      var img = document.getElementById('hero-image');
+      img.src = s.image;
+      img.alt = s.alt;
+
+      var dots = document.querySelectorAll('.hero-dot');
+      dots.forEach(function (dot, idx) {
+        if (idx === currentSlide) {
+          dot.classList.remove('w-2.5', 'bg-outline/40');
+          dot.classList.add('w-7', 'bg-primary');
+        } else {
+          dot.classList.remove('w-7', 'bg-primary');
+          dot.classList.add('w-2.5', 'bg-outline/40');
+        }
+      });
+    }
+
+  function nextSlide() { goToSlide(currentSlide + 1); }
+  function prevSlide() { goToSlide(currentSlide - 1); }
+  function goToSlide(index) { if (!slides.length) return; currentSlide = (index + slides.length) % slides.length; renderSlide(); }
+    // Orbit: sản phẩm bay trên một cung tròn lớn; kéo "bánh xe" (hoặc kéo ngang trên sân khấu) để xoay.
+    (function () {
+      var sec = document.getElementById('san-pham');
+      var stage = sec.querySelector('[data-so-stage]');
+      var shoes = [].slice.call(sec.querySelectorAll('[data-so-shoe]'));
+      var n = shoes.length;
+      var wheel = sec.querySelector('[data-so-wheel]'), ridgeBox = sec.querySelector('[data-so-ridges]');
+      var ring = sec.querySelector('[data-so-ring]'), ring2 = sec.querySelector('[data-so-ring2]');
+      var info = sec.querySelector('.so-info');
+      var elIdx = sec.querySelector('[data-so-idx]'), elTag = sec.querySelector('[data-so-tag]'), elName = sec.querySelector('[data-so-name]');
+      var elSpec = sec.querySelector('[data-so-spec]'), elSizes = sec.querySelector('[data-so-sizes]'), addBtn = document.getElementById('wheel-add-btn');
+      var ORBIT_IDS = {!! $featured->pluck('id')->map(fn ($i) => (string) $i)->toJson() !!};
+      var SIZES = {!! $featured->map(fn ($f) => $f->sizeList())->toJson(JSON_UNESCAPED_UNICODE) !!};
+      var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var mq = window.matchMedia('(max-width: 749.98px)');
+      function clamp(x, a, b) { return x < a ? a : (x > b ? b : x); }
+      function pad2(x) { return (x < 10 ? '0' : '') + x; }
+      function wrapD(d) { d = ((d % n) + n) % n; return d > n / 2 ? d - n : d; }
+      function idxOf(x) { return (((Math.round(x)) % n) + n) % n; }
+
+      // hình học (số liệu lấy từ Nike Orbit: tâm cung, bán kính, góc anh hùng, bước góc, độ mờ dần)
+      var W = 0, H = 0, G = null;
+      function measure() {
+        W = sec.clientWidth; H = sec.clientHeight;
+        G = mq.matches
+          ? { cx: W * 1.13, cy: H * 0.80, R: W * 0.95, hero: 128, step: 24, fade: 1.5 }
+          : { cx: W * 0.80, cy: H * 1.17, R: H * 0.97, hero: 121, step: 21, fade: 2.5 };
+        if (ring) { ring.style.width = ring.style.height = (G.R * 2) + 'px'; ring.style.transform = 'translate(' + (G.cx - G.R) + 'px,' + (G.cy - G.R) + 'px)'; }
+        if (ring2) {
+          var r2 = G.R - (shoes[0].offsetWidth || 300) * 0.32;
+          ring2.style.width = ring2.style.height = (r2 * 2) + 'px';
+          ring2.style.transform = 'translate(' + (G.cx - r2) + 'px,' + (G.cy - r2) + 'px)';
+        }
+        var rings = sec.querySelector('[data-so-rings]');
+        if (rings) rings.style.setProperty('--so-fy', Math.round(wheel.getBoundingClientRect().top - sec.getBoundingClientRect().top) + 'px');
+        kick();
+      }
+
+      var START = 1, v = START, target = START, vel = 0, dragV = START, dragging = false, wheelMode = false, active = -1, tNow = 0, moved = false;
+      var TILT = 0.55, SIGN = -1;
+
+      // gai bánh xe
+      var RN = 44, ridges = [];
+      for (var k = 0; k < RN; k++) { var r = document.createElement('i'); ridgeBox.appendChild(r); ridges.push(r); }
+      function drawRidges() {
+        var bw = ridgeBox.clientWidth || 1, off = -SIGN * v * 0.9;
+        for (var k = 0; k < RN; k++) {
+          var phi = ((k / RN) * Math.PI * 2 + off) % (Math.PI * 2);
+          if (phi < 0) phi += Math.PI * 2;
+          if (phi > Math.PI) phi -= Math.PI * 2;
+          var el = ridges[k];
+          if (Math.abs(phi) >= Math.PI / 2) { el.style.opacity = '0'; continue; }
+          var c = Math.cos(phi), w = Math.max(1, 5 * c), x = bw * (0.5 + 0.5 * Math.sin(phi)) - w / 2;
+          el.style.transform = 'translateX(' + x.toFixed(1) + 'px) scaleX(' + (w / 4).toFixed(3) + ')';
+          el.style.opacity = (0.25 + 0.75 * c).toFixed(3);
+        }
+      }
+
+      function render() {
+        if (!G) return;
+        for (var i = 0; i < n; i++) {
+          var el = shoes[i], d = wrapD(i - v), ad = Math.abs(d);
+          var ang = G.hero - d * G.step, rad = ang * Math.PI / 180;
+          var x = G.cx + G.R * Math.cos(rad), y = G.cy - G.R * Math.sin(rad);
+          var rot = -(ang - G.hero) * TILT;
+          var sc = Math.max(0.3, 1 - 0.36 * ad);
+          var op = ad > G.fade + 1.1 ? 0 : clamp(1 - (ad - G.fade) * 0.9, 0, 1);
+          var bob = !reduce && ad < 0.5 ? Math.sin(tNow / 700) * 5 * (1 - ad * 2) : 0;
+          el.style.transform = 'translate3d(' + x.toFixed(1) + 'px,' + (y + bob).toFixed(1) + 'px,0) translate(-50%,-62%) rotate(' + rot.toFixed(2) + 'deg) scale(' + sc.toFixed(4) + ')';
+          el.style.opacity = op.toFixed(3);
+          el.style.zIndex = 100 - Math.round(ad * 10);
+          el.style.pointerEvents = op < 0.15 ? 'none' : '';
+        }
+        drawRidges();
+        var a = idxOf(v);
+        if (a !== active) setActive(a);
+      }
+
+      var raf = 0, lastTs = 0;
+      function damp(goal, st, dt) {   // lò xo tắt dần tới hạn: không nảy, không giật
+        var omega = 2 / st, x = omega * dt, e = 1 / (1 + x + 0.48 * x * x + 0.235 * x * x * x);
+        var ch = v - goal, tmp = (vel + omega * ch) * dt;
+        vel = (vel - omega * tmp) * e;
+        v = goal + (ch + tmp) * e;
+      }
+      function tick(ts) {
+        raf = 0;
+        var dt = lastTs ? Math.min(0.05, (ts - lastTs) / 1000) : 1 / 60;
+        lastTs = ts; tNow = ts;
+        var goal = dragging ? dragV : target;
+        damp(goal, dragging ? (wheelMode ? 0.16 : 0.08) : 0.70, dt);
+        var still = !dragging && Math.abs(goal - v) < 0.0004 && Math.abs(vel) < 0.0004;
+        if (still) { v = goal; vel = 0; }
+        render();
+        if (!still || dragging || (!reduce && !document.hidden)) raf = requestAnimationFrame(tick); else lastTs = 0;
+      }
+      function kick() { if (!raf) raf = requestAnimationFrame(tick); }
+      function goTo(t) { target = t; kick(); }
+      function step(dir) { goTo(Math.round(target) + dir); }
+      function goToIndex(i) { goTo(Math.round(target + wrapD(i - target))); }
+
+      // thông tin + quy cách của sản phẩm đang ở trước
+      var picked = 0;
+      function paintSizes(i) {
+        var arr = SIZES[i]; picked = 0;
+        addBtn.setAttribute('data-id', ORBIT_IDS[i]); addBtn.setAttribute('data-size', arr[0]);
+        elSizes.innerHTML = '';
+        arr.forEach(function (s, k) {
+          var b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'so-size' + (arr.length === 1 ? ' so-wide' : '') + (k === 0 ? ' so-on' : '');
+          b.textContent = s;
+          b.setAttribute('aria-pressed', k === 0 ? 'true' : 'false');
+          b.addEventListener('click', function () {
+            picked = k; addBtn.setAttribute('data-size', arr[k]);
+            [].forEach.call(elSizes.children, function (c, j) { c.classList.toggle('so-on', j === k); c.setAttribute('aria-pressed', j === k ? 'true' : 'false'); });
+            resetAdd();
+          });
+          elSizes.appendChild(b);
+        });
+      }
+      function resetAdd() {
+        var icon = addBtn.querySelector('.material-symbols-outlined');
+        if (icon) icon.textContent = 'add';
+        addBtn.classList.remove('bg-success');
+        addBtn.classList.add('bg-primary', 'hover:bg-primary-hover');
+      }
+      function setActive(i) {
+        var first = active < 0;
+        active = i;
+        shoes.forEach(function (s, k) { s.setAttribute('tabindex', k === i ? '0' : '-1'); });
+        wheel.setAttribute('aria-valuenow', i + 1);
+        wheel.setAttribute('aria-valuetext', shoes[i].getAttribute('data-name') + ', ' + (i + 1) + ' / ' + n);
+        var fill = function () {
+          elIdx.textContent = pad2(i + 1) + ' / ' + pad2(n);
+          elTag.textContent = shoes[i].getAttribute('data-tag');
+          elName.textContent = shoes[i].getAttribute('data-name');
+          elSpec.textContent = SIZES[i].join(' · ');
+          var lk = document.getElementById('so-view-link'); if (lk) { lk.href = FEATURED_URLS[i] || '#tat-ca-san-pham'; lk.onclick = function (e) { e.preventDefault(); MXPopup.open(ORBIT_IDS[i], lk, { ids: ORBIT_IDS, onClose: function (k) { goToIndex(k); } }); }; }
+          paintSizes(i); resetAdd();
+          info.classList.remove('so-swap');
+        };
+        if (first || reduce) fill();
+        else { info.classList.add('so-swap'); setTimeout(fill, 220); }
+        // đồng bộ với bộ đếm cũ trên trang (nếu có)
+        var legacy = document.getElementById('wheel-counter'); if (legacy) legacy.textContent = pad2(i + 1);
+      }
+
+      // kéo bánh xe / kéo sân khấu
+      var drag = null;
+      // sản phẩm nằm dưới con trỏ: ưu tiên cái ở phía trước, bỏ qua cái đã mờ (hộp nút chồng lên nhau nên không dùng e.target)
+      function shoeAt(x, y) {
+        var best = null, bz = -1e9;
+        shoes.forEach(function (s) {
+          if (parseFloat(s.style.opacity || 1) < 0.2) return;
+          var r = s.querySelector('img').getBoundingClientRect(), z = parseInt(s.style.zIndex || 0, 10);
+          if (x >= r.left && x <= r.right && y >= r.top && y <= r.bottom && z > bz) { best = s; bz = z; }
+        });
+        return best;
+      }
+      function openProduct(i, trigger) {
+        if (i < 0) return;
+        MXPopup.open(ORBIT_IDS[i], trigger, { ids: ORBIT_IDS, onClose: function (k) { goToIndex(k); } });
+      }
+      function startDrag(e, src, pps) {
+        if (e.button != null && e.button !== 0) return;
+        drag = { id: e.pointerId, x: e.clientX, y: e.clientY, lx: e.clientX, lt: performance.now(), t0: performance.now(), vv: 0, pps: pps, live: false, v0: v, shoe: shoeAt(e.clientX, e.clientY) };
+      }
+      function moveDrag(e) {
+        if (!drag || e.pointerId !== drag.id) return;
+        var dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+        if (!drag.live) {
+          if (Math.abs(dx) < 8 || Math.abs(dx) < Math.abs(dy)) { if (Math.abs(dy) > 10) drag = null; return; }
+          drag.live = true; dragging = true; drag.v0 = dragV = v; drag.x = e.clientX;
+          stage.classList.add('so-dragging');
+          try { (drag.src || stage).setPointerCapture(e.pointerId); } catch (er) {}
+        }
+        moved = true;
+        var now = performance.now(), dt = Math.max(1, now - drag.lt);
+        drag.vv = drag.vv * 0.6 + (SIGN * (e.clientX - drag.lx) / drag.pps / dt) * 0.4;
+        drag.lx = e.clientX; drag.lt = now;
+        dragV = drag.v0 + SIGN * dx / drag.pps;
+        kick();
+      }
+      function endDrag(e) {
+        if (!drag || (e && e.pointerId !== drag.id)) return;
+        var d = drag; drag = null;
+        stage.classList.remove('so-dragging');
+        if (!d.live) {                                  // không kéo (< 8px) = bấm: mở popup, KHÔNG xoay bánh xe
+          if (d.shoe && e && e.type === 'pointerup' && performance.now() - d.t0 < 700) openProduct(shoes.indexOf(d.shoe), d.shoe);
+          return;
+        }
+        dragging = false;
+        var fresh = performance.now() - d.lt < 80;
+        goTo(Math.round(dragV + (fresh ? clamp(d.vv * 110, -2.5, 2.5) : 0)));
+        setTimeout(function () { moved = false; }, 0);
+      }
+      wheel.addEventListener('pointerdown', function (e) { startDrag(e, wheel, mq.matches ? 46 : 64); });
+      stage.addEventListener('pointerdown', function (e) { startDrag(e, stage, mq.matches ? 130 : 220); });
+      window.addEventListener('pointermove', moveDrag);
+      window.addEventListener('pointerup', endDrag);
+      window.addEventListener('pointercancel', endDrag);
+      stage.addEventListener('dragstart', function (e) { e.preventDefault(); });
+      shoes.forEach(function (el, i) {
+        el.addEventListener('click', function (e) { if (e.detail === 0) openProduct(i, el); });   // phím Enter/Space; chuột & cảm ứng xử lý ở pointerup
+      });
+
+      // lăn chuột / trackpad
+      var wTimer = null;
+      function wheelMove(delta) {
+        if (!wheelMode) { wheelMode = true; dragV = dragging ? dragV : v; }
+        dragging = true;
+        dragV += delta / 240;
+        kick();
+        if (wTimer) clearTimeout(wTimer);
+        wTimer = setTimeout(function () { dragging = false; wheelMode = false; goTo(Math.round(dragV)); }, 160);
+      }
+      wheel.addEventListener('wheel', function (e) {
+        e.preventDefault();
+        var dlt = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+        if (e.deltaMode === 1) dlt *= 32;
+        wheelMove(dlt);
+      }, { passive: false });
+      stage.addEventListener('wheel', function (e) {
+        if (Math.abs(e.deltaX) <= Math.abs(e.deltaY) || Math.abs(e.deltaX) < 2) return;
+        e.preventDefault();
+        wheelMove(-SIGN * e.deltaX);
+      }, { passive: false });
+      wheel.addEventListener('keydown', function (e) {
+        var k = e.key;
+        if (k === 'ArrowRight' || k === 'ArrowDown') { e.preventDefault(); step(1); }
+        else if (k === 'ArrowLeft' || k === 'ArrowUp') { e.preventDefault(); step(-1); }
+        else if (k === 'Home') { e.preventDefault(); goToIndex(0); }
+        else if (k === 'End') { e.preventDefault(); goToIndex(n - 1); }
+      });
+
+      // vào màn hình thì "rơi" xoay vào như Nike Orbit
+      if (!reduce && 'IntersectionObserver' in window) {
+        v = START + 2.4;
+        var landed = false;
+        var land = function () { if (landed) return; landed = true; goTo(START); if (io) io.disconnect(); };
+        var io = new IntersectionObserver(function (es) {
+          if (es[0].isIntersecting) land();
+        }, { threshold: 0.35 });
+        io.observe(sec);
+        // trang mở thẳng tại #san-pham: nếu đã nằm trong màn hình mà observer chưa kịp báo thì vẫn dừng đúng chỗ
+        setTimeout(function () {
+          var r = sec.getBoundingClientRect();
+          if (r.top < window.innerHeight * 0.65 && r.bottom > window.innerHeight * 0.35) land();
+        }, 900);
+      }
+
+      window.addEventListener('resize', measure);
+      if (mq.addEventListener) mq.addEventListener('change', measure);
+      sec.classList.add('so-ready');
+      measure();
+      // font/ảnh tải xong có thể đổi kích thước
+      window.addEventListener('load', measure);
+    })();
+
+</script>
+@endpush

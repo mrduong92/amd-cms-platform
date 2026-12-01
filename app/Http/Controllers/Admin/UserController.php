@@ -41,10 +41,13 @@ class UserController extends Controller
             'password' => ['required', 'confirmed', Password::defaults()],
             'phone' => 'nullable|string|max:20',
             'is_admin' => 'boolean',
+            'role' => 'required|in:admin,staff',
+            'notify_zalo' => 'boolean',
             'avatar' => 'nullable|image|max:2048',
         ]);
 
         $validated['is_admin'] = $request->boolean('is_admin');
+        $validated['notify_zalo'] = $request->boolean('notify_zalo');
         $validated['password'] = Hash::make($validated['password']);
 
         if ($request->hasFile('avatar')) {
@@ -70,10 +73,13 @@ class UserController extends Controller
             'password' => ['nullable', 'confirmed', Password::defaults()],
             'phone' => 'nullable|string|max:20',
             'is_admin' => 'boolean',
+            'role' => 'required|in:admin,staff',
+            'notify_zalo' => 'boolean',
             'avatar' => 'nullable|image|max:2048',
         ]);
 
         $validated['is_admin'] = $request->boolean('is_admin');
+        $validated['notify_zalo'] = $request->boolean('notify_zalo');
 
         // Only update password if provided
         if (empty($validated['password'])) {
@@ -111,5 +117,23 @@ class UserController extends Controller
 
         return redirect()->route('admin.users.index')
             ->with('success', 'Người dùng đã được xóa.');
+    }
+
+    /** Tạo mã dùng một lần để nhân viên nhắn cho bot Zalo (/noti <mã>) và nhận thông báo yêu cầu mới. */
+    public function zaloCode(User $user)
+    {
+        if ($user->zalo_id) {
+            return back()->with('error', 'Tài khoản đã gắn Zalo. Bấm "Gỡ Zalo" trước khi tạo mã mới.');
+        }
+        $user->issueZaloCode();
+
+        return back()->with('success', 'Đã tạo mã Zalo cho '.$user->name.'.');
+    }
+
+    public function zaloUnlink(User $user)
+    {
+        $user->update(['zalo_id' => null, 'zalo_bind_code' => null, 'zalo_bind_expires_at' => null]);
+
+        return back()->with('success', 'Đã gỡ Zalo của '.$user->name.'.');
     }
 }

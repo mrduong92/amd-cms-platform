@@ -61,9 +61,13 @@ Route::prefix('admin')->middleware(['auth', 'admin'])->name('admin.')->group(fun
     Route::resource('partners', PartnerController::class);
     Route::post('partners/reorder', [PartnerController::class, 'reorder'])->name('partners.reorder');
 
-    // Settings
-    Route::get('settings', [SettingController::class, 'index'])->name('settings.index');
-    Route::post('settings', [SettingController::class, 'update'])->name('settings.update');
+    Route::post('translate', [\App\Http\Controllers\Admin\TranslateController::class, 'translate'])->name('translate');
+
+    // Settings (chỉ quản trị cấp cao)
+    Route::middleware('super')->group(function () {
+        Route::get('settings', [SettingController::class, 'index'])->name('settings.index');
+        Route::post('settings', [SettingController::class, 'update'])->name('settings.update');
+    });
 
     // Media Manager
     Route::resource('media', MediaController::class)->only(['index', 'store', 'destroy']);
@@ -73,12 +77,26 @@ Route::prefix('admin')->middleware(['auth', 'admin'])->name('admin.')->group(fun
     Route::resource('inquiries', ContactInquiryController::class)->only(['index', 'show', 'destroy']);
     Route::patch('inquiries/{inquiry}/status', [ContactInquiryController::class, 'updateStatus'])->name('inquiries.status');
 
-    // Users
-    Route::resource('users', UserController::class);
+    // Users (chỉ quản trị cấp cao)
+    Route::middleware('super')->group(function () {
+        Route::resource('users', UserController::class);
+        Route::post('users/{user}/zalo-code', [UserController::class, 'zaloCode'])->name('users.zalo-code');
+        Route::delete('users/{user}/zalo', [UserController::class, 'zaloUnlink'])->name('users.zalo-unlink');
+    });
 
     // Social Posts
     Route::resource('social-posts', SocialPostController::class);
     Route::post('social-posts/reorder', [SocialPostController::class, 'reorder'])->name('social-posts.reorder');
+
+    // ---- Mixiang ----
+    Route::resource('quote-requests', \App\Http\Controllers\Admin\QuoteRequestController::class)->only(['index', 'show', 'update', 'destroy']);
+    Route::resource('documents', \App\Http\Controllers\Admin\DocumentController::class)->except('show');
+    Route::resource('videos', \App\Http\Controllers\Admin\VideoController::class)->except('show');
+    Route::resource('reviews', \App\Http\Controllers\Admin\ReviewController::class)->except('show');
+    Route::get('content', [\App\Http\Controllers\Admin\ContentController::class, 'index'])->name('content');
+    Route::put('content', [\App\Http\Controllers\Admin\ContentController::class, 'update'])->name('content.update');
+    Route::get('zalo-logs', [\App\Http\Controllers\Admin\ZaloLogController::class, 'index'])->name('zalo-logs');
+    Route::get('huong-dan', [\App\Http\Controllers\Admin\GuideController::class, 'show'])->name('guide');
 
     // Cache Management
     Route::post('cache/clear-homepage', [CacheController::class, 'clearHomepage'])->name('cache.clear-homepage');

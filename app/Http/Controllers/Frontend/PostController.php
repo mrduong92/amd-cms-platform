@@ -11,48 +11,29 @@ class PostController extends Controller
 {
     public function index(Request $request)
     {
-        $query = Post::active()->published()->latest('published_at');
+        $sections = Category::where('type', 'post')->active()->orderBy('order')->get();
+        $section = $sections->firstWhere('slug', $request->query('muc'));
+        $posts = Post::with('category')->active()->published()->when($section, fn ($q) => $q->where('category_id', $section->id))
+            ->latest('published_at')->paginate(6)->withQueryString();
 
-        if ($request->filled('type')) {
-            $query->where('type', $request->type);
-        }
-
-        if ($request->filled('category')) {
-            $query->whereHas('category', function ($q) use ($request) {
-                $q->where('slug', $request->category);
-            });
-        }
-
-        $posts = $query->paginate(9);
-        $categories = Category::where('type', 'post')->active()->ordered()->get();
-
-        return view('frontend.posts.index', compact('posts', 'categories'));
+        return view('frontend.site.blog', compact('posts', 'sections', 'section'));
     }
 
-    public function show($slug)
+    public function show(string $slug)
     {
-        $post = Post::where('slug', $slug)->active()->published()->with(['category', 'author'])->firstOrFail();
-        $relatedPosts = Post::where('id', '!=', $post->id)
-            ->when($post->category_id, function ($q) use ($post) {
-                $q->where('category_id', $post->category_id);
-            })
-            ->active()
-            ->published()
-            ->latest('published_at')
-            ->limit(3)
-            ->get();
+        $post = Post::with('category')->active()->published()->where('slug', $slug)->firstOrFail();
+        $more = Post::with('category')->active()->published()->where('id', '!=', $post->id)->latest('published_at')->limit(3)->get();
 
-        return view('frontend.posts.show', compact('post', 'relatedPosts'));
-    }
+        // Mục lục tự động từ thẻ <h2>/<h3> trong nội dung
+        $html = $post->t('content');
+        $toc = [];
+        $html = preg_replace_callback('/<h([23])>(.*?)<\/h\1>/is', function ($m) use (&$toc) {
+            $id = 'm'.(count($toc) + 1);
+            $toc[] = ['id' => $id, 'level' => (int) $m[1], 'text' => strip_tags($m[2])];
 
-    public function projects()
-    {
-        $posts = Post::where('type', 'project')
-            ->active()
-            ->published()
-            ->latest('published_at')
-            ->paginate(9);
+            return "<h{$m[1]} id=\"{$id}\">{$m[2]}</h{$m[1]}>";
+        }, $html);
 
-        return view('frontend.posts.projects', compact('posts'));
+        return view('frontend.site.post', compact('post', 'more', 'toc', 'html'));
     }
 }

@@ -43,5 +43,7 @@
             <div class="card"><div class="card-body"><button type="submit" class="btn btn-primary w-100 mb-2"><i class="bi bi-check-circle me-1"></i> Cập nhật</button><a href="{{ route('admin.sliders.index') }}" class="btn btn-secondary w-100">Hủy</a></div></div>
         </div>
     </div>
-</form>
+
+    @include('admin.partials.translations', ['model' => $slider, 'fields' => \App\Models\Slider::TRANSLATABLE])
+    </form>
 @endsection

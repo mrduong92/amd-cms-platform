@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="{{ app()->getLocale() === 'zh' ? 'zh-CN' : app()->getLocale() }}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="csrf-token" content="{{ csrf_token() }}">
+  <title>{{ trim($__env->yieldContent('title')) ?: 'Mixiang Paint' }} — {{ setting('company_name', 'Mixiang') }}</title>
+  <meta name="description" content="@yield('description', 'Sơn chống thấm, vật tư bơm keo, màng và lưới chống thấm — giá phân phối cho đại lý, cửa hàng vật liệu và nhà thầu.')">
+  <link rel="icon" href="{{ asset('images/mixiang/logo.png') }}">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1261A6',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#126DA6',
+        'primary-container': '#D5E7F2',
+        'on-primary-container': '#0E1116',
+        'secondary': '#2A95BF',
+        'on-secondary': '#242424',
+        'accent-light': '#73C6D9',
+        'surface': '#FFFFFF',
+        'on-surface': '#0E1116',
+        'surface-container-low': '#F1F6FA',
+        'surface-container': '#D5E7F2',
+        'on-surface-variant': '#5B6670',
+        'outline': '#8C9198',
+        'outline-variant': '#D5E7F2',
+        'success': '#1B7A4B',
+        'on-success': '#FFFFFF',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        '2xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section': '80px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Be Vietnam Pro"', 'sans-serif'],
+        'headline': ['"Be Vietnam Pro"', 'sans-serif'],
+        'title': ['"Be Vietnam Pro"', 'sans-serif'],
+        'body': ['"Be Vietnam Pro"', 'sans-serif'],
+        'label': ['"Be Vietnam Pro"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '58px', letterSpacing: '-1.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.75px', fontWeight: '800' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.75px', fontWeight: '800' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'body-lg': ['18px', { lineHeight: '28px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', fontWeight: '600' }],
+        'label-md': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+<style id="so-style">
+  .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .so-sec{--so-acc:#1261A6;--so-ink:#0E1116;--so-size:300px;position:relative;width:100%;height:clamp(640px,92vh,860px);overflow:hidden;background:#fff;color:var(--so-ink);isolation:isolate}
+  .so-rings{position:absolute;inset:0;pointer-events:none}
+  .so-ring{position:absolute;left:0;top:0;border-radius:50%;pointer-events:none;border:1px solid rgba(14,17,22,.13)}
+  .so-ring-in{border-style:dashed;border-color:rgba(14,17,22,.09)}
+  .so-stage{position:absolute;inset:0;z-index:1;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+  .so-stage.so-dragging{cursor:grabbing}
+  .so-shoe{position:absolute;left:0;top:0;width:var(--so-size);padding:0;margin:0;border:0;background:none;color:inherit;cursor:pointer;transform-origin:50% 62%;will-change:transform,opacity;visibility:hidden}
+  .so-ready .so-shoe{visibility:visible}
+  .so-img{display:block;width:100%;height:auto;max-width:none;pointer-events:none;-webkit-user-drag:none;mix-blend-mode:multiply;filter:drop-shadow(0 28px 22px rgba(14,17,22,.16))}
+  .so-shoe:focus-visible{outline:2px solid var(--so-acc);outline-offset:6px;border-radius:8px}
+  .so-ui{position:absolute;inset:0;z-index:5;pointer-events:none;display:flex;flex-direction:column;justify-content:space-between;padding:112px 64px 48px}
+  .so-info{pointer-events:auto;align-self:flex-start;max-width:460px;display:flex;flex-direction:column;gap:10px}
+  .so-meta{display:flex;align-items:center;gap:12px;min-height:16px;font-size:12px;font-weight:600;letter-spacing:1.6px;text-transform:uppercase;color:var(--so-ink);opacity:.75;font-variant-numeric:tabular-nums}
+  .so-meta-line{width:40px;height:1px;background:currentColor;opacity:.6}
+  .so-name{margin:0;font-size:44px;line-height:1.08;font-weight:800;letter-spacing:-.02em;text-transform:uppercase;text-wrap:balance}
+  .so-spec{font-size:19px;font-weight:600;font-variant-numeric:tabular-nums}
+  .so-view{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;margin-top:4px;font-size:13px;font-weight:600;letter-spacing:.3px;color:var(--so-ink);text-decoration:none;padding-bottom:3px;border-bottom:1px solid currentColor}
+  .so-view svg{width:14px;height:10px;transition:transform .3s cubic-bezier(.2,.8,.3,1)}
+  .so-view:hover svg{transform:translateX(4px)}
+  .so-name,.so-spec,.so-meta{transition:opacity .3s ease,transform .4s cubic-bezier(.2,.8,.3,1)}
+  .so-info.so-swap .so-name,.so-info.so-swap .so-spec,.so-info.so-swap .so-meta{opacity:0;transform:translateY(8px)}
+  .so-bottom{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:end;gap:24px}
+  .so-wheel-wrap{grid-column:2;pointer-events:auto;display:flex;flex-direction:column;align-items:center;gap:10px}
+  .so-buy{grid-column:3;justify-self:end;pointer-events:auto;width:min(360px,100%);display:flex;flex-direction:column;align-items:stretch;gap:12px}
+  .so-buy-label{font-size:11px;font-weight:600;letter-spacing:1.6px;text-transform:uppercase;opacity:.75;text-align:right}
+  .so-wheel{--r1:#3a3a3a;--r2:#9a9a9a;--r3:#e2e2e2;--r4:#fafafa;--r5:#b4b4b4;--r6:#444;position:relative;width:320px;max-width:100%;height:28px;border-radius:14px;background:rgba(14,17,22,.05);box-shadow:inset 0 0 0 1px rgba(14,17,22,.14);cursor:grab;touch-action:none;outline:none}
+  .so-wheel::before{content:'';position:absolute;inset:-14px -8px}
+  .so-wheel:active{cursor:grabbing}
+  .so-wheel:focus-visible{box-shadow:inset 0 0 0 1px var(--so-acc),0 0 0 3px rgba(18,97,166,.25)}
+  .so-roller{position:absolute;left:5px;right:5px;top:5px;bottom:5px;border-radius:9px;overflow:hidden;background:linear-gradient(180deg,var(--r1) 0%,var(--r2) 20%,var(--r3) 40%,var(--r4) 50%,var(--r5) 72%,var(--r6) 100%)}
+  .so-ridges{position:absolute;inset:0}
+  .so-ridges i{position:absolute;top:0;bottom:0;left:0;width:2px;background:linear-gradient(180deg,rgba(0,0,0,.55),rgba(0,0,0,.2) 50%,rgba(0,0,0,.6));will-change:transform,opacity}
+  .so-roller-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.7) 0%,rgba(0,0,0,0) 20%,rgba(255,255,255,.05) 50%,rgba(0,0,0,0) 80%,rgba(0,0,0,.7) 100%)}
+  .so-roller-gloss{position:absolute;left:0;right:0;top:42%;height:1px;background:rgba(255,255,255,.6)}
+  .so-notch{position:absolute;left:50%;top:-9px;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:var(--so-acc)}
+  .so-wheel-labels{display:flex;justify-content:space-between;width:320px;max-width:100%;font-size:9px;font-weight:600;letter-spacing:1.6px;text-transform:uppercase;opacity:.6;font-variant-numeric:tabular-nums}
+  .so-sizes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;width:100%}
+  .so-size{height:48px;padding:0 6px;border-radius:4px;border:1px solid rgba(14,17,22,.18);background:rgba(255,255,255,.55);color:var(--so-ink);font:inherit;font-size:14px;font-weight:600;cursor:pointer;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);transition:background .2s,color .2s,border-color .2s,transform .15s}
+  .so-size:hover{border-color:var(--so-ink)}
+  .so-size:active{transform:scale(.96)}
+  .so-size:focus-visible{outline:2px solid var(--so-acc);outline-offset:2px}
+  .so-size.so-on{background:var(--so-ink);color:#fff;border-color:var(--so-ink)}
+  .so-size.so-wide{grid-column:1/-1}
+  @media (max-width:1023px){.so-ui{padding:104px 32px 40px}.so-name{font-size:38px}}
+  @media (max-width:749.98px){
+    .so-sec{height:clamp(640px,96svh,760px);--so-size:190px}
+    .so-ui{padding:92px 20px 28px}
+    .so-name{font-size:28px}
+    .so-spec{font-size:16px}
+    .so-bottom{grid-template-columns:minmax(0,1fr);gap:16px}
+    .so-buy{grid-column:1;grid-row:1;width:min(300px,100%);justify-self:end}
+    .so-buy-label{display:none}
+    .so-wheel-wrap{grid-column:1;grid-row:2}
+    .so-wheel,.so-wheel-labels{width:min(320px,72%)}
+    .so-size{height:44px}
+    .so-rings{-webkit-mask-image:linear-gradient(to bottom,#000 calc(var(--so-fy,100%) - 120px),transparent calc(var(--so-fy,100%) - 12px));mask-image:linear-gradient(to bottom,#000 calc(var(--so-fy,100%) - 120px),transparent calc(var(--so-fy,100%) - 12px))}
+  }
+</style>
+  <style id="mx-style">
+    /* Nút gọi nổi: vòng sóng nháy + chuông rung */
+    .mx-call { position: relative; isolation: isolate; }
+    .mx-call::before, .mx-call::after {
+      content: ''; position: absolute; inset: 0; border-radius: 9999px; background: #1261A6; z-index: -1;
+      animation: mx-pulse 1.8s ease-out infinite;
+    }
+    .mx-call::after { animation-delay: .9s; }
+    .mx-call .mx-ring { animation: mx-ring 1.8s ease-in-out infinite; transform-origin: 50% 50%; }
+    @keyframes mx-pulse { 0% { transform: scale(1); opacity: .55; } 100% { transform: scale(1.9); opacity: 0; } }
+    @keyframes mx-ring {
+      0%, 50%, 100% { transform: rotate(0); }
+      5%, 15%, 25% { transform: rotate(-16deg); }
+      10%, 20%, 30% { transform: rotate(16deg); }
+    }
+    .mx-blink { animation: mx-blink 1.2s steps(2, start) infinite; }
+    @keyframes mx-blink { to { visibility: hidden; } }
+    @media (prefers-reduced-motion: reduce) {
+      .mx-call::before, .mx-call::after, .mx-call .mx-ring, .mx-blink { animation: none; }
+    }
+    [hidden] { display: none !important; }
+    .mx-qty input::-webkit-outer-spin-button, .mx-qty input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+    .mx-qty input { -moz-appearance: textfield; }
+  </style>
+  <style>
+    .prose-mx h2{font-size:1.5rem;font-weight:800;margin:1.6rem 0 .6rem}.prose-mx h3{font-size:1.15rem;font-weight:700;margin:1.2rem 0 .4rem}
+    .prose-mx p{margin:.7rem 0;line-height:1.8;color:#34404a}.prose-mx ul{list-style:disc;padding-left:1.4rem}
+    .prose-mx ol{list-style:decimal;padding-left:1.4rem;margin:.7rem 0}.prose-mx li{margin:.25rem 0;line-height:1.75}.prose-mx a{color:#1261A6;text-decoration:underline}
+    .prose-mx img{max-width:100%;height:auto;border-radius:12px;margin:1rem 0}.prose-mx blockquote{border-left:4px solid #D5E7F2;background:#F1F6FA;padding:.6rem 1rem;margin:1rem 0;border-radius:8px}
+    .prose-mx table{border-collapse:collapse;width:100%;margin:1rem 0}.prose-mx td,.prose-mx th{border:1px solid #D5E7F2;padding:.5rem .75rem;text-align:left}.prose-mx th{background:#F1F6FA}
+  </style>
+@php
+  $h = request()->routeIs('home') ? '' : route('home');
+  $zaloNo = preg_replace('/\D/', '', setting('zalo_phone') ?: setting('contact_hotline', '0393265582'));
+@endphp
+  <script id="mx-core">
+    (function () {
+      window.MX_GROUPS = {!! $mxCategories->map(fn ($c) => ['id' => $c['slug'], 'name' => $c['name']])->values()->toJson(JSON_UNESCAPED_UNICODE) !!};
+      window.MX_PRODUCTS = {!! $mxProducts->toJson(JSON_UNESCAPED_UNICODE|JSON_UNESCAPED_SLASHES) !!};
+      window.T = function (s) { return s; };
+      window.MX_HOME = @json($h);
+      window.MX_ZALO = @json($zaloNo);
+      window.MX_T = { added: @json(__('Đã thêm :n vào báo giá')) };
+      window.mxProduct = function (id) {
+        for (var i = 0; i < MX_PRODUCTS.length; i++) if (MX_PRODUCTS[i].id === id) return MX_PRODUCTS[i];
+        return null;
+      };
+      window.mxEsc = function (s) {
+        return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; });
+      };
+
+      // Danh sách báo giá: [{id, size, qty}] — lưu trong trình duyệt (nếu được phép)
+      var KEY = 'mx-quote-v1', items = [], subs = [];
+      try { items = JSON.parse(localStorage.getItem(KEY) || '[]') || []; } catch (e) { items = []; }
+      items = items.filter(function (x) { var p = x && mxProduct(x.id); return p && p.sizes.indexOf(x.size) > -1 && x.qty > 0; });
+      function save() {
+        try { localStorage.setItem(KEY, JSON.stringify(items)); } catch (e) {}
+        subs.forEach(function (f) { f(items); });
+      }
+      function clampQty(q) { q = Math.round(+q || 1); return q < 1 ? 1 : (q > 99999 ? 99999 : q); }
+      window.MXQ = {
+        get: function () { return items.slice(); },
+        lines: function () { return items.length; },
+        add: function (id, size, qty) {
+          var p = mxProduct(id); if (!p) return null;
+          if (p.sizes.indexOf(size) < 0) size = p.sizes[0];
+          qty = clampQty(qty);
+          for (var i = 0; i < items.length; i++) {
+            if (items[i].id === id && items[i].size === size) { items[i].qty = clampQty(items[i].qty + qty); save(); return p; }
+          }
+          items.push({ id: id, size: size, qty: qty }); save(); return p;
+        },
+        setQty: function (i, q) { if (items[i]) { items[i].qty = clampQty(q); save(); } },
+        setSize: function (i, s) {
+          var it = items[i]; if (!it) return;
+          for (var k = 0; k < items.length; k++) {
+            if (k !== i && items[k].id === it.id && items[k].size === s) { items[k].qty = clampQty(items[k].qty + it.qty); items.splice(i, 1); save(); return; }
+          }
+          it.size = s; save();
+        },
+        remove: function (i) { items.splice(i, 1); save(); },
+        clear: function () { items = []; save(); },
+        on: function (f) { subs.push(f); f(items); },
+        text: function () {
+          return items.map(function (x, i) { return (i + 1) + '. ' + mxProduct(x.id).name + ' — ' + x.size + ' × ' + x.qty; }).join('\n');
+        }
+      };
+    })();
+
+    window.mxPhoneOk = function (v) { v = String(v).replace(/[\s.\-()]/g, ''); return /^(0|\+?84)(3|5|7|8|9)\d{8}$/.test(v) || /^\+?\d{8,15}$/.test(v); };
+    // URL nhận dữ liệu form (Google Apps Script / API của Mixiang). Để trống = chỉ ghi ra console.
+    window.MX_ENDPOINT = @json(route('lead'));
+    window.mxSend = function (data) {
+      data.page = location.href; data.time = new Date().toISOString();
+      try {
+        return fetch(MX_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json', 'X-CSRF-TOKEN': document.querySelector('meta[name=csrf-token]').content }, body: JSON.stringify(data) }).catch(function () {});
+      } catch (e) {}
+    };
+
+    // Nút "Thêm vào báo giá" dùng chung: data-id, data-size (tuỳ chọn), data-qty (tuỳ chọn)
+  
+    function addToQuote(btn) {
+      var p = MXQ.add(btn.getAttribute('data-id'), btn.getAttribute('data-size'), btn.getAttribute('data-qty') || 1);
+      if (!p) return;
+      if (window.mxToast) mxToast(p.name);
+      var icon = btn.querySelector('.material-symbols-outlined');
+      if (icon) icon.textContent = 'check';
+      btn.classList.add('bg-success');
+      clearTimeout(btn._mxT);
+      btn._mxT = setTimeout(function () { if (icon) icon.textContent = 'add'; btn.classList.remove('bg-success'); }, 1400);
+    }
+
+
+  </script>
+  @stack('head')
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+<div class="min-h-screen flex flex-col">
+    <header class="sticky top-0 z-30 bg-surface/95 border-b border-outline-variant">
+      <div class="max-w-[1200px] mx-auto px-page-margin h-20 flex items-center justify-between gap-gutter-md">
+        <!-- Logo: Black circle with stylized M + MIXIANG below -->
+        <a href="{{ route('home') }}" class="flex flex-col items-center shrink-0">
+          <span class="w-9 h-9 rounded-full bg-on-surface text-surface flex items-center justify-center font-display text-title-md tracking-tight">M</span>
+          <span class="font-display text-label-sm text-on-surface tracking-widest mt-0.5">MIXIANG</span>
+        </a>
+
+        <!-- Navigation -->
+        <nav aria-label="Điều hướng chính" class="hidden lg:flex items-center gap-6">
+          <a href="{{ $h }}#tat-ca-san-pham" class="font-label text-label-md text-on-surface hover:text-primary whitespace-nowrap">Sản phẩm</a>
+          <a href="{{ $h }}#ve-mixiang" class="font-label text-label-md text-on-surface-variant hover:text-primary whitespace-nowrap">Về Mixiang</a>
+          <a href="{{ $h }}#giai-phap-pin" class="font-label text-label-md text-on-surface-variant hover:text-primary whitespace-nowrap">Giải pháp</a>
+          <a href="{{ $h }}#dai-ly" class="font-label text-label-md text-on-surface-variant hover:text-primary whitespace-nowrap">Đại lý</a>
+          <a href="{{ $h }}#tai-lieu" class="font-label text-label-md text-on-surface-variant hover:text-primary whitespace-nowrap">Tài liệu</a>
+          <a href="{{ route('blog') }}" class="font-label text-label-md text-on-surface-variant hover:text-primary whitespace-nowrap">Tin tức</a>
+          <a href="{{ $h }}#lien-he" class="font-label text-label-md text-on-surface-variant hover:text-primary whitespace-nowrap">Liên hệ</a>
+        </nav>
+
+        <!-- Right Actions -->
+        <div class="flex items-center gap-gutter-sm shrink-0">
+          <!-- Language select (dropdown) -->
+          <div class="relative" id="lang-box">
+            <button type="button" id="lang-btn" aria-haspopup="listbox" aria-expanded="false" aria-label="Chọn ngôn ngữ" class="inline-flex items-center gap-1.5 min-h-[44px] pl-2.5 pr-2 rounded-full border border-outline-variant bg-surface font-label text-label-md text-on-surface hover:bg-surface-container-low transition-colors duration-state-change">
+              <span id="lang-flag" class="inline-flex">@switch(app()->getLocale())@case('en')<svg class="w-5 h-5 rounded-full shrink-0" viewBox="0 0 24 24" aria-hidden="true"><clipPath id="uk-clip"><circle cx="12" cy="12" r="12"></circle></clipPath><g clip-path="url(#uk-clip)"><rect width="24" height="24" fill="#012169"></rect><path d="M0,0 L24,24 M24,0 L0,24" stroke="#FFFFFF" stroke-width="4"></path><path d="M0,0 L24,24 M24,0 L0,24" stroke="#C8102E" stroke-width="2"></path><path d="M12,0 V24 M0,12 H24" stroke="#FFFFFF" stroke-width="6"></path><path d="M12,0 V24 M0,12 H24" stroke="#C8102E" stroke-width="3.5"></path></g></svg>@break @case('zh')<svg class="w-5 h-5 rounded-full shrink-0" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#DE2910"></circle><polygon points="7,5.5 7.9,8.2 10.7,8.2 8.4,9.8 9.3,12.5 7,10.8 4.7,12.5 5.6,9.8 3.3,8.2 6.1,8.2" fill="#FFDE00"></polygon></svg>@break @default <svg class="w-5 h-5 rounded-full shrink-0" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#DA251D"></circle><polygon points="12,5 13.8,10.5 19.6,10.5 14.9,13.9 16.7,19.4 12,16 7.3,19.4 9.1,13.9 4.4,10.5 10.2,10.5" fill="#FFFF00"></polygon></svg>@endswitch</span>
+              <span id="lang-code" class="hidden sm:inline">{{ config('mixiang.locales')[app()->getLocale()] }}</span>
+              <span class="material-symbols-outlined text-[18px] text-on-surface-variant" aria-hidden="true">expand_more</span>
+            </button>
+            <ul id="lang-menu" role="listbox" aria-label="Ngôn ngữ" hidden class="absolute right-0 top-[calc(100%+6px)] w-44 p-1.5 rounded-xl border border-outline-variant bg-surface shadow-lg z-40">
+              @foreach (['vi' => 'Tiếng Việt', 'en' => 'English', 'zh' => '中文'] as $code => $label)
+              <li role="option" aria-selected="{{ app()->getLocale() === $code ? 'true' : 'false' }}" class="lang-opt">
+                <a href="{{ route('lang', $code) }}" hreflang="{{ $code }}" class="flex items-center gap-2.5 px-3 py-2.5 rounded-lg font-label text-label-md text-on-surface hover:bg-surface-container-low {{ app()->getLocale() === $code ? 'bg-primary-container' : '' }}">
+                  @if ($code === 'vi')<svg class="w-5 h-5 rounded-full shrink-0" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#DA251D"></circle><polygon points="12,5 13.8,10.5 19.6,10.5 14.9,13.9 16.7,19.4 12,16 7.3,19.4 9.1,13.9 4.4,10.5 10.2,10.5" fill="#FFFF00"></polygon></svg>@elseif ($code === 'en')<svg class="w-5 h-5 rounded-full shrink-0" viewBox="0 0 24 24" aria-hidden="true"><clipPath id="uk-clip2"><circle cx="12" cy="12" r="12"></circle></clipPath><g clip-path="url(#uk-clip2)"><rect width="24" height="24" fill="#012169"></rect><path d="M0,0 L24,24 M24,0 L0,24" stroke="#FFFFFF" stroke-width="4"></path><path d="M0,0 L24,24 M24,0 L0,24" stroke="#C8102E" stroke-width="2"></path><path d="M12,0 V24 M0,12 H24" stroke="#FFFFFF" stroke-width="6"></path><path d="M12,0 V24 M0,12 H24" stroke="#C8102E" stroke-width="3.5"></path></g></svg>@else <svg class="w-5 h-5 rounded-full shrink-0" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#DE2910"></circle><polygon points="7,5.5 7.9,8.2 10.7,8.2 8.4,9.8 9.3,12.5 7,10.8 4.7,12.5 5.6,9.8 3.3,8.2 6.1,8.2" fill="#FFDE00"></polygon></svg>@endif
+                  <span class="flex-1">{{ $label }}</span><span class="material-symbols-outlined text-[18px] text-primary lang-check" aria-hidden="true">check</span></a>
+              </li>
+              @endforeach
+            </ul>
+          </div>
+          <style>.lang-opt[aria-selected="false"] .lang-check{visibility:hidden}</style>
+          <script>
+          (function () {
+            var box = document.getElementById('lang-box'), btn = document.getElementById('lang-btn'), menu = document.getElementById('lang-menu');
+            function open(v) { menu.hidden = !v; btn.setAttribute('aria-expanded', v); }
+            btn.addEventListener('click', function () { open(menu.hidden); });
+            document.addEventListener('click', function (e) { if (!box.contains(e.target)) open(false); });
+            document.addEventListener('keydown', function (e) { if (e.key === 'Escape') open(false); });
+          })();
+          </script>
+
+          <!-- Quote List Icon + Badge -->
+          <a href="{{ route('quote') }}" onclick="event.preventDefault();mxOpenQuote()" aria-label="Danh sách báo giá" class="inline-flex items-center gap-2 min-h-[44px] px-3.5 py-2 rounded-full bg-surface-container-low text-on-surface hover:bg-primary-container">
+            <span class="material-symbols-outlined text-[20px] text-primary" aria-hidden="true">request_quote</span>
+            <span id="quote-count-badge" class="inline-flex items-center justify-center min-w-6 h-6 px-1.5 rounded-full bg-primary text-on-primary font-label text-label-sm tabular-nums">0</span>
+          </a>
+
+          <!-- Primary Pill CTA -->
+          <a href="{{ $h }}#lien-he" class="hidden sm:inline-flex items-center justify-center min-h-[44px] px-6 py-2.5 rounded-full bg-primary text-on-primary font-label text-label-lg whitespace-nowrap hover:bg-primary-hover">
+            <span>Nhận báo giá</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+<main id="top" class="flex-1">
+@yield('content')
+</main>
+
+    <footer class="bg-on-surface text-surface">
+      <div class="max-w-[1200px] mx-auto px-page-margin py-14 grid grid-cols-1 md:grid-cols-12 gap-gutter-xl">
+        <!-- Col 1: Company Info + Fanpage -->
+        <div class="md:col-span-4 flex flex-col gap-4">
+          <div class="flex items-center gap-3">
+            <div class="flex flex-col items-center">
+              <span class="w-10 h-10 rounded-full bg-surface text-on-surface flex items-center justify-center font-display text-title-md">M</span>
+              <span class="font-display text-label-sm text-surface tracking-widest mt-0.5">MIXIANG</span>
+            </div>
+            <div>
+              <p class="font-title text-title-md text-surface">CÔNG TY TNHH TM MIXIANG</p>
+              <p class="font-label text-label-md text-surface/75 tabular-nums">MST: {{ setting('company_tax_code') }}</p>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-1.5 text-surface/80">
+            <p class="font-body text-body-md">Kho: {{ setting('contact_warehouse_address') }}</p>
+            <p class="font-label text-label-md text-surface tabular-nums">Hotline: {{ setting('contact_hotline') ?: setting('contact_phone') }}@if (setting('contact_hotlines_extra')) · {{ str_replace('|', ' · ', setting('contact_hotlines_extra')) }}@endif</p>
+          </div>
+
+          <a href="{{ setting('social_facebook') }}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 self-start px-4 py-2 rounded-full bg-primary text-on-primary font-label text-label-md hover:bg-primary-hover">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">share</span>
+            <span>Fanpage Mixiang</span>
+          </a>
+        </div>
+
+        <!-- Col 2: Danh mục -->
+        <div class="md:col-span-2 flex flex-col gap-2.5">
+          <h3 class="font-label text-label-lg text-surface mb-1">Danh mục</h3>
+          @foreach ($mxCategories as $c)
+          <a href="{{ route('products', ['nhom' => $c['slug']]) }}" class="text-body-md text-surface/75 hover:text-surface">{{ $c['name'] }}</a>
+          @endforeach
+          <a href="{{ route('documents') }}" class="text-body-md text-surface/75 hover:text-surface">Catalog &amp; MSDS</a>
+          <a href="{{ $h }}#chung-chi" class="text-body-md text-surface/75 hover:text-surface">Chứng chỉ</a>
+        </div>
+
+        <!-- Col 3: Chính sách & Trang -->
+        <div class="md:col-span-3 flex flex-col gap-2.5">
+          <h3 class="font-label text-label-lg text-surface mb-1">Chính sách &amp; Hỗ trợ</h3>
+          <a href="{{ $h }}#lien-he" class="text-body-md text-surface/75 hover:text-surface">Chính sách bảo mật</a>
+          <a href="{{ $h }}#lien-he" class="text-body-md text-surface/75 hover:text-surface">Điều khoản sử dụng</a>
+          <a href="{{ $h }}#dai-ly" class="text-body-md text-surface/75 hover:text-surface">Chính sách đại lý &amp; sỉ</a>
+          <a href="{{ $h }}#lien-he" class="text-body-md text-surface/75 hover:text-surface">Hướng dẫn đặt báo giá</a>
+        </div>
+
+        <!-- Col 4: Map Card -->
+        <div class="md:col-span-3 flex flex-col gap-2.5">
+          <h3 class="font-label text-label-lg text-surface mb-1">Bản đồ kho Hà Nội</h3>
+          <div class="rounded-xl bg-surface/10 border border-surface/20 p-4 flex flex-col gap-3">
+            <div class="flex items-start gap-2.5">
+              <span class="material-symbols-outlined text-[22px] text-accent-light shrink-0" aria-hidden="true">location_on</span>
+              <p class="font-label text-label-md text-surface/90">{{ setting('contact_warehouse_address') }}</p>
+            </div>
+            <a href="{{ setting('contact_map_url') }}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1.5 min-h-[40px] px-4 py-2 rounded-full bg-surface text-on-surface font-label text-label-md hover:bg-primary-container">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">map</span>
+              <span>Mở Google Maps</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="border-t border-surface/15">
+        <div class="max-w-[1200px] mx-auto px-page-margin py-5 flex flex-wrap items-center justify-between gap-gutter-md text-surface/65">
+          <p class="font-label text-label-md">© {{ date('Y') }} {{ setting('company_name') }}.</p>
+          <p class="font-label text-label-md">{{ setting('site_domain') }}</p>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+</div>
+
+  <!-- Nút nổi: Zalo + Gọi điện (nháy) -->
+  <div class="fixed right-4 bottom-4 sm:right-6 sm:bottom-6 z-40 flex flex-col items-end gap-3">
+    <a href="https://zalo.me/{{ $zaloNo }}" target="_blank" rel="noopener" aria-label="Nhắn Zalo Mixiang" class="w-14 h-14 rounded-full bg-[#0068FF] text-white shadow-lg flex items-center justify-center font-display text-[13px] font-bold tracking-tight hover:scale-105 transition-transform">Zalo</a>
+    <a href="tel:{{ hotline_tel() }}" aria-label="Gọi Mixiang {{ setting('contact_hotline') ?: setting('contact_phone') }}" class="group flex items-center gap-2">
+      <span class="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-surface text-on-surface border border-outline-variant shadow-md font-label text-label-lg tabular-nums"><span class="w-2 h-2 rounded-full bg-error mx-blink" aria-hidden="true"></span>{{ setting('contact_hotline') ?: setting('contact_phone') }}</span>
+      <span class="mx-call w-14 h-14 rounded-full bg-primary text-on-primary shadow-lg flex items-center justify-center">
+        <span class="material-symbols-outlined mx-ring text-[26px]" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">call</span>
+      </span>
+    </a>
+  </div>
+
+  <!-- Thông báo nhỏ khi thêm vào báo giá -->
+  <div id="mx-toast" hidden role="status" aria-live="polite" class="fixed left-1/2 -translate-x-1/2 bottom-24 sm:bottom-8 z-50 max-w-[calc(100vw-32px)] flex items-center gap-3 pl-4 pr-2 py-2 rounded-full bg-on-surface text-surface shadow-xl">
+    <span class="material-symbols-outlined text-[20px] text-success-light" aria-hidden="true">check_circle</span>
+    <span id="mx-toast-text" class="font-label text-label-md truncate"></span>
+    <button type="button" id="mx-toast-btn" onclick="mxOpenQuote()" class="shrink-0 px-3 py-1.5 rounded-full bg-surface/15 font-label text-label-md hover:bg-surface/25">Xem danh sách</button>
+  </div>
+
+  <!-- Ngăn kéo danh sách báo giá -->
+  <div id="qd" hidden class="fixed inset-0 z-[60]">
+    <div data-qd-close class="absolute inset-0 bg-black/40"></div>
+    <aside role="dialog" aria-modal="true" aria-labelledby="qd-title" class="absolute right-0 top-0 h-full w-full max-w-[440px] bg-surface flex flex-col shadow-2xl">
+      <div class="flex items-center justify-between gap-3 px-5 h-16 border-b border-outline-variant">
+        <h2 id="qd-title" class="font-title text-title-md text-on-surface">Danh sách báo giá <span id="qd-count" class="text-on-surface-variant tabular-nums"></span></h2>
+        <button type="button" data-qd-close aria-label="Đóng" class="w-10 h-10 rounded-full hover:bg-surface-container-low flex items-center justify-center"><span class="material-symbols-outlined" aria-hidden="true">close</span></button>
+      </div>
+      <div id="qd-list" class="flex-1 overflow-y-auto p-4 flex flex-col gap-3"></div>
+      <div class="p-4 border-t border-outline-variant flex flex-col gap-3">
+        <p class="font-label text-label-sm text-on-surface-variant">Giá đại lý đã gồm VAT, chưa gồm vận chuyển. Mixiang báo giá theo số lượng và khu vực.</p>
+        <div class="flex items-center gap-2">
+          <button type="button" id="qd-clear" class="min-h-[48px] px-4 rounded-full font-label text-label-md text-on-surface-variant hover:text-error">Xóa hết</button>
+          <button type="button" id="qd-go" class="flex-1 inline-flex items-center justify-center gap-2 min-h-[48px] px-5 rounded-full bg-primary text-on-primary font-label text-label-lg hover:bg-primary-hover">Điền thông tin nhận báo giá<span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span></button>
+        </div>
+      </div>
+    </aside>
+  </div>
+  <script id="mx-ui">
+    (function () {
+      // ---- toast
+      var toast = document.getElementById('mx-toast'), tt = document.getElementById('mx-toast-text'), tb = document.getElementById('mx-toast-btn'), timer;
+      window.mxToast = function (name, info) {
+        tt.textContent = info ? name : MX_T.added.replace(':n', name);
+        tb.hidden = !!info;
+        toast.hidden = false;
+        clearTimeout(timer); timer = setTimeout(function () { toast.hidden = true; }, info ? 4000 : 3000);
+      };
+
+      // ---- ngăn kéo
+      var qd = document.getElementById('qd'), list = document.getElementById('qd-list'), lastFocus = null;
+      window.mxOpenQuote = function () {
+        lastFocus = document.activeElement; toast.hidden = true;
+        qd.hidden = false; document.body.style.overflow = 'hidden';
+        qd.querySelector('[data-qd-close].w-10').focus();
+      };
+      function close() { qd.hidden = true; document.body.style.overflow = ''; if (lastFocus && lastFocus.focus) lastFocus.focus(); }
+      qd.addEventListener('click', function (e) { if (e.target.closest('[data-qd-close]')) close(); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !qd.hidden) close(); });
+      document.getElementById('qd-go').addEventListener('click', function () {
+        close(); var tgt = document.getElementById('lien-he'); if (!tgt) { location.href = @json(route('quote')); return; } tgt.scrollIntoView({ behavior: 'smooth' });
+        setTimeout(function () { var p = document.querySelector('#lead-form [name=phone]'); if (p) p.focus({ preventScroll: true }); }, 500);
+      });
+      document.getElementById('qd-clear').addEventListener('click', function () { if (MXQ.lines() && confirm('Xóa toàn bộ danh sách báo giá?')) MXQ.clear(); });
+
+      function thumb(p) {
+        var pic = p.thumb || p.img;
+        return '<span class="w-14 h-14 rounded-lg bg-surface-container-low border border-outline-variant flex items-center justify-center shrink-0 overflow-hidden">' +
+          (pic ? '<img src="' + pic + '" alt="" class="max-w-[85%] max-h-[85%] object-contain">' : '<span class="font-display text-on-surface-variant">M</span>') + '</span>';
+      }
+      function emptyHtml(compact) {
+        return '<div class="flex flex-col items-center justify-center text-center gap-2 ' + (compact ? 'py-4' : 'py-12') + ' text-on-surface-variant">' +
+          '<span class="material-symbols-outlined text-[32px]" aria-hidden="true">request_quote</span>' +
+          '<span class="text-body-md">' + T('Chưa chọn sản phẩm nào.') + (compact ? ' ' + T('Bạn có thể ghi nhu cầu vào ô Ghi chú.') : '') + '</span>' +
+          '<a href="' + MX_HOME + '#tat-ca-san-pham" ' + (compact ? '' : 'data-qd-close ') + 'class="font-label text-label-md text-primary hover:underline">Xem tất cả sản phẩm</a></div>';
+      }
+      function renderDrawer(items) {
+        document.getElementById('qd-count').textContent = items.length ? '(' + items.length + ')' : '';
+        if (!items.length) { list.innerHTML = emptyHtml(false); return; }
+        list.innerHTML = items.map(function (x, i) {
+          var p = mxProduct(x.id);
+          var size = p.sizes.length > 1
+            ? '<select data-i="' + i + '" data-act="size" aria-label="Quy cách" class="mt-1 w-full max-w-[220px] h-9 pl-3 pr-8 py-0 rounded-full border border-outline-variant bg-surface text-label-md focus:border-primary focus:ring-1 focus:ring-primary">' +
+                p.sizes.map(function (s) { return '<option' + (s === x.size ? ' selected' : '') + '>' + mxEsc(s) + '</option>'; }).join('') + '</select>'
+            : '<span class="block mt-1 font-label text-label-sm text-on-surface-variant">' + mxEsc(x.size) + '</span>';
+          return '<div class="flex gap-3 p-3 rounded-xl border border-outline-variant">' + thumb(p) +
+            '<div class="flex-1 min-w-0"><div class="flex items-start justify-between gap-2"><a href="' + p.url + '" class="font-title text-title-md text-on-surface leading-snug hover:text-primary">' + mxEsc(p.name) + '</a>' +
+            '<button type="button" data-i="' + i + '" data-act="del" aria-label="' + T('Xóa') + ' ' + mxEsc(p.name) + '" class="w-8 h-8 -mt-1 -mr-1 rounded-full text-on-surface-variant hover:text-error hover:bg-surface-container-low flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete</span></button></div>' +
+            size +
+            '<div class="mx-qty mt-2 inline-flex items-center rounded-full border border-outline-variant h-9">' +
+              '<button type="button" data-i="' + i + '" data-act="dec" aria-label="Giảm" class="w-9 h-9 text-on-surface-variant hover:text-primary">−</button>' +
+              '<input type="number" min="1" data-i="' + i + '" data-act="qty" value="' + x.qty + '" inputmode="numeric" aria-label="Số lượng" class="w-14 h-9 p-0 border-0 bg-transparent text-center text-body-md tabular-nums focus:ring-0">' +
+              '<button type="button" data-i="' + i + '" data-act="inc" aria-label="Tăng" class="w-9 h-9 text-on-surface-variant hover:text-primary">+</button>' +
+            '</div></div></div>';
+        }).join('');
+      }
+      list.addEventListener('click', function (e) {
+        var b = e.target.closest('button[data-act]'); if (!b) return;
+        var i = +b.dataset.i, it = MXQ.get()[i]; if (!it) return;
+        if (b.dataset.act === 'del') MXQ.remove(i);
+        if (b.dataset.act === 'inc') MXQ.setQty(i, it.qty + 1);
+        if (b.dataset.act === 'dec') MXQ.setQty(i, it.qty - 1);
+      });
+      list.addEventListener('change', function (e) {
+        var t = e.target, i = +t.dataset.i;
+        if (t.dataset.act === 'qty') MXQ.setQty(i, t.value);
+        if (t.dataset.act === 'size') MXQ.setSize(i, t.value);
+      });
+
+      // ---- tóm tắt trong form liên hệ
+      var lfCart = document.getElementById('lf-cart'), lfCount = document.getElementById('lf-count');
+      function renderForm(items) {
+        if (!lfCart) return;
+        lfCount.textContent = items.length ? '(' + items.length + ')' : '';
+        if (!items.length) { lfCart.innerHTML = emptyHtml(true); return; }
+        lfCart.innerHTML = items.map(function (x) {
+          var p = mxProduct(x.id);
+          return '<div class="flex items-center gap-3 p-2 rounded-lg bg-surface">' + thumb(p).replace('w-14 h-14', 'w-10 h-10') +
+            '<div class="flex-1 min-w-0"><p class="font-label text-label-lg text-on-surface truncate">' + mxEsc(p.name) + '</p><p class="font-label text-label-sm text-on-surface-variant">' + mxEsc(x.size) + '</p></div>' +
+            '<span class="font-title text-title-md text-on-surface tabular-nums">× ' + x.qty + '</span></div>';
+        }).join('');
+      }
+
+      // ---- badge header
+      var badge = document.getElementById('quote-count-badge');
+      MXQ.on(function (items) {
+        if (badge) badge.textContent = String(items.length);
+        renderDrawer(items); renderForm(items);
+      });
+
+      // ---- gửi form báo giá
+      var form = document.getElementById('lead-form'), lastText = '';
+      if (form) form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var ph = form.elements['phone'], ok = mxPhoneOk(ph.value);
+        form.querySelector('.lf-err').classList.toggle('hidden', ok);
+        ph.classList.toggle('border-error', !ok);
+        if (!ok) { ph.focus(); return; }
+        var ctype = (form.querySelector('[name=ctype]:checked') || {}).value || '';
+        var data = {
+          type: 'bao-gia', phone: ph.value.trim(), name: form.elements['name'].value.trim(), ctype: ctype,
+          province: form.elements['province'].value.trim(), shop: form.elements['shop'].value.trim(), note: form.elements['note'].value.trim(),
+          items: MXQ.get().map(function (x) { return { id: x.id, name: mxProduct(x.id).name, size: x.size, qty: x.qty }; })
+        };
+        lastText = 'Yêu cầu báo giá Mixiang\n' +
+          'SĐT: ' + data.phone + (data.name ? ' · ' + data.name : '') + '\n' +
+          (ctype ? 'Khách: ' + ctype + '\n' : '') +
+          (data.shop ? 'Cửa hàng/Công ty: ' + data.shop + '\n' : '') +
+          (data.province ? 'Khu vực: ' + data.province + '\n' : '') +
+          (data.items.length ? 'Sản phẩm:\n' + MXQ.text() + '\n' : '') +
+          (data.note ? 'Ghi chú: ' + data.note : '');
+        mxSend(data);
+        document.getElementById('lead-phone').textContent = data.phone;
+        document.getElementById('lead-done').hidden = false;
+        MXQ.clear(); form.elements['note'].value = '';
+      });
+      var zb = document.getElementById('lead-zalo');
+      if (zb) zb.addEventListener('click', function () {
+        var go = function () { window.open('https://zalo.me/' + MX_ZALO, '_blank', 'noopener'); };
+        if (navigator.clipboard && lastText) navigator.clipboard.writeText(lastText).then(function () { mxToast('Đã sao chép nội dung — dán vào Zalo để gửi', true); go(); }, go);
+        else go();
+      });
+    })();
+  </script>
+@include('frontend.partials.product-popup')
+@stack('scripts')
+</body>
+</html>

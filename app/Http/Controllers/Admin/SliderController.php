@@ -9,6 +9,8 @@ use Illuminate\Support\Facades\Storage;
 
 class SliderController extends Controller
 {
+    use \App\Http\Controllers\Admin\Concerns\HandlesTranslations;
+
     public function index()
     {
         $sliders = Slider::orderBy('order')->paginate(15);
@@ -40,6 +42,7 @@ class SliderController extends Controller
             $validated['image'] = $this->convertUrlToStoragePath($validated['image']);
         }
 
+        $validated = $this->withTranslations($request, $validated, \App\Models\Slider::class);
         Slider::create($validated);
 
         return redirect()->route('admin.sliders.index')
@@ -76,6 +79,7 @@ class SliderController extends Controller
             }
         }
 
+        $validated = $this->withTranslations($request, $validated, \App\Models\Slider::class);
         $slider->update($validated);
 
         return redirect()->route('admin.sliders.index')

@@ -36,6 +36,15 @@
 
                     <div class="col-md-4">
                         <div class="mb-3">
+                            <label for="image" class="form-label">Ảnh đại diện (hiện ở trang chủ)</label>
+                            <div class="input-group">
+                                <input type="text" class="form-control" id="image" name="image" value="{{ old('image') }}" readonly>
+                                <button type="button" class="btn btn-outline-secondary" onclick="openFileBrowser('image', 'image')"><i class="bi bi-folder2-open"></i> Chọn ảnh</button>
+                            </div>
+                            <img id="image_preview" src="{{ (old('image')) ? storage_url(old('image')) : '' }}" alt="" class="img-thumbnail mt-2" style="max-width: 200px; {{ (old('image')) ? '' : 'display:none;' }}">
+                        </div>
+
+                        <div class="mb-3">
                             <label for="type" class="form-label">Loại danh mục <span class="text-danger">*</span></label>
                             <select class="form-select @error('type') is-invalid @enderror" id="type" name="type" required>
                                 <option value="product" {{ old('type') == 'product' ? 'selected' : '' }}>Sản phẩm</option>
@@ -90,6 +99,8 @@
                     <i class="bi bi-x-circle me-1"></i> Hủy
                 </a>
             </div>
+        
+    @include('admin.partials.translations', ['model' => new \App\Models\Category, 'fields' => \App\Models\Category::TRANSLATABLE])
         </form>
     </div>
 @endsection

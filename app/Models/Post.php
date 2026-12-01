@@ -4,14 +4,19 @@ namespace App\Models;
 
 use Cviebrock\EloquentSluggable\Sluggable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use App\Models\Concerns\HasTranslations;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Post extends Model
 {
-    use HasFactory, SoftDeletes, Sluggable;
+    /** Trường có bản dịch EN/中文 (kiểu ô nhập trong form quản trị). */
+    public const TRANSLATABLE = ['title' => 'text', 'excerpt' => 'textarea', 'content' => 'editor'];
+
+    use HasTranslations, HasFactory, SoftDeletes, Sluggable;
 
     protected $fillable = [
+        'translations',
         'category_id',
         'user_id',
         'title',
@@ -28,6 +33,7 @@ class Post extends Model
     ];
 
     protected $casts = [
+        'translations' => 'array',
         'is_featured' => 'boolean',
         'is_active' => 'boolean',
         'published_at' => 'datetime',
@@ -48,6 +54,12 @@ class Post extends Model
     /**
      * Scope for active posts
      */
+    public function imageUrl(): string
+    {
+        return $this->image ? storage_url($this->image) : asset('images/mixiang/post-1.svg');
+    }
+
+
     public function scopeActive($query)
     {
         return $query->where('is_active', true);

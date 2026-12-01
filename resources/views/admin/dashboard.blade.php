@@ -3,166 +3,45 @@
 @section('title', 'Dashboard')
 
 @section('content')
-    <!-- Stats Cards -->
     <div class="row">
+        @foreach ([['Yêu cầu hôm nay', $today, 'primary', 'telephone-inbound'], ['Mới, chưa gọi lại', $counts['new'] ?? 0, 'danger', 'exclamation-circle'], ['Đã báo giá', $counts['quoted'] ?? 0, 'warning', 'receipt'], ['Chốt đơn', $counts['won'] ?? 0, 'success', 'check2-circle']] as [$label, $value, $color, $icon])
         <div class="col-lg-3 col-6">
-            <div class="small-box text-bg-primary">
-                <div class="inner">
-                    <h3>{{ $stats['products'] }}</h3>
-                    <p><i class="bi bi-box"></i> Sản phẩm</p>
-                </div>
-                <a href="{{ route('admin.products.index') }}" class="small-box-footer">
-                    Xem chi tiết <i class="bi bi-arrow-right"></i>
-                </a>
+            <div class="small-box text-bg-{{ $color }}">
+                <div class="inner"><h3>{{ $value }}</h3><p><i class="bi bi-{{ $icon }}"></i> {{ $label }}</p></div>
+                <a href="{{ route('admin.quote-requests.index') }}" class="small-box-footer">Xem chi tiết <i class="bi bi-arrow-right"></i></a>
             </div>
         </div>
-
-        <div class="col-lg-3 col-6">
-            <div class="small-box text-bg-success">
-                <div class="inner">
-                    <h3>{{ $stats['services'] }}</h3>
-                    <p><i class="bi bi-gear"></i>Dịch vụ</p>
-                </div>
-                <a href="{{ route('admin.services.index') }}" class="small-box-footer">
-                    Xem chi tiết <i class="bi bi-arrow-right"></i>
-                </a>
-            </div>
-        </div>
-
-        <div class="col-lg-3 col-6">
-            <div class="small-box text-bg-warning">
-                <div class="inner">
-                    <h3>{{ $stats['posts'] }}</h3>
-                    <p><i class="bi bi-newspaper"></i>Bài viết</p>
-                </div>
-                <a href="{{ route('admin.posts.index') }}" class="small-box-footer">
-                    Xem chi tiết <i class="bi bi-arrow-right"></i>
-                </a>
-            </div>
-        </div>
-
-        <div class="col-lg-3 col-6">
-            <div class="small-box text-bg-danger">
-                <div class="inner">
-                    <h3>{{ $stats['new_inquiries'] }}</h3>
-                    <p><i class="bi bi-envelope"></i>Liên hệ mới</p>
-                </div>
-                <a href="{{ route('admin.inquiries.index') }}" class="small-box-footer">
-                    Xem chi tiết <i class="bi bi-arrow-right"></i>
-                </a>
-            </div>
-        </div>
+        @endforeach
     </div>
 
     <div class="row">
-        <!-- Recent Inquiries -->
-        <div class="col-md-6">
+        <div class="col-lg-8">
             <div class="card">
-                <div class="card-header">
-                    <h3 class="card-title">
-                        <i class="bi bi-envelope me-2"></i>
-                        Liên hệ gần đây
-                    </h3>
-                    <div class="card-tools">
-                        <a href="{{ route('admin.inquiries.index') }}" class="btn btn-tool">
-                            Xem tất cả
-                        </a>
-                    </div>
-                </div>
-                <div class="card-body p-0">
-                    <ul class="list-group list-group-flush">
-                        @forelse($recentInquiries as $inquiry)
-                            <li class="list-group-item d-flex justify-content-between align-items-center">
-                                <div>
-                                    <strong>{{ $inquiry->name }}</strong>
-                                    <br>
-                                    <small class="text-muted">{{ $inquiry->email }}</small>
-                                </div>
-                                <div class="text-end">
-                                    <span class="badge bg-{{ $inquiry->status_color }}">{{ $inquiry->status_label }}</span>
-                                    <br>
-                                    <small class="text-muted">{{ $inquiry->created_at->diffForHumans() }}</small>
-                                </div>
-                            </li>
-                        @empty
-                            <li class="list-group-item text-muted text-center">Chưa có liên hệ nào</li>
-                        @endforelse
-                    </ul>
-                </div>
+                <div class="card-header d-flex justify-content-between"><h3 class="card-title">Yêu cầu mới nhất</h3><a href="{{ route('admin.quote-requests.index') }}">Xem tất cả</a></div>
+                <div class="table-responsive"><table class="table mb-0 align-middle"><tbody>
+                    @forelse ($latest as $r)
+                        <tr>
+                            <td><a href="{{ route('admin.quote-requests.show', $r) }}" class="fw-bold">#{{ $r->id }} · {{ $r->phone }}</a><div class="small text-muted">{{ $r->name }} · {{ $r->items->count() }} sản phẩm</div></td>
+                            <td>@include('admin.quote-requests.status', ['s' => $r->status])</td>
+                            <td class="text-end text-muted">{{ $r->created_at->diffForHumans() }}</td>
+                        </tr>
+                    @empty<tr><td class="text-center text-muted py-4">Chưa có yêu cầu.</td></tr>@endforelse
+                </tbody></table></div>
             </div>
         </div>
-
-        <!-- Recent Posts -->
-        <div class="col-md-6">
+        <div class="col-lg-4">
             <div class="card">
-                <div class="card-header">
-                    <h3 class="card-title">
-                        <i class="bi bi-newspaper me-2"></i>
-                        Bài viết gần đây
-                    </h3>
-                    <div class="card-tools">
-                        <a href="{{ route('admin.posts.index') }}" class="btn btn-tool">
-                            Xem tất cả
-                        </a>
-                    </div>
-                </div>
-                <div class="card-body p-0">
-                    <ul class="list-group list-group-flush">
-                        @forelse($recentPosts as $post)
-                            <li class="list-group-item d-flex justify-content-between align-items-center">
-                                <div>
-                                    <a href="{{ route('admin.posts.edit', $post) }}">
-                                        <strong>{{ Str::limit($post->title, 40) }}</strong>
-                                    </a>
-                                    <br>
-                                    <small class="text-muted">
-                                        Bởi {{ $post->author?->name ?? 'Unknown' }}
-                                    </small>
-                                </div>
-                                <div class="text-end">
-                                    @if($post->is_active)
-                                        <span class="badge bg-success">Đã đăng</span>
-                                    @else
-                                        <span class="badge bg-secondary">Nháp</span>
-                                    @endif
-                                    <br>
-                                    <small class="text-muted">{{ $post->created_at->diffForHumans() }}</small>
-                                </div>
-                            </li>
-                        @empty
-                            <li class="list-group-item text-muted text-center">Chưa có bài viết nào</li>
-                        @endforelse
-                    </ul>
-                </div>
+                <div class="card-header"><h3 class="card-title">Sản phẩm được quan tâm nhiều nhất</h3></div>
+                <ul class="list-group list-group-flush">
+                    @forelse ($topProducts as $t)<li class="list-group-item d-flex justify-content-between"><span>{{ $t->product_name }}</span><b>{{ $t->n }} lượt</b></li>
+                    @empty<li class="list-group-item text-center text-muted py-4">Chưa có dữ liệu.</li>@endforelse
+                </ul>
             </div>
-        </div>
-    </div>
-
-    <!-- Quick Actions -->
-    <div class="row">
-        <div class="col-12">
-            <div class="card">
-                <div class="card-header">
-                    <h3 class="card-title">
-                        <i class="bi bi-lightning me-2"></i>
-                        Thao tác nhanh
-                    </h3>
-                </div>
-                <div class="card-body">
-                    <a href="{{ route('admin.products.create') }}" class="btn btn-primary me-2">
-                        <i class="bi bi-plus-circle me-1"></i> Thêm sản phẩm
-                    </a>
-                    <a href="{{ route('admin.posts.create') }}" class="btn btn-success me-2">
-                        <i class="bi bi-plus-circle me-1"></i> Thêm bài viết
-                    </a>
-                    <a href="{{ route('admin.services.create') }}" class="btn btn-info me-2">
-                        <i class="bi bi-plus-circle me-1"></i> Thêm dịch vụ
-                    </a>
-                    <a href="{{ route('admin.sliders.create') }}" class="btn btn-warning">
-                        <i class="bi bi-plus-circle me-1"></i> Thêm slider
-                    </a>
-                </div>
-            </div>
+            <div class="card"><div class="card-body d-flex gap-2 flex-wrap">
+                <a href="{{ route('admin.products.create') }}" class="btn btn-primary btn-sm"><i class="bi bi-plus-circle"></i> Thêm sản phẩm</a>
+                <a href="{{ route('admin.posts.create') }}" class="btn btn-outline-primary btn-sm"><i class="bi bi-plus-circle"></i> Thêm bài viết</a>
+                <a href="{{ route('home') }}" target="_blank" class="btn btn-outline-secondary btn-sm"><i class="bi bi-box-arrow-up-right"></i> Xem website</a>
+            </div></div>
         </div>
     </div>
 @endsection
