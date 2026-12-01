@@ -93,3 +93,63 @@ if (!function_exists('hl')) {
         return new \Illuminate\Support\HtmlString(preg_replace('/\*(.+?)\*/u', '<span class="'.e($class).'">$1</span>', $safe));
     }
 }
+
+if (!function_exists('embed_src')) {
+    /**
+     * Lấy link nhúng (src) từ ô quản trị: nhận cả link trơn lẫn đoạn <iframe ...> dán từ Facebook/Google Maps.
+     * Chỉ chấp nhận https và đúng tên miền cho phép; trả '' nếu không hợp lệ (không bao giờ in nguyên HTML người nhập).
+     */
+    function embed_src(?string $raw, array $hosts): string
+    {
+        $raw = trim((string) $raw);
+        if ($raw === '') {
+            return '';
+        }
+        if (preg_match('/src\s*=\s*["\']([^"\']+)["\']/i', $raw, $m)) {
+            $raw = html_entity_decode($m[1]);
+        }
+        $u = parse_url($raw);
+        if (!$u || ($u['scheme'] ?? '') !== 'https' || empty($u['host'])) {
+            return '';
+        }
+        foreach ($hosts as $h) {
+            if ($u['host'] === $h || str_ends_with($u['host'], '.'.$h)) {
+                return $raw;
+            }
+        }
+
+        return '';
+    }
+}
+
+if (!function_exists('fanpage_src')) {
+    /** Link khung Facebook Page plugin: ưu tiên mã nhúng admin dán (fanpage_embed), nếu không thì dựng từ link Fanpage. */
+    function fanpage_src(int $w = 340, int $h = 360): string
+    {
+        $src = embed_src(setting('fanpage_embed'), ['facebook.com']);
+        if ($src !== '' && str_contains($src, '/plugins/')) {
+            return $src;
+        }
+        $fb = trim((string) setting('social_facebook'));
+        if ($fb === '') {
+            return '';
+        }
+
+        return 'https://www.facebook.com/plugins/page.php?'.http_build_query(['href' => $fb, 'tabs' => 'timeline', 'width' => $w, 'height' => $h, 'small_header' => 'true', 'adapt_container_width' => 'true', 'hide_cover' => 'false', 'show_facepile' => 'true']);
+    }
+}
+
+if (!function_exists('map_src')) {
+    /** Link khung Google Maps: ưu tiên mã nhúng admin dán (contact_map_embed), nếu không thì dựng từ địa chỉ kho. */
+    function map_src(): string
+    {
+        $src = embed_src(setting('contact_map_embed'), ['google.com', 'google.com.vn']);
+        if ($src !== '') {
+            return $src;
+        }
+        $addr = trim((string) (setting('contact_warehouse_address') ?: setting('contact_address')));
+
+        return $addr === '' ? '' : 'https://www.google.com/maps?'.http_build_query(['q' => $addr, 'output' => 'embed', 'hl' => app()->getLocale() === 'vi' ? 'vi' : 'en']);
+    }
+}
+

@@ -112,7 +112,7 @@ class SettingSeeder extends Seeder
                 'type' => 'textarea',
                 'group' => 'contact',
                 'label' => 'Google Map Embed',
-                'description' => 'Mã nhúng Google Map',
+                'description' => 'Không bắt buộc: dán mã nhúng (iframe) hoặc link nhúng từ Google Maps. Để trống = tự dựng bản đồ từ địa chỉ kho.',
                 'order' => 5,
             ],
             [
@@ -195,7 +195,7 @@ class SettingSeeder extends Seeder
                 'type' => 'textarea',
                 'group' => 'social',
                 'label' => 'Facebook Fanpage Embed',
-                'description' => 'Mã nhúng Facebook Fanpage (lấy từ Facebook Page Plugin)',
+                'description' => 'Không bắt buộc: dán mã nhúng từ Facebook Page Plugin. Để trống = tự dựng từ link Fanpage ở mục Mạng xã hội.',
                 'order' => 6,
             ],
 

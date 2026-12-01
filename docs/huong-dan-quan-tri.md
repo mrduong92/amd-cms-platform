@@ -140,3 +140,12 @@ Menu **Cài đặt** chia theo nhóm: tên công ty, MST, **hotline** (nút Gọ
 | Sửa xong website chưa đổi | Bấm xóa cache (biểu tượng mũi tên vòng ở thanh trên) rồi tải lại trang bằng Ctrl+F5. |
 | Không nhận được tin Zalo | Xem **Nhật ký Zalo**, làm lại bước liên kết ở mục 11. |
 | Vẫn lỗi | Liên hệ AMD AI Solutions: 033 588 9293 · amdnewtech68@gmail.com |
+
+## Trang tĩnh, footer, Fanpage và bản đồ
+
+- **Menu "Về Mixiang" và "Liên hệ"** trỏ tới hai trang trong **Trang tĩnh** có slug `ve-mixiang` và `lien-he`. Sửa nội dung (3 ngôn ngữ) ngay trong trang đó; **không đổi slug** vì menu dùng slug để tìm trang. Template "Giới thiệu" tự thêm bảng thông tin công ty; template "Liên hệ" tự thêm thông tin liên hệ, bản đồ và form nhận báo giá.
+- **Footer** lấy từ **Cài đặt**: tên công ty, MST, địa chỉ, kho, email, giờ làm việc, hotline chính (`Hotline`), hotline phụ (nhiều số cách nhau dấu `|`) và đoạn giới thiệu ở mục Footer. Mỗi hotline là một dòng bấm gọi được.
+- **Fanpage:** nhập link trang ở Cài đặt → Mạng xã hội → Facebook, **dạng `https://www.facebook.com/profile.php?id=...` hoặc `https://www.facebook.com/<tên trang>`** (link dạng `/share/...` không nhúng được). Khung Page plugin tự dựng; muốn tự chọn kiểu hiển thị thì dán mã nhúng vào ô "Facebook Fanpage Embed".
+- **Bản đồ:** tự dựng từ địa chỉ kho (Cài đặt → Liên hệ). Muốn ghim đúng vị trí thì dán mã nhúng hoặc link nhúng của Google Maps vào ô "Google Map Embed". Chỉ chấp nhận link https của Facebook/Google.
+- **Video thi công:** bấm vào thẻ video sẽ mở cửa sổ phát ngay trên trang với link YouTube, Vimeo, Facebook hoặc file `.mp4`. Các video mẫu đang trỏ về Fanpage nên cần thay bằng link video thật.
+- **Đơn tối thiểu (MOQ), chiết khấu, điều kiện công nợ:** Nội dung trang chủ → nhóm "Đại lý — tiêu đề và chính sách" → các ô "Quyền lợi 2/3/5". Các mô tả dưới tiêu đề mục, khối Catalog/MSDS/Chứng chỉ và nhãn dưới banner cũng sửa tại Nội dung trang chủ. Ảnh khối "Về Mixiang" ở trang chủ: Cài đặt → Chung → "Ảnh khối Về Mixiang".

@@ -87,6 +87,33 @@ return [
             'faq.e' => ['Dòng nhỏ', 'Hỏi đáp', 'line'],
             'faq.t' => ['Tiêu đề (nội dung câu hỏi sửa ở menu "Hỏi đáp (FAQ)")', 'Câu hỏi *thường gặp*', 'line'],
         ],
+        'Nhãn ngắn dưới banner (4 ô)' => [
+            'hero.k1' => ['Ô 1', 'Nhiều nhóm vật tư', 'line'],
+            'hero.k2' => ['Ô 2', 'Đủ quy cách lẻ & thùng', 'line'],
+            'hero.k3' => ['Ô 3', 'Giá đã gồm VAT', 'line'],
+            'hero.k4' => ['Ô 4', 'Kho tại Hà Nội', 'line'],
+        ],
+        'Mô tả ngắn dưới tiêu đề các mục' => [
+            'h.all.d' => ['Tất cả sản phẩm — mô tả', 'Chọn quy cách rồi bấm Nhận báo giá — nhân viên Mixiang gọi lại báo giá theo đơn.', 'text'],
+            'h.advisor.d' => ['Tư vấn — mô tả', 'Chọn tình huống, Mixiang gợi ý vật tư phù hợp để thêm thẳng vào danh sách báo giá.', 'text'],
+            'advisor.note' => ['Tư vấn — ghi chú nhỏ cuối khung gợi ý', 'Định mức và cách thi công do kỹ thuật Mixiang tư vấn khi báo giá.', 'text'],
+            'h.docs.d' => ['Tài liệu — mô tả', 'Hồ sơ để đại lý tư vấn, bán lại và nộp kèm hồ sơ công trình.', 'text'],
+            'h.video.link' => ['Video — chữ của liên kết bên phải', 'Xem thêm trên Fanpage', 'line'],
+        ],
+        'Khối tài liệu (Catalog, MSDS, Hướng dẫn, Chứng chỉ)' => [
+            'docs.catalog.t' => ['Catalog — tiêu đề', 'Catalog sản phẩm', 'line'],
+            'docs.catalog.d' => ['Catalog — mô tả (":n" là số sản phẩm)', ':n sản phẩm, 3 nhóm vật tư, đầy đủ quy cách đóng gói.', 'text'],
+            'docs.msds.t' => ['MSDS — tiêu đề', 'Phiếu an toàn hóa chất (MSDS)', 'line'],
+            'docs.msds.d' => ['MSDS — mô tả', 'Thành phần, cảnh báo, xử lý sự cố, vận chuyển và lưu kho.', 'text'],
+            'docs.guide.t' => ['Hướng dẫn thi công — tiêu đề', 'Hướng dẫn thi công', 'line'],
+            'docs.guide.d' => ['Hướng dẫn thi công — mô tả', 'Xử lý bề mặt, pha trộn, số lớp và lưu ý cho từng sản phẩm.', 'text'],
+            'docs.cert.t' => ['Chứng chỉ — tiêu đề', 'Chứng chỉ & hồ sơ chất lượng', 'line'],
+            'docs.cert.d' => ['Chứng chỉ — mô tả', 'Bấm vào ảnh để xem lớn.', 'line'],
+        ],
+        'Form nhận bảng giá đại lý' => [
+            'dealer.form.t' => ['Tiêu đề form', 'Nhận bảng giá đại lý', 'line'],
+            'dealer.form.d' => ['Mô tả form', 'Điền số điện thoại để tải 3 bảng giá (PDF).', 'text'],
+        ],
         'Đại lý — tiêu đề và chính sách' => [
             'dealer.eyebrow' => ['Dòng nhỏ phía trên', 'Dành cho đại lý, cửa hàng VLXD, nhà thầu', 'line'],
             'dealer.title' => ['Tiêu đề', 'Trở thành *đại lý* Mixiang', 'line'],

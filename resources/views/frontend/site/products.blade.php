@@ -3,7 +3,7 @@
 @section('content')
 <div class="max-w-[1440px] mx-auto px-4 sm:px-6 py-10 space-y-8">
   <div><p class="text-sm text-on-surface-variant"><a href="{{ route('home') }}" class="hover:text-primary">{{ __('Trang chủ') }}</a> / {{ __('Sản phẩm') }}@if($current) / {{ $current->t('name') }}@endif</p>
-    <h1 class="text-3xl lg:text-4xl font-extrabold tracking-tight mt-2">{{ $current ? $current->t('name') : __('Tất cả sản phẩm') }}</h1></div>
+    <h1 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface mt-2">{{ $current ? $current->t('name') : __('Tất cả sản phẩm') }}</h1></div>
   <form method="GET" class="flex flex-wrap gap-3 items-center">
     <div class="flex flex-wrap gap-2">
       <a href="{{ route('products', request()->except(['nhom','page'])) }}" class="px-4 py-2 rounded-full text-sm font-semibold {{ $current ? 'bg-white border border-outline-variant text-on-surface-variant hover:border-primary' : 'bg-primary text-white' }}">{{ __('Tất cả') }}</a>

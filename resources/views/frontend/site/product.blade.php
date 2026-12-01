@@ -12,7 +12,7 @@
     </div>
     <div class="space-y-6">
       <span class="text-sm font-semibold text-primary">{{ $product->category->t('name') }}</span>
-      <h1 class="text-3xl lg:text-4xl font-extrabold tracking-tight">{{ $product->t('name') }}</h1>
+      <h1 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface">{{ $product->t('name') }}</h1>
       <p class="text-lg text-on-surface-variant">{{ $product->t('short_description') }}</p>
       <div class="rounded-2xl bg-primary-container/60 p-4 flex items-center gap-3"><span class="material-symbols-outlined text-primary">shopping_cart</span><p class="text-sm font-semibold">{{ __('Giá theo số lượng và khu vực — thêm vào danh sách để nhận báo giá từ nhân viên.') }}</p></div>
       @if ($product->sizeList())
@@ -30,18 +30,18 @@
 
   <div class="grid lg:grid-cols-3 gap-10">
     <div class="lg:col-span-2 space-y-8">
-      @if ($product->t('description'))<section><h2 class="text-2xl font-extrabold mb-3">{{ __('Mô tả sản phẩm') }}</h2><div class="prose-mx">{!! $product->t('description') !!}</div></section>@endif
-      @if ($product->t('guide'))<section><h2 class="text-2xl font-extrabold mb-3">{{ __('Hướng dẫn thi công') }}</h2><div class="rounded-2xl bg-surface-container-low border border-outline-variant p-5 whitespace-pre-line leading-8">{{ $product->t('guide') }}</div></section>@endif
+      @if ($product->t('description'))<section><h2 class="font-headline text-headline-md text-on-surface mb-3">{{ __('Mô tả sản phẩm') }}</h2><div class="prose-mx">{!! $product->t('description') !!}</div></section>@endif
+      @if ($product->t('guide'))<section><h2 class="font-headline text-headline-md text-on-surface mb-3">{{ __('Hướng dẫn thi công') }}</h2><div class="rounded-2xl bg-surface-container-low border border-outline-variant p-5 whitespace-pre-line leading-8">{{ $product->t('guide') }}</div></section>@endif
     </div>
     <div class="space-y-8">
-      @if ($product->specRows())<section><h2 class="text-xl font-extrabold mb-3">{{ __('Thông số kỹ thuật') }}</h2>
+      @if ($product->specRows())<section><h2 class="font-headline text-headline-md text-on-surface mb-3">{{ __('Thông số kỹ thuật') }}</h2>
         <div class="rounded-2xl border border-outline-variant divide-y divide-outline-variant overflow-hidden">@foreach ($product->specRows() as $k => $v)<div class="flex justify-between gap-4 px-4 py-3 text-sm"><span class="text-on-surface-variant">{{ $k }}</span><span class="font-semibold text-right">{{ $v }}</span></div>@endforeach</div></section>@endif
-      @if ($product->documents->count())<section><h2 class="text-xl font-extrabold mb-3">{{ __('Tài liệu') }}</h2><div class="space-y-2">
+      @if ($product->documents->count())<section><h2 class="font-headline text-headline-md text-on-surface mb-3">{{ __('Tài liệu') }}</h2><div class="space-y-2">
         @foreach ($product->documents as $d)<a href="{{ $d->url() }}" target="_blank" class="flex items-center gap-3 rounded-xl border border-outline-variant p-3 hover:bg-primary-container"><span class="material-symbols-outlined text-primary">picture_as_pdf</span><span class="text-sm font-semibold flex-1">{{ $d->t('title') }}</span><span class="material-symbols-outlined text-[20px]">download</span></a>@endforeach</div></section>@endif
     </div>
   </div>
 
-  @if ($related->count())<section class="space-y-6"><h2 class="text-2xl font-extrabold">{{ __('Sản phẩm liên quan') }}</h2><div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">@foreach ($related as $p) @include('frontend.partials.product-card', ['p' => $p]) @endforeach</div></section>@endif
+  @if ($related->count())<section class="space-y-6"><h2 class="font-headline text-headline-md text-on-surface">{{ __('Sản phẩm liên quan') }}</h2><div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">@foreach ($related as $p) @include('frontend.partials.product-card', ['p' => $p]) @endforeach</div></section>@endif
 </div>
 @endsection
 @push('scripts')

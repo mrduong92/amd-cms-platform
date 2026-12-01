@@ -89,6 +89,7 @@ class MixiangSeeder extends Seeder
 
         // ---- Cài đặt ----
         $this->settings();
+        $this->pages();
 
         // ---- Nhóm sản phẩm + chuyên mục bài viết ----
         $cats = [];
@@ -183,8 +184,14 @@ class MixiangSeeder extends Seeder
             'company_name' => 'CÔNG TY TNHH THƯƠNG MẠI MIXIANG', 'contact_phone' => '0393 265 582', 'contact_hotline' => '0393 265 582',
             'contact_email' => 'contact@mixiang.vn', 'contact_address' => 'LK1-C05 KĐT Splendora An Khánh, Sơn Đồng, Hà Nội',
             'contact_warehouse_address' => 'LK1-C05 KĐT Splendora An Khánh, Sơn Đồng, Hà Nội', 'contact_working_hours' => '08:00 – 21:00',
-            'social_facebook' => 'https://www.facebook.com/share/1CuXexnTev/?mibextid=wwXIfr',
+            'social_facebook' => 'https://www.facebook.com/profile.php?id=61584317206396',
             'footer_copyright' => '© '.date('Y').' CÔNG TY TNHH THƯƠNG MẠI MIXIANG.',
+            // giá trị mặc định cũ của CMS gốc (NMT AUTO): thay bằng nội dung Mixiang / để trống
+            'footer_about' => 'Mixiang sản xuất và phân phối sơn, vật tư chống thấm cho đại lý, cửa hàng vật liệu xây dựng và nhà thầu.',
+            'seo_meta_title' => 'Mixiang — Sơn & vật tư chống thấm giá phân phối đại lý',
+            'seo_meta_description' => 'Nhà máy sản xuất và phân phối sơn chống thấm, sơn sàn Epoxy, vật tư bơm keo, màng và lưới chống thấm. Báo giá theo đơn, kho tại Hà Nội.',
+            'seo_meta_keywords' => 'sơn chống thấm, vật tư chống thấm, sơn sàn epoxy, keo chống thấm, màng chống thấm, Mixiang',
+            'social_tiktok' => '', 'social_youtube' => '', 'fanpage_embed' => '', 'contact_map_embed' => '',
         ];
         foreach ($values as $k => $v) {
             Setting::set($k, $v);
@@ -192,6 +199,7 @@ class MixiangSeeder extends Seeder
         $new = [
             ['company_tax_code', '0111293471', 'text', 'general', 'Mã số thuế', 20],
             ['site_domain', 'mixiangpaint.com', 'text', 'general', 'Tên miền', 21],
+            ['about_image', $this->store('images/banners/about.jpg'), 'image', 'general', 'Ảnh khối "Về Mixiang" (trang chủ)', 22],
             ['contact_hotlines_extra', '0862 659 978|0398 293 881', 'text', 'contact', 'Hotline phụ (cách nhau dấu |)', 20],
             ['contact_zalo_phone', '', 'text', 'contact', 'Số Zalo (để trống = dùng hotline)', 21],
             ['contact_map_url', 'https://maps.google.com/?q=KDT+Splendora+An+Khanh+Hoai+Duc+Ha+Noi', 'text', 'contact', 'Link Google Maps', 22],
@@ -199,6 +207,33 @@ class MixiangSeeder extends Seeder
         foreach ($new as [$key, $value, $type, $group, $label, $order]) {
             Setting::updateOrCreate(['key' => $key], ['value' => $value, 'type' => $type, 'group' => $group, 'label' => $label, 'order' => $order]);
             Cache::forget("setting_{$key}");
+        }
+        Cache::flush();   // migrate:fresh không xóa cache: tránh hiện giá trị cài đặt cũ
+    }
+
+    /** Trang tĩnh mà menu trỏ tới (sửa ở Quản trị → Trang tĩnh; template "about" / "contact" quyết định khối hiển thị kèm). */
+    private function pages(): void
+    {
+        $pages = [
+            ['slug' => \App\Http\Controllers\Frontend\PageController::ABOUT, 'template' => 'about',
+                'title' => ['vi' => 'Về Mixiang', 'en' => 'About Mixiang', 'zh' => '关于 Mixiang'],
+                'content' => [
+                    'vi' => '<p>Công ty TNHH Thương mại Mixiang sản xuất và phân phối sơn chống thấm, sơn sàn Epoxy, vật tư bơm keo, màng và lưới chống thấm cho đại lý, cửa hàng vật liệu xây dựng và nhà thầu.</p><h2>Cung ứng sỉ toàn cầu</h2><p>Mixiang trực tiếp cung cấp đơn hàng số lượng lớn cho đại lý, nhà thầu trong nước và nhà phân phối nước ngoài, hỗ trợ xuất khẩu và gia công nhãn riêng (OEM).</p><h2>Xuất khẩu &amp; OEM</h2><p>Hỗ trợ đơn hàng container FOB/CIF, bao bì in nhãn riêng và tài liệu kỹ thuật đi kèm (TDS, MSDS, COA).</p>',
+                    'en' => '<p>Mixiang Trading Co., Ltd. manufactures and distributes waterproofing paint, Epoxy floor paint, grouting supplies, membranes and mesh for dealers, building-materials stores and contractors.</p><h2>Global wholesale supply</h2><p>Mixiang directly supplies large orders to dealers and contractors at home and distributors abroad, with export and private-label (OEM) support.</p><h2>Export &amp; OEM</h2><p>Container orders FOB/CIF, private-label packaging and accompanying technical documents (TDS, MSDS, COA).</p>',
+                    'zh' => '<p>Mixiang 贸易有限公司生产并分销防水涂料、环氧地坪漆、灌浆材料、防水卷材和网布，服务经销商、建材店和承包商。</p><h2>全球批发供应</h2><p>Mixiang 直接向国内经销商、承包商及海外分销商供应大宗订单，支持出口和自有品牌（OEM）加工。</p><h2>出口与 OEM</h2><p>支持 FOB/CIF 整柜订单、自有品牌包装及随附技术文件（TDS、MSDS、COA）。</p>'],
+                'meta' => 'Giới thiệu Mixiang: nhà máy sản xuất và phân phối sơn, vật tư chống thấm cho đại lý, nhà thầu; hỗ trợ xuất khẩu và OEM.'],
+            ['slug' => \App\Http\Controllers\Frontend\PageController::CONTACT, 'template' => 'contact',
+                'title' => ['vi' => 'Liên hệ', 'en' => 'Contact', 'zh' => '联系我们'],
+                'content' => [
+                    'vi' => '<p>Gọi hotline hoặc để lại số điện thoại ở form bên dưới — nhân viên Mixiang sẽ gọi lại báo giá theo số lượng và khu vực.</p>',
+                    'en' => '<p>Call the hotline or leave your phone number in the form below — Mixiang staff will call back with a quote by quantity and region.</p>',
+                    'zh' => '<p>请致电热线，或在下方表单留下电话号码——Mixiang 工作人员将按数量和地区回电报价。</p>'],
+                'meta' => 'Liên hệ Mixiang: hotline, email, địa chỉ kho Hà Nội và form nhận báo giá.'],
+        ];
+        foreach ($pages as $pg) {
+            $tr = ['en' => ['title' => $pg['title']['en'], 'content' => $pg['content']['en']], 'zh' => ['title' => $pg['title']['zh'], 'content' => $pg['content']['zh']]];
+            \App\Models\Page::updateOrCreate(['slug' => $pg['slug']], ['title' => $pg['title']['vi'], 'content' => $pg['content']['vi'], 'template' => $pg['template'],
+                'meta_description' => $pg['meta'], 'is_active' => true, 'translations' => $tr]);
         }
     }
 }

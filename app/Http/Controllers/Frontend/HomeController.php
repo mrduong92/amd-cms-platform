@@ -61,16 +61,6 @@ class HomeController extends Controller
         ]);
     }
 
-    public function about()
-    {
-        return view('frontend.site.about');
-    }
-
-    public function contact()
-    {
-        return view('frontend.site.contact');
-    }
-
     public function lang(string $locale)
     {
         if (array_key_exists($locale, config('mixiang.locales'))) {
