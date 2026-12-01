@@ -288,11 +288,26 @@
                 setTimeout(initEditors, 0);
             }
 
+            // Ảnh chụp dữ liệu các form sau khi trang tải xong, để biết có thay đổi chưa lưu hay không
+            function snap() {
+                if (window.tinymce) tinymce.triggerSave();
+                var parts = [];
+                document.querySelectorAll('.app-content form').forEach(function (f) {
+                    if (f.method && f.method.toLowerCase() === 'get') return;
+                    new FormData(f).forEach(function (v, k) { if (k !== '_token' && typeof v === 'string') parts.push(k + '=' + v); });
+                });
+                return parts.join('&');
+            }
+            var baseline = null;
+            window.addEventListener('load', function () { setTimeout(function () { baseline = snap(); }, 1500); });
+
+            // Đổi ngôn ngữ = tải lại trang để TOÀN BỘ nhãn, nút, gợi ý đổi theo (nhãn do server dịch sẵn). Có thay đổi chưa lưu thì hỏi trước.
             document.addEventListener('click', function (e) {
                 var b = e.target.closest('[data-mx-set]'); if (!b) return;
                 var l = b.dataset.mxSet; if (l === cur()) return;
-                if (pairs.length) apply(l, true);          // trang có form: đổi tại chỗ, không mất dữ liệu đang nhập
-                else { document.cookie = 'mx_admin_lang=' + l + '; path=/; max-age=31536000; SameSite=Lax'; location.reload(); }   // trang danh sách: tải lại để tên hiện theo ngôn ngữ
+                if (baseline !== null && snap() !== baseline && !confirm(@json(__('Bạn có thay đổi chưa lưu. Đổi ngôn ngữ sẽ tải lại trang và mất các thay đổi này. Tiếp tục?')))) return;
+                document.cookie = 'mx_admin_lang=' + l + '; path=/; max-age=31536000; SameSite=Lax';
+                location.reload();
             });
 
             document.addEventListener('click', async function (e) {

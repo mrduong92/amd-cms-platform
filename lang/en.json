@@ -892,5 +892,6 @@
     "Có lỗi xảy ra:": "An error occurred:",
     "Có lỗi xảy ra": "An error occurred",
     "<i class=\"bi bi-check-circle me-1\"></i> Lưu thứ tự": "<i class=\"bi bi-check-circle me-1\"></i> Save order",
-    "https://www.facebook.com/reel/…  hoặc  https://www.youtube.com/watch?v=…": "https://www.facebook.com/reel/…  or  https://www.youtube.com/watch?v=…"
+    "https://www.facebook.com/reel/…  hoặc  https://www.youtube.com/watch?v=…": "https://www.facebook.com/reel/…  or  https://www.youtube.com/watch?v=…",
+    "Bạn có thay đổi chưa lưu. Đổi ngôn ngữ sẽ tải lại trang và mất các thay đổi này. Tiếp tục?": "You have unsaved changes. Switching language reloads the page and discards them. Continue?"
 }
