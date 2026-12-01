@@ -51,15 +51,26 @@
                     </a>
                 </li>
 
-                {{-- Danh mục dùng chung: nhóm sản phẩm và chuyên mục bài viết --}}
-                <li class="nav-item">
-                    <a href="{{ route('admin.categories.index') }}" class="nav-link {{ request()->routeIs('admin.categories.*') ? 'active' : '' }}">
-                        <i class="nav-icon bi bi-folder"></i>
-                        <p>Danh mục</p>
-                    </a>
-                </li>
-
-                @foreach ($groups as $title => [$icon, $items])
+                @php
+                    // Thứ tự menu: nội dung chính (sản phẩm, danh mục, bài viết & trang) đứng cạnh nhau
+                    $order = ['Khách hàng', '#Nội dung chính', 'Sản phẩm', '@categories', 'Bài viết & trang', '#Giao diện', 'Trang chủ & menu', '#Quản trị', 'Hệ thống'];
+                @endphp
+                @foreach ($order as $key)
+                @if ($key[0] === '#')
+                    <li class="nav-header">{{ __(substr($key, 1)) }}</li>
+                    @continue
+                @endif
+                @if ($key === '@categories')
+                    {{-- Danh mục dùng chung: nhóm sản phẩm và chuyên mục bài viết --}}
+                    <li class="nav-item">
+                        <a href="{{ route('admin.categories.index') }}" class="nav-link {{ request()->routeIs('admin.categories.*') ? 'active' : '' }}">
+                            <i class="nav-icon bi bi-folder"></i>
+                            <p>Danh mục</p>
+                        </a>
+                    </li>
+                    @continue
+                @endif
+                @php $title = $key; [$icon, $items] = $groups[$key]; @endphp
                     @php
                         $open = collect($items)->contains(fn ($i) => request()->routeIs($i[2]));
                         $groupBadge = collect($items)->sum(fn ($i) => $i[4] ?? 0);

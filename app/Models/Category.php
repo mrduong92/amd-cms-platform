@@ -69,10 +69,6 @@ class Category extends Model
     /**
      * Scope for service categories
      */
-    public function scopeServices($query)
-    {
-        return $query->where('type', 'service');
-    }
 
     /**
      * Scope for post categories
@@ -114,13 +110,6 @@ class Category extends Model
         return $this->hasMany(Product::class);
     }
 
-    /**
-     * Get services in this category
-     */
-    public function services()
-    {
-        return $this->hasMany(Service::class);
-    }
 
     /**
      * Get posts in this category

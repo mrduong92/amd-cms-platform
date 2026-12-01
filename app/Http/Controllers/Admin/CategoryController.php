@@ -12,7 +12,7 @@ class CategoryController extends Controller
 
     public function index(Request $request)
     {
-        $query = Category::withCount(['products', 'services', 'posts']);
+        $query = Category::withCount(['products', 'posts']);
 
         if ($request->filled('type')) {
             $query->where('type', $request->type);
