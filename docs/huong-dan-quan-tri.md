@@ -189,3 +189,15 @@ Các nhóm: **Chung** (tên website/công ty, MST, người đại diện, giấ
 - **Danh mục** là mục riêng ngay dưới Dashboard vì dùng chung cho hai nơi, phân biệt bằng **Loại**: *Nhóm sản phẩm* (hiện ở menu Sản phẩm, trang chủ, lọc sản phẩm) và *Chuyên mục bài viết* (hiện ở blog). Form sản phẩm chỉ cho chọn nhóm sản phẩm; form bài viết chỉ cho chọn chuyên mục bài viết.
 - **Dịch tự động** dùng Google Cloud Translation. Để bật: tạo khóa API (Cloud Translation API v2, nhớ bật thanh toán), điền vào `.env` dòng `GOOGLE_TRANSLATE_KEY=<khóa>` rồi chạy `php artisan config:clear`. Hệ thống chỉ dịch ngôn ngữ đang chọn, chỉ điền ô trống và giới hạn 500.000 ký tự mỗi tháng (số đã dùng hiện ở màn Nội dung chữ). Chưa có khóa thì nút báo rõ và bạn nhập tay bản EN/中文.
 
+### Lấy GOOGLE_TRANSLATE_KEY (Cloud Translation Basic v2)
+
+1. Vào [Google Cloud Console](https://console.cloud.google.com), chọn hoặc tạo một **project**, và gắn **tài khoản thanh toán** cho project (bắt buộc kể cả khi dùng gói miễn phí).
+2. **APIs & Services → Library**, tìm **Cloud Translation API** rồi bấm **Enable**.
+3. **APIs & Services → Credentials → Create credentials → API key**.
+4. Bấm vào khóa vừa tạo để **giới hạn**: *API restrictions* chọn chỉ **Cloud Translation API**; *Application restrictions* chọn **IP addresses** và nhập IP máy chủ website (khóa chỉ được gọi từ máy chủ, không dùng ở trình duyệt).
+5. Điền vào `.env`: `GOOGLE_TRANSLATE_KEY=<khóa>` rồi chạy `php artisan config:clear`. Không đưa khóa vào git.
+6. Kiểm tra nhanh: `curl "https://translation.googleapis.com/language/translate/v2?key=<khóa>&q=xin%20chao&source=vi&target=en"`.
+7. Phòng chi phí ngoài ý muốn: **Billing → Budgets & alerts** đặt ngân sách nhỏ kèm email cảnh báo; **APIs & Services → Cloud Translation API → Quotas** đặt hạn mức ký tự mỗi ngày.
+
+Gói Basic v2 hỗ trợ API key (Advanced v3 thì không). Theo trang giá của Google, 500.000 ký tự đầu mỗi tháng miễn phí, vượt mức tính khoảng 20 USD cho mỗi triệu ký tự; hệ thống cũng tự chặn ở 500.000 ký tự/tháng.
+
