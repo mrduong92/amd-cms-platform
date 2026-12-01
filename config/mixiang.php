@@ -126,6 +126,10 @@ return [
             'pd.u4.t' => ['Điểm mạnh 4 — tiêu đề', 'Hỗ trợ kỹ thuật thi công', 'line'],
             'pd.u4.d' => ['Điểm mạnh 4 — mô tả', 'Tư vấn theo từng công trình', 'line'],
         ],
+        'Form nhận báo giá & ngăn kéo báo giá' => [
+            'lead.d' => ['Form báo giá — mô tả dưới tiêu đề', 'Gửi danh sách sản phẩm và khu vực giao hàng, Mixiang gọi lại báo giá. Giá đã gồm VAT, chưa gồm vận chuyển.', 'text'],
+            'quote.note' => ['Ngăn kéo danh sách báo giá — ghi chú cuối', 'Giá đại lý đã gồm VAT, chưa gồm vận chuyển. Mixiang báo giá theo số lượng và khu vực.', 'text'],
+        ],
         'Đại lý — tiêu đề và chính sách' => [
             'dealer.eyebrow' => ['Dòng nhỏ phía trên', 'Dành cho đại lý, cửa hàng VLXD, nhà thầu', 'line'],
             'dealer.title' => ['Tiêu đề', 'Trở thành *đại lý* Mixiang', 'line'],

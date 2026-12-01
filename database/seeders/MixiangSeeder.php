@@ -173,6 +173,9 @@ class MixiangSeeder extends Seeder
         }
 
         Cache::flush();
+
+        $this->menus();
+        \Illuminate\Support\Facades\Cache::flush();
     }
 
     private function settings(): void
@@ -196,6 +199,8 @@ class MixiangSeeder extends Seeder
         foreach ($values as $k => $v) {
             Setting::set($k, $v);
         }
+        // Khóa của CMS gốc không dùng ở website Mixiang: xóa để không gây rối ở màn Cài đặt
+        Setting::whereIn('key', ['home_services_title', 'home_products_title', 'home_news_title', 'home_news_description', 'home_partners_title', 'home_social_title', 'recaptcha_site_key', 'recaptcha_secret_key', 'notification_email'])->delete();
         $new = [
             ['company_tax_code', '0111293471', 'text', 'general', 'Mã số thuế', 20],
             ['site_domain', 'mixiangpaint.com', 'text', 'general', 'Tên miền', 21],
@@ -235,5 +240,36 @@ class MixiangSeeder extends Seeder
             \App\Models\Page::updateOrCreate(['slug' => $pg['slug']], ['title' => $pg['title']['vi'], 'content' => $pg['content']['vi'], 'template' => $pg['template'],
                 'meta_description' => $pg['meta'], 'is_active' => true, 'translations' => $tr]);
         }
+    }
+
+    /** Menu header/footer mặc định (sửa ở Quản trị → Menu). */
+    private function menus(): void
+    {
+        \App\Models\Menu::query()->delete();
+        $pageId = fn (string $slug) => \App\Models\Page::where('slug', $slug)->value('id');
+        $add = function (string $loc, string $name, string $type, ?string $url = null, $id = null, $parent = null, int $order = 0) {
+            return \App\Models\Menu::create(['name' => $name, 'location' => $loc, 'link_type' => $type, 'url' => $url, 'linkable_type' => $id ? match ($type) { 'page' => \App\Models\Page::class, 'product_category' => Category::class, default => null } : null,
+                'linkable_id' => $id, 'parent_id' => $parent, 'order' => $order, 'target' => '_self', 'is_active' => true]);
+        };
+        $o = 0;
+        $add('header', 'Trang chủ', 'home', '/', null, null, ++$o);
+        $sp = $add('header', 'Sản phẩm', 'custom', '/san-pham', null, null, ++$o);
+        foreach (Category::where('type', 'product')->orderBy('order')->get() as $k => $c) {
+            $add('header', $c->name, 'product_category', null, $c->id, $sp->id, $k + 1);
+        }
+        $add('header', 'Tư vấn theo vấn đề', 'custom', '/tu-van', null, null, ++$o);
+        $add('header', 'Đại lý', 'custom', '/#dai-ly', null, null, ++$o);
+        $add('header', 'Tài liệu', 'custom', '/tai-lieu', null, null, ++$o);
+        $add('header', 'Cẩm nang', 'custom', '/tin-tuc', null, null, ++$o);
+        $add('header', 'Về Mixiang', 'page', null, $pageId(\App\Http\Controllers\Frontend\PageController::ABOUT), null, ++$o);
+        $add('header', 'Liên hệ', 'page', null, $pageId(\App\Http\Controllers\Frontend\PageController::CONTACT), null, ++$o);
+
+        $o = 0;
+        $add('footer', 'Về Mixiang', 'page', null, $pageId(\App\Http\Controllers\Frontend\PageController::ABOUT), null, ++$o);
+        $add('footer', 'Liên hệ', 'page', null, $pageId(\App\Http\Controllers\Frontend\PageController::CONTACT), null, ++$o);
+        $add('footer', 'Chính sách đại lý & sỉ', 'custom', '/#dai-ly', null, null, ++$o);
+        $add('footer', 'Hỏi đáp', 'custom', '/#hoi-dap', null, null, ++$o);
+        $add('footer', 'Catalog & MSDS', 'custom', '/tai-lieu', null, null, ++$o);
+        $add('footer', 'Chứng chỉ', 'custom', '/#chung-chi', null, null, ++$o);
     }
 }

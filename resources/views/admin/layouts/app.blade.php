@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>@yield('title', 'Dashboard') - {{ config('app.name') }} Admin</title>
+    <title>@yield('title', 'Dashboard') - {{ setting('site_name', 'Mixiang') }} CMS</title>
 
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -136,7 +136,7 @@
             <div class="float-end d-none d-sm-inline">
                 NMT AUTO CMS
             </div>
-            <strong>&copy; {{ date('Y') }} <a href="{{ url('/') }}">{{ config('app.name') }}</a>.</strong> All rights reserved.
+            <strong>&copy; {{ date('Y') }} <a href="{{ url('/') }}">{{ setting('site_name', 'Mixiang') }}</a>.</strong> All rights reserved.
         </footer>
     </div>
 

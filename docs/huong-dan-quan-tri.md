@@ -151,3 +151,22 @@ Menu **Cài đặt** chia theo nhóm: tên công ty, MST, **hotline** (nút Gọ
 - **Đơn tối thiểu (MOQ), chiết khấu, điều kiện công nợ:** Nội dung trang chủ → nhóm "Đại lý — tiêu đề và chính sách" → các ô "Quyền lợi 2/3/5". Các mô tả dưới tiêu đề mục, khối Catalog/MSDS/Chứng chỉ và nhãn dưới banner cũng sửa tại Nội dung trang chủ. Ảnh khối "Về Mixiang" ở trang chủ: Cài đặt → Chung → "Ảnh khối Về Mixiang".
 - **Trang chi tiết sản phẩm:** gallery lấy ảnh chính + ảnh phụ của sản phẩm (có nút phóng to, mũi tên, vuốt trên điện thoại). Ô "Quy cách" lấy từ trường quy cách; "Thông số sản phẩm" lấy từ bảng thông số; **mỗi dòng của ô "Hướng dẫn thi công" thành một bước** (đánh số tự động). Hai ô "Giá" và "Giao hàng" và dải 4 điểm mạnh dưới gallery sửa ở Nội dung trang chủ → nhóm "Trang chi tiết sản phẩm". Nút "Nhận báo giá sỉ" thêm sản phẩm với quy cách và số lượng đã chọn rồi mở danh sách báo giá; nút Zalo dùng số Zalo ở Cài đặt (để trống = dùng hotline).
 
+## Bản đồ: khối trên website → sửa ở đâu
+
+| Trên website | Sửa ở menu CMS |
+|---|---|
+| Thanh trên cùng, chữ trên banner, nhãn, các mô tả dưới tiêu đề, khối Đại lý / Quy trình / Về Mixiang / Chứng chỉ, form báo giá | **Trang chủ & menu → Nội dung chữ** |
+| Ảnh + chữ banner (slide) | Trang chủ & menu → Banner trang chủ |
+| Menu trên cùng (header) và cột "Chính sách & Hỗ trợ" ở footer | **Trang chủ & menu → Menu header / footer** (kéo thả, tối đa 3 cấp; có sẵn mục "Trang hệ thống") |
+| Video thi công, Đánh giá, Hỏi đáp | Trang chủ & menu → Video / Đánh giá / Hỏi đáp (FAQ) |
+| Sản phẩm (kể cả "Nổi bật" ở vòng Orbit), nhóm sản phẩm, tình huống tư vấn | Sản phẩm → Danh sách sản phẩm / Danh mục / Tags & tình huống tư vấn |
+| Catalogue, bảng giá đại lý, MSDS, TDS, chứng chỉ | Sản phẩm → Tài liệu |
+| Blog, Về Mixiang, Liên hệ | Bài viết & trang → Bài viết / Trang tĩnh |
+| Logo, favicon, tên website, SEO (tiêu đề, mô tả, từ khóa, ảnh chia sẻ), hotline, địa chỉ, giờ làm việc, MST, Fanpage, Zalo, bản đồ, mạng xã hội, bản quyền | **Hệ thống → Cài đặt** |
+| Khách để lại số điện thoại / đăng ký đại lý | Khách hàng → Yêu cầu báo giá (lọc theo nguồn); thông báo Zalo xem ở Nhật ký Zalo |
+
+Ghi chú:
+- **Menu** nếu để trống toàn bộ thì website tự dùng menu mặc định. Liên kết nội bộ nhập dạng `/tu-van`, `/tai-lieu`, `/tin-tuc`, `/#dai-ly`; mục gắn với danh mục/trang/bài viết tự lấy tên theo ngôn ngữ đang xem.
+- **Logo:** ảnh vuông hoặc tròn hiển thị cạnh chữ MIXIANG ở header và footer; để trống = hiện chữ "M".
+- Mạng xã hội (YouTube, TikTok, Instagram, Messenger) chỉ hiện ở footer khi có nhập.
+

@@ -3,7 +3,7 @@
           <div class="flex flex-col gap-2 text-center">
             <span class="font-label text-[12px] font-bold tracking-[0.18em] uppercase text-primary">{{ ct('h.lead.e') }}</span><h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface text-balance">{!! hl(ct('h.lead.t')) !!}</h2>
 <svg class="text-primary mt-1 self-center" width="64" height="8" viewBox="0 0 64 8" fill="none" aria-hidden="true"><path d="M1 4c5-6 10-6 15 0s10 6 15 0 10-6 15 0 10 6 15 0" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-            <p class="font-body text-body-md text-on-surface-variant">Gửi danh sách sản phẩm và khu vực giao hàng, Mixiang gọi lại báo giá. Giá đã gồm VAT, chưa gồm vận chuyển.</p>
+            <p class="font-body text-body-md text-on-surface-variant">{{ ct('lead.d') }}</p>
           </div>
 
           <form id="lead-form" novalidate class="w-full bg-surface rounded-2xl p-5 sm:p-8 border border-outline-variant grid grid-cols-1 lg:grid-cols-2 gap-gutter-lg text-left">

@@ -1,15 +1,49 @@
+@php
+    $newQuotes = \App\Models\QuoteRequest::where('status', 'new')->count();
+    $isSuper = auth()->user()->isSuperAdmin();
+
+    // [nhóm => [icon, [ [nhãn, route, mẫu route active, (tuỳ chọn) badge], ... ]]]
+    $groups = [
+        'Khách hàng' => ['bi-people', [
+            ['Yêu cầu báo giá', 'admin.quote-requests.index', 'admin.quote-requests.*', 'bi-telephone-inbound', $newQuotes],
+            ['Nhật ký Zalo', 'admin.zalo-logs', 'admin.zalo-logs', 'bi-bell'],
+        ]],
+        'Sản phẩm' => ['bi-box-seam', [
+            ['Danh sách sản phẩm', 'admin.products.index', 'admin.products.*', 'bi-box'],
+            ['Danh mục', 'admin.categories.index', 'admin.categories.*', 'bi-folder'],
+            ['Tags & tình huống tư vấn', 'admin.tags.index', 'admin.tags.*', 'bi-tags'],
+            ['Tài liệu (catalog, MSDS…)', 'admin.documents.index', 'admin.documents.*', 'bi-file-earmark-pdf'],
+        ]],
+        'Trang chủ & menu' => ['bi-house-door', [
+            ['Banner trang chủ', 'admin.sliders.index', 'admin.sliders.*', 'bi-images'],
+            ['Nội dung chữ', 'admin.content', 'admin.content*', 'bi-pencil-square'],
+            ['Menu header / footer', 'admin.menus.index', 'admin.menus.*', 'bi-list-nested'],
+            ['Video thi công', 'admin.videos.index', 'admin.videos.*', 'bi-play-circle'],
+            ['Đánh giá khách hàng', 'admin.reviews.index', 'admin.reviews.*', 'bi-star'],
+            ['Hỏi đáp (FAQ)', 'admin.faqs.index', 'admin.faqs.*', 'bi-question-circle'],
+        ]],
+        'Bài viết & trang' => ['bi-journal-text', [
+            ['Bài viết / Blog', 'admin.posts.index', 'admin.posts.*', 'bi-newspaper'],
+            ['Trang tĩnh (Về Mixiang, Liên hệ…)', 'admin.pages.index', 'admin.pages.*', 'bi-file-earmark-text'],
+            ['Thư viện ảnh (Media)', 'admin.media.index', 'admin.media.*', 'bi-image'],
+        ]],
+        'Hệ thống' => ['bi-gear', array_values(array_filter([
+            $isSuper ? ['Người dùng & Zalo', 'admin.users.index', 'admin.users.*', 'bi-person-circle'] : null,
+            $isSuper ? ['Cài đặt (logo, SEO, liên hệ…)', 'admin.settings.index', 'admin.settings.*', 'bi-sliders'] : null,
+            ['Hướng dẫn sử dụng', 'admin.guide', 'admin.guide', 'bi-book'],
+        ]))],
+    ];
+@endphp
 <aside class="app-sidebar bg-body-secondary shadow" data-bs-theme="dark">
-    <!-- Sidebar Brand -->
     <div class="sidebar-brand">
         <a href="{{ route('admin.dashboard') }}" class="brand-link">
             <span class="brand-text fw-bold" style="color: #4DA3E0;">MIXIANG CMS</span>
         </a>
     </div>
 
-    <!-- Sidebar Menu -->
     <div class="sidebar-wrapper">
         <nav class="mt-2">
-            <ul class="nav sidebar-menu flex-column" data-lte-toggle="treeview" role="menu" data-accordion="false">
+            <ul class="nav sidebar-menu flex-column" data-lte-toggle="treeview" role="menu" data-accordion="true">
                 <li class="nav-item">
                     <a href="{{ route('admin.dashboard') }}" class="nav-link {{ request()->routeIs('admin.dashboard') ? 'active' : '' }}">
                         <i class="nav-icon bi bi-speedometer2"></i>
@@ -17,117 +51,33 @@
                     </a>
                 </li>
 
-                <li class="nav-header">YÊU CẦU KHÁCH</li>
-                <li class="nav-item">
-                    <a href="{{ route('admin.quote-requests.index') }}" class="nav-link {{ request()->routeIs('admin.quote-requests.*') ? 'active' : '' }}">
-                        <i class="nav-icon bi bi-telephone-inbound"></i>
-                        <p>Yêu cầu báo giá
-                            @if((\App\Models\QuoteRequest::where('status', 'new')->count()) > 0)<span class="badge text-bg-danger float-end">{{ \App\Models\QuoteRequest::where('status', 'new')->count() }}</span>@endif</p>
-                    </a>
-                </li>
-                <li class="nav-item">
-                    <a href="{{ route('admin.zalo-logs') }}" class="nav-link {{ request()->routeIs('admin.zalo-logs') ? 'active' : '' }}">
-                        <i class="nav-icon bi bi-bell"></i>
-                        <p>Nhật ký Zalo</p>
-                    </a>
-                </li>
-
-                <li class="nav-header">NỘI DUNG WEBSITE</li>
-                <li class="nav-item">
-                    <a href="{{ route('admin.products.index') }}" class="nav-link {{ request()->routeIs('admin.products.*') ? 'active' : '' }}">
-                        <i class="nav-icon bi bi-box"></i>
-                        <p>Sản phẩm</p>
-                    </a>
-                </li>
-                <li class="nav-item">
-                    <a href="{{ route('admin.categories.index') }}" class="nav-link {{ request()->routeIs('admin.categories.*') ? 'active' : '' }}">
-                        <i class="nav-icon bi bi-folder"></i>
-                        <p>Danh mục (nhóm sản phẩm, chuyên mục)</p>
-                    </a>
-                </li>
-                <li class="nav-item">
-                    <a href="{{ route('admin.tags.index') }}" class="nav-link {{ request()->routeIs('admin.tags.*') ? 'active' : '' }}">
-                        <i class="nav-icon bi bi-tags"></i>
-                        <p>Tags &amp; tình huống tư vấn</p>
-                    </a>
-                </li>
-                <li class="nav-item">
-                    <a href="{{ route('admin.sliders.index') }}" class="nav-link {{ request()->routeIs('admin.sliders.*') ? 'active' : '' }}">
-                        <i class="nav-icon bi bi-images"></i>
-                        <p>Banner trang chủ (Sliders)</p>
-                    </a>
-                </li>
-                <li class="nav-item">
-                    <a href="{{ route('admin.content') }}" class="nav-link {{ request()->routeIs('admin.content') ? 'active' : '' }}">
-                        <i class="nav-icon bi bi-pencil-square"></i>
-                        <p>Nội dung trang chủ</p>
-                    </a>
-                </li>
-                <li class="nav-item">
-                    <a href="{{ route('admin.posts.index') }}" class="nav-link {{ request()->routeIs('admin.posts.*') ? 'active' : '' }}">
-                        <i class="nav-icon bi bi-newspaper"></i>
-                        <p>Bài viết / Blog</p>
-                    </a>
-                </li>
-                <li class="nav-item">
-                    <a href="{{ route('admin.documents.index') }}" class="nav-link {{ request()->routeIs('admin.documents.*') ? 'active' : '' }}">
-                        <i class="nav-icon bi bi-file-earmark-pdf"></i>
-                        <p>Tài liệu (catalog, MSDS…)</p>
-                    </a>
-                </li>
-                <li class="nav-item">
-                    <a href="{{ route('admin.videos.index') }}" class="nav-link {{ request()->routeIs('admin.videos.*') ? 'active' : '' }}">
-                        <i class="nav-icon bi bi-play-circle"></i>
-                        <p>Video thi công</p>
-                    </a>
-                </li>
-                <li class="nav-item">
-                    <a href="{{ route('admin.reviews.index') }}" class="nav-link {{ request()->routeIs('admin.reviews.*') ? 'active' : '' }}">
-                        <i class="nav-icon bi bi-star"></i>
-                        <p>Đánh giá khách hàng</p>
-                    </a>
-                </li>
-                <li class="nav-item">
-                    <a href="{{ route('admin.faqs.index') }}" class="nav-link {{ request()->routeIs('admin.faqs.*') ? 'active' : '' }}">
-                        <i class="nav-icon bi bi-question-circle"></i>
-                        <p>Hỏi đáp (FAQ)</p>
-                    </a>
-                </li>
-                <li class="nav-item">
-                    <a href="{{ route('admin.pages.index') }}" class="nav-link {{ request()->routeIs('admin.pages.*') ? 'active' : '' }}">
-                        <i class="nav-icon bi bi-file-earmark-text"></i>
-                        <p>Trang tĩnh</p>
-                    </a>
-                </li>
-                <li class="nav-item">
-                    <a href="{{ route('admin.media.index') }}" class="nav-link {{ request()->routeIs('admin.media.*') ? 'active' : '' }}">
-                        <i class="nav-icon bi bi-image"></i>
-                        <p>Media</p>
-                    </a>
-                </li>
-
-                <li class="nav-header">HỆ THỐNG</li>
-                @if(auth()->user()->isSuperAdmin())
-                <li class="nav-item">
-                    <a href="{{ route('admin.users.index') }}" class="nav-link {{ request()->routeIs('admin.users.*') ? 'active' : '' }}">
-                        <i class="nav-icon bi bi-person-circle"></i>
-                        <p>Người dùng &amp; Zalo</p>
-                    </a>
-                </li>
-                <li class="nav-item">
-                    <a href="{{ route('admin.settings.index') }}" class="nav-link {{ request()->routeIs('admin.settings.*') ? 'active' : '' }}">
-                        <i class="nav-icon bi bi-sliders"></i>
-                        <p>Cài đặt</p>
-                    </a>
-                </li>
-                @endif
-                <li class="nav-item">
-                    <a href="{{ route('admin.guide') }}" class="nav-link {{ request()->routeIs('admin.guide') ? 'active' : '' }}">
-                        <i class="nav-icon bi bi-book"></i>
-                        <p>Hướng dẫn sử dụng</p>
-                    </a>
-                </li>
-
+                @foreach ($groups as $title => [$icon, $items])
+                    @php
+                        $open = collect($items)->contains(fn ($i) => request()->routeIs($i[2]));
+                        $groupBadge = collect($items)->sum(fn ($i) => $i[4] ?? 0);
+                    @endphp
+                    <li class="nav-item {{ $open ? 'menu-open' : '' }}">
+                        <a href="#" class="nav-link {{ $open ? 'active' : '' }}">
+                            <i class="nav-icon bi {{ $icon }}"></i>
+                            <p>{{ $title }}
+                                @if ($groupBadge > 0)<span class="badge text-bg-danger ms-1">{{ $groupBadge }}</span>@endif
+                                <i class="nav-arrow bi bi-chevron-right"></i>
+                            </p>
+                        </a>
+                        <ul class="nav nav-treeview">
+                            @foreach ($items as $it)
+                                <li class="nav-item">
+                                    <a href="{{ route($it[1]) }}" class="nav-link {{ request()->routeIs($it[2]) ? 'active' : '' }}">
+                                        <i class="nav-icon bi {{ $it[3] }}"></i>
+                                        <p>{{ $it[0] }}
+                                            @if (($it[4] ?? 0) > 0)<span class="badge text-bg-danger float-end">{{ $it[4] }}</span>@endif
+                                        </p>
+                                    </a>
+                                </li>
+                            @endforeach
+                        </ul>
+                    </li>
+                @endforeach
             </ul>
         </nav>
     </div>

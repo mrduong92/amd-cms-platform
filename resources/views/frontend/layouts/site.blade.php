@@ -4,9 +4,19 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="csrf-token" content="{{ csrf_token() }}">
-  <title>{{ trim($__env->yieldContent('title')) ?: 'Mixiang Paint' }} — {{ setting('company_name', 'Mixiang') }}</title>
-  <meta name="description" content="@yield('description', 'Sơn chống thấm, vật tư bơm keo, màng và lưới chống thấm — giá phân phối cho đại lý, cửa hàng vật liệu và nhà thầu.')">
-  <link rel="icon" href="{{ asset('images/mixiang/logo.png') }}">
+  @php
+    $seoTitle = trim($__env->yieldContent('title')) ?: (setting('seo_meta_title') ?: setting('site_name', 'Mixiang'));
+    $seoDesc = trim($__env->yieldContent('description')) ?: (setting('seo_meta_description') ?: setting('site_description'));
+    $seoImg = setting('seo_og_image') ? storage_url(setting('seo_og_image')) : asset('images/mixiang/logo.png');
+    $favicon = setting('site_favicon') ? storage_url(setting('site_favicon')) : asset('images/mixiang/logo.png');
+  @endphp
+  <title>{{ $seoTitle }} — {{ setting('company_name', 'Mixiang') }}</title>
+  <meta name="description" content="{{ $seoDesc }}">
+  @if (setting('seo_meta_keywords'))<meta name="keywords" content="{{ setting('seo_meta_keywords') }}">@endif
+  <meta property="og:type" content="website"><meta property="og:site_name" content="{{ setting('site_name', 'Mixiang') }}">
+  <meta property="og:title" content="{{ $seoTitle }}"><meta property="og:description" content="{{ $seoDesc }}"><meta property="og:image" content="{{ $seoImg }}"><meta property="og:url" content="{{ url()->current() }}">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="{{ $favicon }}">
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
   <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
 globalThis.tailwind = globalThis.tailwind || {};
@@ -224,7 +234,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   </style>
 @php
   $h = request()->routeIs('home') ? '' : route('home');
-  $zaloNo = preg_replace('/\D/', '', setting('zalo_phone') ?: setting('contact_hotline', '0393265582'));
+  $zaloNo = preg_replace('/\D/', '', setting('contact_zalo_phone') ?: setting('contact_hotline', '0393265582'));
 @endphp
   <script id="mx-core">
     (function () {
@@ -364,7 +374,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     <div class="bg-surface border-b border-outline-variant">
       <div class="max-w-[1440px] mx-auto px-page-margin py-3 flex items-center gap-4 lg:gap-6">
         <a href="{{ route('home') }}" class="flex items-center gap-2.5 shrink-0" aria-label="Mixiang">
-          <span class="w-11 h-11 rounded-full bg-on-surface text-surface flex items-center justify-center font-display text-title-md">M</span>
+          @if (setting('site_logo'))<img src="{{ storage_url(setting('site_logo')) }}" alt="{{ setting('company_name') }}" class="w-11 h-11 rounded-full object-contain bg-white">@else<span class="w-11 h-11 rounded-full bg-on-surface text-surface flex items-center justify-center font-display text-title-md">M</span>@endif
           <span class="flex flex-col leading-none"><span class="font-display text-[18px] sm:text-[20px] font-extrabold tracking-widest text-on-surface">MIXIANG</span><span class="font-label text-[10px] tracking-wide text-on-surface-variant mt-1">{{ __('Sơn & vật tư chống thấm') }}</span></span>
         </a>
         <form action="{{ route('products') }}" method="GET" role="search" class="flex-1 min-w-0 hidden md:flex items-center h-12 pl-4 pr-1.5 rounded-full border border-outline-variant bg-surface-container-low focus-within:border-primary focus-within:bg-surface">
@@ -385,23 +395,31 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     <!-- Tầng 3: thanh menu màu thương hiệu (dính khi cuộn) -->
     <header class="sticky top-0 z-30 bg-brand text-white shadow-md">
       <div class="max-w-[1440px] mx-auto px-page-margin">
+        @php
+          $navPath = rtrim(request()->getPathInfo(), '/') ?: '/';
+          $navOn = function ($u) use ($navPath) {
+            if (str_contains($u, '#')) { return false; }
+            $p = rtrim((string) parse_url($u, PHP_URL_PATH), '/') ?: '/';
+            return $p === '/' ? $navPath === '/' : ($navPath === $p || str_starts_with($navPath, $p.'/'));
+          };
+        @endphp
         <nav aria-label="Điều hướng chính" class="hidden lg:flex items-center justify-between h-[52px] font-label text-[14px] font-bold uppercase tracking-wide">
-          <a href="{{ route('home') }}" class="h-full inline-flex items-center border-b-[3px] {{ request()->routeIs('home') ? 'border-white' : 'border-transparent hover:border-white/50' }}">{{ __('Trang chủ') }}</a>
+          @foreach ($mxNav as $it)
+          @php $on = $navOn($it['url']) || collect($it['children'])->contains(fn ($c) => $navOn($c['url'])); @endphp
+          @if ($it['children'])
           <div class="group relative h-full">
-            <a href="{{ $h }}#tat-ca-san-pham" class="h-full inline-flex items-center gap-1 border-b-[3px] {{ request()->routeIs('products','product') ? 'border-white' : 'border-transparent group-hover:border-white/50' }}">{{ __('Sản phẩm') }}<span class="material-symbols-outlined text-[18px]" aria-hidden="true">expand_more</span></a>
+            <a href="{{ $it['url'] }}" class="h-full inline-flex items-center gap-1 border-b-[3px] {{ $on ? 'border-white' : 'border-transparent group-hover:border-white/50' }}">{{ $it['name'] }}<span class="material-symbols-outlined text-[18px]" aria-hidden="true">expand_more</span></a>
             <div class="invisible opacity-0 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100 transition absolute left-0 top-full min-w-[280px] bg-surface text-on-surface rounded-b-xl shadow-xl border border-outline-variant py-2 normal-case tracking-normal font-normal">
-              @foreach ($mxCategories as $c)
-              <a href="{{ route('products', ['nhom' => $c['slug']]) }}" class="flex items-center gap-3 px-4 py-2.5 hover:bg-brand-soft"><img src="{{ $c['image'] }}" alt="" class="w-9 h-9 rounded-lg object-cover bg-surface-container-low"><span class="font-label text-label-lg">{{ $c['name'] }}</span></a>
+              @foreach ($it['children'] as $c)
+              <a href="{{ $c['url'] }}" target="{{ $c['target'] }}" class="flex items-center gap-3 px-4 py-2.5 hover:bg-brand-soft">@if ($c['image'])<img src="{{ $c['image'] }}" alt="" class="w-9 h-9 rounded-lg object-cover bg-surface-container-low">@endif<span class="font-label text-label-lg">{{ $c['name'] }}</span></a>
               @endforeach
-              <a href="{{ route('products') }}" class="flex items-center gap-1 px-4 py-2.5 mt-1 border-t border-outline-variant text-primary font-label text-label-md hover:bg-brand-soft">{{ __('Xem tất cả sản phẩm') }}<span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span></a>
+              <a href="{{ $it['url'] }}" class="flex items-center gap-1 px-4 py-2.5 mt-1 border-t border-outline-variant text-primary font-label text-label-md hover:bg-brand-soft">{{ __('Xem tất cả sản phẩm') }}<span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span></a>
             </div>
           </div>
-          <a href="{{ route('advisor') }}" class="h-full inline-flex items-center border-b-[3px] {{ request()->routeIs('advisor') ? 'border-white' : 'border-transparent hover:border-white/50' }}">{{ __('Tư vấn theo vấn đề') }}</a>
-          <a href="{{ $h }}#dai-ly" class="h-full inline-flex items-center border-b-[3px] border-transparent hover:border-white/50">{{ __('Đại lý') }}</a>
-          <a href="{{ route('documents') }}" class="h-full inline-flex items-center border-b-[3px] {{ request()->routeIs('documents') ? 'border-white' : 'border-transparent hover:border-white/50' }}">{{ __('Tài liệu') }}</a>
-          <a href="{{ route('blog') }}" class="h-full inline-flex items-center border-b-[3px] {{ request()->routeIs('blog','post') ? 'border-white' : 'border-transparent hover:border-white/50' }}">{{ __('Cẩm nang') }}</a>
-          <a href="{{ route('about') }}" class="h-full inline-flex items-center border-b-[3px] {{ request()->routeIs('about') ? 'border-white' : 'border-transparent hover:border-white/50' }}">{{ __('Về Mixiang') }}</a>
-          <a href="{{ route('contact') }}" class="h-full inline-flex items-center border-b-[3px] {{ request()->routeIs('contact') ? 'border-white' : 'border-transparent hover:border-white/50' }}">{{ __('Liên hệ') }}</a>
+          @else
+          <a href="{{ $it['url'] }}" target="{{ $it['target'] }}" class="h-full inline-flex items-center border-b-[3px] {{ $on ? 'border-white' : 'border-transparent hover:border-white/50' }}">{{ $it['name'] }}</a>
+          @endif
+          @endforeach
         </nav>
         <!-- Mobile -->
         <div class="lg:hidden flex items-center justify-between h-12">
@@ -409,14 +427,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <form action="{{ route('products') }}" method="GET" role="search" class="flex items-center h-9 pl-3 pr-1 rounded-full bg-white/15"><input type="search" name="q" placeholder="{{ __('Tìm sản phẩm') }}" aria-label="{{ __('Tìm sản phẩm') }}" class="w-32 bg-transparent border-0 focus:ring-0 p-0 text-[14px] text-white placeholder:text-white/70"><button class="w-8 h-8 flex items-center justify-center" aria-label="{{ __('Tìm kiếm') }}"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">search</span></button></form>
         </div>
         <div id="mnav" hidden class="lg:hidden pb-3 grid gap-1 font-label text-label-lg font-bold uppercase">
-          <a href="{{ route('home') }}" class="py-2.5 border-t border-white/15">{{ __('Trang chủ') }}</a>
-          @foreach ($mxCategories as $c)<a href="{{ route('products', ['nhom' => $c['slug']]) }}" class="py-2.5 border-t border-white/15 pl-4 font-normal normal-case">{{ $c['name'] }}</a>@endforeach
-          <a href="{{ route('advisor') }}" class="py-2.5 border-t border-white/15">{{ __('Tư vấn theo vấn đề') }}</a>
-          <a href="{{ $h }}#dai-ly" class="py-2.5 border-t border-white/15">{{ __('Đại lý') }}</a>
-          <a href="{{ route('documents') }}" class="py-2.5 border-t border-white/15">{{ __('Tài liệu') }}</a>
-          <a href="{{ route('blog') }}" class="py-2.5 border-t border-white/15">{{ __('Cẩm nang') }}</a>
-          <a href="{{ route('about') }}" class="py-2.5 border-t border-white/15">{{ __('Về Mixiang') }}</a>
-          <a href="{{ route('contact') }}" class="py-2.5 border-t border-white/15">{{ __('Liên hệ') }}</a>
+          @foreach ($mxNav as $it)
+          <a href="{{ $it['url'] }}" target="{{ $it['target'] }}" class="py-2.5 border-t border-white/15">{{ $it['name'] }}</a>
+          @foreach ($it['children'] as $c)<a href="{{ $c['url'] }}" class="py-2.5 border-t border-white/15 pl-4 font-normal normal-case">{{ $c['name'] }}</a>@endforeach
+          @endforeach
         </div>
       </div>
     </header>
@@ -439,7 +453,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <div class="flex flex-wrap items-start justify-between gap-gutter-lg">
           <div class="max-w-[520px] flex flex-col gap-3">
             <div class="flex items-center gap-3">
-              <span class="w-11 h-11 rounded-full bg-surface text-on-surface flex items-center justify-center font-display text-title-md shrink-0">M</span>
+              @if (setting('site_logo'))<img src="{{ storage_url(setting('site_logo')) }}" alt="{{ setting('company_name') }}" class="w-11 h-11 rounded-full object-contain bg-white shrink-0">@else<span class="w-11 h-11 rounded-full bg-surface text-on-surface flex items-center justify-center font-display text-title-md shrink-0">M</span>@endif
               <div>
                 <p class="font-display text-[18px] font-extrabold tracking-widest leading-none">MIXIANG</p>
                 <p class="font-label text-label-md text-surface/75 mt-1 uppercase">{{ setting('company_name') }}</p>
@@ -471,16 +485,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             @foreach ($mxCategories as $c)
             <a href="{{ route('products', ['nhom' => $c['slug']]) }}" class="text-body-md text-surface/75 hover:text-surface">{{ $c['name'] }}</a>
             @endforeach
-            <a href="{{ route('documents') }}" class="text-body-md text-surface/75 hover:text-surface">Catalog &amp; MSDS</a>
-            <a href="{{ $h }}#chung-chi" class="text-body-md text-surface/75 hover:text-surface">Chứng chỉ</a>
           </div>
 
           <div class="flex flex-col gap-2.5">
             <h3 class="font-label text-label-lg text-surface mb-1 uppercase tracking-wider">Chính sách &amp; Hỗ trợ</h3>
-            <a href="{{ route('about') }}" class="text-body-md text-surface/75 hover:text-surface">{{ __('Về Mixiang') }}</a>
-            <a href="{{ route('contact') }}" class="text-body-md text-surface/75 hover:text-surface">{{ __('Liên hệ') }}</a>
-            <a href="{{ $h }}#dai-ly" class="text-body-md text-surface/75 hover:text-surface">Chính sách đại lý &amp; sỉ</a>
-            <a href="{{ $h }}#hoi-dap" class="text-body-md text-surface/75 hover:text-surface">{{ __('Hỏi đáp') }}</a>
+            @foreach ($mxFooterNav as $it)
+            <a href="{{ $it['url'] }}" target="{{ $it['target'] }}" class="text-body-md text-surface/75 hover:text-surface">{{ $it['name'] }}</a>
+            @endforeach
           </div>
 
           <div class="flex flex-col gap-3 min-w-0">
@@ -503,6 +514,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             @if (setting('social_facebook'))
             <a href="{{ setting('social_facebook') }}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 self-start px-4 py-2 rounded-full bg-primary text-on-primary font-label text-label-md hover:bg-primary-hover"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">open_in_new</span><span>{{ __('Mở Fanpage') }}</span></a>
             @endif
+            @php $mxSocial = array_filter(['YouTube' => setting('social_youtube'), 'TikTok' => setting('social_tiktok'), 'Instagram' => setting('social_instagram'), 'Messenger' => setting('social_messenger') ? (str_starts_with(setting('social_messenger'), 'http') ? setting('social_messenger') : 'https://m.me/'.setting('social_messenger')) : null]); @endphp
+            @if ($mxSocial)
+            <div class="flex flex-wrap gap-2">@foreach ($mxSocial as $nm => $lk)<a href="{{ $lk }}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-full border border-surface/25 text-surface/85 hover:bg-white/10 font-label text-label-md">{{ $nm }}</a>@endforeach</div>
+            @endif
           </div>
 
           <div class="flex flex-col gap-3 min-w-0">
@@ -521,7 +536,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
       <div class="border-t border-surface/15">
         <div class="max-w-[1440px] mx-auto px-page-margin py-5 flex flex-wrap items-center justify-between gap-x-gutter-lg gap-y-2 text-surface/65">
-          <p class="font-label text-label-md">© {{ date('Y') }} {{ setting('company_name') }}@if (setting('company_tax_code')) · {{ __('Mã số thuế') }}: <span class="tabular-nums">{{ setting('company_tax_code') }}</span>@endif</p>
+          <p class="font-label text-label-md">{{ setting('footer_copyright') ?: '© '.date('Y').' '.setting('company_name') }}@if (setting('company_tax_code')) · {{ __('Mã số thuế') }}: <span class="tabular-nums">{{ setting('company_tax_code') }}</span>@endif</p>
           <p class="font-label text-label-md">{{ setting('site_domain') }}</p>
         </div>
       </div>
@@ -559,7 +574,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       </div>
       <div id="qd-list" class="flex-1 overflow-y-auto p-4 flex flex-col gap-3"></div>
       <div class="p-4 border-t border-outline-variant flex flex-col gap-3">
-        <p class="font-label text-label-sm text-on-surface-variant">Giá đại lý đã gồm VAT, chưa gồm vận chuyển. Mixiang báo giá theo số lượng và khu vực.</p>
+        <p class="font-label text-label-sm text-on-surface-variant">{{ ct('quote.note') }}</p>
         <div class="flex items-center gap-2">
           <button type="button" id="qd-clear" class="min-h-[48px] px-4 rounded-full font-label text-label-md text-on-surface-variant hover:text-error">Xóa hết</button>
           <button type="button" id="qd-go" class="flex-1 inline-flex items-center justify-center gap-2 min-h-[48px] px-5 rounded-full bg-primary text-on-primary font-label text-label-lg hover:bg-primary-hover">Điền thông tin nhận báo giá<span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span></button>
