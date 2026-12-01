@@ -84,11 +84,11 @@ globalThis.tailwind.config = {
         'label': ['Inter', '"Noto Sans SC"', 'system-ui', 'sans-serif'],
       },
       fontSize: {
-        'display-lg': ['52px', { lineHeight: '58px', letterSpacing: '-0.02em', fontWeight: '800' }],
+        'display-lg': ['50.4px', { lineHeight: '56.4px', letterSpacing: '-0.025em', fontWeight: '800' }],
         'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.02em', fontWeight: '800' }],
-        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.02em', fontWeight: '800' }],
+        'headline-lg': ['38.4px', { lineHeight: '46px', letterSpacing: '-0.02em', fontWeight: '800' }],
         'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.02em', fontWeight: '800' }],
-        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.02em', fontWeight: '800' }],
+        'headline-md': ['20.8px', { lineHeight: '27px', letterSpacing: '-0.015em', fontWeight: '800' }],
         'title-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.02em', fontWeight: '700' }],
         'body-lg': ['18px', { lineHeight: '28px', fontWeight: '400' }],
         'body-md': ['16px', { lineHeight: '24px', fontWeight: '400' }],
@@ -232,6 +232,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   <style>
     .hero-pattern{background-color:#0F4C81;background-image:radial-gradient(circle at 88% 15%,rgba(115,198,217,.28),transparent 42%),radial-gradient(circle at 8% 95%,rgba(255,255,255,.07),transparent 38%),repeating-radial-gradient(circle at 50% 135%,rgba(255,255,255,.05) 0 2px,transparent 2px 30px)}
     .hero-hl{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:10px;text-decoration-color:rgba(255,255,255,.75)}
+    @media (min-width:768px){.process-line{grid-template-columns:repeat(var(--n,5),minmax(0,1fr))}}
     .process-line::before{content:'';position:absolute;left:8%;right:8%;top:34px;height:2px;background:rgba(255,255,255,.35)}
     .faq-item summary{list-style:none}.faq-item summary::-webkit-details-marker{display:none}
     .faq-item[open] .faq-ico:before{content:'remove'}.faq-ico:before{content:'add'}
@@ -417,7 +418,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             return $p === '/' ? $navPath === '/' : ($navPath === $p || str_starts_with($navPath, $p.'/'));
           };
         @endphp
-        <nav aria-label="Điều hướng chính" class="hidden lg:flex items-center justify-between h-[52px] font-label text-[14px] font-bold uppercase tracking-wide">
+        <nav aria-label="Điều hướng chính" class="hidden lg:flex items-center justify-between h-[52px] font-label text-[13.5px] font-semibold uppercase tracking-[0.03em]">
           @foreach ($mxNav as $it)
           @php $on = $navOn($it['url']) || collect($it['children'])->contains(fn ($c) => $navOn($c['url'])); @endphp
           @if ($it['children'])
@@ -437,10 +438,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </nav>
         <!-- Mobile -->
         <div class="lg:hidden flex items-center justify-between h-12">
-          <button type="button" id="mnav-btn" aria-expanded="false" aria-controls="mnav" class="inline-flex items-center gap-2 font-label text-label-lg font-bold uppercase"><span class="material-symbols-outlined" aria-hidden="true">menu</span>Menu</button>
+          <button type="button" id="mnav-btn" aria-expanded="false" aria-controls="mnav" class="inline-flex items-center gap-2 font-label text-[13.5px] font-semibold uppercase tracking-[0.03em]"><span class="material-symbols-outlined" aria-hidden="true">menu</span>Menu</button>
           <form action="{{ route('products') }}" method="GET" role="search" class="flex items-center h-9 pl-3 pr-1 rounded-full bg-white/15"><input type="search" name="q" placeholder="{{ __('Tìm sản phẩm') }}" aria-label="{{ __('Tìm sản phẩm') }}" class="w-32 bg-transparent border-0 focus:ring-0 p-0 text-[14px] text-white placeholder:text-white/70"><button class="w-8 h-8 flex items-center justify-center" aria-label="{{ __('Tìm kiếm') }}"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">search</span></button></form>
         </div>
-        <div id="mnav" hidden class="lg:hidden pb-3 grid gap-1 font-label text-label-lg font-bold uppercase">
+        <div id="mnav" hidden class="lg:hidden pb-3 grid gap-1 font-label text-[13.5px] font-semibold uppercase tracking-[0.03em]">
           @foreach ($mxNav as $it)
           <a href="{{ $it['url'] }}" target="{{ $it['target'] }}" class="py-2.5 border-t border-white/15">{{ $it['name'] }}</a>
           @foreach ($it['children'] as $c)<a href="{{ $c['url'] }}" class="py-2.5 border-t border-white/15 pl-4 font-normal normal-case">{{ $c['name'] }}</a>@endforeach

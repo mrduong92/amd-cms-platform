@@ -53,7 +53,7 @@
                 </form>
             </div>
         </div>
-        <div class="alert alert-info small mt-3 mb-0"><i class="bi bi-info-circle me-1"></i> Chứng chỉ hiện ở khối <b>"Chứng chỉ &amp; hồ sơ chất lượng"</b> trên trang chủ (bấm vào ảnh để xem lớn) và ở trang Tài liệu. Tiêu đề khối sửa ở <b>Trang chủ &amp; menu → Nội dung chữ</b>.</div>
+        <div class="alert alert-info small mt-3 mb-0"><i class="bi bi-info-circle me-1"></i> Chứng chỉ hiện ở khối <b>"Chứng chỉ &amp; hồ sơ chất lượng"</b> trên trang chủ (bấm vào ảnh để xem lớn) và ở trang Tài liệu. Tiêu đề khối sửa ở <b>Trang chủ &amp; menu → Nội dung trang chủ</b>.</div>
     </div>
 </div>
 @endsection

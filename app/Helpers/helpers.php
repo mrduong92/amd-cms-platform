@@ -84,6 +84,73 @@ if (!function_exists('ct')) {
 }
 
 
+if (!function_exists('mx_list_defaults')) {
+    /** Mục mặc định của danh sách lặp $name: mỗi mục [icon?, trường => ['vi','en','zh']]; lấy từ khóa chữ cũ (đã sửa) hoặc chữ mặc định + bản dịch có sẵn. */
+    function mx_list_defaults(string $name): array
+    {
+        $def = config('mixiang.content_lists')[$name] ?? null;
+        if (!$def) {
+            return [];
+        }
+        $flat = collect(config('mixiang.content'))->flatMap(fn ($g) => collect($g)->map(fn ($i) => $i[1]))->all();
+        $items = [];
+        for ($i = 1; $i <= $def['count']; $i++) {
+            $it = [];
+            foreach ($def['fields'] as $f => [$label, $kind]) {
+                if ($kind === 'icon') {
+                    $it[$f] = $def['icons'][$i - 1] ?? '';
+                    continue;
+                }
+                $key = str_replace('{i}', (string) $i, $def['keys'][$f]);
+                $raw = setting('content.'.$key);
+                $saved = is_string($raw) && $raw !== '' ? (json_decode($raw, true) ?: []) : [];
+                $vi = (string) ($flat[$key] ?? '');
+                $row = ['vi' => $saved['vi'] ?? $vi];
+                foreach (['en', 'zh'] as $l) {
+                    $tr = $vi !== '' ? __($vi, [], $l) : '';
+                    $row[$l] = $saved[$l] ?? ($tr !== $vi ? $tr : '');
+                }
+                $it[$f] = $row;
+            }
+            $items[] = $it;
+        }
+
+        return $items;
+    }
+}
+
+if (!function_exists('cl')) {
+    /** Danh sách lặp đã chọn đúng ngôn ngữ: cl('why') -> [['icon'=>..,'t'=>..,'d'=>..], ...]. ":n" được thay bằng $replace['n']. */
+    function cl(string $name, array $replace = []): array
+    {
+        $def = config('mixiang.content_lists')[$name] ?? null;
+        if (!$def) {
+            return [];
+        }
+        $raw = setting('list.'.$name);
+        $saved = is_string($raw) && $raw !== '' ? json_decode($raw, true) : null;
+        $items = is_array($saved) ? $saved : mx_list_defaults($name);
+        $loc = app()->getLocale();
+        $out = [];
+        foreach ($items as $it) {
+            $row = [];
+            foreach ($def['fields'] as $f => [$label, $kind]) {
+                $v = $it[$f] ?? '';
+                if ($kind !== 'icon') {
+                    $v = is_array($v) ? (($v[$loc] ?? '') ?: ($v['vi'] ?? '')) : (string) $v;
+                    foreach ($replace as $k => $val) {
+                        $v = str_replace(':'.$k, (string) $val, $v);
+                    }
+                }
+                $row[$f] = $v;
+            }
+            $out[] = $row;
+        }
+
+        return $out;
+    }
+}
+
 if (!function_exists('hl')) {
     /** Làm nổi cụm từ khóa: "Gốm sứ in logo *cho từng mục đích*" -> <span class="text-primary">…</span> (đã escape HTML). */
     function hl(?string $text, string $class = 'text-primary'): \Illuminate\Support\HtmlString

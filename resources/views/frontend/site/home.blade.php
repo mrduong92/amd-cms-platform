@@ -9,14 +9,14 @@
               <span class="w-10 h-10 rounded-lg bg-white text-brand font-display font-extrabold text-[14px] flex items-center justify-center shrink-0">MX</span>
               <span id="hero-eyebrow" class="font-label text-[12px] font-bold tracking-[0.16em] uppercase text-white/90">{{ $banners[0]->t('subtitle') }}</span>
             </div>
-            <h1 id="hero-title" class="font-display text-[34px] leading-[40px] lg:text-[52px] lg:leading-[58px] font-extrabold tracking-[-0.02em]">{!! preg_replace('/([^.<>]+\.)(\s+|$)/u', '<span class="inline-block">$1</span> ', hl($banners[0]->t('title'), 'hero-hl')) !!}</h1>
+            <h1 id="hero-title" class="font-display text-[34px] leading-[40px] lg:text-[50.4px] lg:leading-[56.4px] font-extrabold tracking-[-0.025em]">{!! preg_replace('/([^.<>]+\.)(\s+|$)/u', '<span class="inline-block">$1</span> ', hl($banners[0]->t('title'), 'hero-hl')) !!}</h1>
             <div class="rounded-2xl bg-white/10 border border-white/15 p-5 max-w-[620px]">
               <span class="inline-flex items-center gap-1.5 px-2.5 py-1 mb-2 rounded-full bg-white text-brand font-label text-[11px] font-bold tracking-wider uppercase"><span class="material-symbols-outlined text-[14px]" aria-hidden="true">bolt</span>{{ __('Trả lời nhanh') }}</span>
               <p id="hero-desc" class="text-body-lg text-white/90 text-pretty">{{ $banners[0]->t('description') }}</p>
             </div>
             <ul class="flex flex-wrap gap-2.5 max-w-[780px]" aria-label="{{ __('Điểm nổi bật') }}">
-              @foreach ([1 => 'category', 2 => 'inventory_2', 3 => 'verified', 4 => 'warehouse'] as $k => $icon)
-              <li class="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-white/10 border border-white/15 font-label text-label-md text-white whitespace-nowrap"><span class="material-symbols-outlined text-[18px] text-white/80" aria-hidden="true">{{ $icon }}</span>{{ ct('hero.k'.$k) }}</li>
+              @foreach (cl('hero.k') as $it)
+              <li class="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-white/10 border border-white/15 font-label text-label-md text-white whitespace-nowrap"><span class="material-symbols-outlined text-[18px] text-white/80" aria-hidden="true">{{ $it['icon'] ?: 'check_circle' }}</span>{{ $it['t'] }}</li>
               @endforeach
             </ul>
             <div class="flex flex-wrap items-center gap-3">
@@ -266,11 +266,11 @@
         <div class="max-w-[1440px] mx-auto px-page-margin flex flex-col gap-gutter-xl">
           <div class="flex flex-col gap-1 max-w-[980px]"><span class="font-label text-[12px] font-bold tracking-[0.18em] uppercase text-primary">{{ ct('why.e') }}</span><h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface text-balance">{!! hl(ct('why.t')) !!}</h2><svg class="text-primary mt-1" width="64" height="8" viewBox="0 0 64 8" fill="none" aria-hidden="true"><path d="M1 4c5-6 10-6 15 0s10 6 15 0 10-6 15 0 10 6 15 0" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div>
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-gutter-md">
-            @foreach ([1 => 'sell', 2 => 'inventory_2', 3 => 'description', 4 => 'support_agent', 5 => 'warehouse', 6 => 'construction'] as $k => $icon)
+            @foreach (cl('why') as $it)
             <article class="bg-surface rounded-2xl border border-outline-variant p-6 flex flex-col gap-3 shadow-sm hover:shadow-md transition">
-              <span class="w-12 h-12 rounded-xl bg-brand text-white flex items-center justify-center"><span class="material-symbols-outlined" aria-hidden="true">{{ $icon }}</span></span>
-              <h3 class="font-title text-title-md text-on-surface">{{ ct('why.c'.$k.'.t') }}</h3>
-              <p class="text-body-md text-on-surface-variant">{{ ct('why.c'.$k.'.d') }}</p>
+              <span class="w-12 h-12 rounded-xl bg-brand text-white flex items-center justify-center"><span class="material-symbols-outlined" aria-hidden="true">{{ $it['icon'] ?: 'check_circle' }}</span></span>
+              <h3 class="font-title text-title-md text-on-surface">{{ $it['t'] }}</h3>
+              <p class="text-body-md text-on-surface-variant">{{ $it['d'] }}</p>
             </article>
             @endforeach
           </div>
@@ -288,30 +288,12 @@
             </div>
 
             <dl class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              @foreach (cl('dealer.b') as $it)
               <div class="p-4 rounded-xl bg-surface-container-low border border-outline-variant">
-                <dt class="flex items-center gap-2 font-title text-title-md text-on-surface"><span class="material-symbols-outlined text-[20px] text-primary" aria-hidden="true">sell</span>{{ ct('dealer.b1.t') }}</dt>
-                <dd class="mt-1 text-body-md text-on-surface-variant">{{ ct('dealer.b1.d') }}</dd>
+                <dt class="flex items-center gap-2 font-title text-title-md text-on-surface"><span class="material-symbols-outlined text-[20px] text-primary" aria-hidden="true">{{ $it['icon'] ?: 'check_circle' }}</span>{{ $it['t'] }}</dt>
+                <dd class="mt-1 text-body-md text-on-surface-variant">{{ $it['d'] }}</dd>
               </div>
-              <div class="p-4 rounded-xl bg-surface-container-low border border-outline-variant">
-                <dt class="flex items-center gap-2 font-title text-title-md text-on-surface"><span class="material-symbols-outlined text-[20px] text-primary" aria-hidden="true">percent</span>{{ ct('dealer.b2.t') }}</dt>
-                <dd class="mt-1 text-body-md text-on-surface-variant">{{ ct('dealer.b2.d') }}</dd>
-              </div>
-              <div class="p-4 rounded-xl bg-surface-container-low border border-outline-variant">
-                <dt class="flex items-center gap-2 font-title text-title-md text-on-surface"><span class="material-symbols-outlined text-[20px] text-primary" aria-hidden="true">inventory_2</span>{{ ct('dealer.b3.t') }}</dt>
-                <dd class="mt-1 text-body-md text-on-surface-variant">{{ ct('dealer.b3.d') }}</dd>
-              </div>
-              <div class="p-4 rounded-xl bg-surface-container-low border border-outline-variant">
-                <dt class="flex items-center gap-2 font-title text-title-md text-on-surface"><span class="material-symbols-outlined text-[20px] text-primary" aria-hidden="true">local_shipping</span>{{ ct('dealer.b4.t') }}</dt>
-                <dd class="mt-1 text-body-md text-on-surface-variant">{{ ct('dealer.b4.d') }}</dd>
-              </div>
-              <div class="p-4 rounded-xl bg-surface-container-low border border-outline-variant">
-                <dt class="flex items-center gap-2 font-title text-title-md text-on-surface"><span class="material-symbols-outlined text-[20px] text-primary" aria-hidden="true">account_balance_wallet</span>{{ ct('dealer.b5.t') }}</dt>
-                <dd class="mt-1 text-body-md text-on-surface-variant">{{ ct('dealer.b5.d') }}</dd>
-              </div>
-              <div class="p-4 rounded-xl bg-surface-container-low border border-outline-variant">
-                <dt class="flex items-center gap-2 font-title text-title-md text-on-surface"><span class="material-symbols-outlined text-[20px] text-primary" aria-hidden="true">support_agent</span>{{ ct('dealer.b6.t') }}</dt>
-                <dd class="mt-1 text-body-md text-on-surface-variant">{{ ct('dealer.b6.d') }}</dd>
-              </div>
+              @endforeach
             </dl>
 
             
@@ -377,14 +359,15 @@
             <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-white text-balance">{!! hl(ct('process.t'), 'text-accent-light') !!}</h2>
             <svg class="text-accent-light mt-1" width="64" height="8" viewBox="0 0 64 8" fill="none" aria-hidden="true"><path d="M1 4c5-6 10-6 15 0s10 6 15 0 10-6 15 0 10 6 15 0" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
           </div>
-          <ol class="process-line relative grid grid-cols-1 md:grid-cols-5 gap-8 md:gap-4">
-            @foreach ([1 => 'shopping_bag', 2 => 'call', 3 => 'description', 4 => 'handshake', 5 => 'local_shipping'] as $k => $icon)
+          @php $proc = cl('process'); @endphp
+          <ol class="process-line relative grid grid-cols-1 gap-8 md:gap-4" style="--n:{{ max(count($proc), 1) }}">
+            @foreach ($proc as $k0 => $it) @php $k = $k0 + 1; @endphp
             <li class="relative flex md:flex-col items-start md:items-center gap-4 md:gap-3 md:text-center">
               <span class="relative w-[68px] h-[68px] rounded-full {{ $k <= 2 ? 'bg-white text-brand' : 'bg-brand text-white ring-1 ring-white/40' }} flex items-center justify-center shrink-0 shadow-lg">
-                <span class="material-symbols-outlined text-[28px]" aria-hidden="true">{{ $icon }}</span>
+                <span class="material-symbols-outlined text-[28px]" aria-hidden="true">{{ $it['icon'] ?: 'check_circle' }}</span>
                 <span class="absolute -top-1 -right-1 w-6 h-6 rounded-full bg-white text-brand text-[12px] font-bold flex items-center justify-center shadow">{{ $k }}</span>
               </span>
-              <div><h3 class="font-title text-title-md">{{ ct('process.s'.$k.'.t') }}</h3><p class="text-body-md text-white/80 mt-1">{{ ct('process.s'.$k.'.d') }}</p></div>
+              <div><h3 class="font-title text-title-md">{{ $it['t'] }}</h3><p class="text-body-md text-white/80 mt-1">{{ $it['d'] }}</p></div>
             </li>
             @endforeach
           </ol>
@@ -519,22 +502,12 @@
             <p class="font-body text-body-lg text-on-surface-variant text-pretty">{{ ct('about.text') }}</p>
 
             <div class="grid grid-cols-2 gap-gutter-md pt-2">
+              @foreach (cl('about.k', ['n' => $mxProducts->count()]) as $it)
               <div class="bg-surface-container-low rounded-xl p-4 border border-outline-variant">
-                <p class="font-headline text-headline-md text-primary tabular-nums">{{ ct('about.k1.v', ['n' => $mxProducts->count()]) }}</p>
-                <p class="font-label text-label-md text-on-surface-variant mt-1">{{ ct('about.k1.l') }}</p>
+                <p class="font-headline text-headline-md text-primary tabular-nums">{{ $it['v'] }}</p>
+                <p class="font-label text-label-md text-on-surface-variant mt-1">{{ $it['l'] }}</p>
               </div>
-              <div class="bg-surface-container-low rounded-xl p-4 border border-outline-variant">
-                <p class="font-headline text-headline-md text-primary">{{ ct('about.k2.v') }}</p>
-                <p class="font-label text-label-md text-on-surface-variant mt-1">{{ ct('about.k2.l') }}</p>
-              </div>
-              <div class="bg-surface-container-low rounded-xl p-4 border border-outline-variant">
-                <p class="font-headline text-headline-md text-primary">{{ ct('about.k3.v') }}</p>
-                <p class="font-label text-label-md text-on-surface-variant mt-1">{{ ct('about.k3.l') }}</p>
-              </div>
-              <div class="bg-surface-container-low rounded-xl p-4 border border-outline-variant">
-                <p class="font-headline text-headline-md text-primary">{{ ct('about.k4.v') }}</p>
-                <p class="font-label text-label-md text-on-surface-variant mt-1">{{ ct('about.k4.l') }}</p>
-              </div>
+              @endforeach
             </div>
 
             <div class="flex flex-wrap items-center gap-gutter-md pt-2">

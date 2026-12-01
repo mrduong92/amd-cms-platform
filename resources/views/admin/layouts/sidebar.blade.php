@@ -15,8 +15,7 @@
             ['Chứng chỉ', 'admin.certificates.index', 'admin.certificates.*', 'bi-patch-check'],
         ]],
         'Trang chủ & menu' => ['bi-house-door', [
-            ['Banner trang chủ', 'admin.sliders.index', 'admin.sliders.*', 'bi-images'],
-            ['Nội dung chữ', 'admin.content', 'admin.content*', 'bi-pencil-square'],
+            ['Nội dung trang chủ', 'admin.content', 'admin.content*', 'bi-pencil-square'],
             ['Menu header / footer', 'admin.menus.index', 'admin.menus.*', 'bi-list-nested'],
             ['Video thi công', 'admin.videos.index', 'admin.videos.*', 'bi-play-circle'],
             ['Đánh giá khách hàng', 'admin.reviews.index', 'admin.reviews.*', 'bi-star'],
@@ -53,7 +52,7 @@
 
                 @php
                     // Thứ tự menu: nội dung chính (sản phẩm, danh mục, bài viết & trang) đứng cạnh nhau
-                    $order = ['Khách hàng', '#Nội dung chính', 'Sản phẩm', '@categories', 'Bài viết & trang', '#Giao diện', 'Trang chủ & menu', '#Quản trị', 'Hệ thống'];
+                    $order = ['Khách hàng', '#Nội dung chính', '@categories', 'Bài viết & trang', 'Sản phẩm', '#Giao diện', 'Trang chủ & menu', '#Quản trị', 'Hệ thống'];
                 @endphp
                 @foreach ($order as $key)
                 @if ($key[0] === '#')

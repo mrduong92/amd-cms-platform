@@ -55,7 +55,7 @@ Menu **Danh mục**. Loại *product* = nhóm sản phẩm (hiện ở trang ch�
 
 ## 5. Banner, Video, Đánh giá
 
-- **Banner trang chủ (Sliders):** *Phụ đề* = dòng nhỏ phía trên, *Tiêu đề*, *Mô tả*, ảnh (nên ngang, tỉ lệ khoảng 4:3), thứ tự. Nên có 3 banner. Có khung **Bản dịch**.
+- **Banner đầu trang chủ:** quản lý trong **Nội dung trang chủ → Đầu trang (banner) → Slide banner** (thêm/bớt/đổi thứ tự bằng nút; mỗi slide có ảnh, dòng nhỏ, tiêu đề, mô tả, 3 ngôn ngữ). Nên có 3 slide.
 - **Video thi công:** tiêu đề, thời lượng (ví dụ `02:45`), link video (Facebook/YouTube), ảnh bìa; mỗi trường có 3 ô Tiếng Việt / English / 中文.
 - **Đánh giá khách hàng:** tên, chức danh/nơi ở, nội dung, số sao 1–5. Chỉ đăng đánh giá thật.
 - **Hỏi đáp (FAQ):** câu hỏi và câu trả lời (3 ngôn ngữ), thứ tự, bật/tắt hiển thị. Hiện ở mục "Câu hỏi thường gặp" trên trang chủ và tự sinh dữ liệu cấu trúc FAQ cho Google. Tiêu đề mục sửa ở **Nội dung trang chủ → Hỏi đáp (FAQ)**. Chỉ ghi nội dung đúng với chính sách thật của Mixiang.
@@ -156,7 +156,7 @@ Menu **Cài đặt** chia theo nhóm: tên công ty, MST, **hotline** (nút Gọ
 
 | Trên website | Sửa ở menu CMS |
 |---|---|
-| Thanh trên cùng, chữ trên banner, nhãn, các mô tả dưới tiêu đề, khối Đại lý / Quy trình / Về Mixiang / Chứng chỉ, form báo giá | **Trang chủ & menu → Nội dung chữ** |
+| Thanh trên cùng, chữ trên banner, nhãn, các mô tả dưới tiêu đề, khối Đại lý / Quy trình / Về Mixiang / Chứng chỉ, form báo giá | **Trang chủ & menu → Nội dung trang chủ** |
 | Ảnh + chữ banner (slide) | Trang chủ & menu → Banner trang chủ |
 | Menu trên cùng (header) và cột "Chính sách & Hỗ trợ" ở footer | **Trang chủ & menu → Menu header / footer** (kéo thả, tối đa 3 cấp; có sẵn mục "Trang hệ thống") |
 | Video thi công, Đánh giá, Hỏi đáp | Trang chủ & menu → Video / Đánh giá / Hỏi đáp (FAQ) |
@@ -187,7 +187,7 @@ Các nhóm: **Chung** (tên website/công ty, MST, người đại diện, giấ
 ## Danh mục và dịch tự động
 
 - **Danh mục** là mục riêng ngay dưới Dashboard vì dùng chung cho hai nơi, phân biệt bằng **Loại**: *Nhóm sản phẩm* (hiện ở menu Sản phẩm, trang chủ, lọc sản phẩm) và *Chuyên mục bài viết* (hiện ở blog). Form sản phẩm chỉ cho chọn nhóm sản phẩm; form bài viết chỉ cho chọn chuyên mục bài viết.
-- **Dịch tự động** dùng Google Cloud Translation. Để bật: tạo khóa API (Cloud Translation API v2, nhớ bật thanh toán), điền vào `.env` dòng `GOOGLE_TRANSLATE_KEY=<khóa>` rồi chạy `php artisan config:clear`. Hệ thống chỉ dịch ngôn ngữ đang chọn, chỉ điền ô trống và giới hạn 500.000 ký tự mỗi tháng (số đã dùng hiện ở màn Nội dung chữ). Chưa có khóa thì nút báo rõ và bạn nhập tay bản EN/中文.
+- **Dịch tự động** dùng Google Cloud Translation. Để bật: tạo khóa API (Cloud Translation API v2, nhớ bật thanh toán), điền vào `.env` dòng `GOOGLE_TRANSLATE_KEY=<khóa>` rồi chạy `php artisan config:clear`. Hệ thống chỉ dịch ngôn ngữ đang chọn, chỉ điền ô trống và giới hạn 500.000 ký tự mỗi tháng (số đã dùng hiện ở màn Nội dung trang chủ). Chưa có khóa thì nút báo rõ và bạn nhập tay bản EN/中文.
 
 ### Lấy GOOGLE_TRANSLATE_KEY (Cloud Translation Basic v2)
 

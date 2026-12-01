@@ -27,13 +27,11 @@ return [
     // Khối chữ trên trang chủ mà Mixiang tự sửa ở /admin/content. Để trống ô nào thì dùng chữ mặc định bên dưới.
     // Mỗi mục: [nhãn, chữ mặc định (tiếng Việt), kiểu: line|text]. ":n" = số sản phẩm.
     'content' => [
-        'Dải 3 điểm mạnh (dưới banner)' => [
-            'usp.1' => ['Điểm 1', 'Giá phân phối đại lý', 'line'],
-            'usp.2' => ['Điểm 2 (":n" là số sản phẩm)', ':n sản phẩm, đủ quy cách', 'line'],
-            'usp.3' => ['Điểm 3', 'Đã gồm VAT · chưa gồm vận chuyển', 'line'],
+        'Nhãn trên ảnh banner' => [
+            'usp.1' => ['Nhãn nổi trên ảnh banner', 'Giá phân phối đại lý', 'line'],
         ],
         'Thanh đầu trang' => [
-            'top.msg' => ['Dòng chữ trên cùng (đặt *cụm từ nổi bật* giữa hai dấu *)', 'Nhà máy sản xuất & phân phối *sơn, vật tư chống thấm* · Giá phân phối đại lý, đã gồm VAT', 'line'],
+            'top.msg' => ['Dòng chữ thanh trên cùng (đặt *cụm từ nổi bật* giữa hai dấu *)', 'Nhà máy sản xuất & phân phối *sơn, vật tư chống thấm* · Giá phân phối đại lý, đã gồm VAT', 'line'],
 
         ],
         'Tiêu đề các mục trang chủ (đặt *cụm từ nổi bật* giữa hai dấu *)' => [
@@ -160,6 +158,42 @@ return [
             'about.k4.v' => ['Số liệu 4 — con số', 'Kho Hà Nội', 'line'],
             'about.k4.l' => ['Số liệu 4 — chú thích', 'Sơn Đồng, Hoài Đức', 'line'],
         ],
+    ],
+
+    // Danh sách mục LẶP (admin bấm "+ Thêm" để thêm/bớt/đổi thứ tự). Mặc định lấy từ các khóa chữ ở 'content' phía trên.
+    //  fields: tên trường => [nhãn, kiểu line|text|icon]; keys: tên trường => mẫu khóa mặc định ({i} = số thứ tự từ 1); icons: icon mặc định theo thứ tự.
+    'content_lists' => [
+        'hero.k' => ['label' => 'Nhãn ngắn dưới tiêu đề banner', 'item' => 'Nhãn', 'count' => 4, 'max' => 6,
+            'fields' => ['icon' => ['Icon', 'icon'], 't' => ['Nội dung', 'line']], 'keys' => ['t' => 'hero.k{i}'], 'icons' => ['category', 'inventory_2', 'verified', 'warehouse']],
+        'why' => ['label' => 'Các lý do chọn Mixiang', 'item' => 'Lý do', 'count' => 6, 'max' => 12,
+            'fields' => ['icon' => ['Icon', 'icon'], 't' => ['Tiêu đề', 'line'], 'd' => ['Mô tả', 'text']], 'keys' => ['t' => 'why.c{i}.t', 'd' => 'why.c{i}.d'], 'icons' => ['sell', 'inventory_2', 'description', 'support_agent', 'warehouse', 'construction']],
+        'dealer.b' => ['label' => 'Quyền lợi đại lý', 'item' => 'Quyền lợi', 'count' => 6, 'max' => 12,
+            'fields' => ['icon' => ['Icon', 'icon'], 't' => ['Tiêu đề', 'line'], 'd' => ['Nội dung', 'text']], 'keys' => ['t' => 'dealer.b{i}.t', 'd' => 'dealer.b{i}.d'], 'icons' => ['sell', 'percent', 'inventory_2', 'local_shipping', 'account_balance_wallet', 'support_agent']],
+        'process' => ['label' => 'Các bước đặt hàng', 'item' => 'Bước', 'count' => 5, 'max' => 8,
+            'fields' => ['icon' => ['Icon', 'icon'], 't' => ['Tiêu đề', 'line'], 'd' => ['Mô tả', 'text']], 'keys' => ['t' => 'process.s{i}.t', 'd' => 'process.s{i}.d'], 'icons' => ['shopping_bag', 'call', 'description', 'handshake', 'local_shipping']],
+        'about.k' => ['label' => 'Số liệu nổi bật (4 ô)', 'item' => 'Số liệu', 'count' => 4, 'max' => 8,
+            'fields' => ['v' => ['Con số / giá trị (":n" = số sản phẩm)', 'line'], 'l' => ['Chú thích', 'line']], 'keys' => ['v' => 'about.k{i}.v', 'l' => 'about.k{i}.l'], 'icons' => []],
+        'pd.u' => ['label' => 'Dải điểm mạnh (trang chi tiết sản phẩm)', 'item' => 'Điểm mạnh', 'count' => 4, 'max' => 6,
+            'fields' => ['icon' => ['Icon', 'icon'], 't' => ['Tiêu đề', 'line'], 'd' => ['Mô tả', 'line']], 'keys' => ['t' => 'pd.u{i}.t', 'd' => 'pd.u{i}.d'], 'icons' => ['sell', 'inventory_2', 'description', 'construction']],
+    ],
+
+    // Các khối của màn /admin/content, theo thứ tự xuất hiện trên trang chủ. 'keys' = khóa chữ đơn; 'lists' = danh sách lặp; 'hero' = slide đầu trang.
+    'content_sections' => [
+        ['id' => 'hero', 'title' => 'Đầu trang (banner)', 'icon' => 'bi-window-stack', 'hint' => 'Thanh trên cùng và khung banner đầu trang chủ. Mỗi slide có ảnh, dòng nhỏ, tiêu đề và mô tả; trang chủ tự xoay giữa các slide.', 'keys' => ['top.msg', 'usp.1'], 'hero' => true, 'lists' => ['hero.k']],
+        ['id' => 'cats', 'title' => 'Mục Danh mục', 'icon' => 'bi-grid', 'keys' => ['h.cats.e', 'h.cats.t'], 'strip' => true],
+        ['id' => 'all', 'title' => 'Mục Tất cả sản phẩm', 'icon' => 'bi-box', 'keys' => ['h.all.e', 'h.all.t', 'h.all.d'], 'strip' => true],
+        ['id' => 'advisor', 'title' => 'Mục Tư vấn nhanh', 'icon' => 'bi-chat-left-text', 'keys' => ['h.advisor.e', 'h.advisor.t', 'h.advisor.d', 'advisor.note'], 'strip' => true],
+        ['id' => 'why', 'title' => 'Mục Vì sao chọn Mixiang', 'icon' => 'bi-patch-check', 'keys' => ['why.e', 'why.t'], 'lists' => ['why']],
+        ['id' => 'dealer', 'title' => 'Mục Đại lý', 'icon' => 'bi-shop', 'keys' => ['dealer.eyebrow', 'dealer.title', 'dealer.intro', 'dealer.form.t', 'dealer.form.d'], 'lists' => ['dealer.b']],
+        ['id' => 'docs', 'title' => 'Mục Tài liệu & chứng chỉ', 'icon' => 'bi-file-earmark-pdf', 'keys' => ['h.docs.e', 'h.docs.t', 'h.docs.d', 'docs.catalog.t', 'docs.catalog.d', 'docs.msds.t', 'docs.msds.d', 'docs.guide.t', 'docs.guide.d', 'docs.cert.t', 'docs.cert.d']],
+        ['id' => 'video', 'title' => 'Mục Video thi công', 'icon' => 'bi-play-circle', 'keys' => ['h.video.t', 'h.video.link'], 'strip' => true],
+        ['id' => 'review', 'title' => 'Mục Đánh giá khách hàng', 'icon' => 'bi-star', 'keys' => ['h.review.e', 'h.review.t'], 'strip' => true],
+        ['id' => 'process', 'title' => 'Mục Quy trình đặt hàng', 'icon' => 'bi-diagram-3', 'keys' => ['process.e', 'process.t'], 'lists' => ['process']],
+        ['id' => 'faq', 'title' => 'Mục Hỏi đáp', 'icon' => 'bi-question-circle', 'keys' => ['faq.e', 'faq.t']],
+        ['id' => 'news', 'title' => 'Mục Tin tức', 'icon' => 'bi-newspaper', 'keys' => ['h.news.e', 'h.news.t'], 'strip' => true],
+        ['id' => 'lead', 'title' => 'Form nhận báo giá', 'icon' => 'bi-telephone-inbound', 'keys' => ['h.lead.e', 'h.lead.t', 'lead.d', 'quote.note'], 'strip' => true],
+        ['id' => 'about', 'title' => 'Mục Về Mixiang', 'icon' => 'bi-building', 'keys' => ['about.eyebrow', 'about.title', 'about.text'], 'lists' => ['about.k']],
+        ['id' => 'product', 'title' => 'Trang chi tiết sản phẩm', 'icon' => 'bi-box-seam', 'keys' => ['pd.price', 'pd.ship'], 'lists' => ['pd.u']],
     ],
 
     'post_sections' => [

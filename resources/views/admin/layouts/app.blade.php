@@ -182,7 +182,7 @@
     <script src="https://cdn.jsdelivr.net/npm/admin-lte@4.0.0-beta1/dist/js/adminlte.min.js"></script>
 
     <!-- TinyMCE -->
-    <script src="https://cdn.tiny.cloud/1/4zt4ijr688a6rs60w6abrifsb6lsqm1yzlquu14lvdcsy1s2/tinymce/6/tinymce.min.js" referrerpolicy="origin"></script>
+    <script src="https://cdn.tiny.cloud/1/{{ config('services.tinymce.key') ?: 'no-api-key' }}/tinymce/6/tinymce.min.js" referrerpolicy="origin"></script>
 
     <!-- SortableJS for drag-and-drop -->
     <script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.0/Sortable.min.js"></script>
@@ -273,6 +273,15 @@
                 });
             }
 
+            // Mục thêm động (vd. /admin/content): đăng ký các ô 3 ngôn ngữ mới vào nút dịch tự động
+            window.mxRescan = function (root) {
+                (root || document).querySelectorAll('[data-mx-group]').forEach(function (g) {
+                    var vi = g.querySelector('[data-lang=vi]'), en = g.querySelector('[data-lang=en]'), zh = g.querySelector('[data-lang=zh]');
+                    if (vi && en && zh && !pairs.some(function (p) { return p.vi === vi; })) pairs.push({ field: 'tri', form: g, vi: vi, t: { en: en, zh: zh }, html: false });
+                });
+                apply(cur());
+            };
+
             function initEditors() {
                 if (!window.tinymce) return;
                 document.querySelectorAll('textarea.tr-editor').forEach(function (t) {
@@ -316,14 +325,14 @@
             // Nút Lưu ở thanh cuối form (tạo mới): gửi form chính (có kiểm tra dữ liệu bắt buộc)
             document.addEventListener('click', function (e) {
                 var b = e.target.closest('[data-mx-submit]'); if (!b) return;
-                var f = b.dataset.form ? document.getElementById(b.dataset.form) : document.querySelector('.app-content form:not([method="get" i])');
+                var f = b.dataset.form ? document.getElementById(b.dataset.form) : Array.prototype.slice.call(document.querySelectorAll('.app-content form:not([method="get" i])')).sort(function (a, c) { return c.elements.length - a.elements.length; })[0];
                 if (f) f.requestSubmit();
             });
 
             document.addEventListener('click', async function (e) {
                 var b = e.target.closest('#mx-auto-tr'); if (!b) return;
                 var l = cur(), msg = document.getElementById('mx-tr-msg'); msg.textContent = '';
-                var jobs = pairs.filter(function (p) { var t = p.t[l]; return t && !val(t).replace(/<[^>]*>/g, '').trim() && (val(p.vi) || p.vi.placeholder || '').replace(/<[^>]*>/g, '').trim(); });
+                var jobs = pairs.filter(function (p) { if (!document.body.contains(p.vi)) return false; var t = p.t[l]; return t && !val(t).replace(/<[^>]*>/g, '').trim() && (val(p.vi) || p.vi.placeholder || '').replace(/<[^>]*>/g, '').trim(); });
                 if (!jobs.length) { msg.className = 'small text-success'; msg.textContent = @json(__('Không có ô trống nào cần dịch (hoặc chưa có tiếng Việt).')); return; }
                 b.disabled = true;
                 try {

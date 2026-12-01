@@ -116,8 +116,8 @@
 
   {{-- ===== Dải điểm mạnh ===== --}}
   <ul class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 rounded-2xl border border-outline-variant bg-surface divide-y sm:divide-y-0 lg:divide-x divide-outline-variant">
-    @foreach ([1 => 'sell', 2 => 'inventory_2', 3 => 'description', 4 => 'construction'] as $k => $ic)
-    <li class="flex items-start gap-3 p-5"><span class="w-11 h-11 rounded-xl bg-brand-soft text-brand flex items-center justify-center shrink-0"><span class="material-symbols-outlined" aria-hidden="true">{{ $ic }}</span></span><span><span class="block font-title text-title-md text-on-surface">{{ ct('pd.u'.$k.'.t') }}</span><span class="block text-body-md text-on-surface-variant">{{ ct('pd.u'.$k.'.d') }}</span></span></li>
+    @foreach (cl('pd.u') as $it)
+    <li class="flex items-start gap-3 p-5"><span class="w-11 h-11 rounded-xl bg-brand-soft text-brand flex items-center justify-center shrink-0"><span class="material-symbols-outlined" aria-hidden="true">{{ $it['icon'] ?: 'check_circle' }}</span></span><span><span class="block font-title text-title-md text-on-surface">{{ $it['t'] }}</span><span class="block text-body-md text-on-surface-variant">{{ $it['d'] }}</span></span></li>
     @endforeach
   </ul>
 

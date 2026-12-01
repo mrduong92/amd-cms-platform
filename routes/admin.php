@@ -10,7 +10,6 @@ use App\Http\Controllers\Admin\PostController;
 use App\Http\Controllers\Admin\ProductController;
 use App\Http\Controllers\Admin\TagController;
 use App\Http\Controllers\Admin\SettingController;
-use App\Http\Controllers\Admin\SliderController;
 use App\Http\Controllers\Admin\UserController;
 use Illuminate\Support\Facades\Route;
 
@@ -42,9 +41,6 @@ Route::prefix('admin')->middleware(['auth', 'admin', 'admin.lang'])->name('admin
     // Pages
     Route::resource('pages', PageController::class);
 
-    // Sliders
-    Route::resource('sliders', SliderController::class);
-    Route::post('sliders/reorder', [SliderController::class, 'reorder'])->name('sliders.reorder');
 
     // Menus
     Route::resource('menus', MenuController::class);
