@@ -46,7 +46,7 @@
                         </div>
                         @error('image')<div class="invalid-feedback d-block">{{ $message }}</div>@enderror
                         <div class="mt-2">
-                            <img id="image_preview" src="{{ $page->image ? asset('storage/' . $page->image) : '' }}" alt="" class="img-thumbnail" style="max-width: 100%; {{ $page->image ? '' : 'display:none;' }}">
+                            <img id="image_preview" src="{{ $page->image ? storage_url($page->image) : '' }}" alt="" class="img-thumbnail" style="max-width: 100%; {{ $page->image ? '' : 'display:none;' }}">
                         </div>
                     </div>
                     <div class="mb-3"><label for="template" class="form-label">Template</label><select class="form-select" id="template" name="template"><option value="default" {{ $page->template == 'default' ? 'selected' : '' }}>Mặc định</option><option value="contact" {{ $page->template == 'contact' ? 'selected' : '' }}>Liên hệ</option><option value="about" {{ $page->template == 'about' ? 'selected' : '' }}>Giới thiệu</option></select></div>

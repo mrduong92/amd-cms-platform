@@ -36,7 +36,7 @@
                 <tbody>
                     @forelse($posts as $post)
                     <tr>
-                        <td>@if($post->image)<img src="{{ asset('storage/' . $post->image) }}" class="img-thumbnail" style="width:60px;height:60px;object-fit:cover;">@else<div class="bg-secondary d-flex align-items-center justify-content-center" style="width:60px;height:60px;"><i class="bi bi-image text-white"></i></div>@endif</td>
+                        <td>@if($post->image)<img src="{{ storage_url($post->image) }}" class="img-thumbnail" style="width:60px;height:60px;object-fit:cover;">@else<div class="bg-secondary d-flex align-items-center justify-content-center" style="width:60px;height:60px;"><i class="bi bi-image text-white"></i></div>@endif</td>
                         <td><strong>{{ Str::limit($post->t('title', $adminLang), 40) }}</strong>@if($post->is_featured)<span class="badge bg-info ms-1">Nổi bật</span>@endif<br><small class="text-muted">{{ $post->created_at->format('d/m/Y') }}</small></td>
                         <td><span class="badge bg-{{ $post->type == 'news' ? 'primary' : ($post->type == 'project' ? 'success' : 'warning') }}">{{ $post->type == 'news' ? 'Tin tức' : ($post->type == 'project' ? 'Dự án' : 'Câu chuyện') }}</span></td>
                         <td>{{ $post->author?->name ?? '-' }}</td>

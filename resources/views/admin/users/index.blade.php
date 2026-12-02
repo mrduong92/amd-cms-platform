@@ -18,7 +18,7 @@
                     @forelse($users as $user)
                     <tr>
                         <td>
-                            @if($user->avatar)<img src="{{ asset('storage/' . $user->avatar) }}" class="rounded-circle" style="width:40px;height:40px;object-fit:cover;">
+                            @if($user->avatar)<img src="{{ storage_url($user->avatar) }}" class="rounded-circle" style="width:40px;height:40px;object-fit:cover;">
                             @else<img src="https://ui-avatars.com/api/?name={{ urlencode($user->name) }}&background=F97316&color=fff&size=40" class="rounded-circle">@endif
                         </td>
                         <td><strong>{{ $user->name }}</strong>@if($user->phone)<br><small class="text-muted">{{ $user->phone }}</small>@endif</td>

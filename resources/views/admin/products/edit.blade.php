@@ -243,7 +243,7 @@
                                 <div class="invalid-feedback">{{ $message }}</div>
                             @enderror
                             <div class="mt-2">
-                                <img id="image_preview" src="{{ $product->image ? asset('storage/' . $product->image) : '' }}" alt="" class="img-thumbnail" style="max-width: 200px; {{ $product->image ? '' : 'display:none;' }}">
+                                <img id="image_preview" src="{{ $product->image ? storage_url($product->image) : '' }}" alt="" class="img-thumbnail" style="max-width: 200px; {{ $product->image ? '' : 'display:none;' }}">
                             </div>
                         </div>
 
@@ -275,7 +275,7 @@
                                 @foreach($product->images as $img)
                                     <div class="col-4" data-id="{{ $img->id }}">
                                         <div class="position-relative">
-                                            <img src="{{ asset('storage/' . $img->image) }}" alt="" class="img-thumbnail w-100" style="height: 80px; object-fit: cover;">
+                                            <img src="{{ storage_url($img->image) }}" alt="" class="img-thumbnail w-100" style="height: 80px; object-fit: cover;">
                                             <button type="button" class="btn btn-sm btn-danger position-absolute top-0 end-0" onclick="deleteImage({{ $img->id }})">
                                                 <i class="bi bi-x"></i>
                                             </button>

@@ -73,7 +73,7 @@
                         </div>
                         @error('image')<div class="invalid-feedback">{{ $message }}</div>@enderror
                         <div class="mt-2">
-                            <img id="image_preview" src="{{ $post->image ? asset('storage/' . $post->image) : '' }}" alt="" class="img-thumbnail" style="max-width: 100%; {{ $post->image ? '' : 'display:none;' }}">
+                            <img id="image_preview" src="{{ $post->image ? storage_url($post->image) : '' }}" alt="" class="img-thumbnail" style="max-width: 100%; {{ $post->image ? '' : 'display:none;' }}">
                         </div>
                     </div>
                 </div>

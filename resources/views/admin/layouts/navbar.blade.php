@@ -73,7 +73,7 @@
             <li class="nav-item dropdown user-menu">
                 <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown">
                     @if(auth()->user()->avatar)
-                        <img src="{{ asset('storage/' . auth()->user()->avatar) }}" class="user-image rounded-circle shadow" alt="{{ auth()->user()->name }}">
+                        <img src="{{ storage_url(auth()->user()->avatar) }}" class="user-image rounded-circle shadow" alt="{{ auth()->user()->name }}">
                     @else
                         <img src="https://ui-avatars.com/api/?name={{ urlencode(auth()->user()->name) }}&background=1261A6&color=fff" class="user-image rounded-circle shadow" alt="{{ auth()->user()->name }}">
                     @endif
@@ -82,7 +82,7 @@
                 <ul class="dropdown-menu dropdown-menu-lg dropdown-menu-end">
                     <li class="user-header text-bg-primary">
                         @if(auth()->user()->avatar)
-                            <img src="{{ asset('storage/' . auth()->user()->avatar) }}" class="rounded-circle shadow" alt="{{ auth()->user()->name }}">
+                            <img src="{{ storage_url(auth()->user()->avatar) }}" class="rounded-circle shadow" alt="{{ auth()->user()->name }}">
                         @else
                             <img src="https://ui-avatars.com/api/?name={{ urlencode(auth()->user()->name) }}&background=1261A6&color=fff&size=100" class="rounded-circle shadow" alt="{{ auth()->user()->name }}">
                         @endif

@@ -89,7 +89,7 @@
                                 @endif
                                 <td>
                                     @if($product->image)
-                                        <img src="{{ asset('storage/' . $product->image) }}" alt="{{ $product->t('name', $adminLang) }}" class="img-thumbnail" style="width: 60px; height: 60px; object-fit: cover;">
+                                        <img src="{{ storage_url($product->image) }}" alt="{{ $product->t('name', $adminLang) }}" class="img-thumbnail" style="width: 60px; height: 60px; object-fit: cover;">
                                     @else
                                         <div class="bg-secondary d-flex align-items-center justify-content-center" style="width: 60px; height: 60px;">
                                             <i class="bi bi-image text-white"></i>
