@@ -1,1238 +1,1335 @@
 {
-    "categories": [
-        {
-            "slug": "son",
-            "name": {
-                "vi": "Sơn & keo chống thấm",
-                "en": "Waterproof paints & sealants",
-                "zh": "防水涂料与密封胶"
-            },
-            "image": "images/site/cat-sonkeo.png",
-            "sort": 1
-        },
-        {
-            "slug": "bom",
-            "name": {
-                "vi": "Vật tư bơm keo",
-                "en": "Injection grouting supplies",
-                "zh": "灌浆材料"
-            },
-            "image": "images/proto/may-bom.webp",
-            "sort": 2
-        },
-        {
-            "slug": "mang",
-            "name": {
-                "vi": "Màng & lưới chống thấm",
-                "en": "Membranes & mesh",
-                "zh": "防水卷材与网格布"
-            },
-            "image": "images/proto/mang.webp",
-            "sort": 3
-        }
-    ],
-    "products": [
-        {
-            "category": "son",
-            "slug": "son-san-epoxy-tu-san-phang",
-            "name": {
-                "vi": "Sơn sàn Epoxy tự san phẳng",
-                "en": "Self-levelling Epoxy floor paint",
-                "zh": "环氧自流平地坪漆"
-            },
-            "sizes": "5kg;20kg;25kg",
-            "excerpt": {
-                "vi": "Sơn sàn Epoxy cát màu, bề mặt bóng mịn, chịu tải xe nâng, chống thấm, dễ vệ sinh.",
-                "en": "Coloured-sand Epoxy floor coating: smooth gloss, forklift-load resistant, waterproof and easy to clean.",
-                "zh": "彩砂环氧地坪漆：表面光滑，耐叉车荷载，防水，易清洁。"
-            },
-            "description": {
-                "vi": "<p>Sơn sàn Epoxy cát màu, bề mặt bóng mịn, chịu tải xe nâng, chống thấm, dễ vệ sinh.</p><p>Mixiang cung ứng cho đại lý, cửa hàng vật liệu xây dựng và nhà thầu. Liên hệ để nhận báo giá theo số lượng và khu vực.</p>",
-                "en": "<p>Coloured-sand Epoxy floor coating: smooth gloss, forklift-load resistant, waterproof and easy to clean.</p><p>Mixiang supplies agents, building-material shops and contractors. Contact us for a quote by quantity and area.</p>",
-                "zh": "<p>彩砂环氧地坪漆：表面光滑，耐叉车荷载，防水，易清洁。</p><p>Mixiang 向代理商、建材店和承包商供货。请联系我们获取按数量和地区的报价。</p>"
-            },
-            "specs": {
-                "vi": "Loại: Sơn sàn Epoxy cát màu tự san phẳng\nĐặc tính: Màu tươi, chịu mài mòn và áp lực, chống thấm, chống ẩm, dễ vệ sinh\nỨng dụng: Sân biệt thự, phòng triển lãm, siêu thị, nhà xưởng, thư viện, văn phòng\nBao bì: 5kg, 20kg, 25kg\nMàu sắc: Hàng nghìn màu, liên hệ tư vấn\nTài liệu: TDS & COA",
-                "en": "Type: Coloured-sand self-levelling Epoxy floor paint\nFeatures: Bright colours, abrasion and pressure resistant, waterproof, moisture-proof, easy to clean\nApplications: Villa yards, exhibition halls, supermarkets, workshops, libraries, offices\nPackaging: 5kg, 20kg, 25kg\nColours: Thousands of colours, contact us\nDocuments: TDS & COA",
-                "zh": "类型：彩砂环氧自流平地坪漆\n特性：色彩鲜艳、耐磨耐压、防水、防潮、易清洁\n应用：别墅庭院、展厅、超市、厂房、图书馆、办公楼\n包装：5kg、20kg、25kg\n颜色：数千种颜色，欢迎咨询\n资料：TDS & COA"
-            },
-            "guide": {
-                "vi": "1. Làm sạch, loại bỏ bụi và phần bề mặt yếu.\n2. Xử lý vết nứt, khe tiếp giáp trước khi thi công.\n3. Thi công theo định mức khuyến cáo, các lớp cách nhau theo thời gian khô.\n4. Bảo dưỡng và thử nước theo hướng dẫn kỹ thuật.",
-                "en": "1. Clean the surface and remove dust and weak layers.\n2. Treat cracks and joints before application.\n3. Apply at the recommended rate, respecting drying time between coats.\n4. Cure and flood-test as per the technical guide.",
-                "zh": "1. 清洁基面，去除灰尘和疏松层。\n2. 施工前处理裂缝和接缝。\n3. 按推荐用量施工，层间遵守干燥时间。\n4. 按技术说明养护并做蓄水试验。"
-            },
-            "image": "images/proto/epoxy.webp",
-            "thumb": "images/proto/t-epoxy.png",
-            "gallery": [
-                "images/gallery/cat-01.jpg",
-                "images/gallery/cat-04.jpg",
-                "images/gallery/cat-06.jpg"
-            ],
-            "problems": [
-                "san-xuong"
-            ],
-            "featured_order": 7,
-            "sort": 1
-        },
-        {
-            "category": "son",
-            "slug": "son-chong-tham-polyurethane",
-            "name": {
-                "vi": "Sơn chống thấm Polyurethane",
-                "en": "Polyurethane waterproof coating",
-                "zh": "聚氨酯防水涂料"
-            },
-            "sizes": "500g;1kg;20kg",
-            "excerpt": {
-                "vi": "Màng chống thấm PU đàn hồi cao cho sân thượng, ban công, mái và tầng hầm.",
-                "en": "Highly elastic PU membrane for roofs, balconies, terraces and basements.",
-                "zh": "高弹性聚氨酯防水膜，适用于屋面、阳台、露台和地下室。"
-            },
-            "description": {
-                "vi": "<p>Màng chống thấm PU đàn hồi cao cho sân thượng, ban công, mái và tầng hầm.</p><p>Mixiang cung ứng cho đại lý, cửa hàng vật liệu xây dựng và nhà thầu. Liên hệ để nhận báo giá theo số lượng và khu vực.</p>",
-                "en": "<p>Highly elastic PU membrane for roofs, balconies, terraces and basements.</p><p>Mixiang supplies agents, building-material shops and contractors. Contact us for a quote by quantity and area.</p>",
-                "zh": "<p>高弹性聚氨酯防水膜，适用于屋面、阳台、露台和地下室。</p><p>Mixiang 向代理商、建材店和承包商供货。请联系我们获取按数量和地区的报价。</p>"
-            },
-            "specs": {
-                "vi": "Loại: Polyurethane\nỨng dụng: Sân thượng, ban công, mái, tầng hầm\nBao bì: 500g, 1kg, 20kg\nTài liệu: TDS",
-                "en": "Type: Polyurethane\nApplications: Terraces, balconies, roofs, basements\nPackaging: 500g, 1kg, 20kg\nDocuments: TDS",
-                "zh": "类型：聚氨酯\n应用：露台、阳台、屋面、地下室\n包装：500g、1kg、20kg\n资料：TDS"
-            },
-            "guide": {
-                "vi": "1. Làm sạch, loại bỏ bụi và phần bề mặt yếu.\n2. Xử lý vết nứt, khe tiếp giáp trước khi thi công.\n3. Thi công theo định mức khuyến cáo, các lớp cách nhau theo thời gian khô.\n4. Bảo dưỡng và thử nước theo hướng dẫn kỹ thuật.",
-                "en": "1. Clean the surface and remove dust and weak layers.\n2. Treat cracks and joints before application.\n3. Apply at the recommended rate, respecting drying time between coats.\n4. Cure and flood-test as per the technical guide.",
-                "zh": "1. 清洁基面，去除灰尘和疏松层。\n2. 施工前处理裂缝和接缝。\n3. 按推荐用量施工，层间遵守干燥时间。\n4. 按技术说明养护并做蓄水试验。"
-            },
-            "image": "images/products/hr-pu.webp",
-            "thumb": "images/proto/t-pu.png",
-            "gallery": [],
-            "problems": [
-                "san-thuong"
-            ],
-            "featured_order": 1,
-            "sort": 2
-        },
-        {
-            "category": "son",
-            "slug": "keo-chong-tham-trong-suot",
-            "name": {
-                "vi": "Keo chống thấm trong suốt",
-                "en": "Transparent waterproof sealant",
-                "zh": "透明防水胶"
-            },
-            "sizes": "300g;500g;1kg;20kg;50kg",
-            "excerpt": {
-                "vi": "Keo chống thấm trong suốt, không mùi, giữ nguyên màu gạch đá; một lần phết là chống thấm.",
-                "en": "Clear, odourless waterproof sealant that keeps the original colour of tile and stone.",
-                "zh": "透明无味防水胶，保持砖石原色，一刷即防水。"
-            },
-            "description": {
-                "vi": "<p>Keo chống thấm trong suốt, không mùi, giữ nguyên màu gạch đá; một lần phết là chống thấm.</p><p>Mixiang cung ứng cho đại lý, cửa hàng vật liệu xây dựng và nhà thầu. Liên hệ để nhận báo giá theo số lượng và khu vực.</p>",
-                "en": "<p>Clear, odourless waterproof sealant that keeps the original colour of tile and stone.</p><p>Mixiang supplies agents, building-material shops and contractors. Contact us for a quote by quantity and area.</p>",
-                "zh": "<p>透明无味防水胶，保持砖石原色，一刷即防水。</p><p>Mixiang 向代理商、建材店和承包商供货。请联系我们获取按数量和地区的报价。</p>"
-            },
-            "specs": {
-                "vi": "Màu sắc: Trong suốt, không mùi\nĐặc tính: Kháng sương giá và nhiệt, chịu áp lực và mài mòn, khô nhanh\nỨng dụng: Rò rỉ sàn, nhà vệ sinh, ban công, mái bằng, sân thượng, tường ngoài, bậu cửa sổ\nBao bì: 300g, 500g, 1kg, 20kg, 50kg\nTài liệu: MSDS",
-                "en": "Colour: Transparent, odourless\nFeatures: Frost and heat resistant, pressure and abrasion resistant, quick drying\nApplications: Floor leaks, bathrooms, balconies, flat roofs, terraces, exterior walls, window sills\nPackaging: 300g, 500g, 1kg, 20kg, 50kg\nDocuments: MSDS",
-                "zh": "颜色：透明、无味\n特性：耐霜冻耐高温、耐压耐磨、干燥快\n应用：地面渗漏、卫生间、阳台、平屋面、露台、外墙、窗台\n包装：300g、500g、1kg、20kg、50kg\n资料：MSDS"
-            },
-            "guide": {
-                "vi": "1. Làm sạch, loại bỏ bụi và phần bề mặt yếu.\n2. Xử lý vết nứt, khe tiếp giáp trước khi thi công.\n3. Thi công theo định mức khuyến cáo, các lớp cách nhau theo thời gian khô.\n4. Bảo dưỡng và thử nước theo hướng dẫn kỹ thuật.",
-                "en": "1. Clean the surface and remove dust and weak layers.\n2. Treat cracks and joints before application.\n3. Apply at the recommended rate, respecting drying time between coats.\n4. Cure and flood-test as per the technical guide.",
-                "zh": "1. 清洁基面，去除灰尘和疏松层。\n2. 施工前处理裂缝和接缝。\n3. 按推荐用量施工，层间遵守干燥时间。\n4. 按技术说明养护并做蓄水试验。"
-            },
-            "image": "images/products/hr-keo-trong.webp",
-            "thumb": "images/proto/t-keo-trong.png",
-            "gallery": [
-                "images/gallery/cat-21.jpg",
-                "images/gallery/cat-26.jpg",
-                "images/gallery/cat-24.jpg"
-            ],
-            "problems": [
-                "san-thuong",
-                "gach"
-            ],
-            "featured_order": 2,
-            "sort": 3
-        },
-        {
-            "category": "son",
-            "slug": "son-doi-mau-gach",
-            "name": {
-                "vi": "Sơn đổi màu gạch",
-                "en": "Tile colour-change paint",
-                "zh": "瓷砖翻新漆"
-            },
-            "sizes": "1kg",
-            "excerpt": {
-                "vi": "Sơn phủ đổi màu gạch men nhà tắm, bếp mà không cần đục phá.",
-                "en": "Recolour bathroom and kitchen tiles without demolition.",
-                "zh": "无需拆除即可翻新浴室、厨房瓷砖颜色。"
-            },
-            "description": {
-                "vi": "<p>Sơn phủ đổi màu gạch men nhà tắm, bếp mà không cần đục phá.</p><p>Mixiang cung ứng cho đại lý, cửa hàng vật liệu xây dựng và nhà thầu. Liên hệ để nhận báo giá theo số lượng và khu vực.</p>",
-                "en": "<p>Recolour bathroom and kitchen tiles without demolition.</p><p>Mixiang supplies agents, building-material shops and contractors. Contact us for a quote by quantity and area.</p>",
-                "zh": "<p>无需拆除即可翻新浴室、厨房瓷砖颜色。</p><p>Mixiang 向代理商、建材店和承包商供货。请联系我们获取按数量和地区的报价。</p>"
-            },
-            "specs": {
-                "vi": "Ứng dụng: Gạch men nhà tắm, bếp\nBao bì: 1kg\nThi công: Không đục phá",
-                "en": "Applications: Bathroom and kitchen glazed tiles\nPackaging: 1kg\nApplication: No demolition",
-                "zh": "应用：浴室、厨房釉面瓷砖\n包装：1kg\n施工：无需拆除"
-            },
-            "guide": {
-                "vi": "1. Làm sạch, loại bỏ bụi và phần bề mặt yếu.\n2. Xử lý vết nứt, khe tiếp giáp trước khi thi công.\n3. Thi công theo định mức khuyến cáo, các lớp cách nhau theo thời gian khô.\n4. Bảo dưỡng và thử nước theo hướng dẫn kỹ thuật.",
-                "en": "1. Clean the surface and remove dust and weak layers.\n2. Treat cracks and joints before application.\n3. Apply at the recommended rate, respecting drying time between coats.\n4. Cure and flood-test as per the technical guide.",
-                "zh": "1. 清洁基面，去除灰尘和疏松层。\n2. 施工前处理裂缝和接缝。\n3. 按推荐用量施工，层间遵守干燥时间。\n4. 按技术说明养护并做蓄水试验。"
-            },
-            "image": "images/proto/doi-mau.webp",
-            "thumb": "images/proto/t-doi-mau.png",
-            "gallery": [],
-            "problems": [
-                "gach"
-            ],
-            "featured_order": 3,
-            "sort": 4
-        },
-        {
-            "category": "son",
-            "slug": "son-kinh-mo",
-            "name": {
-                "vi": "Sơn kính mờ",
-                "en": "Frosted glass paint",
-                "zh": "磨砂玻璃漆"
-            },
-            "sizes": "500g",
-            "excerpt": {
-                "vi": "Sơn gốc nước tạo hiệu ứng kính mờ riêng tư cho cửa kính, vách tắm; không cản sáng.",
-                "en": "Water-based paint that frosts glass for privacy without blocking light.",
-                "zh": "水性磨砂玻璃漆，为玻璃门和淋浴隔断提供隐私，不影响采光。"
-            },
-            "description": {
-                "vi": "<p>Sơn gốc nước tạo hiệu ứng kính mờ riêng tư cho cửa kính, vách tắm; không cản sáng.</p><p>Mixiang cung ứng cho đại lý, cửa hàng vật liệu xây dựng và nhà thầu. Liên hệ để nhận báo giá theo số lượng và khu vực.</p>",
-                "en": "<p>Water-based paint that frosts glass for privacy without blocking light.</p><p>Mixiang supplies agents, building-material shops and contractors. Contact us for a quote by quantity and area.</p>",
-                "zh": "<p>水性磨砂玻璃漆，为玻璃门和淋浴隔断提供隐私，不影响采光。</p><p>Mixiang 向代理商、建材店和承包商供货。请联系我们获取按数量和地区的报价。</p>"
-            },
-            "specs": {
-                "vi": "Đặc tính: Gốc nước, không mùi, độ che phủ cao, chống tia UV, chống xước, dễ vệ sinh\nỨng dụng: Cửa kính tủ, bàn trà kính, kính nhà tắm, kính văn phòng, cửa sổ, kính phòng nắng\nBao bì: 500g\nThi công: Vệ sinh kính, sơn đều một chiều (2 lớp cách 3-4 giờ), chờ khô 24 giờ",
-                "en": "Features: Water-based, odourless, high coverage, UV resistant, scratch resistant, easy to clean\nApplications: Cabinet glass, glass tables, bathroom glass, office glass, windows, sunroom glass\nPackaging: 500g\nApplication: Clean the glass, brush evenly in one direction (2 coats, 3-4 hours apart), dry for 24 hours",
-                "zh": "特性：水性、无味、遮盖力强、防紫外线、耐刮擦、易清洁\n应用：柜门玻璃、玻璃茶几、浴室玻璃、办公室玻璃、窗户、阳光房玻璃\n包装：500g\n施工：清洁玻璃，单向均匀涂刷（2 层，间隔 3-4 小时），干燥 24 小时"
-            },
-            "guide": {
-                "vi": "1. Làm sạch, loại bỏ bụi và phần bề mặt yếu.\n2. Xử lý vết nứt, khe tiếp giáp trước khi thi công.\n3. Thi công theo định mức khuyến cáo, các lớp cách nhau theo thời gian khô.\n4. Bảo dưỡng và thử nước theo hướng dẫn kỹ thuật.",
-                "en": "1. Clean the surface and remove dust and weak layers.\n2. Treat cracks and joints before application.\n3. Apply at the recommended rate, respecting drying time between coats.\n4. Cure and flood-test as per the technical guide.",
-                "zh": "1. 清洁基面，去除灰尘和疏松层。\n2. 施工前处理裂缝和接缝。\n3. 按推荐用量施工，层间遵守干燥时间。\n4. 按技术说明养护并做蓄水试验。"
-            },
-            "image": "images/products/hr-kinh-mo.webp",
-            "thumb": "images/proto/t-kinh-mo.png",
-            "gallery": [
-                "images/gallery/cat-61.jpg",
-                "images/gallery/cat-65.jpg",
-                "images/gallery/cat-70.jpg"
-            ],
-            "problems": [
-                "kinh"
-            ],
-            "featured_order": 4,
-            "sort": 5
-        },
-        {
-            "category": "son",
-            "slug": "son-kim-loai-goc-nuoc",
-            "name": {
-                "vi": "Sơn kim loại gốc nước",
-                "en": "Water-based metal paint",
-                "zh": "水性金属漆"
-            },
-            "sizes": "1kg",
-            "excerpt": {
-                "vi": "Sơn gốc nước phủ trực tiếp lên bề mặt kim loại rỉ: chống ăn mòn, chịu thời tiết, dùng trong nhà và ngoài trời.",
-                "en": "Water-based paint applied directly over rusted metal: anti-corrosion, weatherproof, indoor and outdoor.",
-                "zh": "水性漆可直接涂于锈蚀金属表面：防腐、耐候，室内外均可使用。"
-            },
-            "description": {
-                "vi": "<p>Sơn gốc nước phủ trực tiếp lên bề mặt kim loại rỉ: chống ăn mòn, chịu thời tiết, dùng trong nhà và ngoài trời.</p><p>Mixiang cung ứng cho đại lý, cửa hàng vật liệu xây dựng và nhà thầu. Liên hệ để nhận báo giá theo số lượng và khu vực.</p>",
-                "en": "<p>Water-based paint applied directly over rusted metal: anti-corrosion, weatherproof, indoor and outdoor.</p><p>Mixiang supplies agents, building-material shops and contractors. Contact us for a quote by quantity and area.</p>",
-                "zh": "<p>水性漆可直接涂于锈蚀金属表面：防腐、耐候，室内外均可使用。</p><p>Mixiang 向代理商、建材店和承包商供货。请联系我们获取按数量和地区的报价。</p>"
-            },
-            "specs": {
-                "vi": "Loại: Sơn kim loại gốc nước\nĐặc tính: Không cần cạo rỉ, chống thấm, chống ăn mòn, chịu thời tiết, chịu mài mòn, chống nắng\nỨng dụng: Mái tôn màu, thùng container cũ, cổng sắt, hàng rào sắt, thân tàu cũ\nBao bì: 1kg",
-                "en": "Type: Water-based metal paint\nFeatures: No rust scraping needed, waterproof, anti-corrosion, weatherproof, abrasion and sun resistant\nApplications: Coloured steel roofs, old containers, iron gates, iron fences, old ship hulls\nPackaging: 1kg",
-                "zh": "类型：水性金属漆\n特性：无需除锈、防水、防腐、耐候、耐磨、防晒\n应用：彩钢屋顶、旧集装箱、铁门、铁围栏、旧船体\n包装：1kg"
-            },
-            "guide": {
-                "vi": "1. Làm sạch, loại bỏ bụi và phần bề mặt yếu.\n2. Xử lý vết nứt, khe tiếp giáp trước khi thi công.\n3. Thi công theo định mức khuyến cáo, các lớp cách nhau theo thời gian khô.\n4. Bảo dưỡng và thử nước theo hướng dẫn kỹ thuật.",
-                "en": "1. Clean the surface and remove dust and weak layers.\n2. Treat cracks and joints before application.\n3. Apply at the recommended rate, respecting drying time between coats.\n4. Cure and flood-test as per the technical guide.",
-                "zh": "1. 清洁基面，去除灰尘和疏松层。\n2. 施工前处理裂缝和接缝。\n3. 按推荐用量施工，层间遵守干燥时间。\n4. 按技术说明养护并做蓄水试验。"
-            },
-            "image": "images/proto/kim-loai.webp",
-            "thumb": "images/proto/t-kim-loai.png",
-            "gallery": [
-                "images/gallery/cat-53.jpg",
-                "images/gallery/cat-57.jpg",
-                "images/gallery/cat-59.jpg"
-            ],
-            "problems": [
-                "ri-set"
-            ],
-            "featured_order": 6,
-            "sort": 6
-        },
-        {
-            "category": "son",
-            "slug": "son-chong-nong",
-            "name": {
-                "vi": "Sơn chống nóng",
-                "en": "Heat-reflective paint",
-                "zh": "隔热反射涂料"
-            },
-            "sizes": "5kg;20kg",
-            "excerpt": {
-                "vi": "Sơn phản xạ nhiệt cho mái, tường hắt nóng, giúp giảm hấp thụ nhiệt.",
-                "en": "Heat-reflective paint for roofs and hot walls to reduce heat absorption.",
-                "zh": "用于屋面和受热墙面的隔热反射涂料，减少热量吸收。"
-            },
-            "description": {
-                "vi": "<p>Sơn phản xạ nhiệt cho mái, tường hắt nóng, giúp giảm hấp thụ nhiệt.</p><p>Mixiang cung ứng cho đại lý, cửa hàng vật liệu xây dựng và nhà thầu. Liên hệ để nhận báo giá theo số lượng và khu vực.</p>",
-                "en": "<p>Heat-reflective paint for roofs and hot walls to reduce heat absorption.</p><p>Mixiang supplies agents, building-material shops and contractors. Contact us for a quote by quantity and area.</p>",
-                "zh": "<p>用于屋面和受热墙面的隔热反射涂料，减少热量吸收。</p><p>Mixiang 向代理商、建材店和承包商供货。请联系我们获取按数量和地区的报价。</p>"
-            },
-            "specs": {
-                "vi": "Ứng dụng: Mái, tường hắt nóng\nBao bì: 5kg, 20kg",
-                "en": "Applications: Hot roofs and walls\nPackaging: 5kg, 20kg",
-                "zh": "应用：受热的屋面和墙面\n包装：5kg、20kg"
-            },
-            "guide": {
-                "vi": "1. Làm sạch, loại bỏ bụi và phần bề mặt yếu.\n2. Xử lý vết nứt, khe tiếp giáp trước khi thi công.\n3. Thi công theo định mức khuyến cáo, các lớp cách nhau theo thời gian khô.\n4. Bảo dưỡng và thử nước theo hướng dẫn kỹ thuật.",
-                "en": "1. Clean the surface and remove dust and weak layers.\n2. Treat cracks and joints before application.\n3. Apply at the recommended rate, respecting drying time between coats.\n4. Cure and flood-test as per the technical guide.",
-                "zh": "1. 清洁基面，去除灰尘和疏松层。\n2. 施工前处理裂缝和接缝。\n3. 按推荐用量施工，层间遵守干燥时间。\n4. 按技术说明养护并做蓄水试验。"
-            },
-            "image": null,
-            "thumb": null,
-            "gallery": [],
-            "problems": [
-                "nong"
-            ],
-            "featured_order": null,
-            "sort": 7
-        },
-        {
-            "category": "son",
-            "slug": "son-chuyen-hoa-ri-chong-ri-goc-nuoc",
-            "name": {
-                "vi": "Sơn chuyển hóa rỉ, chống rỉ gốc nước",
-                "en": "Water-based rust converter & anti-rust paint",
-                "zh": "水性锈转化防锈漆"
-            },
-            "sizes": "1kg;5kg;20kg",
-            "excerpt": {
-                "vi": "Sơn chuyển hóa rỉ gốc nước cho cửa, khung, mái tôn bị rỉ sét.",
-                "en": "Water-based rust converter for rusted doors, frames and metal roofs.",
-                "zh": "水性锈转化漆，适用于生锈的门、框架和铁皮屋顶。"
-            },
-            "description": {
-                "vi": "<p>Sơn chuyển hóa rỉ gốc nước cho cửa, khung, mái tôn bị rỉ sét.</p><p>Mixiang cung ứng cho đại lý, cửa hàng vật liệu xây dựng và nhà thầu. Liên hệ để nhận báo giá theo số lượng và khu vực.</p>",
-                "en": "<p>Water-based rust converter for rusted doors, frames and metal roofs.</p><p>Mixiang supplies agents, building-material shops and contractors. Contact us for a quote by quantity and area.</p>",
-                "zh": "<p>水性锈转化漆，适用于生锈的门、框架和铁皮屋顶。</p><p>Mixiang 向代理商、建材店和承包商供货。请联系我们获取按数量和地区的报价。</p>"
-            },
-            "specs": {
-                "vi": "Ứng dụng: Cửa, khung, mái tôn, sắt thép bị rỉ\nBao bì: 1kg, 5kg, 20kg",
-                "en": "Applications: Rusted doors, frames, metal roofs, steel\nPackaging: 1kg, 5kg, 20kg",
-                "zh": "应用：生锈的门、框架、铁皮屋顶、钢铁\n包装：1kg、5kg、20kg"
-            },
-            "guide": {
-                "vi": "1. Làm sạch, loại bỏ bụi và phần bề mặt yếu.\n2. Xử lý vết nứt, khe tiếp giáp trước khi thi công.\n3. Thi công theo định mức khuyến cáo, các lớp cách nhau theo thời gian khô.\n4. Bảo dưỡng và thử nước theo hướng dẫn kỹ thuật.",
-                "en": "1. Clean the surface and remove dust and weak layers.\n2. Treat cracks and joints before application.\n3. Apply at the recommended rate, respecting drying time between coats.\n4. Cure and flood-test as per the technical guide.",
-                "zh": "1. 清洁基面，去除灰尘和疏松层。\n2. 施工前处理裂缝和接缝。\n3. 按推荐用量施工，层间遵守干燥时间。\n4. 按技术说明养护并做蓄水试验。"
-            },
-            "image": "images/proto/chong-ri.webp",
-            "thumb": "images/proto/t-chong-ri.png",
-            "gallery": [],
-            "problems": [
-                "ri-set"
-            ],
-            "featured_order": 5,
-            "sort": 8
-        },
-        {
-            "category": "son",
-            "slug": "keo-tram-vet-nut",
-            "name": {
-                "vi": "Keo trám vết nứt",
-                "en": "Quick drying crack grout",
-                "zh": "快干填缝胶"
-            },
-            "sizes": "500g",
-            "excerpt": {
-                "vi": "Keo trám khe nhanh khô dạng túi 500g: bám dính chắc, không co ngót, dùng cho mọi loại vết nứt.",
-                "en": "Quick drying grout in a 500g pouch: firm adhesion, no shrinkage, for all kinds of cracks.",
-                "zh": "500g 袋装快干填缝胶：粘接牢固、不收缩，适用于各类裂缝。"
-            },
-            "description": {
-                "vi": "<p>Keo trám khe nhanh khô dạng túi 500g: bám dính chắc, không co ngót, dùng cho mọi loại vết nứt.</p><p>Mixiang cung ứng cho đại lý, cửa hàng vật liệu xây dựng và nhà thầu. Liên hệ để nhận báo giá theo số lượng và khu vực.</p>",
-                "en": "<p>Quick drying grout in a 500g pouch: firm adhesion, no shrinkage, for all kinds of cracks.</p><p>Mixiang supplies agents, building-material shops and contractors. Contact us for a quote by quantity and area.</p>",
-                "zh": "<p>500g 袋装快干填缝胶：粘接牢固、不收缩，适用于各类裂缝。</p><p>Mixiang 向代理商、建材店和承包商供货。请联系我们获取按数量和地区的报价。</p>"
-            },
-            "specs": {
-                "vi": "Quy cách: Túi 500g\nĐặc tính: Bám dính chắc, không mùi, không co ngót, đàn hồi tốt chống nứt, chịu sương giá và nắng nóng\nỨng dụng: Vết nứt tường, sàn xi măng, góc tường, bậu cửa sổ, gỗ, kim loại\nThi công: Vệ sinh vết nứt, bóp keo lấp đầy, chờ khô",
-                "en": "Size: 500g pouch\nFeatures: Firm adhesion, odourless, no shrinkage, elastic against cracking, frost and heat resistant\nApplications: Wall cracks, cement floors, wall corners, window sills, wood, metal\nApplication: Clean the crack, squeeze the grout in, wait to dry",
-                "zh": "规格：500g 袋装\n特性：粘接牢固、无味、不收缩、弹性好防开裂、耐霜冻耐高温\n应用：墙体裂缝、水泥地面、墙角、窗台、木材、金属\n施工：清理裂缝，挤入填缝胶，等待干燥"
-            },
-            "guide": {
-                "vi": "1. Làm sạch, loại bỏ bụi và phần bề mặt yếu.\n2. Xử lý vết nứt, khe tiếp giáp trước khi thi công.\n3. Thi công theo định mức khuyến cáo, các lớp cách nhau theo thời gian khô.\n4. Bảo dưỡng và thử nước theo hướng dẫn kỹ thuật.",
-                "en": "1. Clean the surface and remove dust and weak layers.\n2. Treat cracks and joints before application.\n3. Apply at the recommended rate, respecting drying time between coats.\n4. Cure and flood-test as per the technical guide.",
-                "zh": "1. 清洁基面，去除灰尘和疏松层。\n2. 施工前处理裂缝和接缝。\n3. 按推荐用量施工，层间遵守干燥时间。\n4. 按技术说明养护并做蓄水试验。"
-            },
-            "image": "images/proto/tram-nut.webp",
-            "thumb": null,
-            "gallery": [
-                "images/gallery/cat-34.jpg",
-                "images/gallery/cat-39.jpg",
-                "images/gallery/cat-41.jpg"
-            ],
-            "problems": [
-                "nut"
-            ],
-            "featured_order": null,
-            "sort": 9
-        },
-        {
-            "category": "bom",
-            "slug": "may-bom-keo-chong-tham",
-            "name": {
-                "vi": "Máy bơm keo chống thấm",
-                "en": "Waterproofing grout injection pump",
-                "zh": "防水灌浆机"
-            },
-            "sizes": "Máy",
-            "excerpt": {
-                "vi": "Máy bơm keo PU/Epoxy áp lực cao xử lý nứt, rỉ nước bê tông.",
-                "en": "High-pressure PU/Epoxy injection pump for concrete cracks and leaks.",
-                "zh": "用于混凝土裂缝和渗漏的高压聚氨酯/环氧灌浆机。"
-            },
-            "description": {
-                "vi": "<p>Máy bơm keo PU/Epoxy áp lực cao xử lý nứt, rỉ nước bê tông.</p><p>Mixiang cung ứng cho đại lý, cửa hàng vật liệu xây dựng và nhà thầu. Liên hệ để nhận báo giá theo số lượng và khu vực.</p>",
-                "en": "<p>High-pressure PU/Epoxy injection pump for concrete cracks and leaks.</p><p>Mixiang supplies agents, building-material shops and contractors. Contact us for a quote by quantity and area.</p>",
-                "zh": "<p>用于混凝土裂缝和渗漏的高压聚氨酯/环氧灌浆机。</p><p>Mixiang 向代理商、建材店和承包商供货。请联系我们获取按数量和地区的报价。</p>"
-            },
-            "specs": {
-                "vi": "Loại: Máy bơm áp lực cao\nTrọn bộ: Máy + dây + van khóa",
-                "en": "Type: High-pressure pump\nComplete set: Pump + hose + valve",
-                "zh": "类型：高压灌浆机\n成套：主机 + 软管 + 阀门"
-            },
-            "guide": {
-                "vi": "1. Làm sạch, loại bỏ bụi và phần bề mặt yếu.\n2. Xử lý vết nứt, khe tiếp giáp trước khi thi công.\n3. Thi công theo định mức khuyến cáo, các lớp cách nhau theo thời gian khô.\n4. Bảo dưỡng và thử nước theo hướng dẫn kỹ thuật.",
-                "en": "1. Clean the surface and remove dust and weak layers.\n2. Treat cracks and joints before application.\n3. Apply at the recommended rate, respecting drying time between coats.\n4. Cure and flood-test as per the technical guide.",
-                "zh": "1. 清洁基面，去除灰尘和疏松层。\n2. 施工前处理裂缝和接缝。\n3. 按推荐用量施工，层间遵守干燥时间。\n4. 按技术说明养护并做蓄水试验。"
-            },
-            "image": "images/proto/may-bom.webp",
-            "thumb": "images/proto/t-may-bom.png",
-            "gallery": [],
-            "problems": [
-                "nut"
-            ],
-            "featured_order": 8,
-            "sort": 10
-        },
-        {
-            "category": "bom",
-            "slug": "keo-pu-668",
-            "name": {
-                "vi": "Keo PU 668",
-                "en": "PU 668 grout",
-                "zh": "PU 668 灌浆料"
-            },
-            "sizes": "10L",
-            "excerpt": {
-                "vi": "Keo bơm PU trương nở xử lý khe ẩm, kèm kim bơm.",
-                "en": "Expanding PU injection grout for wet cracks.",
-                "zh": "遇水膨胀聚氨酯灌浆料，适用于湿缝。"
-            },
-            "description": {
-                "vi": "<p>Keo bơm PU trương nở xử lý khe ẩm, kèm kim bơm.</p><p>Mixiang cung ứng cho đại lý, cửa hàng vật liệu xây dựng và nhà thầu. Liên hệ để nhận báo giá theo số lượng và khu vực.</p>",
-                "en": "<p>Expanding PU injection grout for wet cracks.</p><p>Mixiang supplies agents, building-material shops and contractors. Contact us for a quote by quantity and area.</p>",
-                "zh": "<p>遇水膨胀聚氨酯灌浆料，适用于湿缝。</p><p>Mixiang 向代理商、建材店和承包商供货。请联系我们获取按数量和地区的报价。</p>"
-            },
-            "specs": {
-                "vi": "Loại: PU 668 (khe ẩm)\nBao bì: Can 10L",
-                "en": "Type: PU 668 (wet cracks)\nPackaging: 10L can",
-                "zh": "类型：PU 668（湿缝）\n包装：10L 桶"
-            },
-            "guide": {
-                "vi": "1. Làm sạch, loại bỏ bụi và phần bề mặt yếu.\n2. Xử lý vết nứt, khe tiếp giáp trước khi thi công.\n3. Thi công theo định mức khuyến cáo, các lớp cách nhau theo thời gian khô.\n4. Bảo dưỡng và thử nước theo hướng dẫn kỹ thuật.",
-                "en": "1. Clean the surface and remove dust and weak layers.\n2. Treat cracks and joints before application.\n3. Apply at the recommended rate, respecting drying time between coats.\n4. Cure and flood-test as per the technical guide.",
-                "zh": "1. 清洁基面，去除灰尘和疏松层。\n2. 施工前处理裂缝和接缝。\n3. 按推荐用量施工，层间遵守干燥时间。\n4. 按技术说明养护并做蓄水试验。"
-            },
-            "image": "images/proto/pu668.webp",
-            "thumb": "images/proto/t-pu668.png",
-            "gallery": [],
-            "problems": [
-                "nut"
-            ],
-            "featured_order": 9,
-            "sort": 11
-        },
-        {
-            "category": "bom",
-            "slug": "keo-pu-669",
-            "name": {
-                "vi": "Keo PU 669",
-                "en": "PU 669 grout",
-                "zh": "PU 669 灌浆料"
-            },
-            "sizes": "10L",
-            "excerpt": {
-                "vi": "Keo bơm PU xử lý khe khô.",
-                "en": "PU injection grout for dry cracks.",
-                "zh": "适用于干缝的聚氨酯灌浆料。"
-            },
-            "description": {
-                "vi": "<p>Keo bơm PU xử lý khe khô.</p><p>Mixiang cung ứng cho đại lý, cửa hàng vật liệu xây dựng và nhà thầu. Liên hệ để nhận báo giá theo số lượng và khu vực.</p>",
-                "en": "<p>PU injection grout for dry cracks.</p><p>Mixiang supplies agents, building-material shops and contractors. Contact us for a quote by quantity and area.</p>",
-                "zh": "<p>适用于干缝的聚氨酯灌浆料。</p><p>Mixiang 向代理商、建材店和承包商供货。请联系我们获取按数量和地区的报价。</p>"
-            },
-            "specs": {
-                "vi": "Loại: PU 669 (khe khô)\nBao bì: Can 10L",
-                "en": "Type: PU 669 (dry cracks)\nPackaging: 10L can",
-                "zh": "类型：PU 669（干缝）\n包装：10L 桶"
-            },
-            "guide": {
-                "vi": "1. Làm sạch, loại bỏ bụi và phần bề mặt yếu.\n2. Xử lý vết nứt, khe tiếp giáp trước khi thi công.\n3. Thi công theo định mức khuyến cáo, các lớp cách nhau theo thời gian khô.\n4. Bảo dưỡng và thử nước theo hướng dẫn kỹ thuật.",
-                "en": "1. Clean the surface and remove dust and weak layers.\n2. Treat cracks and joints before application.\n3. Apply at the recommended rate, respecting drying time between coats.\n4. Cure and flood-test as per the technical guide.",
-                "zh": "1. 清洁基面，去除灰尘和疏松层。\n2. 施工前处理裂缝和接缝。\n3. 按推荐用量施工，层间遵守干燥时间。\n4. 按技术说明养护并做蓄水试验。"
-            },
-            "image": "images/proto/pu668.webp",
-            "thumb": "images/proto/t-pu668.png",
-            "gallery": [],
-            "problems": [],
-            "featured_order": null,
-            "sort": 12
-        },
-        {
-            "category": "bom",
-            "slug": "kim-bom-keo",
-            "name": {
-                "vi": "Kim bơm keo",
-                "en": "Injection packers",
-                "zh": "注浆针头"
-            },
-            "sizes": "A8 nhôm · hộp 1000 cái;A10 thép · hộp 1000 cái",
-            "excerpt": {
-                "vi": "Kim bơm keo A8 nhôm và A10 thép dùng khoan cấy bơm keo áp lực.",
-                "en": "A8 aluminium and A10 steel injection packers.",
-                "zh": "A8 铝质和 A10 钢质注浆针头。"
-            },
-            "description": {
-                "vi": "<p>Kim bơm keo A8 nhôm và A10 thép dùng khoan cấy bơm keo áp lực.</p><p>Mixiang cung ứng cho đại lý, cửa hàng vật liệu xây dựng và nhà thầu. Liên hệ để nhận báo giá theo số lượng và khu vực.</p>",
-                "en": "<p>A8 aluminium and A10 steel injection packers.</p><p>Mixiang supplies agents, building-material shops and contractors. Contact us for a quote by quantity and area.</p>",
-                "zh": "<p>A8 铝质和 A10 钢质注浆针头。</p><p>Mixiang 向代理商、建材店和承包商供货。请联系我们获取按数量和地区的报价。</p>"
-            },
-            "specs": {
-                "vi": "Loại: A8 nhôm, A10 thép\nQuy cách: Hộp 1000 cái",
-                "en": "Type: A8 aluminium, A10 steel\nSize: Box of 1000",
-                "zh": "类型：A8 铝质、A10 钢质\n规格：每盒 1000 个"
-            },
-            "guide": {
-                "vi": "1. Làm sạch, loại bỏ bụi và phần bề mặt yếu.\n2. Xử lý vết nứt, khe tiếp giáp trước khi thi công.\n3. Thi công theo định mức khuyến cáo, các lớp cách nhau theo thời gian khô.\n4. Bảo dưỡng và thử nước theo hướng dẫn kỹ thuật.",
-                "en": "1. Clean the surface and remove dust and weak layers.\n2. Treat cracks and joints before application.\n3. Apply at the recommended rate, respecting drying time between coats.\n4. Cure and flood-test as per the technical guide.",
-                "zh": "1. 清洁基面，去除灰尘和疏松层。\n2. 施工前处理裂缝和接缝。\n3. 按推荐用量施工，层间遵守干燥时间。\n4. 按技术说明养护并做蓄水试验。"
-            },
-            "image": "images/proto/kim-bom.webp",
-            "thumb": null,
-            "gallery": [],
-            "problems": [],
-            "featured_order": null,
-            "sort": 13
-        },
-        {
-            "category": "bom",
-            "slug": "phu-kien-may-bom-keo",
-            "name": {
-                "vi": "Phụ kiện máy bơm keo",
-                "en": "Injection pump accessories",
-                "zh": "灌浆机配件"
-            },
-            "sizes": "Cần bơm keo;Dây bơm keo;Đầu bơm keo;Piston máy bơm;Bộ ron bi lò xo",
-            "excerpt": {
-                "vi": "Cần bơm, dây bơm, đầu bơm, piston và bộ ron bi lò xo cho máy bơm keo.",
-                "en": "Wands, hoses, nozzles, pistons and seal kits for grout pumps.",
-                "zh": "灌浆机用的注浆杆、软管、喷头、活塞和密封件。"
-            },
-            "description": {
-                "vi": "<p>Cần bơm, dây bơm, đầu bơm, piston và bộ ron bi lò xo cho máy bơm keo.</p><p>Mixiang cung ứng cho đại lý, cửa hàng vật liệu xây dựng và nhà thầu. Liên hệ để nhận báo giá theo số lượng và khu vực.</p>",
-                "en": "<p>Wands, hoses, nozzles, pistons and seal kits for grout pumps.</p><p>Mixiang supplies agents, building-material shops and contractors. Contact us for a quote by quantity and area.</p>",
-                "zh": "<p>灌浆机用的注浆杆、软管、喷头、活塞和密封件。</p><p>Mixiang 向代理商、建材店和承包商供货。请联系我们获取按数量和地区的报价。</p>"
-            },
-            "specs": {
-                "vi": "Gồm: Cần bơm, dây bơm, đầu bơm, piston, bộ ron bi lò xo",
-                "en": "Includes: Wand, hose, nozzle, piston, spring-ball seal kit",
-                "zh": "包括：注浆杆、软管、喷头、活塞、弹簧钢珠密封套件"
-            },
-            "guide": {
-                "vi": "1. Làm sạch, loại bỏ bụi và phần bề mặt yếu.\n2. Xử lý vết nứt, khe tiếp giáp trước khi thi công.\n3. Thi công theo định mức khuyến cáo, các lớp cách nhau theo thời gian khô.\n4. Bảo dưỡng và thử nước theo hướng dẫn kỹ thuật.",
-                "en": "1. Clean the surface and remove dust and weak layers.\n2. Treat cracks and joints before application.\n3. Apply at the recommended rate, respecting drying time between coats.\n4. Cure and flood-test as per the technical guide.",
-                "zh": "1. 清洁基面，去除灰尘和疏松层。\n2. 施工前处理裂缝和接缝。\n3. 按推荐用量施工，层间遵守干燥时间。\n4. 按技术说明养护并做蓄水试验。"
-            },
-            "image": null,
-            "thumb": null,
-            "gallery": [],
-            "problems": [],
-            "featured_order": null,
-            "sort": 14
-        },
-        {
-            "category": "mang",
-            "slug": "mang-chong-tham-ppe-3-lop",
-            "name": {
-                "vi": "Màng chống thấm PPE 3 lớp",
-                "en": "3-layer PPE waterproofing membrane",
-                "zh": "PPE 三层防水卷材"
-            },
-            "sizes": "1m × 84m (100m²);1,15m × 87m (100m²)",
-            "excerpt": {
-                "vi": "Màng chống thấm Polyethylene-Terylene (PPE) chống đâm xuyên, chống xé, dán sân thượng, mái, hồ nước.",
-                "en": "Polyethylene-Terylene (PPE) membrane: puncture and tear resistant, for roofs, terraces and water tanks.",
-                "zh": "聚乙烯丙纶(PPE)防水卷材：抗穿刺、抗撕裂，适用于屋面、露台和水池。"
-            },
-            "description": {
-                "vi": "<p>Màng chống thấm Polyethylene-Terylene (PPE) chống đâm xuyên, chống xé, dán sân thượng, mái, hồ nước.</p><p>Mixiang cung ứng cho đại lý, cửa hàng vật liệu xây dựng và nhà thầu. Liên hệ để nhận báo giá theo số lượng và khu vực.</p>",
-                "en": "<p>Polyethylene-Terylene (PPE) membrane: puncture and tear resistant, for roofs, terraces and water tanks.</p><p>Mixiang supplies agents, building-material shops and contractors. Contact us for a quote by quantity and area.</p>",
-                "zh": "<p>聚乙烯丙纶(PPE)防水卷材：抗穿刺、抗撕裂，适用于屋面、露台和水池。</p><p>Mixiang 向代理商、建材店和承包商供货。请联系我们获取按数量和地区的报价。</p>"
-            },
-            "specs": {
-                "vi": "Loại: Màng chống thấm Polyethylene-Terylene (PPE)\nĐặc tính: Chống đâm xuyên cao, chống thấm chống ẩm, độ giãn dài cao, chịu thời tiết\nỨng dụng: Ban công, tầng hầm, công trường, nhà vệ sinh, đường hầm, hồ nhân tạo, mái\nQuy cách: 1m × 84m, 1,15m × 87m (100m²)\nThi công: Trộn bột xi măng, quét lớp nền, trải màng ép hết khí, quét vữa xi măng phủ",
-                "en": "Type: Polyethylene-Terylene (PPE) waterproofing membrane\nFeatures: High puncture resistance, waterproof and moisture-proof, high elongation, weatherproof\nApplications: Balconies, basements, construction sites, bathrooms, tunnels, artificial lakes, roofs\nSize: 1m × 84m, 1.15m × 87m (100m²)\nApplication: Mix cement powder, brush the base coat, lay the membrane and press out air, brush cement slurry over it",
-                "zh": "类型：聚乙烯丙纶 (PPE) 防水卷材\n特性：抗穿刺性强、防水防潮、延伸率高、耐候\n应用：阳台、地下室、工地、卫生间、隧道、人工湖、屋面\n规格：1m × 84m、1.15m × 87m (100㎡)\n施工：调和水泥粉，刷基层，铺卷材并排出空气，再刷水泥浆覆盖"
-            },
-            "guide": {
-                "vi": "1. Làm sạch, loại bỏ bụi và phần bề mặt yếu.\n2. Xử lý vết nứt, khe tiếp giáp trước khi thi công.\n3. Thi công theo định mức khuyến cáo, các lớp cách nhau theo thời gian khô.\n4. Bảo dưỡng và thử nước theo hướng dẫn kỹ thuật.",
-                "en": "1. Clean the surface and remove dust and weak layers.\n2. Treat cracks and joints before application.\n3. Apply at the recommended rate, respecting drying time between coats.\n4. Cure and flood-test as per the technical guide.",
-                "zh": "1. 清洁基面，去除灰尘和疏松层。\n2. 施工前处理裂缝和接缝。\n3. 按推荐用量施工，层间遵守干燥时间。\n4. 按技术说明养护并做蓄水试验。"
-            },
-            "image": "images/proto/mang.webp",
-            "thumb": null,
-            "gallery": [
-                "images/gallery/cat-43.jpg",
-                "images/gallery/cat-46.jpg",
-                "images/gallery/cat-50.jpg"
-            ],
-            "problems": [
-                "mang"
-            ],
-            "featured_order": null,
-            "sort": 15
-        },
-        {
-            "category": "mang",
-            "slug": "luoi-thuy-tinh-55mm",
-            "name": {
-                "vi": "Lưới thủy tinh 5×5mm",
-                "en": "Fibreglass mesh 5×5mm",
-                "zh": "5×5mm 玻璃纤维网"
-            },
-            "sizes": "Cuộn 30m²;Cuộn 50m²",
-            "excerpt": {
-                "vi": "Lưới thủy tinh gia cường lớp chống thấm và sàn, chống nứt.",
-                "en": "Fibreglass mesh reinforcing waterproofing layers and floors against cracking.",
-                "zh": "玻璃纤维网用于加强防水层和地坪，防止开裂。"
-            },
-            "description": {
-                "vi": "<p>Lưới thủy tinh gia cường lớp chống thấm và sàn, chống nứt.</p><p>Mixiang cung ứng cho đại lý, cửa hàng vật liệu xây dựng và nhà thầu. Liên hệ để nhận báo giá theo số lượng và khu vực.</p>",
-                "en": "<p>Fibreglass mesh reinforcing waterproofing layers and floors against cracking.</p><p>Mixiang supplies agents, building-material shops and contractors. Contact us for a quote by quantity and area.</p>",
-                "zh": "<p>玻璃纤维网用于加强防水层和地坪，防止开裂。</p><p>Mixiang 向代理商、建材店和承包商供货。请联系我们获取按数量和地区的报价。</p>"
-            },
-            "specs": {
-                "vi": "Mắt lưới: 5×5mm\nQuy cách: Cuộn 30m², 50m²",
-                "en": "Mesh size: 5×5mm\nSize: Roll 30m², 50m²",
-                "zh": "网格：5×5mm\n规格：30㎡、50㎡ 每卷"
-            },
-            "guide": {
-                "vi": "1. Làm sạch, loại bỏ bụi và phần bề mặt yếu.\n2. Xử lý vết nứt, khe tiếp giáp trước khi thi công.\n3. Thi công theo định mức khuyến cáo, các lớp cách nhau theo thời gian khô.\n4. Bảo dưỡng và thử nước theo hướng dẫn kỹ thuật.",
-                "en": "1. Clean the surface and remove dust and weak layers.\n2. Treat cracks and joints before application.\n3. Apply at the recommended rate, respecting drying time between coats.\n4. Cure and flood-test as per the technical guide.",
-                "zh": "1. 清洁基面，去除灰尘和疏松层。\n2. 施工前处理裂缝和接缝。\n3. 按推荐用量施工，层间遵守干燥时间。\n4. 按技术说明养护并做蓄水试验。"
-            },
-            "image": "images/proto/luoi-tt.webp",
-            "thumb": null,
-            "gallery": [],
-            "problems": [],
-            "featured_order": null,
-            "sort": 16
-        },
-        {
-            "category": "mang",
-            "slug": "soi-thuy-tinh",
-            "name": {
-                "vi": "Sợi thủy tinh",
-                "en": "Fibreglass tape",
-                "zh": "玻璃纤维布"
-            },
-            "sizes": "1m × 100m;20cm × 100m",
-            "excerpt": {
-                "vi": "Sợi thủy tinh gia cường mối nối, góc cạnh.",
-                "en": "Fibreglass tape for joints and corners.",
-                "zh": "用于接缝和转角加强的玻璃纤维布。"
-            },
-            "description": {
-                "vi": "<p>Sợi thủy tinh gia cường mối nối, góc cạnh.</p><p>Mixiang cung ứng cho đại lý, cửa hàng vật liệu xây dựng và nhà thầu. Liên hệ để nhận báo giá theo số lượng và khu vực.</p>",
-                "en": "<p>Fibreglass tape for joints and corners.</p><p>Mixiang supplies agents, building-material shops and contractors. Contact us for a quote by quantity and area.</p>",
-                "zh": "<p>用于接缝和转角加强的玻璃纤维布。</p><p>Mixiang 向代理商、建材店和承包商供货。请联系我们获取按数量和地区的报价。</p>"
-            },
-            "specs": {
-                "vi": "Quy cách: 1m × 100m, 20cm × 100m",
-                "en": "Size: 1m × 100m, 20cm × 100m",
-                "zh": "规格：1m × 100m、20cm × 100m"
-            },
-            "guide": {
-                "vi": "1. Làm sạch, loại bỏ bụi và phần bề mặt yếu.\n2. Xử lý vết nứt, khe tiếp giáp trước khi thi công.\n3. Thi công theo định mức khuyến cáo, các lớp cách nhau theo thời gian khô.\n4. Bảo dưỡng và thử nước theo hướng dẫn kỹ thuật.",
-                "en": "1. Clean the surface and remove dust and weak layers.\n2. Treat cracks and joints before application.\n3. Apply at the recommended rate, respecting drying time between coats.\n4. Cure and flood-test as per the technical guide.",
-                "zh": "1. 清洁基面，去除灰尘和疏松层。\n2. 施工前处理裂缝和接缝。\n3. 按推荐用量施工，层间遵守干燥时间。\n4. 按技术说明养护并做蓄水试验。"
-            },
-            "image": "images/proto/soi-tt.webp",
-            "thumb": null,
-            "gallery": [],
-            "problems": [],
-            "featured_order": null,
-            "sort": 17
-        },
-        {
-            "category": "mang",
-            "slug": "luoi-gia-cuong-polyester",
-            "name": {
-                "vi": "Lưới gia cường Polyester",
-                "en": "Polyester reinforcement mesh",
-                "zh": "涤纶加强网"
-            },
-            "sizes": "1m × 100m;20cm × 100m;10cm × 100m",
-            "excerpt": {
-                "vi": "Lưới Polyester gia cường lớp chống thấm, bền kéo cao.",
-                "en": "Polyester mesh reinforcing waterproofing layers with high tensile strength.",
-                "zh": "涤纶网加强防水层，抗拉强度高。"
-            },
-            "description": {
-                "vi": "<p>Lưới Polyester gia cường lớp chống thấm, bền kéo cao.</p><p>Mixiang cung ứng cho đại lý, cửa hàng vật liệu xây dựng và nhà thầu. Liên hệ để nhận báo giá theo số lượng và khu vực.</p>",
-                "en": "<p>Polyester mesh reinforcing waterproofing layers with high tensile strength.</p><p>Mixiang supplies agents, building-material shops and contractors. Contact us for a quote by quantity and area.</p>",
-                "zh": "<p>涤纶网加强防水层，抗拉强度高。</p><p>Mixiang 向代理商、建材店和承包商供货。请联系我们获取按数量和地区的报价。</p>"
-            },
-            "specs": {
-                "vi": "Quy cách: 1m, 20cm, 10cm × 100m\nTài liệu: Chứng nhận kèm theo",
-                "en": "Size: 1m, 20cm, 10cm × 100m\nDocuments: Certificate supplied",
-                "zh": "规格：1m、20cm、10cm × 100m\n资料：随附证书"
-            },
-            "guide": {
-                "vi": "1. Làm sạch, loại bỏ bụi và phần bề mặt yếu.\n2. Xử lý vết nứt, khe tiếp giáp trước khi thi công.\n3. Thi công theo định mức khuyến cáo, các lớp cách nhau theo thời gian khô.\n4. Bảo dưỡng và thử nước theo hướng dẫn kỹ thuật.",
-                "en": "1. Clean the surface and remove dust and weak layers.\n2. Treat cracks and joints before application.\n3. Apply at the recommended rate, respecting drying time between coats.\n4. Cure and flood-test as per the technical guide.",
-                "zh": "1. 清洁基面，去除灰尘和疏松层。\n2. 施工前处理裂缝和接缝。\n3. 按推荐用量施工，层间遵守干燥时间。\n4. 按技术说明养护并做蓄水试验。"
-            },
-            "image": "images/proto/luoi-pe.webp",
-            "thumb": null,
-            "gallery": [],
-            "problems": [
-                "mang"
-            ],
-            "featured_order": null,
-            "sort": 18
-        },
-        {
-            "category": "mang",
-            "slug": "phu-gia-dan-mang-thi-cong",
-            "name": {
-                "vi": "Phụ gia dán màng thi công",
-                "en": "Membrane installation additive",
-                "zh": "卷材施工助剂"
-            },
-            "sizes": "Gói",
-            "excerpt": {
-                "vi": "Phụ gia trộn xi măng để dán màng chống thấm.",
-                "en": "Additive mixed with cement for bonding waterproofing membranes.",
-                "zh": "与水泥混合用于粘贴防水卷材的助剂。"
-            },
-            "description": {
-                "vi": "<p>Phụ gia trộn xi măng để dán màng chống thấm.</p><p>Mixiang cung ứng cho đại lý, cửa hàng vật liệu xây dựng và nhà thầu. Liên hệ để nhận báo giá theo số lượng và khu vực.</p>",
-                "en": "<p>Additive mixed with cement for bonding waterproofing membranes.</p><p>Mixiang supplies agents, building-material shops and contractors. Contact us for a quote by quantity and area.</p>",
-                "zh": "<p>与水泥混合用于粘贴防水卷材的助剂。</p><p>Mixiang 向代理商、建材店和承包商供货。请联系我们获取按数量和地区的报价。</p>"
-            },
-            "specs": {
-                "vi": "Quy cách: Gói\nDùng cho: Dán màng PPE",
-                "en": "Size: Pack\nUsed for: Bonding PPE membrane",
-                "zh": "规格：包\n用途：粘贴 PPE 卷材"
-            },
-            "guide": {
-                "vi": "1. Làm sạch, loại bỏ bụi và phần bề mặt yếu.\n2. Xử lý vết nứt, khe tiếp giáp trước khi thi công.\n3. Thi công theo định mức khuyến cáo, các lớp cách nhau theo thời gian khô.\n4. Bảo dưỡng và thử nước theo hướng dẫn kỹ thuật.",
-                "en": "1. Clean the surface and remove dust and weak layers.\n2. Treat cracks and joints before application.\n3. Apply at the recommended rate, respecting drying time between coats.\n4. Cure and flood-test as per the technical guide.",
-                "zh": "1. 清洁基面，去除灰尘和疏松层。\n2. 施工前处理裂缝和接缝。\n3. 按推荐用量施工，层间遵守干燥时间。\n4. 按技术说明养护并做蓄水试验。"
-            },
-            "image": null,
-            "thumb": null,
-            "gallery": [],
-            "problems": [
-                "mang"
-            ],
-            "featured_order": null,
-            "sort": 19
-        }
-    ],
-    "problems": [
-        {
-            "key": "san-thuong",
-            "title": {
-                "vi": "Thấm sân thượng, mái",
-                "en": "Leaking roof or terrace",
-                "zh": "屋顶露台渗漏"
-            },
-            "hint": {
-                "vi": "Mặt bê tông thấm khi mưa",
-                "en": "Concrete leaking when it rains",
-                "zh": "下雨时混凝土面渗水"
-            },
-            "icon": "roofing",
-            "sort": 1
-        },
-        {
-            "key": "nut",
-            "title": {
-                "vi": "Tường nứt, thấm ngầm",
-                "en": "Cracked walls, hidden seepage",
-                "zh": "墙体开裂、暗渗"
-            },
-            "hint": {
-                "vi": "Vết nứt, rò rỉ cần xử lý",
-                "en": "Cracks and leaks to be treated",
-                "zh": "需要处理的裂缝和渗漏"
-            },
-            "icon": "build",
-            "sort": 2
-        },
-        {
-            "key": "mang",
-            "title": {
-                "vi": "Dán màng chống thấm",
-                "en": "Laying waterproof membrane",
-                "zh": "铺贴防水卷材"
-            },
-            "hint": {
-                "vi": "Sân thượng, sàn vệ sinh",
-                "en": "Terraces, bathroom floors",
-                "zh": "露台、卫生间地面"
-            },
-            "icon": "layers",
-            "sort": 3
-        },
-        {
-            "key": "san-xuong",
-            "title": {
-                "vi": "Sàn xưởng cần phủ",
-                "en": "Factory floor coating",
-                "zh": "厂房地坪涂装"
-            },
-            "hint": {
-                "vi": "Sàn bê tông nhà xưởng, kho",
-                "en": "Concrete floors of factories and warehouses",
-                "zh": "厂房、仓库混凝土地面"
-            },
-            "icon": "warehouse",
-            "sort": 4
-        },
-        {
-            "key": "nong",
-            "title": {
-                "vi": "Mái, tường hắt nóng",
-                "en": "Hot roofs and walls",
-                "zh": "屋顶墙面隔热"
-            },
-            "hint": {
-                "vi": "Giảm hấp thụ nhiệt",
-                "en": "Reduce heat absorption",
-                "zh": "减少吸热"
-            },
-            "icon": "wb_sunny",
-            "sort": 5
-        },
-        {
-            "key": "gach",
-            "title": {
-                "vi": "Gạch cũ muốn đổi màu",
-                "en": "Old tiles to recolour",
-                "zh": "旧瓷砖换色"
-            },
-            "hint": {
-                "vi": "Làm mới không cần đục gạch",
-                "en": "Refresh without removing tiles",
-                "zh": "无需拆砖即可翻新"
-            },
-            "icon": "palette",
-            "sort": 6
-        },
-        {
-            "key": "ri-set",
-            "title": {
-                "vi": "Rỉ sét, sắt thép",
-                "en": "Rusted steel",
-                "zh": "钢铁锈蚀"
-            },
-            "hint": {
-                "vi": "Cửa, khung, mái tôn bị rỉ",
-                "en": "Rusted doors, frames and metal roofs",
-                "zh": "门、框架、铁皮屋顶生锈"
-            },
-            "icon": "handyman",
-            "sort": 7
-        },
-        {
-            "key": "kinh",
-            "title": {
-                "vi": "Kính cần che mờ",
-                "en": "Glass to be frosted",
-                "zh": "玻璃需磨砂"
-            },
-            "hint": {
-                "vi": "Vách kính, cửa sổ",
-                "en": "Glass partitions and windows",
-                "zh": "玻璃隔断、窗户"
-            },
-            "icon": "window",
-            "sort": 8
-        }
-    ],
-    "banners": [
-        {
-            "eyebrow": {
-                "vi": "Tổng kho Mixiang Hà Nội · Xuất khẩu sỉ",
-                "en": "Mixiang Hanoi warehouse · Wholesale & export",
-                "zh": "Mixiang 河内总仓 · 批发出口"
-            },
-            "title": {
-                "vi": "Chống thấm. Bảo vệ. Giá tận xưởng.",
-                "en": "Waterproof. Protect. Factory-direct prices.",
-                "zh": "防水。保护。工厂直供价。"
-            },
-            "description": {
-                "vi": "Sơn chống thấm, vật tư bơm keo và màng phủ trực tiếp từ nhà máy Mixiang — cung ứng sỉ trong nước và xuất khẩu quốc tế.",
-                "en": "Waterproof coatings, grouting supplies and membranes direct from the Mixiang factory — wholesale at home and abroad.",
-                "zh": "防水涂料、灌浆材料和卷材由 Mixiang 工厂直供——国内批发及国际出口。"
-            },
-            "image": "images/site/hero-1.svg",
-            "sort": 1
-        },
-        {
-            "eyebrow": {
-                "vi": "Giải pháp sàn công nghiệp",
-                "en": "Industrial floor solutions",
-                "zh": "工业地坪解决方案"
-            },
-            "title": {
-                "vi": "Sàn Epoxy bền bóng. Chịu tải cao.",
-                "en": "Durable glossy Epoxy floors. High load capacity.",
-                "zh": "耐用光亮环氧地坪，高承载。"
-            },
-            "description": {
-                "vi": "Sơn sàn Epoxy tự san phẳng quy cách 5kg, 20kg, 25kg sẵn hàng cho nhà xưởng, garage và đơn hàng xuất khẩu.",
-                "en": "Self-levelling Epoxy in 5kg, 20kg and 25kg packs, in stock for factories, garages and export orders.",
-                "zh": "自流平环氧地坪漆，5kg、20kg、25kg 规格现货，适用于厂房、车库和出口订单。"
-            },
-            "image": "images/site/hero-2.svg",
-            "sort": 2
-        },
-        {
-            "eyebrow": {
-                "vi": "Xuất kho KĐT Splendora",
-                "en": "Shipping from Splendora",
-                "zh": "Splendora 仓库发货"
-            },
-            "title": {
-                "vi": "Giao ngay trong ngày. Hỗ trợ OEM.",
-                "en": "Same-day dispatch. OEM support.",
-                "zh": "当日发货，支持 OEM。"
-            },
-            "description": {
-                "vi": "Chủ động nguồn hàng giá sỉ trực tiếp cho đại lý, nhà thầu và đối tác gia công thương hiệu riêng nước ngoài.",
-                "en": "Secure wholesale supply for agents, contractors and overseas private-label partners.",
-                "zh": "为代理商、承包商和海外贴牌合作伙伴提供稳定的批发货源。"
-            },
-            "image": "images/site/hero-3.svg",
-            "sort": 3
-        }
-    ],
-    "videos": [
-        {
-            "title": {
-                "vi": "Bơm keo PU 668 chống thấm nứt",
-                "en": "PU 668 grouting for cracks",
-                "zh": "PU 668 灌浆止裂防水"
-            },
-            "description": {
-                "vi": "Quy trình khoan cấy kim A8 và bơm keo áp lực cao.",
-                "en": "A8 packer drilling and high-pressure grouting.",
-                "zh": "A8 针头钻孔与高压灌浆工艺。"
-            },
-            "duration": "02:45",
-            "url": "https://www.facebook.com/share/1CuXexnTev/?mibextid=wwXIfr",
-            "image": "images/site/vid-1.svg",
-            "sort": 0
-        },
-        {
-            "title": {
-                "vi": "Thi công sơn sàn Epoxy xưởng",
-                "en": "Epoxy floor application",
-                "zh": "厂房环氧地坪施工"
-            },
-            "description": {
-                "vi": "Xử lý bề mặt bê tông và phủ bóng chống mài mòn.",
-                "en": "Concrete preparation and abrasion-resistant gloss coat.",
-                "zh": "混凝土基面处理与耐磨光亮面涂层。"
-            },
-            "duration": "03:18",
-            "url": "https://www.facebook.com/share/1CuXexnTev/?mibextid=wwXIfr",
-            "image": "images/site/vid-2.svg",
-            "sort": 1
-        },
-        {
-            "title": {
-                "vi": "Dán màng PPE 3 lớp sân thượng",
-                "en": "Rooftop PPE membrane install",
-                "zh": "屋顶 PPE 三层卷材铺贴"
-            },
-            "description": {
-                "vi": "Cách trải màng 100m² và ghép mí chống thấm tuyệt đối.",
-                "en": "Laying a 100m² roll and sealing the laps.",
-                "zh": "100m² 卷材铺设与搭接密封。"
-            },
-            "duration": "02:10",
-            "url": "https://www.facebook.com/share/1CuXexnTev/?mibextid=wwXIfr",
-            "image": "images/site/vid-3.svg",
-            "sort": 2
-        }
-    ],
-    "reviews": [
-        {
-            "author": "Ông Somchai K.",
-            "role": {
-                "vi": "Nhà phân phối VLXD tại Bangkok",
-                "en": "Building-materials distributor, Bangkok",
-                "zh": "曼谷建材经销商"
-            },
-            "content": {
-                "vi": "Chúng tôi nhập container sơn chống thấm PU và màng PPE theo dạng OEM nhãn riêng. Hàng ổn định, đóng gói đúng chuẩn xuất khẩu.",
-                "en": "We import containers of PU coating and PPE membrane under our own OEM label. Stable quality, export-standard packing.",
-                "zh": "我们以自有 OEM 品牌进口整柜 PU 涂料和 PPE 卷材，品质稳定，包装符合出口标准。"
-            },
-            "rating": 5,
-            "sort": 1
-        },
-        {
-            "author": "Anh Trần Đức Mạnh",
-            "role": {
-                "vi": "Nhà thầu chống thấm tại Bắc Ninh",
-                "en": "Waterproofing contractor, Bac Ninh",
-                "zh": "北宁防水承包商"
-            },
-            "content": {
-                "vi": "Đội thợ bên tôi lấy sỉ keo PU 668 và kim bơm A8 thường xuyên. Giá tận xưởng cạnh tranh và kỹ thuật hướng dẫn rất sát công trình.",
-                "en": "My crew buys PU 668 and A8 packers wholesale regularly. Competitive factory prices and practical technical guidance.",
-                "zh": "我们团队经常批量采购 PU 668 和 A8 针头，工厂价有竞争力，技术指导贴近工地。"
-            },
-            "rating": 5,
-            "sort": 2
-        },
-        {
-            "author": "Anh Hoàng Nam",
-            "role": {
-                "vi": "Chủ nhà tại Cầu Giấy, Hà Nội",
-                "en": "Homeowner, Cau Giay, Hanoi",
-                "zh": "河内纸桥区业主"
-            },
-            "content": {
-                "vi": "Đặt 4 thùng sơn đổi màu gạch từ kho Sơn Đồng, sáng chốt đơn chiều đã nhận được hàng. Tự sơn nhà tắm rất dễ và đều màu.",
-                "en": "Ordered 4 tubs of tile paint in the morning, received them that afternoon. Easy to apply and even colour.",
-                "zh": "上午下单 4 桶瓷砖翻新漆，下午就收到了，自己涂浴室很容易，颜色均匀。"
-            },
-            "rating": 5,
-            "sort": 3
-        }
-    ],
-    "post_sections": {
-        "kien-thuc": {
-            "vi": "Kiến thức",
-            "en": "Guides",
-            "zh": "知识"
-        },
-        "cong-trinh": {
-            "vi": "Công trình",
-            "en": "Projects",
-            "zh": "工程"
-        },
-        "ky-thuat": {
-            "vi": "Kỹ thuật",
-            "en": "Technical",
-            "zh": "技术"
-        },
-        "cam-nang": {
-            "vi": "Cẩm nang cải tạo",
-            "en": "Renovation tips",
-            "zh": "翻新指南"
-        }
+  "categories": [
+    {
+      "slug": "son",
+      "name": {
+        "vi": "Sơn & keo chống thấm",
+        "en": "Waterproof paints & sealants",
+        "zh": "防水涂料与密封胶"
+      },
+      "image": "images/site/cat-sonkeo.png",
+      "sort": 1
     },
-    "posts": [
-        {
-            "slug": "cai-tao-phong-tam-khong-duc-pha-voi-son-gach-men",
-            "section": "cam-nang",
-            "title": {
-                "vi": "Cải tạo phòng tắm không đục phá với sơn gạch men",
-                "en": "Renovate your bathroom without demolition using tile paint",
-                "zh": "用瓷砖漆翻新浴室，无需拆除"
-            },
-            "excerpt": {
-                "vi": "Tiết kiệm thời gian thi công chỉ trong một ngày với độ bám cao.",
-                "en": "Finish in a single day with strong adhesion.",
-                "zh": "一天即可完成施工，附着力强。"
-            },
-            "content": {
-                "vi": "<p>Tiết kiệm thời gian thi công chỉ trong một ngày với độ bám cao.</p><h2>Vì sao vấn đề này quan trọng</h2><p>Chọn đúng vật liệu và quy trình ngay từ đầu giúp công trình bền hơn và tiết kiệm chi phí sửa chữa.</p><h2>Các bước thực hiện</h2><h3>Bước 1: Khảo sát</h3><p>Xác định nguyên nhân và vị trí gây thấm, nứt.</p><h3>Bước 2: Xử lý và thi công</h3><p>Làm sạch bề mặt, xử lý vết nứt, thi công theo định mức khuyến cáo.</p><h2>Cần tư vấn?</h2><p>Để lại số điện thoại, nhân viên Mixiang sẽ gọi lại báo giá.</p>",
-                "en": "<p>Finish in a single day with strong adhesion.</p><h2>Why it matters</h2><p>Choosing the right material and process from the start makes the building last longer and saves repair costs.</p><h2>Steps</h2><h3>Step 1: Survey</h3><p>Identify the cause and location of the leak or crack.</p><h3>Step 2: Treat and apply</h3><p>Clean the surface, treat cracks, and apply at the recommended rate.</p><h2>Need advice?</h2><p>Leave your phone number and Mixiang will call you back with a quote.</p>",
-                "zh": "<p>一天即可完成施工，附着力强。</p><h2>为何重要</h2><p>从一开始就选对材料和工艺，建筑更耐久，也节省维修成本。</p><h2>步骤</h2><h3>第一步：勘察</h3><p>确定渗漏或开裂的原因和位置。</p><h3>第二步：处理与施工</h3><p>清洁基面、处理裂缝，按推荐用量施工。</p><h2>需要咨询？</h2><p>留下电话，Mixiang 工作人员会回电报价。</p>"
-            },
-            "image": "images/site/post-1.svg",
-            "published_at": "2026-11-18 00:00:00"
-        },
-        {
-            "slug": "ban-giao-1200m2-san-epoxy-tu-san-phang-tai-hoai-duc",
-            "section": "cong-trinh",
-            "title": {
-                "vi": "Bàn giao 1.200m² sàn Epoxy tự san phẳng tại Hoài Đức",
-                "en": "Handover of 1,200 m² self-levelling Epoxy floor in Hoai Duc",
-                "zh": "怀德 1,200 平方米环氧自流平地坪交付"
-            },
-            "excerpt": {
-                "vi": "Bề mặt bóng mịn, chịu tải xe nâng và dễ vệ sinh dầu mỡ.",
-                "en": "Smooth glossy surface, forklift-rated and easy to clean.",
-                "zh": "表面光滑，耐叉车荷载，易清洁油污。"
-            },
-            "content": {
-                "vi": "<p>Bề mặt bóng mịn, chịu tải xe nâng và dễ vệ sinh dầu mỡ.</p><h2>Vì sao vấn đề này quan trọng</h2><p>Chọn đúng vật liệu và quy trình ngay từ đầu giúp công trình bền hơn và tiết kiệm chi phí sửa chữa.</p><h2>Các bước thực hiện</h2><h3>Bước 1: Khảo sát</h3><p>Xác định nguyên nhân và vị trí gây thấm, nứt.</p><h3>Bước 2: Xử lý và thi công</h3><p>Làm sạch bề mặt, xử lý vết nứt, thi công theo định mức khuyến cáo.</p><h2>Cần tư vấn?</h2><p>Để lại số điện thoại, nhân viên Mixiang sẽ gọi lại báo giá.</p>",
-                "en": "<p>Smooth glossy surface, forklift-rated and easy to clean.</p><h2>Why it matters</h2><p>Choosing the right material and process from the start makes the building last longer and saves repair costs.</p><h2>Steps</h2><h3>Step 1: Survey</h3><p>Identify the cause and location of the leak or crack.</p><h3>Step 2: Treat and apply</h3><p>Clean the surface, treat cracks, and apply at the recommended rate.</p><h2>Need advice?</h2><p>Leave your phone number and Mixiang will call you back with a quote.</p>",
-                "zh": "<p>表面光滑，耐叉车荷载，易清洁油污。</p><h2>为何重要</h2><p>从一开始就选对材料和工艺，建筑更耐久，也节省维修成本。</p><h2>步骤</h2><h3>第一步：勘察</h3><p>确定渗漏或开裂的原因和位置。</p><h3>第二步：处理与施工</h3><p>清洁基面、处理裂缝，按推荐用量施工。</p><h2>需要咨询？</h2><p>留下电话，Mixiang 工作人员会回电报价。</p>"
-            },
-            "image": "images/site/post-2.svg",
-            "published_at": "2026-11-12 00:00:00"
-        },
-        {
-            "slug": "phan-biet-keo-pu-668-va-pu-669-khi-bom-xu-ly-nut",
-            "section": "ky-thuat",
-            "title": {
-                "vi": "Phân biệt keo PU 668 và PU 669 khi bơm xử lý nứt",
-                "en": "PU 668 vs PU 669 for crack injection",
-                "zh": "裂缝灌浆：PU 668 与 PU 669 的区别"
-            },
-            "excerpt": {
-                "vi": "Chọn đúng dòng keo trương nở cho khe ẩm và khe khô.",
-                "en": "Choose the right expanding grout for wet and dry cracks.",
-                "zh": "为湿缝和干缝选对膨胀灌浆料。"
-            },
-            "content": {
-                "vi": "<p>Chọn đúng dòng keo trương nở cho khe ẩm và khe khô.</p><h2>Vì sao vấn đề này quan trọng</h2><p>Chọn đúng vật liệu và quy trình ngay từ đầu giúp công trình bền hơn và tiết kiệm chi phí sửa chữa.</p><h2>Các bước thực hiện</h2><h3>Bước 1: Khảo sát</h3><p>Xác định nguyên nhân và vị trí gây thấm, nứt.</p><h3>Bước 2: Xử lý và thi công</h3><p>Làm sạch bề mặt, xử lý vết nứt, thi công theo định mức khuyến cáo.</p><h2>Cần tư vấn?</h2><p>Để lại số điện thoại, nhân viên Mixiang sẽ gọi lại báo giá.</p>",
-                "en": "<p>Choose the right expanding grout for wet and dry cracks.</p><h2>Why it matters</h2><p>Choosing the right material and process from the start makes the building last longer and saves repair costs.</p><h2>Steps</h2><h3>Step 1: Survey</h3><p>Identify the cause and location of the leak or crack.</p><h3>Step 2: Treat and apply</h3><p>Clean the surface, treat cracks, and apply at the recommended rate.</p><h2>Need advice?</h2><p>Leave your phone number and Mixiang will call you back with a quote.</p>",
-                "zh": "<p>为湿缝和干缝选对膨胀灌浆料。</p><h2>为何重要</h2><p>从一开始就选对材料和工艺，建筑更耐久，也节省维修成本。</p><h2>步骤</h2><h3>第一步：勘察</h3><p>确定渗漏或开裂的原因和位置。</p><h3>第二步：处理与施工</h3><p>清洁基面、处理裂缝，按推荐用量施工。</p><h2>需要咨询？</h2><p>留下电话，Mixiang 工作人员会回电报价。</p>"
-            },
-            "image": "images/site/post-3.svg",
-            "published_at": "2026-11-05 00:00:00"
-        },
-        {
-            "slug": "cach-chon-vat-tu-chong-tham-san-thuong",
-            "section": "kien-thuc",
-            "title": {
-                "vi": "Cách chọn vật tư chống thấm sân thượng",
-                "en": "How to choose rooftop waterproofing materials",
-                "zh": "如何选择屋顶露台防水材料"
-            },
-            "excerpt": {
-                "vi": "So sánh sơn PU, màng PPE và keo bơm cho từng tình huống.",
-                "en": "Comparing PU coating, PPE membrane and grout for each case.",
-                "zh": "针对不同情况比较 PU 涂料、PPE 卷材和灌浆料。"
-            },
-            "content": {
-                "vi": "<p>So sánh sơn PU, màng PPE và keo bơm cho từng tình huống.</p><h2>Vì sao vấn đề này quan trọng</h2><p>Chọn đúng vật liệu và quy trình ngay từ đầu giúp công trình bền hơn và tiết kiệm chi phí sửa chữa.</p><h2>Các bước thực hiện</h2><h3>Bước 1: Khảo sát</h3><p>Xác định nguyên nhân và vị trí gây thấm, nứt.</p><h3>Bước 2: Xử lý và thi công</h3><p>Làm sạch bề mặt, xử lý vết nứt, thi công theo định mức khuyến cáo.</p><h2>Cần tư vấn?</h2><p>Để lại số điện thoại, nhân viên Mixiang sẽ gọi lại báo giá.</p>",
-                "en": "<p>Comparing PU coating, PPE membrane and grout for each case.</p><h2>Why it matters</h2><p>Choosing the right material and process from the start makes the building last longer and saves repair costs.</p><h2>Steps</h2><h3>Step 1: Survey</h3><p>Identify the cause and location of the leak or crack.</p><h3>Step 2: Treat and apply</h3><p>Clean the surface, treat cracks, and apply at the recommended rate.</p><h2>Need advice?</h2><p>Leave your phone number and Mixiang will call you back with a quote.</p>",
-                "zh": "<p>针对不同情况比较 PU 涂料、PPE 卷材和灌浆料。</p><h2>为何重要</h2><p>从一开始就选对材料和工艺，建筑更耐久，也节省维修成本。</p><h2>步骤</h2><h3>第一步：勘察</h3><p>确定渗漏或开裂的原因和位置。</p><h3>第二步：处理与施工</h3><p>清洁基面、处理裂缝，按推荐用量施工。</p><h2>需要咨询？</h2><p>留下电话，Mixiang 工作人员会回电报价。</p>"
-            },
-            "image": "images/site/post-1.svg",
-            "published_at": "2026-10-28 00:00:00"
-        }
-    ],
-    "documents": [
-        {
-            "type": "catalog",
-            "title": {
-                "vi": "Catalogue Mixiang",
-                "en": "Mixiang catalogue",
-                "zh": "Mixiang 产品目录"
-            },
-            "file": "files/catalogue-mixiang.pdf",
-            "product": null,
-            "sort": 0
-        },
-        {
-            "type": "tds",
-            "title": {
-                "vi": "TDS & COA Sơn Epoxy",
-                "en": "TDS & COA Epoxy paint",
-                "zh": "环氧漆 TDS & COA"
-            },
-            "file": "files/tds-son-epoxy.pdf",
-            "product": "son-san-epoxy-tu-san-phang",
-            "sort": 1
-        },
-        {
-            "type": "tds",
-            "title": {
-                "vi": "TDS Sơn chống thấm Polyurethane",
-                "en": "TDS Polyurethane coating",
-                "zh": "聚氨酯防水涂料 TDS"
-            },
-            "file": "files/tds-polyurethane.pdf",
-            "product": "son-chong-tham-polyurethane",
-            "sort": 2
-        },
-        {
-            "type": "msds",
-            "title": {
-                "vi": "MSDS Keo chống thấm trong suốt",
-                "en": "MSDS Transparent sealant",
-                "zh": "透明防水胶 MSDS"
-            },
-            "file": "files/msds-keo-trong-suot.pdf",
-            "product": "keo-chong-tham-trong-suot",
-            "sort": 3
-        },
-        {
-            "type": "pricelist",
-            "title": {
-                "vi": "Bảng giá sơn & keo chống thấm (đại lý)",
-                "en": "Dealer price list — paints & sealants",
-                "zh": "代理价目表：涂料与密封胶"
-            },
-            "file": "files/bang-gia-son-dai-ly.pdf",
-            "product": null,
-            "sort": 4
-        },
-        {
-            "type": "pricelist",
-            "title": {
-                "vi": "Bảng giá vật tư bơm keo (đại lý)",
-                "en": "Dealer price list — grouting supplies",
-                "zh": "代理价目表：灌浆材料"
-            },
-            "file": "files/bang-gia-vat-tu-bom-keo-dai-ly.pdf",
-            "product": null,
-            "sort": 5
-        },
-        {
-            "type": "pricelist",
-            "title": {
-                "vi": "Bảng giá màng & lưới chống thấm (đại lý)",
-                "en": "Dealer price list — membranes & mesh",
-                "zh": "代理价目表：卷材与网格布"
-            },
-            "file": "files/bang-gia-mang-luoi-dai-ly.pdf",
-            "product": null,
-            "sort": 6
-        }
-    ]
+    {
+      "slug": "bom",
+      "name": {
+        "vi": "Vật tư bơm keo",
+        "en": "Injection grouting supplies",
+        "zh": "灌浆材料"
+      },
+      "image": "images/proto/may-bom.webp",
+      "sort": 2
+    },
+    {
+      "slug": "mang",
+      "name": {
+        "vi": "Màng & lưới chống thấm",
+        "en": "Membranes & mesh",
+        "zh": "防水卷材与网格布"
+      },
+      "image": "images/proto/mang.webp",
+      "sort": 3
+    }
+  ],
+  "products": [
+    {
+      "category": "son",
+      "slug": "son-san-epoxy-tu-san-phang",
+      "name": {
+        "vi": "Sơn sàn Epoxy tự san phẳng",
+        "en": "Self-levelling Epoxy floor paint",
+        "zh": "环氧自流平地坪漆"
+      },
+      "sizes": "5kg;20kg;25kg",
+      "excerpt": {
+        "vi": "Sơn sàn Epoxy cát màu, bề mặt bóng mịn, chịu tải xe nâng, chống thấm, dễ vệ sinh.",
+        "en": "Coloured-sand Epoxy floor coating: smooth gloss, forklift-load resistant, waterproof and easy to clean.",
+        "zh": "彩砂环氧地坪漆：表面光滑，耐叉车荷载，防水，易清洁。"
+      },
+      "description": {
+        "vi": "<p>Sơn sàn Epoxy cát màu, bề mặt bóng mịn, chịu tải xe nâng, chống thấm, dễ vệ sinh.</p><p>Mixiang cung ứng cho đại lý, cửa hàng vật liệu xây dựng và nhà thầu. Liên hệ để nhận báo giá theo số lượng và khu vực.</p>",
+        "en": "<p>Coloured-sand Epoxy floor coating: smooth gloss, forklift-load resistant, waterproof and easy to clean.</p><p>Mixiang supplies agents, building-material shops and contractors. Contact us for a quote by quantity and area.</p>",
+        "zh": "<p>彩砂环氧地坪漆：表面光滑，耐叉车荷载，防水，易清洁。</p><p>Mixiang 向代理商、建材店和承包商供货。请联系我们获取按数量和地区的报价。</p>"
+      },
+      "specs": {
+        "vi": "Loại: Sơn sàn Epoxy cát màu tự san phẳng\nĐặc tính: Màu tươi, chịu mài mòn và áp lực, chống thấm, chống ẩm, dễ vệ sinh\nỨng dụng: Sân biệt thự, phòng triển lãm, siêu thị, nhà xưởng, thư viện, văn phòng\nBao bì: 5kg, 20kg, 25kg\nMàu sắc: Hàng nghìn màu, liên hệ tư vấn\nTài liệu: TDS & COA",
+        "en": "Type: Coloured-sand self-levelling Epoxy floor paint\nFeatures: Bright colours, abrasion and pressure resistant, waterproof, moisture-proof, easy to clean\nApplications: Villa yards, exhibition halls, supermarkets, workshops, libraries, offices\nPackaging: 5kg, 20kg, 25kg\nColours: Thousands of colours, contact us\nDocuments: TDS & COA",
+        "zh": "类型：彩砂环氧自流平地坪漆\n特性：色彩鲜艳、耐磨耐压、防水、防潮、易清洁\n应用：别墅庭院、展厅、超市、厂房、图书馆、办公楼\n包装：5kg、20kg、25kg\n颜色：数千种颜色，欢迎咨询\n资料：TDS & COA"
+      },
+      "guide": {
+        "vi": "1. Làm sạch, loại bỏ bụi và phần bề mặt yếu.\n2. Xử lý vết nứt, khe tiếp giáp trước khi thi công.\n3. Thi công theo định mức khuyến cáo, các lớp cách nhau theo thời gian khô.\n4. Bảo dưỡng và thử nước theo hướng dẫn kỹ thuật.",
+        "en": "1. Clean the surface and remove dust and weak layers.\n2. Treat cracks and joints before application.\n3. Apply at the recommended rate, respecting drying time between coats.\n4. Cure and flood-test as per the technical guide.",
+        "zh": "1. 清洁基面，去除灰尘和疏松层。\n2. 施工前处理裂缝和接缝。\n3. 按推荐用量施工，层间遵守干燥时间。\n4. 按技术说明养护并做蓄水试验。"
+      },
+      "image": "images/proto/epoxy.webp",
+      "thumb": "images/proto/t-epoxy.png",
+      "gallery": [
+        "images/gallery/cat-01.jpg",
+        "images/gallery/cat-04.jpg",
+        "images/gallery/cat-06.jpg"
+      ],
+      "problems": [
+        "san-xuong"
+      ],
+      "featured_order": 7,
+      "sort": 1
+    },
+    {
+      "category": "son",
+      "slug": "son-chong-tham-polyurethane",
+      "name": {
+        "vi": "Sơn chống thấm Polyurethane",
+        "en": "Polyurethane waterproof coating",
+        "zh": "聚氨酯防水涂料"
+      },
+      "sizes": "500g;1kg;20kg",
+      "excerpt": {
+        "vi": "Màng chống thấm PU đàn hồi cao cho sân thượng, ban công, mái và tầng hầm.",
+        "en": "Highly elastic PU membrane for roofs, balconies, terraces and basements.",
+        "zh": "高弹性聚氨酯防水膜，适用于屋面、阳台、露台和地下室。"
+      },
+      "description": {
+        "vi": "<p>Màng chống thấm PU đàn hồi cao cho sân thượng, ban công, mái và tầng hầm.</p><p>Mixiang cung ứng cho đại lý, cửa hàng vật liệu xây dựng và nhà thầu. Liên hệ để nhận báo giá theo số lượng và khu vực.</p>",
+        "en": "<p>Highly elastic PU membrane for roofs, balconies, terraces and basements.</p><p>Mixiang supplies agents, building-material shops and contractors. Contact us for a quote by quantity and area.</p>",
+        "zh": "<p>高弹性聚氨酯防水膜，适用于屋面、阳台、露台和地下室。</p><p>Mixiang 向代理商、建材店和承包商供货。请联系我们获取按数量和地区的报价。</p>"
+      },
+      "specs": {
+        "vi": "Loại: Polyurethane\nỨng dụng: Sân thượng, ban công, mái, tầng hầm\nBao bì: 500g, 1kg, 20kg\nTài liệu: TDS",
+        "en": "Type: Polyurethane\nApplications: Terraces, balconies, roofs, basements\nPackaging: 500g, 1kg, 20kg\nDocuments: TDS",
+        "zh": "类型：聚氨酯\n应用：露台、阳台、屋面、地下室\n包装：500g、1kg、20kg\n资料：TDS"
+      },
+      "guide": {
+        "vi": "1. Làm sạch, loại bỏ bụi và phần bề mặt yếu.\n2. Xử lý vết nứt, khe tiếp giáp trước khi thi công.\n3. Thi công theo định mức khuyến cáo, các lớp cách nhau theo thời gian khô.\n4. Bảo dưỡng và thử nước theo hướng dẫn kỹ thuật.",
+        "en": "1. Clean the surface and remove dust and weak layers.\n2. Treat cracks and joints before application.\n3. Apply at the recommended rate, respecting drying time between coats.\n4. Cure and flood-test as per the technical guide.",
+        "zh": "1. 清洁基面，去除灰尘和疏松层。\n2. 施工前处理裂缝和接缝。\n3. 按推荐用量施工，层间遵守干燥时间。\n4. 按技术说明养护并做蓄水试验。"
+      },
+      "image": "images/products/hr-pu.webp",
+      "thumb": "images/proto/t-pu.png",
+      "gallery": [],
+      "problems": [
+        "san-thuong"
+      ],
+      "featured_order": 1,
+      "sort": 2
+    },
+    {
+      "category": "son",
+      "slug": "keo-chong-tham-trong-suot",
+      "name": {
+        "vi": "Keo chống thấm trong suốt",
+        "en": "Transparent waterproof sealant",
+        "zh": "透明防水胶"
+      },
+      "sizes": "300g;500g;1kg;20kg;50kg",
+      "excerpt": {
+        "vi": "Keo chống thấm trong suốt, không mùi, giữ nguyên màu gạch đá; một lần phết là chống thấm.",
+        "en": "Clear, odourless waterproof sealant that keeps the original colour of tile and stone.",
+        "zh": "透明无味防水胶，保持砖石原色，一刷即防水。"
+      },
+      "description": {
+        "vi": "<p>Keo chống thấm trong suốt, không mùi, giữ nguyên màu gạch đá; một lần phết là chống thấm.</p><p>Mixiang cung ứng cho đại lý, cửa hàng vật liệu xây dựng và nhà thầu. Liên hệ để nhận báo giá theo số lượng và khu vực.</p>",
+        "en": "<p>Clear, odourless waterproof sealant that keeps the original colour of tile and stone.</p><p>Mixiang supplies agents, building-material shops and contractors. Contact us for a quote by quantity and area.</p>",
+        "zh": "<p>透明无味防水胶，保持砖石原色，一刷即防水。</p><p>Mixiang 向代理商、建材店和承包商供货。请联系我们获取按数量和地区的报价。</p>"
+      },
+      "specs": {
+        "vi": "Màu sắc: Trong suốt, không mùi\nĐặc tính: Kháng sương giá và nhiệt, chịu áp lực và mài mòn, khô nhanh\nỨng dụng: Rò rỉ sàn, nhà vệ sinh, ban công, mái bằng, sân thượng, tường ngoài, bậu cửa sổ\nBao bì: 300g, 500g, 1kg, 20kg, 50kg\nTài liệu: MSDS",
+        "en": "Colour: Transparent, odourless\nFeatures: Frost and heat resistant, pressure and abrasion resistant, quick drying\nApplications: Floor leaks, bathrooms, balconies, flat roofs, terraces, exterior walls, window sills\nPackaging: 300g, 500g, 1kg, 20kg, 50kg\nDocuments: MSDS",
+        "zh": "颜色：透明、无味\n特性：耐霜冻耐高温、耐压耐磨、干燥快\n应用：地面渗漏、卫生间、阳台、平屋面、露台、外墙、窗台\n包装：300g、500g、1kg、20kg、50kg\n资料：MSDS"
+      },
+      "guide": {
+        "vi": "1. Làm sạch, loại bỏ bụi và phần bề mặt yếu.\n2. Xử lý vết nứt, khe tiếp giáp trước khi thi công.\n3. Thi công theo định mức khuyến cáo, các lớp cách nhau theo thời gian khô.\n4. Bảo dưỡng và thử nước theo hướng dẫn kỹ thuật.",
+        "en": "1. Clean the surface and remove dust and weak layers.\n2. Treat cracks and joints before application.\n3. Apply at the recommended rate, respecting drying time between coats.\n4. Cure and flood-test as per the technical guide.",
+        "zh": "1. 清洁基面，去除灰尘和疏松层。\n2. 施工前处理裂缝和接缝。\n3. 按推荐用量施工，层间遵守干燥时间。\n4. 按技术说明养护并做蓄水试验。"
+      },
+      "image": "images/products/hr-keo-trong.webp",
+      "thumb": "images/proto/t-keo-trong.png",
+      "gallery": [
+        "images/gallery/cat-21.jpg",
+        "images/gallery/cat-26.jpg",
+        "images/gallery/cat-24.jpg"
+      ],
+      "problems": [
+        "san-thuong",
+        "gach"
+      ],
+      "featured_order": 2,
+      "sort": 3
+    },
+    {
+      "category": "son",
+      "slug": "son-doi-mau-gach",
+      "name": {
+        "vi": "Sơn đổi màu gạch",
+        "en": "Tile colour-change paint",
+        "zh": "瓷砖翻新漆"
+      },
+      "sizes": "1kg",
+      "excerpt": {
+        "vi": "Sơn phủ đổi màu gạch men nhà tắm, bếp mà không cần đục phá.",
+        "en": "Recolour bathroom and kitchen tiles without demolition.",
+        "zh": "无需拆除即可翻新浴室、厨房瓷砖颜色。"
+      },
+      "description": {
+        "vi": "<p>Sơn phủ đổi màu gạch men nhà tắm, bếp mà không cần đục phá.</p><p>Mixiang cung ứng cho đại lý, cửa hàng vật liệu xây dựng và nhà thầu. Liên hệ để nhận báo giá theo số lượng và khu vực.</p>",
+        "en": "<p>Recolour bathroom and kitchen tiles without demolition.</p><p>Mixiang supplies agents, building-material shops and contractors. Contact us for a quote by quantity and area.</p>",
+        "zh": "<p>无需拆除即可翻新浴室、厨房瓷砖颜色。</p><p>Mixiang 向代理商、建材店和承包商供货。请联系我们获取按数量和地区的报价。</p>"
+      },
+      "specs": {
+        "vi": "Ứng dụng: Gạch men nhà tắm, bếp\nBao bì: 1kg\nThi công: Không đục phá",
+        "en": "Applications: Bathroom and kitchen glazed tiles\nPackaging: 1kg\nApplication: No demolition",
+        "zh": "应用：浴室、厨房釉面瓷砖\n包装：1kg\n施工：无需拆除"
+      },
+      "guide": {
+        "vi": "1. Làm sạch, loại bỏ bụi và phần bề mặt yếu.\n2. Xử lý vết nứt, khe tiếp giáp trước khi thi công.\n3. Thi công theo định mức khuyến cáo, các lớp cách nhau theo thời gian khô.\n4. Bảo dưỡng và thử nước theo hướng dẫn kỹ thuật.",
+        "en": "1. Clean the surface and remove dust and weak layers.\n2. Treat cracks and joints before application.\n3. Apply at the recommended rate, respecting drying time between coats.\n4. Cure and flood-test as per the technical guide.",
+        "zh": "1. 清洁基面，去除灰尘和疏松层。\n2. 施工前处理裂缝和接缝。\n3. 按推荐用量施工，层间遵守干燥时间。\n4. 按技术说明养护并做蓄水试验。"
+      },
+      "image": "images/proto/doi-mau.webp",
+      "thumb": "images/proto/t-doi-mau.png",
+      "gallery": [],
+      "problems": [
+        "gach"
+      ],
+      "featured_order": 3,
+      "sort": 4
+    },
+    {
+      "category": "son",
+      "slug": "son-kinh-mo",
+      "name": {
+        "vi": "Sơn kính mờ",
+        "en": "Frosted glass paint",
+        "zh": "磨砂玻璃漆"
+      },
+      "sizes": "500g",
+      "excerpt": {
+        "vi": "Sơn gốc nước tạo hiệu ứng kính mờ riêng tư cho cửa kính, vách tắm; không cản sáng.",
+        "en": "Water-based paint that frosts glass for privacy without blocking light.",
+        "zh": "水性磨砂玻璃漆，为玻璃门和淋浴隔断提供隐私，不影响采光。"
+      },
+      "description": {
+        "vi": "<p>Sơn gốc nước tạo hiệu ứng kính mờ riêng tư cho cửa kính, vách tắm; không cản sáng.</p><p>Mixiang cung ứng cho đại lý, cửa hàng vật liệu xây dựng và nhà thầu. Liên hệ để nhận báo giá theo số lượng và khu vực.</p>",
+        "en": "<p>Water-based paint that frosts glass for privacy without blocking light.</p><p>Mixiang supplies agents, building-material shops and contractors. Contact us for a quote by quantity and area.</p>",
+        "zh": "<p>水性磨砂玻璃漆，为玻璃门和淋浴隔断提供隐私，不影响采光。</p><p>Mixiang 向代理商、建材店和承包商供货。请联系我们获取按数量和地区的报价。</p>"
+      },
+      "specs": {
+        "vi": "Đặc tính: Gốc nước, không mùi, độ che phủ cao, chống tia UV, chống xước, dễ vệ sinh\nỨng dụng: Cửa kính tủ, bàn trà kính, kính nhà tắm, kính văn phòng, cửa sổ, kính phòng nắng\nBao bì: 500g\nThi công: Vệ sinh kính, sơn đều một chiều (2 lớp cách 3-4 giờ), chờ khô 24 giờ",
+        "en": "Features: Water-based, odourless, high coverage, UV resistant, scratch resistant, easy to clean\nApplications: Cabinet glass, glass tables, bathroom glass, office glass, windows, sunroom glass\nPackaging: 500g\nApplication: Clean the glass, brush evenly in one direction (2 coats, 3-4 hours apart), dry for 24 hours",
+        "zh": "特性：水性、无味、遮盖力强、防紫外线、耐刮擦、易清洁\n应用：柜门玻璃、玻璃茶几、浴室玻璃、办公室玻璃、窗户、阳光房玻璃\n包装：500g\n施工：清洁玻璃，单向均匀涂刷（2 层，间隔 3-4 小时），干燥 24 小时"
+      },
+      "guide": {
+        "vi": "1. Làm sạch, loại bỏ bụi và phần bề mặt yếu.\n2. Xử lý vết nứt, khe tiếp giáp trước khi thi công.\n3. Thi công theo định mức khuyến cáo, các lớp cách nhau theo thời gian khô.\n4. Bảo dưỡng và thử nước theo hướng dẫn kỹ thuật.",
+        "en": "1. Clean the surface and remove dust and weak layers.\n2. Treat cracks and joints before application.\n3. Apply at the recommended rate, respecting drying time between coats.\n4. Cure and flood-test as per the technical guide.",
+        "zh": "1. 清洁基面，去除灰尘和疏松层。\n2. 施工前处理裂缝和接缝。\n3. 按推荐用量施工，层间遵守干燥时间。\n4. 按技术说明养护并做蓄水试验。"
+      },
+      "image": "images/products/hr-kinh-mo.webp",
+      "thumb": "images/proto/t-kinh-mo.png",
+      "gallery": [
+        "images/gallery/cat-61.jpg",
+        "images/gallery/cat-65.jpg",
+        "images/gallery/cat-70.jpg"
+      ],
+      "problems": [
+        "kinh"
+      ],
+      "featured_order": 4,
+      "sort": 5
+    },
+    {
+      "category": "son",
+      "slug": "son-kim-loai-goc-nuoc",
+      "name": {
+        "vi": "Sơn kim loại gốc nước",
+        "en": "Water-based metal paint",
+        "zh": "水性金属漆"
+      },
+      "sizes": "1kg",
+      "excerpt": {
+        "vi": "Sơn gốc nước phủ trực tiếp lên bề mặt kim loại rỉ: chống ăn mòn, chịu thời tiết, dùng trong nhà và ngoài trời.",
+        "en": "Water-based paint applied directly over rusted metal: anti-corrosion, weatherproof, indoor and outdoor.",
+        "zh": "水性漆可直接涂于锈蚀金属表面：防腐、耐候，室内外均可使用。"
+      },
+      "description": {
+        "vi": "<p>Sơn gốc nước phủ trực tiếp lên bề mặt kim loại rỉ: chống ăn mòn, chịu thời tiết, dùng trong nhà và ngoài trời.</p><p>Mixiang cung ứng cho đại lý, cửa hàng vật liệu xây dựng và nhà thầu. Liên hệ để nhận báo giá theo số lượng và khu vực.</p>",
+        "en": "<p>Water-based paint applied directly over rusted metal: anti-corrosion, weatherproof, indoor and outdoor.</p><p>Mixiang supplies agents, building-material shops and contractors. Contact us for a quote by quantity and area.</p>",
+        "zh": "<p>水性漆可直接涂于锈蚀金属表面：防腐、耐候，室内外均可使用。</p><p>Mixiang 向代理商、建材店和承包商供货。请联系我们获取按数量和地区的报价。</p>"
+      },
+      "specs": {
+        "vi": "Loại: Sơn kim loại gốc nước\nĐặc tính: Không cần cạo rỉ, chống thấm, chống ăn mòn, chịu thời tiết, chịu mài mòn, chống nắng\nỨng dụng: Mái tôn màu, thùng container cũ, cổng sắt, hàng rào sắt, thân tàu cũ\nBao bì: 1kg",
+        "en": "Type: Water-based metal paint\nFeatures: No rust scraping needed, waterproof, anti-corrosion, weatherproof, abrasion and sun resistant\nApplications: Coloured steel roofs, old containers, iron gates, iron fences, old ship hulls\nPackaging: 1kg",
+        "zh": "类型：水性金属漆\n特性：无需除锈、防水、防腐、耐候、耐磨、防晒\n应用：彩钢屋顶、旧集装箱、铁门、铁围栏、旧船体\n包装：1kg"
+      },
+      "guide": {
+        "vi": "1. Làm sạch, loại bỏ bụi và phần bề mặt yếu.\n2. Xử lý vết nứt, khe tiếp giáp trước khi thi công.\n3. Thi công theo định mức khuyến cáo, các lớp cách nhau theo thời gian khô.\n4. Bảo dưỡng và thử nước theo hướng dẫn kỹ thuật.",
+        "en": "1. Clean the surface and remove dust and weak layers.\n2. Treat cracks and joints before application.\n3. Apply at the recommended rate, respecting drying time between coats.\n4. Cure and flood-test as per the technical guide.",
+        "zh": "1. 清洁基面，去除灰尘和疏松层。\n2. 施工前处理裂缝和接缝。\n3. 按推荐用量施工，层间遵守干燥时间。\n4. 按技术说明养护并做蓄水试验。"
+      },
+      "image": "images/proto/kim-loai.webp",
+      "thumb": "images/proto/t-kim-loai.png",
+      "gallery": [
+        "images/gallery/cat-53.jpg",
+        "images/gallery/cat-57.jpg",
+        "images/gallery/cat-59.jpg"
+      ],
+      "problems": [
+        "ri-set"
+      ],
+      "featured_order": 6,
+      "sort": 6
+    },
+    {
+      "category": "son",
+      "slug": "son-chong-nong",
+      "name": {
+        "vi": "Sơn chống nóng",
+        "en": "Heat-reflective paint",
+        "zh": "隔热反射涂料"
+      },
+      "sizes": "5kg;20kg",
+      "excerpt": {
+        "vi": "Sơn phản xạ nhiệt cho mái, tường hắt nóng, giúp giảm hấp thụ nhiệt.",
+        "en": "Heat-reflective paint for roofs and hot walls to reduce heat absorption.",
+        "zh": "用于屋面和受热墙面的隔热反射涂料，减少热量吸收。"
+      },
+      "description": {
+        "vi": "<p>Sơn phản xạ nhiệt cho mái, tường hắt nóng, giúp giảm hấp thụ nhiệt.</p><p>Mixiang cung ứng cho đại lý, cửa hàng vật liệu xây dựng và nhà thầu. Liên hệ để nhận báo giá theo số lượng và khu vực.</p>",
+        "en": "<p>Heat-reflective paint for roofs and hot walls to reduce heat absorption.</p><p>Mixiang supplies agents, building-material shops and contractors. Contact us for a quote by quantity and area.</p>",
+        "zh": "<p>用于屋面和受热墙面的隔热反射涂料，减少热量吸收。</p><p>Mixiang 向代理商、建材店和承包商供货。请联系我们获取按数量和地区的报价。</p>"
+      },
+      "specs": {
+        "vi": "Ứng dụng: Mái, tường hắt nóng\nBao bì: 5kg, 20kg",
+        "en": "Applications: Hot roofs and walls\nPackaging: 5kg, 20kg",
+        "zh": "应用：受热的屋面和墙面\n包装：5kg、20kg"
+      },
+      "guide": {
+        "vi": "1. Làm sạch, loại bỏ bụi và phần bề mặt yếu.\n2. Xử lý vết nứt, khe tiếp giáp trước khi thi công.\n3. Thi công theo định mức khuyến cáo, các lớp cách nhau theo thời gian khô.\n4. Bảo dưỡng và thử nước theo hướng dẫn kỹ thuật.",
+        "en": "1. Clean the surface and remove dust and weak layers.\n2. Treat cracks and joints before application.\n3. Apply at the recommended rate, respecting drying time between coats.\n4. Cure and flood-test as per the technical guide.",
+        "zh": "1. 清洁基面，去除灰尘和疏松层。\n2. 施工前处理裂缝和接缝。\n3. 按推荐用量施工，层间遵守干燥时间。\n4. 按技术说明养护并做蓄水试验。"
+      },
+      "image": null,
+      "thumb": null,
+      "gallery": [],
+      "problems": [
+        "nong"
+      ],
+      "featured_order": null,
+      "sort": 7
+    },
+    {
+      "category": "son",
+      "slug": "son-chuyen-hoa-ri-chong-ri-goc-nuoc",
+      "name": {
+        "vi": "Sơn chuyển hóa rỉ, chống rỉ gốc nước",
+        "en": "Water-based rust converter & anti-rust paint",
+        "zh": "水性锈转化防锈漆"
+      },
+      "sizes": "1kg;5kg;20kg",
+      "excerpt": {
+        "vi": "Sơn chuyển hóa rỉ gốc nước cho cửa, khung, mái tôn bị rỉ sét.",
+        "en": "Water-based rust converter for rusted doors, frames and metal roofs.",
+        "zh": "水性锈转化漆，适用于生锈的门、框架和铁皮屋顶。"
+      },
+      "description": {
+        "vi": "<p>Sơn chuyển hóa rỉ gốc nước cho cửa, khung, mái tôn bị rỉ sét.</p><p>Mixiang cung ứng cho đại lý, cửa hàng vật liệu xây dựng và nhà thầu. Liên hệ để nhận báo giá theo số lượng và khu vực.</p>",
+        "en": "<p>Water-based rust converter for rusted doors, frames and metal roofs.</p><p>Mixiang supplies agents, building-material shops and contractors. Contact us for a quote by quantity and area.</p>",
+        "zh": "<p>水性锈转化漆，适用于生锈的门、框架和铁皮屋顶。</p><p>Mixiang 向代理商、建材店和承包商供货。请联系我们获取按数量和地区的报价。</p>"
+      },
+      "specs": {
+        "vi": "Ứng dụng: Cửa, khung, mái tôn, sắt thép bị rỉ\nBao bì: 1kg, 5kg, 20kg",
+        "en": "Applications: Rusted doors, frames, metal roofs, steel\nPackaging: 1kg, 5kg, 20kg",
+        "zh": "应用：生锈的门、框架、铁皮屋顶、钢铁\n包装：1kg、5kg、20kg"
+      },
+      "guide": {
+        "vi": "1. Làm sạch, loại bỏ bụi và phần bề mặt yếu.\n2. Xử lý vết nứt, khe tiếp giáp trước khi thi công.\n3. Thi công theo định mức khuyến cáo, các lớp cách nhau theo thời gian khô.\n4. Bảo dưỡng và thử nước theo hướng dẫn kỹ thuật.",
+        "en": "1. Clean the surface and remove dust and weak layers.\n2. Treat cracks and joints before application.\n3. Apply at the recommended rate, respecting drying time between coats.\n4. Cure and flood-test as per the technical guide.",
+        "zh": "1. 清洁基面，去除灰尘和疏松层。\n2. 施工前处理裂缝和接缝。\n3. 按推荐用量施工，层间遵守干燥时间。\n4. 按技术说明养护并做蓄水试验。"
+      },
+      "image": "images/proto/chong-ri.webp",
+      "thumb": "images/proto/t-chong-ri.png",
+      "gallery": [],
+      "problems": [
+        "ri-set"
+      ],
+      "featured_order": 5,
+      "sort": 8
+    },
+    {
+      "category": "son",
+      "slug": "keo-tram-vet-nut",
+      "name": {
+        "vi": "Keo trám vết nứt",
+        "en": "Quick drying crack grout",
+        "zh": "快干填缝胶"
+      },
+      "sizes": "500g",
+      "excerpt": {
+        "vi": "Keo trám khe nhanh khô dạng túi 500g: bám dính chắc, không co ngót, dùng cho mọi loại vết nứt.",
+        "en": "Quick drying grout in a 500g pouch: firm adhesion, no shrinkage, for all kinds of cracks.",
+        "zh": "500g 袋装快干填缝胶：粘接牢固、不收缩，适用于各类裂缝。"
+      },
+      "description": {
+        "vi": "<p>Keo trám khe nhanh khô dạng túi 500g: bám dính chắc, không co ngót, dùng cho mọi loại vết nứt.</p><p>Mixiang cung ứng cho đại lý, cửa hàng vật liệu xây dựng và nhà thầu. Liên hệ để nhận báo giá theo số lượng và khu vực.</p>",
+        "en": "<p>Quick drying grout in a 500g pouch: firm adhesion, no shrinkage, for all kinds of cracks.</p><p>Mixiang supplies agents, building-material shops and contractors. Contact us for a quote by quantity and area.</p>",
+        "zh": "<p>500g 袋装快干填缝胶：粘接牢固、不收缩，适用于各类裂缝。</p><p>Mixiang 向代理商、建材店和承包商供货。请联系我们获取按数量和地区的报价。</p>"
+      },
+      "specs": {
+        "vi": "Quy cách: Túi 500g\nĐặc tính: Bám dính chắc, không mùi, không co ngót, đàn hồi tốt chống nứt, chịu sương giá và nắng nóng\nỨng dụng: Vết nứt tường, sàn xi măng, góc tường, bậu cửa sổ, gỗ, kim loại\nThi công: Vệ sinh vết nứt, bóp keo lấp đầy, chờ khô",
+        "en": "Size: 500g pouch\nFeatures: Firm adhesion, odourless, no shrinkage, elastic against cracking, frost and heat resistant\nApplications: Wall cracks, cement floors, wall corners, window sills, wood, metal\nApplication: Clean the crack, squeeze the grout in, wait to dry",
+        "zh": "规格：500g 袋装\n特性：粘接牢固、无味、不收缩、弹性好防开裂、耐霜冻耐高温\n应用：墙体裂缝、水泥地面、墙角、窗台、木材、金属\n施工：清理裂缝，挤入填缝胶，等待干燥"
+      },
+      "guide": {
+        "vi": "1. Làm sạch, loại bỏ bụi và phần bề mặt yếu.\n2. Xử lý vết nứt, khe tiếp giáp trước khi thi công.\n3. Thi công theo định mức khuyến cáo, các lớp cách nhau theo thời gian khô.\n4. Bảo dưỡng và thử nước theo hướng dẫn kỹ thuật.",
+        "en": "1. Clean the surface and remove dust and weak layers.\n2. Treat cracks and joints before application.\n3. Apply at the recommended rate, respecting drying time between coats.\n4. Cure and flood-test as per the technical guide.",
+        "zh": "1. 清洁基面，去除灰尘和疏松层。\n2. 施工前处理裂缝和接缝。\n3. 按推荐用量施工，层间遵守干燥时间。\n4. 按技术说明养护并做蓄水试验。"
+      },
+      "image": "images/proto/tram-nut.webp",
+      "thumb": null,
+      "gallery": [
+        "images/gallery/cat-34.jpg",
+        "images/gallery/cat-39.jpg",
+        "images/gallery/cat-41.jpg"
+      ],
+      "problems": [
+        "nut"
+      ],
+      "featured_order": null,
+      "sort": 9
+    },
+    {
+      "category": "bom",
+      "slug": "may-bom-keo-chong-tham",
+      "name": {
+        "vi": "Máy bơm keo chống thấm",
+        "en": "Waterproofing grout injection pump",
+        "zh": "防水灌浆机"
+      },
+      "sizes": "Máy",
+      "excerpt": {
+        "vi": "Máy bơm keo PU/Epoxy áp lực cao xử lý nứt, rỉ nước bê tông.",
+        "en": "High-pressure PU/Epoxy injection pump for concrete cracks and leaks.",
+        "zh": "用于混凝土裂缝和渗漏的高压聚氨酯/环氧灌浆机。"
+      },
+      "description": {
+        "vi": "<p>Máy bơm keo PU/Epoxy áp lực cao xử lý nứt, rỉ nước bê tông.</p><p>Mixiang cung ứng cho đại lý, cửa hàng vật liệu xây dựng và nhà thầu. Liên hệ để nhận báo giá theo số lượng và khu vực.</p>",
+        "en": "<p>High-pressure PU/Epoxy injection pump for concrete cracks and leaks.</p><p>Mixiang supplies agents, building-material shops and contractors. Contact us for a quote by quantity and area.</p>",
+        "zh": "<p>用于混凝土裂缝和渗漏的高压聚氨酯/环氧灌浆机。</p><p>Mixiang 向代理商、建材店和承包商供货。请联系我们获取按数量和地区的报价。</p>"
+      },
+      "specs": {
+        "vi": "Loại: Máy bơm áp lực cao\nTrọn bộ: Máy + dây + van khóa",
+        "en": "Type: High-pressure pump\nComplete set: Pump + hose + valve",
+        "zh": "类型：高压灌浆机\n成套：主机 + 软管 + 阀门"
+      },
+      "guide": {
+        "vi": "1. Làm sạch, loại bỏ bụi và phần bề mặt yếu.\n2. Xử lý vết nứt, khe tiếp giáp trước khi thi công.\n3. Thi công theo định mức khuyến cáo, các lớp cách nhau theo thời gian khô.\n4. Bảo dưỡng và thử nước theo hướng dẫn kỹ thuật.",
+        "en": "1. Clean the surface and remove dust and weak layers.\n2. Treat cracks and joints before application.\n3. Apply at the recommended rate, respecting drying time between coats.\n4. Cure and flood-test as per the technical guide.",
+        "zh": "1. 清洁基面，去除灰尘和疏松层。\n2. 施工前处理裂缝和接缝。\n3. 按推荐用量施工，层间遵守干燥时间。\n4. 按技术说明养护并做蓄水试验。"
+      },
+      "image": "images/proto/may-bom.webp",
+      "thumb": "images/proto/t-may-bom.png",
+      "gallery": [],
+      "problems": [
+        "nut"
+      ],
+      "featured_order": 8,
+      "sort": 10
+    },
+    {
+      "category": "bom",
+      "slug": "keo-pu-668",
+      "name": {
+        "vi": "Keo PU 668",
+        "en": "PU 668 grout",
+        "zh": "PU 668 灌浆料"
+      },
+      "sizes": "10L",
+      "excerpt": {
+        "vi": "Keo bơm PU trương nở xử lý khe ẩm, kèm kim bơm.",
+        "en": "Expanding PU injection grout for wet cracks.",
+        "zh": "遇水膨胀聚氨酯灌浆料，适用于湿缝。"
+      },
+      "description": {
+        "vi": "<p>Keo bơm PU trương nở xử lý khe ẩm, kèm kim bơm.</p><p>Mixiang cung ứng cho đại lý, cửa hàng vật liệu xây dựng và nhà thầu. Liên hệ để nhận báo giá theo số lượng và khu vực.</p>",
+        "en": "<p>Expanding PU injection grout for wet cracks.</p><p>Mixiang supplies agents, building-material shops and contractors. Contact us for a quote by quantity and area.</p>",
+        "zh": "<p>遇水膨胀聚氨酯灌浆料，适用于湿缝。</p><p>Mixiang 向代理商、建材店和承包商供货。请联系我们获取按数量和地区的报价。</p>"
+      },
+      "specs": {
+        "vi": "Loại: PU 668 (khe ẩm)\nBao bì: Can 10L",
+        "en": "Type: PU 668 (wet cracks)\nPackaging: 10L can",
+        "zh": "类型：PU 668（湿缝）\n包装：10L 桶"
+      },
+      "guide": {
+        "vi": "1. Làm sạch, loại bỏ bụi và phần bề mặt yếu.\n2. Xử lý vết nứt, khe tiếp giáp trước khi thi công.\n3. Thi công theo định mức khuyến cáo, các lớp cách nhau theo thời gian khô.\n4. Bảo dưỡng và thử nước theo hướng dẫn kỹ thuật.",
+        "en": "1. Clean the surface and remove dust and weak layers.\n2. Treat cracks and joints before application.\n3. Apply at the recommended rate, respecting drying time between coats.\n4. Cure and flood-test as per the technical guide.",
+        "zh": "1. 清洁基面，去除灰尘和疏松层。\n2. 施工前处理裂缝和接缝。\n3. 按推荐用量施工，层间遵守干燥时间。\n4. 按技术说明养护并做蓄水试验。"
+      },
+      "image": "images/proto/pu668.webp",
+      "thumb": "images/proto/t-pu668.png",
+      "gallery": [],
+      "problems": [
+        "nut"
+      ],
+      "featured_order": 9,
+      "sort": 11
+    },
+    {
+      "category": "bom",
+      "slug": "keo-pu-669",
+      "name": {
+        "vi": "Keo PU 669",
+        "en": "PU 669 grout",
+        "zh": "PU 669 灌浆料"
+      },
+      "sizes": "10L",
+      "excerpt": {
+        "vi": "Keo bơm PU xử lý khe khô.",
+        "en": "PU injection grout for dry cracks.",
+        "zh": "适用于干缝的聚氨酯灌浆料。"
+      },
+      "description": {
+        "vi": "<p>Keo bơm PU xử lý khe khô.</p><p>Mixiang cung ứng cho đại lý, cửa hàng vật liệu xây dựng và nhà thầu. Liên hệ để nhận báo giá theo số lượng và khu vực.</p>",
+        "en": "<p>PU injection grout for dry cracks.</p><p>Mixiang supplies agents, building-material shops and contractors. Contact us for a quote by quantity and area.</p>",
+        "zh": "<p>适用于干缝的聚氨酯灌浆料。</p><p>Mixiang 向代理商、建材店和承包商供货。请联系我们获取按数量和地区的报价。</p>"
+      },
+      "specs": {
+        "vi": "Loại: PU 669 (khe khô)\nBao bì: Can 10L",
+        "en": "Type: PU 669 (dry cracks)\nPackaging: 10L can",
+        "zh": "类型：PU 669（干缝）\n包装：10L 桶"
+      },
+      "guide": {
+        "vi": "1. Làm sạch, loại bỏ bụi và phần bề mặt yếu.\n2. Xử lý vết nứt, khe tiếp giáp trước khi thi công.\n3. Thi công theo định mức khuyến cáo, các lớp cách nhau theo thời gian khô.\n4. Bảo dưỡng và thử nước theo hướng dẫn kỹ thuật.",
+        "en": "1. Clean the surface and remove dust and weak layers.\n2. Treat cracks and joints before application.\n3. Apply at the recommended rate, respecting drying time between coats.\n4. Cure and flood-test as per the technical guide.",
+        "zh": "1. 清洁基面，去除灰尘和疏松层。\n2. 施工前处理裂缝和接缝。\n3. 按推荐用量施工，层间遵守干燥时间。\n4. 按技术说明养护并做蓄水试验。"
+      },
+      "image": "images/proto/pu668.webp",
+      "thumb": "images/proto/t-pu668.png",
+      "gallery": [],
+      "problems": [],
+      "featured_order": null,
+      "sort": 12
+    },
+    {
+      "category": "bom",
+      "slug": "kim-bom-keo",
+      "name": {
+        "vi": "Kim bơm keo",
+        "en": "Injection packers",
+        "zh": "注浆针头"
+      },
+      "sizes": "A8 nhôm · hộp 1000 cái;A10 thép · hộp 1000 cái",
+      "excerpt": {
+        "vi": "Kim bơm keo A8 nhôm và A10 thép dùng khoan cấy bơm keo áp lực.",
+        "en": "A8 aluminium and A10 steel injection packers.",
+        "zh": "A8 铝质和 A10 钢质注浆针头。"
+      },
+      "description": {
+        "vi": "<p>Kim bơm keo A8 nhôm và A10 thép dùng khoan cấy bơm keo áp lực.</p><p>Mixiang cung ứng cho đại lý, cửa hàng vật liệu xây dựng và nhà thầu. Liên hệ để nhận báo giá theo số lượng và khu vực.</p>",
+        "en": "<p>A8 aluminium and A10 steel injection packers.</p><p>Mixiang supplies agents, building-material shops and contractors. Contact us for a quote by quantity and area.</p>",
+        "zh": "<p>A8 铝质和 A10 钢质注浆针头。</p><p>Mixiang 向代理商、建材店和承包商供货。请联系我们获取按数量和地区的报价。</p>"
+      },
+      "specs": {
+        "vi": "Loại: A8 nhôm, A10 thép\nQuy cách: Hộp 1000 cái",
+        "en": "Type: A8 aluminium, A10 steel\nSize: Box of 1000",
+        "zh": "类型：A8 铝质、A10 钢质\n规格：每盒 1000 个"
+      },
+      "guide": {
+        "vi": "1. Làm sạch, loại bỏ bụi và phần bề mặt yếu.\n2. Xử lý vết nứt, khe tiếp giáp trước khi thi công.\n3. Thi công theo định mức khuyến cáo, các lớp cách nhau theo thời gian khô.\n4. Bảo dưỡng và thử nước theo hướng dẫn kỹ thuật.",
+        "en": "1. Clean the surface and remove dust and weak layers.\n2. Treat cracks and joints before application.\n3. Apply at the recommended rate, respecting drying time between coats.\n4. Cure and flood-test as per the technical guide.",
+        "zh": "1. 清洁基面，去除灰尘和疏松层。\n2. 施工前处理裂缝和接缝。\n3. 按推荐用量施工，层间遵守干燥时间。\n4. 按技术说明养护并做蓄水试验。"
+      },
+      "image": "images/proto/kim-bom.webp",
+      "thumb": null,
+      "gallery": [],
+      "problems": [],
+      "featured_order": null,
+      "sort": 13
+    },
+    {
+      "category": "bom",
+      "slug": "phu-kien-may-bom-keo",
+      "name": {
+        "vi": "Phụ kiện máy bơm keo",
+        "en": "Injection pump accessories",
+        "zh": "灌浆机配件"
+      },
+      "sizes": "Cần bơm keo;Dây bơm keo;Đầu bơm keo;Piston máy bơm;Bộ ron bi lò xo",
+      "excerpt": {
+        "vi": "Cần bơm, dây bơm, đầu bơm, piston và bộ ron bi lò xo cho máy bơm keo.",
+        "en": "Wands, hoses, nozzles, pistons and seal kits for grout pumps.",
+        "zh": "灌浆机用的注浆杆、软管、喷头、活塞和密封件。"
+      },
+      "description": {
+        "vi": "<p>Cần bơm, dây bơm, đầu bơm, piston và bộ ron bi lò xo cho máy bơm keo.</p><p>Mixiang cung ứng cho đại lý, cửa hàng vật liệu xây dựng và nhà thầu. Liên hệ để nhận báo giá theo số lượng và khu vực.</p>",
+        "en": "<p>Wands, hoses, nozzles, pistons and seal kits for grout pumps.</p><p>Mixiang supplies agents, building-material shops and contractors. Contact us for a quote by quantity and area.</p>",
+        "zh": "<p>灌浆机用的注浆杆、软管、喷头、活塞和密封件。</p><p>Mixiang 向代理商、建材店和承包商供货。请联系我们获取按数量和地区的报价。</p>"
+      },
+      "specs": {
+        "vi": "Gồm: Cần bơm, dây bơm, đầu bơm, piston, bộ ron bi lò xo",
+        "en": "Includes: Wand, hose, nozzle, piston, spring-ball seal kit",
+        "zh": "包括：注浆杆、软管、喷头、活塞、弹簧钢珠密封套件"
+      },
+      "guide": {
+        "vi": "1. Làm sạch, loại bỏ bụi và phần bề mặt yếu.\n2. Xử lý vết nứt, khe tiếp giáp trước khi thi công.\n3. Thi công theo định mức khuyến cáo, các lớp cách nhau theo thời gian khô.\n4. Bảo dưỡng và thử nước theo hướng dẫn kỹ thuật.",
+        "en": "1. Clean the surface and remove dust and weak layers.\n2. Treat cracks and joints before application.\n3. Apply at the recommended rate, respecting drying time between coats.\n4. Cure and flood-test as per the technical guide.",
+        "zh": "1. 清洁基面，去除灰尘和疏松层。\n2. 施工前处理裂缝和接缝。\n3. 按推荐用量施工，层间遵守干燥时间。\n4. 按技术说明养护并做蓄水试验。"
+      },
+      "image": null,
+      "thumb": null,
+      "gallery": [],
+      "problems": [],
+      "featured_order": null,
+      "sort": 14
+    },
+    {
+      "category": "mang",
+      "slug": "mang-chong-tham-ppe-3-lop",
+      "name": {
+        "vi": "Màng chống thấm PPE 3 lớp",
+        "en": "3-layer PPE waterproofing membrane",
+        "zh": "PPE 三层防水卷材"
+      },
+      "sizes": "1m × 84m (100m²);1,15m × 87m (100m²)",
+      "excerpt": {
+        "vi": "Màng chống thấm Polyethylene-Terylene (PPE) chống đâm xuyên, chống xé, dán sân thượng, mái, hồ nước.",
+        "en": "Polyethylene-Terylene (PPE) membrane: puncture and tear resistant, for roofs, terraces and water tanks.",
+        "zh": "聚乙烯丙纶(PPE)防水卷材：抗穿刺、抗撕裂，适用于屋面、露台和水池。"
+      },
+      "description": {
+        "vi": "<p>Màng chống thấm Polyethylene-Terylene (PPE) chống đâm xuyên, chống xé, dán sân thượng, mái, hồ nước.</p><p>Mixiang cung ứng cho đại lý, cửa hàng vật liệu xây dựng và nhà thầu. Liên hệ để nhận báo giá theo số lượng và khu vực.</p>",
+        "en": "<p>Polyethylene-Terylene (PPE) membrane: puncture and tear resistant, for roofs, terraces and water tanks.</p><p>Mixiang supplies agents, building-material shops and contractors. Contact us for a quote by quantity and area.</p>",
+        "zh": "<p>聚乙烯丙纶(PPE)防水卷材：抗穿刺、抗撕裂，适用于屋面、露台和水池。</p><p>Mixiang 向代理商、建材店和承包商供货。请联系我们获取按数量和地区的报价。</p>"
+      },
+      "specs": {
+        "vi": "Loại: Màng chống thấm Polyethylene-Terylene (PPE)\nĐặc tính: Chống đâm xuyên cao, chống thấm chống ẩm, độ giãn dài cao, chịu thời tiết\nỨng dụng: Ban công, tầng hầm, công trường, nhà vệ sinh, đường hầm, hồ nhân tạo, mái\nQuy cách: 1m × 84m, 1,15m × 87m (100m²)\nThi công: Trộn bột xi măng, quét lớp nền, trải màng ép hết khí, quét vữa xi măng phủ",
+        "en": "Type: Polyethylene-Terylene (PPE) waterproofing membrane\nFeatures: High puncture resistance, waterproof and moisture-proof, high elongation, weatherproof\nApplications: Balconies, basements, construction sites, bathrooms, tunnels, artificial lakes, roofs\nSize: 1m × 84m, 1.15m × 87m (100m²)\nApplication: Mix cement powder, brush the base coat, lay the membrane and press out air, brush cement slurry over it",
+        "zh": "类型：聚乙烯丙纶 (PPE) 防水卷材\n特性：抗穿刺性强、防水防潮、延伸率高、耐候\n应用：阳台、地下室、工地、卫生间、隧道、人工湖、屋面\n规格：1m × 84m、1.15m × 87m (100㎡)\n施工：调和水泥粉，刷基层，铺卷材并排出空气，再刷水泥浆覆盖"
+      },
+      "guide": {
+        "vi": "1. Làm sạch, loại bỏ bụi và phần bề mặt yếu.\n2. Xử lý vết nứt, khe tiếp giáp trước khi thi công.\n3. Thi công theo định mức khuyến cáo, các lớp cách nhau theo thời gian khô.\n4. Bảo dưỡng và thử nước theo hướng dẫn kỹ thuật.",
+        "en": "1. Clean the surface and remove dust and weak layers.\n2. Treat cracks and joints before application.\n3. Apply at the recommended rate, respecting drying time between coats.\n4. Cure and flood-test as per the technical guide.",
+        "zh": "1. 清洁基面，去除灰尘和疏松层。\n2. 施工前处理裂缝和接缝。\n3. 按推荐用量施工，层间遵守干燥时间。\n4. 按技术说明养护并做蓄水试验。"
+      },
+      "image": "images/proto/mang.webp",
+      "thumb": null,
+      "gallery": [
+        "images/gallery/cat-43.jpg",
+        "images/gallery/cat-46.jpg",
+        "images/gallery/cat-50.jpg"
+      ],
+      "problems": [
+        "mang"
+      ],
+      "featured_order": null,
+      "sort": 15
+    },
+    {
+      "category": "mang",
+      "slug": "luoi-thuy-tinh-55mm",
+      "name": {
+        "vi": "Lưới thủy tinh 5×5mm",
+        "en": "Fibreglass mesh 5×5mm",
+        "zh": "5×5mm 玻璃纤维网"
+      },
+      "sizes": "Cuộn 30m²;Cuộn 50m²",
+      "excerpt": {
+        "vi": "Lưới thủy tinh gia cường lớp chống thấm và sàn, chống nứt.",
+        "en": "Fibreglass mesh reinforcing waterproofing layers and floors against cracking.",
+        "zh": "玻璃纤维网用于加强防水层和地坪，防止开裂。"
+      },
+      "description": {
+        "vi": "<p>Lưới thủy tinh gia cường lớp chống thấm và sàn, chống nứt.</p><p>Mixiang cung ứng cho đại lý, cửa hàng vật liệu xây dựng và nhà thầu. Liên hệ để nhận báo giá theo số lượng và khu vực.</p>",
+        "en": "<p>Fibreglass mesh reinforcing waterproofing layers and floors against cracking.</p><p>Mixiang supplies agents, building-material shops and contractors. Contact us for a quote by quantity and area.</p>",
+        "zh": "<p>玻璃纤维网用于加强防水层和地坪，防止开裂。</p><p>Mixiang 向代理商、建材店和承包商供货。请联系我们获取按数量和地区的报价。</p>"
+      },
+      "specs": {
+        "vi": "Mắt lưới: 5×5mm\nQuy cách: Cuộn 30m², 50m²",
+        "en": "Mesh size: 5×5mm\nSize: Roll 30m², 50m²",
+        "zh": "网格：5×5mm\n规格：30㎡、50㎡ 每卷"
+      },
+      "guide": {
+        "vi": "1. Làm sạch, loại bỏ bụi và phần bề mặt yếu.\n2. Xử lý vết nứt, khe tiếp giáp trước khi thi công.\n3. Thi công theo định mức khuyến cáo, các lớp cách nhau theo thời gian khô.\n4. Bảo dưỡng và thử nước theo hướng dẫn kỹ thuật.",
+        "en": "1. Clean the surface and remove dust and weak layers.\n2. Treat cracks and joints before application.\n3. Apply at the recommended rate, respecting drying time between coats.\n4. Cure and flood-test as per the technical guide.",
+        "zh": "1. 清洁基面，去除灰尘和疏松层。\n2. 施工前处理裂缝和接缝。\n3. 按推荐用量施工，层间遵守干燥时间。\n4. 按技术说明养护并做蓄水试验。"
+      },
+      "image": "images/proto/luoi-tt.webp",
+      "thumb": null,
+      "gallery": [],
+      "problems": [],
+      "featured_order": null,
+      "sort": 16
+    },
+    {
+      "category": "mang",
+      "slug": "soi-thuy-tinh",
+      "name": {
+        "vi": "Sợi thủy tinh",
+        "en": "Fibreglass tape",
+        "zh": "玻璃纤维布"
+      },
+      "sizes": "1m × 100m;20cm × 100m",
+      "excerpt": {
+        "vi": "Sợi thủy tinh gia cường mối nối, góc cạnh.",
+        "en": "Fibreglass tape for joints and corners.",
+        "zh": "用于接缝和转角加强的玻璃纤维布。"
+      },
+      "description": {
+        "vi": "<p>Sợi thủy tinh gia cường mối nối, góc cạnh.</p><p>Mixiang cung ứng cho đại lý, cửa hàng vật liệu xây dựng và nhà thầu. Liên hệ để nhận báo giá theo số lượng và khu vực.</p>",
+        "en": "<p>Fibreglass tape for joints and corners.</p><p>Mixiang supplies agents, building-material shops and contractors. Contact us for a quote by quantity and area.</p>",
+        "zh": "<p>用于接缝和转角加强的玻璃纤维布。</p><p>Mixiang 向代理商、建材店和承包商供货。请联系我们获取按数量和地区的报价。</p>"
+      },
+      "specs": {
+        "vi": "Quy cách: 1m × 100m, 20cm × 100m",
+        "en": "Size: 1m × 100m, 20cm × 100m",
+        "zh": "规格：1m × 100m、20cm × 100m"
+      },
+      "guide": {
+        "vi": "1. Làm sạch, loại bỏ bụi và phần bề mặt yếu.\n2. Xử lý vết nứt, khe tiếp giáp trước khi thi công.\n3. Thi công theo định mức khuyến cáo, các lớp cách nhau theo thời gian khô.\n4. Bảo dưỡng và thử nước theo hướng dẫn kỹ thuật.",
+        "en": "1. Clean the surface and remove dust and weak layers.\n2. Treat cracks and joints before application.\n3. Apply at the recommended rate, respecting drying time between coats.\n4. Cure and flood-test as per the technical guide.",
+        "zh": "1. 清洁基面，去除灰尘和疏松层。\n2. 施工前处理裂缝和接缝。\n3. 按推荐用量施工，层间遵守干燥时间。\n4. 按技术说明养护并做蓄水试验。"
+      },
+      "image": "images/proto/soi-tt.webp",
+      "thumb": null,
+      "gallery": [],
+      "problems": [],
+      "featured_order": null,
+      "sort": 17
+    },
+    {
+      "category": "mang",
+      "slug": "luoi-gia-cuong-polyester",
+      "name": {
+        "vi": "Lưới gia cường Polyester",
+        "en": "Polyester reinforcement mesh",
+        "zh": "涤纶加强网"
+      },
+      "sizes": "1m × 100m;20cm × 100m;10cm × 100m",
+      "excerpt": {
+        "vi": "Lưới Polyester gia cường lớp chống thấm, bền kéo cao.",
+        "en": "Polyester mesh reinforcing waterproofing layers with high tensile strength.",
+        "zh": "涤纶网加强防水层，抗拉强度高。"
+      },
+      "description": {
+        "vi": "<p>Lưới Polyester gia cường lớp chống thấm, bền kéo cao.</p><p>Mixiang cung ứng cho đại lý, cửa hàng vật liệu xây dựng và nhà thầu. Liên hệ để nhận báo giá theo số lượng và khu vực.</p>",
+        "en": "<p>Polyester mesh reinforcing waterproofing layers with high tensile strength.</p><p>Mixiang supplies agents, building-material shops and contractors. Contact us for a quote by quantity and area.</p>",
+        "zh": "<p>涤纶网加强防水层，抗拉强度高。</p><p>Mixiang 向代理商、建材店和承包商供货。请联系我们获取按数量和地区的报价。</p>"
+      },
+      "specs": {
+        "vi": "Quy cách: 1m, 20cm, 10cm × 100m\nTài liệu: Chứng nhận kèm theo",
+        "en": "Size: 1m, 20cm, 10cm × 100m\nDocuments: Certificate supplied",
+        "zh": "规格：1m、20cm、10cm × 100m\n资料：随附证书"
+      },
+      "guide": {
+        "vi": "1. Làm sạch, loại bỏ bụi và phần bề mặt yếu.\n2. Xử lý vết nứt, khe tiếp giáp trước khi thi công.\n3. Thi công theo định mức khuyến cáo, các lớp cách nhau theo thời gian khô.\n4. Bảo dưỡng và thử nước theo hướng dẫn kỹ thuật.",
+        "en": "1. Clean the surface and remove dust and weak layers.\n2. Treat cracks and joints before application.\n3. Apply at the recommended rate, respecting drying time between coats.\n4. Cure and flood-test as per the technical guide.",
+        "zh": "1. 清洁基面，去除灰尘和疏松层。\n2. 施工前处理裂缝和接缝。\n3. 按推荐用量施工，层间遵守干燥时间。\n4. 按技术说明养护并做蓄水试验。"
+      },
+      "image": "images/proto/luoi-pe.webp",
+      "thumb": null,
+      "gallery": [],
+      "problems": [
+        "mang"
+      ],
+      "featured_order": null,
+      "sort": 18
+    },
+    {
+      "category": "mang",
+      "slug": "phu-gia-dan-mang-thi-cong",
+      "name": {
+        "vi": "Phụ gia dán màng thi công",
+        "en": "Membrane installation additive",
+        "zh": "卷材施工助剂"
+      },
+      "sizes": "Gói",
+      "excerpt": {
+        "vi": "Phụ gia trộn xi măng để dán màng chống thấm.",
+        "en": "Additive mixed with cement for bonding waterproofing membranes.",
+        "zh": "与水泥混合用于粘贴防水卷材的助剂。"
+      },
+      "description": {
+        "vi": "<p>Phụ gia trộn xi măng để dán màng chống thấm.</p><p>Mixiang cung ứng cho đại lý, cửa hàng vật liệu xây dựng và nhà thầu. Liên hệ để nhận báo giá theo số lượng và khu vực.</p>",
+        "en": "<p>Additive mixed with cement for bonding waterproofing membranes.</p><p>Mixiang supplies agents, building-material shops and contractors. Contact us for a quote by quantity and area.</p>",
+        "zh": "<p>与水泥混合用于粘贴防水卷材的助剂。</p><p>Mixiang 向代理商、建材店和承包商供货。请联系我们获取按数量和地区的报价。</p>"
+      },
+      "specs": {
+        "vi": "Quy cách: Gói\nDùng cho: Dán màng PPE",
+        "en": "Size: Pack\nUsed for: Bonding PPE membrane",
+        "zh": "规格：包\n用途：粘贴 PPE 卷材"
+      },
+      "guide": {
+        "vi": "1. Làm sạch, loại bỏ bụi và phần bề mặt yếu.\n2. Xử lý vết nứt, khe tiếp giáp trước khi thi công.\n3. Thi công theo định mức khuyến cáo, các lớp cách nhau theo thời gian khô.\n4. Bảo dưỡng và thử nước theo hướng dẫn kỹ thuật.",
+        "en": "1. Clean the surface and remove dust and weak layers.\n2. Treat cracks and joints before application.\n3. Apply at the recommended rate, respecting drying time between coats.\n4. Cure and flood-test as per the technical guide.",
+        "zh": "1. 清洁基面，去除灰尘和疏松层。\n2. 施工前处理裂缝和接缝。\n3. 按推荐用量施工，层间遵守干燥时间。\n4. 按技术说明养护并做蓄水试验。"
+      },
+      "image": null,
+      "thumb": null,
+      "gallery": [],
+      "problems": [
+        "mang"
+      ],
+      "featured_order": null,
+      "sort": 19
+    }
+  ],
+  "problems": [
+    {
+      "key": "san-thuong",
+      "title": {
+        "vi": "Thấm sân thượng, mái",
+        "en": "Leaking roof or terrace",
+        "zh": "屋顶露台渗漏"
+      },
+      "hint": {
+        "vi": "Mặt bê tông thấm khi mưa",
+        "en": "Concrete leaking when it rains",
+        "zh": "下雨时混凝土面渗水"
+      },
+      "icon": "roofing",
+      "sort": 1
+    },
+    {
+      "key": "nut",
+      "title": {
+        "vi": "Tường nứt, thấm ngầm",
+        "en": "Cracked walls, hidden seepage",
+        "zh": "墙体开裂、暗渗"
+      },
+      "hint": {
+        "vi": "Vết nứt, rò rỉ cần xử lý",
+        "en": "Cracks and leaks to be treated",
+        "zh": "需要处理的裂缝和渗漏"
+      },
+      "icon": "build",
+      "sort": 2
+    },
+    {
+      "key": "mang",
+      "title": {
+        "vi": "Dán màng chống thấm",
+        "en": "Laying waterproof membrane",
+        "zh": "铺贴防水卷材"
+      },
+      "hint": {
+        "vi": "Sân thượng, sàn vệ sinh",
+        "en": "Terraces, bathroom floors",
+        "zh": "露台、卫生间地面"
+      },
+      "icon": "layers",
+      "sort": 3
+    },
+    {
+      "key": "san-xuong",
+      "title": {
+        "vi": "Sàn xưởng cần phủ",
+        "en": "Factory floor coating",
+        "zh": "厂房地坪涂装"
+      },
+      "hint": {
+        "vi": "Sàn bê tông nhà xưởng, kho",
+        "en": "Concrete floors of factories and warehouses",
+        "zh": "厂房、仓库混凝土地面"
+      },
+      "icon": "warehouse",
+      "sort": 4
+    },
+    {
+      "key": "nong",
+      "title": {
+        "vi": "Mái, tường hắt nóng",
+        "en": "Hot roofs and walls",
+        "zh": "屋顶墙面隔热"
+      },
+      "hint": {
+        "vi": "Giảm hấp thụ nhiệt",
+        "en": "Reduce heat absorption",
+        "zh": "减少吸热"
+      },
+      "icon": "wb_sunny",
+      "sort": 5
+    },
+    {
+      "key": "gach",
+      "title": {
+        "vi": "Gạch cũ muốn đổi màu",
+        "en": "Old tiles to recolour",
+        "zh": "旧瓷砖换色"
+      },
+      "hint": {
+        "vi": "Làm mới không cần đục gạch",
+        "en": "Refresh without removing tiles",
+        "zh": "无需拆砖即可翻新"
+      },
+      "icon": "palette",
+      "sort": 6
+    },
+    {
+      "key": "ri-set",
+      "title": {
+        "vi": "Rỉ sét, sắt thép",
+        "en": "Rusted steel",
+        "zh": "钢铁锈蚀"
+      },
+      "hint": {
+        "vi": "Cửa, khung, mái tôn bị rỉ",
+        "en": "Rusted doors, frames and metal roofs",
+        "zh": "门、框架、铁皮屋顶生锈"
+      },
+      "icon": "handyman",
+      "sort": 7
+    },
+    {
+      "key": "kinh",
+      "title": {
+        "vi": "Kính cần che mờ",
+        "en": "Glass to be frosted",
+        "zh": "玻璃需磨砂"
+      },
+      "hint": {
+        "vi": "Vách kính, cửa sổ",
+        "en": "Glass partitions and windows",
+        "zh": "玻璃隔断、窗户"
+      },
+      "icon": "window",
+      "sort": 8
+    }
+  ],
+  "banners": [
+    {
+      "eyebrow": {
+        "vi": "Tổng kho Mixiang Hà Nội · Xuất khẩu sỉ",
+        "en": "Mixiang Hanoi warehouse · Wholesale & export",
+        "zh": "Mixiang 河内总仓 · 批发出口"
+      },
+      "title": {
+        "vi": "Chống thấm. Bảo vệ. Giá tận xưởng.",
+        "en": "Waterproof. Protect. Factory-direct prices.",
+        "zh": "防水。保护。工厂直供价。"
+      },
+      "description": {
+        "vi": "Sơn chống thấm, vật tư bơm keo và màng phủ trực tiếp từ nhà máy Mixiang — cung ứng sỉ trong nước và xuất khẩu quốc tế.",
+        "en": "Waterproof coatings, grouting supplies and membranes direct from the Mixiang factory — wholesale at home and abroad.",
+        "zh": "防水涂料、灌浆材料和卷材由 Mixiang 工厂直供——国内批发及国际出口。"
+      },
+      "image": "images/banners/hero-1.jpg",
+      "sort": 1
+    },
+    {
+      "eyebrow": {
+        "vi": "Giải pháp sàn công nghiệp",
+        "en": "Industrial floor solutions",
+        "zh": "工业地坪解决方案"
+      },
+      "title": {
+        "vi": "Sàn Epoxy bền bóng. Chịu tải cao.",
+        "en": "Durable glossy Epoxy floors. High load capacity.",
+        "zh": "耐用光亮环氧地坪，高承载。"
+      },
+      "description": {
+        "vi": "Sơn sàn Epoxy tự san phẳng quy cách 5kg, 20kg, 25kg sẵn hàng cho nhà xưởng, garage và đơn hàng xuất khẩu.",
+        "en": "Self-levelling Epoxy in 5kg, 20kg and 25kg packs, in stock for factories, garages and export orders.",
+        "zh": "自流平环氧地坪漆，5kg、20kg、25kg 规格现货，适用于厂房、车库和出口订单。"
+      },
+      "image": "images/banners/hero-2.jpg",
+      "sort": 2
+    },
+    {
+      "eyebrow": {
+        "vi": "Xuất kho KĐT Splendora",
+        "en": "Shipping from Splendora",
+        "zh": "Splendora 仓库发货"
+      },
+      "title": {
+        "vi": "Giao ngay trong ngày. Hỗ trợ OEM.",
+        "en": "Same-day dispatch. OEM support.",
+        "zh": "当日发货，支持 OEM。"
+      },
+      "description": {
+        "vi": "Chủ động nguồn hàng giá sỉ trực tiếp cho đại lý, nhà thầu và đối tác gia công thương hiệu riêng nước ngoài.",
+        "en": "Secure wholesale supply for agents, contractors and overseas private-label partners.",
+        "zh": "为代理商、承包商和海外贴牌合作伙伴提供稳定的批发货源。"
+      },
+      "image": "images/banners/hero-3.jpg",
+      "sort": 3
+    }
+  ],
+  "videos": [
+    {
+      "title": {
+        "vi": "Quy trình xuất kho của Mixiang",
+        "en": "How Mixiang ships orders from the warehouse",
+        "zh": "Mixiang 仓库发货流程"
+      },
+      "description": {
+        "vi": "Đếm đủ số lượng, đối chiếu từng mã hàng và niêm phong bao bì trước khi xếp xe.",
+        "en": "Quantities counted, every item code checked and packaging sealed before loading.",
+        "zh": "装车前清点数量、核对每个货号并封好包装。"
+      },
+      "duration": "00:48",
+      "url": "https://www.facebook.com/reel/1671580901127263",
+      "image": "images/videos/reel-xuat-kho.jpg",
+      "sort": 1
+    }
+  ],
+  "reviews": [
+    {
+      "author": "Ông Somchai K.",
+      "role": {
+        "vi": "Nhà phân phối VLXD tại Bangkok",
+        "en": "Building-materials distributor, Bangkok",
+        "zh": "曼谷建材经销商"
+      },
+      "content": {
+        "vi": "Chúng tôi nhập container sơn chống thấm PU và màng PPE theo dạng OEM nhãn riêng. Hàng ổn định, đóng gói đúng chuẩn xuất khẩu.",
+        "en": "We import containers of PU coating and PPE membrane under our own OEM label. Stable quality, export-standard packing.",
+        "zh": "我们以自有 OEM 品牌进口整柜 PU 涂料和 PPE 卷材，品质稳定，包装符合出口标准。"
+      },
+      "rating": 5,
+      "sort": 1
+    },
+    {
+      "author": "Anh Trần Đức Mạnh",
+      "role": {
+        "vi": "Nhà thầu chống thấm tại Bắc Ninh",
+        "en": "Waterproofing contractor, Bac Ninh",
+        "zh": "北宁防水承包商"
+      },
+      "content": {
+        "vi": "Đội thợ bên tôi lấy sỉ keo PU 668 và kim bơm A8 thường xuyên. Giá tận xưởng cạnh tranh và kỹ thuật hướng dẫn rất sát công trình.",
+        "en": "My crew buys PU 668 and A8 packers wholesale regularly. Competitive factory prices and practical technical guidance.",
+        "zh": "我们团队经常批量采购 PU 668 和 A8 针头，工厂价有竞争力，技术指导贴近工地。"
+      },
+      "rating": 5,
+      "sort": 2
+    },
+    {
+      "author": "Anh Hoàng Nam",
+      "role": {
+        "vi": "Chủ nhà tại Cầu Giấy, Hà Nội",
+        "en": "Homeowner, Cau Giay, Hanoi",
+        "zh": "河内纸桥区业主"
+      },
+      "content": {
+        "vi": "Đặt 4 thùng sơn đổi màu gạch từ kho Sơn Đồng, sáng chốt đơn chiều đã nhận được hàng. Tự sơn nhà tắm rất dễ và đều màu.",
+        "en": "Ordered 4 tubs of tile paint in the morning, received them that afternoon. Easy to apply and even colour.",
+        "zh": "上午下单 4 桶瓷砖翻新漆，下午就收到了，自己涂浴室很容易，颜色均匀。"
+      },
+      "rating": 5,
+      "sort": 3
+    }
+  ],
+  "post_sections": {
+    "kien-thuc": {
+      "vi": "Kiến thức",
+      "en": "Guides",
+      "zh": "知识"
+    },
+    "cong-trinh": {
+      "vi": "Công trình",
+      "en": "Projects",
+      "zh": "工程"
+    },
+    "ky-thuat": {
+      "vi": "Kỹ thuật",
+      "en": "Technical",
+      "zh": "技术"
+    },
+    "cam-nang": {
+      "vi": "Cẩm nang cải tạo",
+      "en": "Renovation tips",
+      "zh": "翻新指南"
+    }
+  },
+  "posts": [
+    {
+      "slug": "cai-tao-phong-tam-khong-duc-pha-voi-son-gach-men",
+      "section": "cam-nang",
+      "title": {
+        "vi": "Cải tạo phòng tắm không đục phá với sơn gạch men",
+        "en": "Renovate your bathroom without demolition using tile paint",
+        "zh": "用瓷砖漆翻新浴室，无需拆除"
+      },
+      "excerpt": {
+        "vi": "Tiết kiệm thời gian thi công chỉ trong một ngày với độ bám cao.",
+        "en": "Finish in a single day with strong adhesion.",
+        "zh": "一天即可完成施工，附着力强。"
+      },
+      "content": {
+        "vi": "<p>Tiết kiệm thời gian thi công chỉ trong một ngày với độ bám cao.</p><h2>Vì sao vấn đề này quan trọng</h2><p>Chọn đúng vật liệu và quy trình ngay từ đầu giúp công trình bền hơn và tiết kiệm chi phí sửa chữa.</p><h2>Các bước thực hiện</h2><h3>Bước 1: Khảo sát</h3><p>Xác định nguyên nhân và vị trí gây thấm, nứt.</p><h3>Bước 2: Xử lý và thi công</h3><p>Làm sạch bề mặt, xử lý vết nứt, thi công theo định mức khuyến cáo.</p><h2>Cần tư vấn?</h2><p>Để lại số điện thoại, nhân viên Mixiang sẽ gọi lại báo giá.</p>",
+        "en": "<p>Finish in a single day with strong adhesion.</p><h2>Why it matters</h2><p>Choosing the right material and process from the start makes the building last longer and saves repair costs.</p><h2>Steps</h2><h3>Step 1: Survey</h3><p>Identify the cause and location of the leak or crack.</p><h3>Step 2: Treat and apply</h3><p>Clean the surface, treat cracks, and apply at the recommended rate.</p><h2>Need advice?</h2><p>Leave your phone number and Mixiang will call you back with a quote.</p>",
+        "zh": "<p>一天即可完成施工，附着力强。</p><h2>为何重要</h2><p>从一开始就选对材料和工艺，建筑更耐久，也节省维修成本。</p><h2>步骤</h2><h3>第一步：勘察</h3><p>确定渗漏或开裂的原因和位置。</p><h3>第二步：处理与施工</h3><p>清洁基面、处理裂缝，按推荐用量施工。</p><h2>需要咨询？</h2><p>留下电话，Mixiang 工作人员会回电报价。</p>"
+      },
+      "image": "images/site/post-1.svg",
+      "published_at": "2026-11-18 00:00:00"
+    },
+    {
+      "slug": "ban-giao-1200m2-san-epoxy-tu-san-phang-tai-hoai-duc",
+      "section": "cong-trinh",
+      "title": {
+        "vi": "Bàn giao 1.200m² sàn Epoxy tự san phẳng tại Hoài Đức",
+        "en": "Handover of 1,200 m² self-levelling Epoxy floor in Hoai Duc",
+        "zh": "怀德 1,200 平方米环氧自流平地坪交付"
+      },
+      "excerpt": {
+        "vi": "Bề mặt bóng mịn, chịu tải xe nâng và dễ vệ sinh dầu mỡ.",
+        "en": "Smooth glossy surface, forklift-rated and easy to clean.",
+        "zh": "表面光滑，耐叉车荷载，易清洁油污。"
+      },
+      "content": {
+        "vi": "<p>Bề mặt bóng mịn, chịu tải xe nâng và dễ vệ sinh dầu mỡ.</p><h2>Vì sao vấn đề này quan trọng</h2><p>Chọn đúng vật liệu và quy trình ngay từ đầu giúp công trình bền hơn và tiết kiệm chi phí sửa chữa.</p><h2>Các bước thực hiện</h2><h3>Bước 1: Khảo sát</h3><p>Xác định nguyên nhân và vị trí gây thấm, nứt.</p><h3>Bước 2: Xử lý và thi công</h3><p>Làm sạch bề mặt, xử lý vết nứt, thi công theo định mức khuyến cáo.</p><h2>Cần tư vấn?</h2><p>Để lại số điện thoại, nhân viên Mixiang sẽ gọi lại báo giá.</p>",
+        "en": "<p>Smooth glossy surface, forklift-rated and easy to clean.</p><h2>Why it matters</h2><p>Choosing the right material and process from the start makes the building last longer and saves repair costs.</p><h2>Steps</h2><h3>Step 1: Survey</h3><p>Identify the cause and location of the leak or crack.</p><h3>Step 2: Treat and apply</h3><p>Clean the surface, treat cracks, and apply at the recommended rate.</p><h2>Need advice?</h2><p>Leave your phone number and Mixiang will call you back with a quote.</p>",
+        "zh": "<p>表面光滑，耐叉车荷载，易清洁油污。</p><h2>为何重要</h2><p>从一开始就选对材料和工艺，建筑更耐久，也节省维修成本。</p><h2>步骤</h2><h3>第一步：勘察</h3><p>确定渗漏或开裂的原因和位置。</p><h3>第二步：处理与施工</h3><p>清洁基面、处理裂缝，按推荐用量施工。</p><h2>需要咨询？</h2><p>留下电话，Mixiang 工作人员会回电报价。</p>"
+      },
+      "image": "images/site/post-2.svg",
+      "published_at": "2026-11-12 00:00:00"
+    },
+    {
+      "slug": "phan-biet-keo-pu-668-va-pu-669-khi-bom-xu-ly-nut",
+      "section": "ky-thuat",
+      "title": {
+        "vi": "Phân biệt keo PU 668 và PU 669 khi bơm xử lý nứt",
+        "en": "PU 668 vs PU 669 for crack injection",
+        "zh": "裂缝灌浆：PU 668 与 PU 669 的区别"
+      },
+      "excerpt": {
+        "vi": "Chọn đúng dòng keo trương nở cho khe ẩm và khe khô.",
+        "en": "Choose the right expanding grout for wet and dry cracks.",
+        "zh": "为湿缝和干缝选对膨胀灌浆料。"
+      },
+      "content": {
+        "vi": "<p>Chọn đúng dòng keo trương nở cho khe ẩm và khe khô.</p><h2>Vì sao vấn đề này quan trọng</h2><p>Chọn đúng vật liệu và quy trình ngay từ đầu giúp công trình bền hơn và tiết kiệm chi phí sửa chữa.</p><h2>Các bước thực hiện</h2><h3>Bước 1: Khảo sát</h3><p>Xác định nguyên nhân và vị trí gây thấm, nứt.</p><h3>Bước 2: Xử lý và thi công</h3><p>Làm sạch bề mặt, xử lý vết nứt, thi công theo định mức khuyến cáo.</p><h2>Cần tư vấn?</h2><p>Để lại số điện thoại, nhân viên Mixiang sẽ gọi lại báo giá.</p>",
+        "en": "<p>Choose the right expanding grout for wet and dry cracks.</p><h2>Why it matters</h2><p>Choosing the right material and process from the start makes the building last longer and saves repair costs.</p><h2>Steps</h2><h3>Step 1: Survey</h3><p>Identify the cause and location of the leak or crack.</p><h3>Step 2: Treat and apply</h3><p>Clean the surface, treat cracks, and apply at the recommended rate.</p><h2>Need advice?</h2><p>Leave your phone number and Mixiang will call you back with a quote.</p>",
+        "zh": "<p>为湿缝和干缝选对膨胀灌浆料。</p><h2>为何重要</h2><p>从一开始就选对材料和工艺，建筑更耐久，也节省维修成本。</p><h2>步骤</h2><h3>第一步：勘察</h3><p>确定渗漏或开裂的原因和位置。</p><h3>第二步：处理与施工</h3><p>清洁基面、处理裂缝，按推荐用量施工。</p><h2>需要咨询？</h2><p>留下电话，Mixiang 工作人员会回电报价。</p>"
+      },
+      "image": "images/site/post-3.svg",
+      "published_at": "2026-11-05 00:00:00"
+    },
+    {
+      "slug": "cach-chon-vat-tu-chong-tham-san-thuong",
+      "section": "kien-thuc",
+      "title": {
+        "vi": "Cách chọn vật tư chống thấm sân thượng",
+        "en": "How to choose rooftop waterproofing materials",
+        "zh": "如何选择屋顶露台防水材料"
+      },
+      "excerpt": {
+        "vi": "So sánh sơn PU, màng PPE và keo bơm cho từng tình huống.",
+        "en": "Comparing PU coating, PPE membrane and grout for each case.",
+        "zh": "针对不同情况比较 PU 涂料、PPE 卷材和灌浆料。"
+      },
+      "content": {
+        "vi": "<p>So sánh sơn PU, màng PPE và keo bơm cho từng tình huống.</p><h2>Vì sao vấn đề này quan trọng</h2><p>Chọn đúng vật liệu và quy trình ngay từ đầu giúp công trình bền hơn và tiết kiệm chi phí sửa chữa.</p><h2>Các bước thực hiện</h2><h3>Bước 1: Khảo sát</h3><p>Xác định nguyên nhân và vị trí gây thấm, nứt.</p><h3>Bước 2: Xử lý và thi công</h3><p>Làm sạch bề mặt, xử lý vết nứt, thi công theo định mức khuyến cáo.</p><h2>Cần tư vấn?</h2><p>Để lại số điện thoại, nhân viên Mixiang sẽ gọi lại báo giá.</p>",
+        "en": "<p>Comparing PU coating, PPE membrane and grout for each case.</p><h2>Why it matters</h2><p>Choosing the right material and process from the start makes the building last longer and saves repair costs.</p><h2>Steps</h2><h3>Step 1: Survey</h3><p>Identify the cause and location of the leak or crack.</p><h3>Step 2: Treat and apply</h3><p>Clean the surface, treat cracks, and apply at the recommended rate.</p><h2>Need advice?</h2><p>Leave your phone number and Mixiang will call you back with a quote.</p>",
+        "zh": "<p>针对不同情况比较 PU 涂料、PPE 卷材和灌浆料。</p><h2>为何重要</h2><p>从一开始就选对材料和工艺，建筑更耐久，也节省维修成本。</p><h2>步骤</h2><h3>第一步：勘察</h3><p>确定渗漏或开裂的原因和位置。</p><h3>第二步：处理与施工</h3><p>清洁基面、处理裂缝，按推荐用量施工。</p><h2>需要咨询？</h2><p>留下电话，Mixiang 工作人员会回电报价。</p>"
+      },
+      "image": "images/site/post-1.svg",
+      "published_at": "2026-10-28 00:00:00"
+    }
+  ],
+  "documents": [
+    {
+      "type": "catalog",
+      "title": {
+        "vi": "Catalogue Mixiang",
+        "en": "Mixiang catalogue",
+        "zh": "Mixiang 产品目录"
+      },
+      "file": "files/catalogue-mixiang.pdf",
+      "product": null,
+      "sort": 0
+    },
+    {
+      "type": "tds",
+      "title": {
+        "vi": "TDS & COA Sơn Epoxy",
+        "en": "TDS & COA Epoxy paint",
+        "zh": "环氧漆 TDS & COA"
+      },
+      "file": "files/tds-son-epoxy.pdf",
+      "product": "son-san-epoxy-tu-san-phang",
+      "sort": 1
+    },
+    {
+      "type": "tds",
+      "title": {
+        "vi": "TDS Sơn chống thấm Polyurethane",
+        "en": "TDS Polyurethane coating",
+        "zh": "聚氨酯防水涂料 TDS"
+      },
+      "file": "files/tds-polyurethane.pdf",
+      "product": "son-chong-tham-polyurethane",
+      "sort": 2
+    },
+    {
+      "type": "msds",
+      "title": {
+        "vi": "MSDS Keo chống thấm trong suốt",
+        "en": "MSDS Transparent sealant",
+        "zh": "透明防水胶 MSDS"
+      },
+      "file": "files/msds-keo-trong-suot.pdf",
+      "product": "keo-chong-tham-trong-suot",
+      "sort": 3
+    },
+    {
+      "type": "pricelist",
+      "title": {
+        "vi": "Bảng giá sơn & keo chống thấm (đại lý)",
+        "en": "Dealer price list — paints & sealants",
+        "zh": "代理价目表：涂料与密封胶"
+      },
+      "file": "files/bang-gia-son-dai-ly.pdf",
+      "product": null,
+      "sort": 4
+    },
+    {
+      "type": "pricelist",
+      "title": {
+        "vi": "Bảng giá vật tư bơm keo (đại lý)",
+        "en": "Dealer price list — grouting supplies",
+        "zh": "代理价目表：灌浆材料"
+      },
+      "file": "files/bang-gia-vat-tu-bom-keo-dai-ly.pdf",
+      "product": null,
+      "sort": 5
+    },
+    {
+      "type": "pricelist",
+      "title": {
+        "vi": "Bảng giá màng & lưới chống thấm (đại lý)",
+        "en": "Dealer price list — membranes & mesh",
+        "zh": "代理价目表：卷材与网格布"
+      },
+      "file": "files/bang-gia-mang-luoi-dai-ly.pdf",
+      "product": null,
+      "sort": 6
+    },
+    {
+      "type": "tds",
+      "title": {
+        "vi": "TDS & COA Keo chít mạch (báo cáo kiểm nghiệm số 20265109)",
+        "en": "TDS & COA Crack-repair mortar (test report No. 20265109)",
+        "zh": "裂缝修补砂浆 TDS & COA（报告编号 20265109）"
+      },
+      "file": "files/tds-keo-chit-mach.pdf",
+      "preview": "images/docs/tds-keo-chit-mach.jpg",
+      "product": "keo-tram-vet-nut",
+      "sort": 7
+    },
+    {
+      "type": "cert",
+      "title": {
+        "vi": "Giấy chứng nhận đạt chất lượng & báo cáo kiểm nghiệm — Màng PE–Polyester FS2 0.7mm",
+        "en": "Quality certificate & test report — PE–polyester membrane FS2 0.7mm",
+        "zh": "合格证及检验报告 — 聚乙烯涤纶复合防水卷材 FS2 0.7mm"
+      },
+      "file": "files/chung-nhan-mang-pe-polyester.pdf",
+      "preview": "images/docs/chung-nhan-mang-pe-polyester.jpg",
+      "product": "mang-chong-tham-ppe-3-lop",
+      "sort": 1
+    },
+    {
+      "type": "cert",
+      "title": {
+        "vi": "Báo cáo kiểm nghiệm — Màng PE–Polyester FS2 0.7mm (số 2026W12342)",
+        "en": "Test report — PE–polyester membrane FS2 0.7mm (No. 2026W12342)",
+        "zh": "检验报告 — 聚乙烯涤纶复合防水卷材 FS2 0.7mm（№2026W12342）"
+      },
+      "file": "files/bao-cao-kiem-nghiem-mang-pe-polyester.pdf",
+      "preview": "images/docs/bao-cao-kiem-nghiem-mang-pe-polyester.jpg",
+      "product": "mang-chong-tham-ppe-3-lop",
+      "sort": 2
+    }
+  ],
+  "faqs": [
+    {
+      "question": {
+        "vi": "Mixiang có hiển thị giá trên website không?",
+        "en": "Does Mixiang show prices on the website?",
+        "zh": "Mixiang 网站上显示价格吗？"
+      },
+      "answer": {
+        "vi": "Không. Giá phân phối phụ thuộc số lượng và khu vực nên Mixiang báo giá theo từng đơn. Bạn chọn sản phẩm vào danh sách báo giá, để lại số điện thoại và nhân viên sẽ gọi lại.",
+        "en": "No. Distributor pricing depends on quantity and region, so Mixiang quotes per order. Add products to the quote list, leave your phone number and our staff will call you back.",
+        "zh": "不显示。经销价格取决于数量和地区，Mixiang 按订单报价。请把产品加入报价清单并留下电话，工作人员会回电。"
+      },
+      "sort": 1
+    },
+    {
+      "question": {
+        "vi": "Tôi cần cung cấp những thông tin gì để nhận báo giá?",
+        "en": "What information do I need to provide to get a quote?",
+        "zh": "获取报价需要提供哪些信息？"
+      },
+      "answer": {
+        "vi": "Chỉ cần số điện thoại. Bạn có thể ghi thêm tên, khu vực giao hàng và ghi chú nhu cầu để được tư vấn nhanh hơn.",
+        "en": "Just your phone number. You can add your name, delivery area and notes to get faster advice.",
+        "zh": "只需提供电话号码。也可补充姓名、送货地区和需求说明，以便更快获得建议。"
+      },
+      "sort": 2
+    },
+    {
+      "question": {
+        "vi": "Giá báo đã gồm VAT và vận chuyển chưa?",
+        "en": "Do quoted prices include VAT and shipping?",
+        "zh": "报价是否含增值税和运费？"
+      },
+      "answer": {
+        "vi": "Giá phân phối đã gồm VAT, chưa gồm vận chuyển. Phí vận chuyển được báo theo khu vực khi chốt đơn.",
+        "en": "Distributor prices include VAT but not shipping. Shipping is quoted by region when the order is confirmed.",
+        "zh": "经销价已含增值税，不含运费。运费在确认订单时按地区报价。"
+      },
+      "sort": 3
+    },
+    {
+      "question": {
+        "vi": "Hàng được giao từ đâu?",
+        "en": "Where is the stock shipped from?",
+        "zh": "货物从哪里发出？"
+      },
+      "answer": {
+        "vi": "Hàng xuất từ kho tại KĐT Splendora An Khánh, Sơn Đồng, Hoài Đức, Hà Nội.",
+        "en": "Goods ship from our warehouse at Splendora An Khanh urban area, Son Dong, Hoai Duc, Hanoi.",
+        "zh": "货物从河内怀德县山同 Splendora An Khánh 新城仓库发出。"
+      },
+      "sort": 4
+    },
+    {
+      "question": {
+        "vi": "Làm sao để trở thành đại lý của Mixiang?",
+        "en": "How do I become a Mixiang dealer?",
+        "zh": "如何成为 Mixiang 经销商？"
+      },
+      "answer": {
+        "vi": "Gửi yêu cầu qua form báo giá hoặc gọi hotline và cho biết bạn là đại lý, cửa hàng VLXD hay nhà thầu. Nhân viên sẽ liên hệ về giá phân phối và điều kiện nhập hàng.",
+        "en": "Send a request via the quote form or call the hotline and tell us whether you are a dealer, a building-materials store or a contractor. Our staff will contact you about distributor pricing and ordering terms.",
+        "zh": "通过报价表单提交需求或致电热线，说明您是经销商、建材店还是承包商。工作人员将联系您，介绍经销价格和订货条件。"
+      },
+      "sort": 5
+    },
+    {
+      "question": {
+        "vi": "Mixiang có tài liệu kỹ thuật và chứng chỉ không?",
+        "en": "Does Mixiang provide technical documents and certificates?",
+        "zh": "Mixiang 提供技术资料和证书吗？"
+      },
+      "answer": {
+        "vi": "Có. Mục Tài liệu có catalogue, MSDS, TDS và chứng chỉ để tải về, dùng tư vấn khách hoặc nộp kèm hồ sơ công trình.",
+        "en": "Yes. The Documents section offers catalogues, MSDS, TDS and certificates to download for customer advice or project submittals.",
+        "zh": "有。资料中心提供产品目录、MSDS、TDS 和证书供下载，可用于向客户说明或随工程资料提交。"
+      },
+      "sort": 6
+    },
+    {
+      "question": {
+        "vi": "Tôi không biết chọn sản phẩm nào cho công trình của mình?",
+        "en": "I don't know which product suits my project. What should I do?",
+        "zh": "我不知道哪种产品适合我的工程，怎么办？"
+      },
+      "answer": {
+        "vi": "Dùng mục \"Bạn đang gặp vấn đề gì?\" để chọn tình huống (mái dột, tường thấm, sàn…) và xem sản phẩm phù hợp, hoặc gọi hotline để được tư vấn kỹ thuật.",
+        "en": "Use the \"What problem are you facing?\" section to pick your situation (leaking roof, damp wall, floor…) and see suitable products, or call the hotline for technical advice.",
+        "zh": "可使用“您遇到什么问题？”栏目选择情形（屋顶渗漏、墙面返潮、地坪等）查看合适产品，或致电热线获取技术建议。"
+      },
+      "sort": 7
+    }
+  ]
 }

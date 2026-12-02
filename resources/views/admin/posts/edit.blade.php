@@ -6,7 +6,7 @@
 <form action="{{ route('admin.posts.update', $post) }}" method="POST" enctype="multipart/form-data">
     @csrf @method('PUT')
     <div class="row">
-        <div class="col-md-8">
+        <div class="col-lg-8">
             <div class="card">
                 <div class="card-header"><h3 class="card-title">Nội dung bài viết</h3></div>
                 <div class="card-body">
@@ -33,8 +33,10 @@
                     <div class="mb-3"><label for="meta_description" class="form-label">Meta Description</label><textarea class="form-control" id="meta_description" name="meta_description" rows="2">{{ old('meta_description', $post->meta_description) }}</textarea></div>
                 </div>
             </div>
+            @include('admin.partials.translations', ['model' => $post, 'fields' => \App\Models\Post::TRANSLATABLE])
         </div>
-        <div class="col-md-4">
+        <div class="col-lg-4 mx-side">
+                @include('admin.partials.publish-box', ['back' => route('admin.posts.index'), 'label' => 'Cập nhật', 'model' => $post])
             <div class="card">
                 <div class="card-header"><h3 class="card-title">Cài đặt</h3></div>
                 <div class="card-body">
@@ -71,22 +73,15 @@
                         </div>
                         @error('image')<div class="invalid-feedback">{{ $message }}</div>@enderror
                         <div class="mt-2">
-                            <img id="image_preview" src="{{ $post->image ? asset('storage/' . $post->image) : '' }}" alt="" class="img-thumbnail" style="max-width: 100%; {{ $post->image ? '' : 'display:none;' }}">
+                            <img id="image_preview" src="{{ $post->image ? storage_url($post->image) : '' }}" alt="" class="img-thumbnail" style="max-width: 100%; {{ $post->image ? '' : 'display:none;' }}">
                         </div>
                     </div>
-                </div>
-            </div>
-            <div class="card">
-                <div class="card-body">
-                    <button type="submit" class="btn btn-primary w-100 mb-2"><i class="bi bi-check-circle me-1"></i> Cập nhật</button>
-                    <a href="{{ route('admin.posts.index') }}" class="btn btn-secondary w-100">Hủy</a>
                 </div>
             </div>
         </div>
     </div>
 
-    @include('admin.partials.translations', ['model' => $post, 'fields' => \App\Models\Post::TRANSLATABLE])
-    </form>
+</form>
 @endsection
 
 @push('scripts')

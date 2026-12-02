@@ -10,7 +10,7 @@ class DocumentController extends Controller
 {
     public function index()
     {
-        $rows = Document::orderBy('sort')->paginate(20);
+        $rows = Document::where('type', '!=', 'cert')->orderBy('sort')->paginate(20);   // chứng chỉ quản lý ở màn riêng
 
         return view('admin.documents.index', compact('rows'));
     }
@@ -68,6 +68,9 @@ class DocumentController extends Controller
     /** URL do lfm trả về -> đường dẫn tương đối trong storage. */
     private function path(?string $url): ?string
     {
+        if (is_string($url) && str_starts_with($url, '/images/')) {
+            return $url;   // ảnh mẫu nằm trong public/images, không phải file trong storage
+        }
         if (empty($url)) {
             return null;
         }

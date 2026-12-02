@@ -32,7 +32,7 @@
                         @forelse($tags as $tag)
                             <tr>
                                 <td>{{ $tag->id }}</td>
-                                <td><strong>{{ $tag->name }}</strong></td>
+                                <td><strong>{{ $tag->t('name', $adminLang) }}</strong></td>
                                 <td><code>{{ $tag->slug }}</code></td>
                                 <td>
                                     <span class="badge bg-info">{{ $tag->products_count }}</span>

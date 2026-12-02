@@ -44,14 +44,14 @@ class ProductController extends Controller
         }
 
         $products = $query->paginate(15)->withQueryString();
-        $categories = Category::with('products')->orderBy('name')->get();
+        $categories = Category::where('type', 'product')->orderBy('name')->get();
 
         return view('admin.products.index', compact('products', 'categories', 'isFeaturedFilter'));
     }
 
     public function create()
     {
-        $categories = Category::with('products')->orderBy('name')->get();
+        $categories = Category::where('type', 'product')->orderBy('name')->get();
         $tags = Tag::orderBy('name')->get();
         return view('admin.products.create', compact('categories', 'tags'));
     }
@@ -60,7 +60,7 @@ class ProductController extends Controller
     {
         $validated = $request->validate([
             'name' => 'required|string|max:255',
-            'category_id' => 'nullable|exists:categories,id',
+            'category_id' => 'nullable|exists:categories,id,type,product',
             'sku' => 'nullable|string|max:100',
             'short_description' => 'nullable|string',
             'description' => 'nullable|string',
@@ -142,7 +142,7 @@ class ProductController extends Controller
     public function edit(Product $product)
     {
         $product->load(['specs', 'images', 'tags']);
-        $categories = Category::with('products')->orderBy('name')->get();
+        $categories = Category::where('type', 'product')->orderBy('name')->get();
         $tags = Tag::orderBy('name')->get();
 
         return view('admin.products.edit', compact('product', 'categories', 'tags'));
@@ -152,7 +152,7 @@ class ProductController extends Controller
     {
         $validated = $request->validate([
             'name' => 'required|string|max:255',
-            'category_id' => 'nullable|exists:categories,id',
+            'category_id' => 'nullable|exists:categories,id,type,product',
             'sku' => 'nullable|string|max:100',
             'short_description' => 'nullable|string',
             'description' => 'nullable|string',

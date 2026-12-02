@@ -35,7 +35,6 @@ class Menu extends Model
         'home' => 'Trang chủ',
         'product' => 'Sản phẩm',
         'product_category' => 'Danh mục sản phẩm',
-        'service' => 'Dịch vụ',
         'post' => 'Bài viết',
         'page' => 'Trang tĩnh',
     ];
@@ -53,37 +52,37 @@ class Menu extends Model
      */
     public function getComputedUrlAttribute()
     {
+        $slug = $this->linkable?->slug;
+
         switch ($this->link_type) {
             case 'home':
                 return route('home');
             case 'product':
-                if ($this->linkable) {
-                    return route('products.show', $this->linkable->slug);
-                }
-                return route('products.index');
+                return $slug ? route('product', $slug) : route('products');
             case 'product_category':
-                if ($this->linkable) {
-                    return route('products.category', $this->linkable->slug);
-                }
-                return route('products.index');
-            case 'service':
-                if ($this->linkable) {
-                    return route('services.show', $this->linkable->slug);
-                }
-                return route('services.index');
+                return $slug ? route('products', ['nhom' => $slug]) : route('products');
             case 'post':
-                if ($this->linkable) {
-                    return route('posts.show', $this->linkable->slug);
-                }
-                return route('posts.index');
+                return $slug ? route('post', $slug) : route('blog');
             case 'page':
-                if ($this->linkable) {
-                    return route('pages.show', $this->linkable->slug);
-                }
-                return '#';
+                return $slug ? route('pages.show', $slug) : '#';
             default:
                 return $this->url ?: '#';
         }
+    }
+
+    /** Tên hiển thị theo ngôn ngữ: mục gắn với sản phẩm/danh mục/bài/trang lấy bản dịch của chính đối tượng đó. */
+    public function getDisplayNameAttribute(): string
+    {
+        $l = $this->linkable;
+        if ($l && method_exists($l, 't')) {
+            $field = in_array($this->link_type, ['post', 'page'], true) ? 'title' : 'name';
+            $t = $l->t($field);
+            if ($t) {
+                return $t;
+            }
+        }
+
+        return $this->name;
     }
 
     /**

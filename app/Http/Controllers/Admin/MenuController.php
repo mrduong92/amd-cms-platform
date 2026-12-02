@@ -8,7 +8,6 @@ use App\Models\Menu;
 use App\Models\Page;
 use App\Models\Post;
 use App\Models\Product;
-use App\Models\Service;
 use Illuminate\Http\Request;
 
 class MenuController extends Controller
@@ -198,7 +197,6 @@ class MenuController extends Controller
         return [
             'products' => Product::active()->orderBy('name')->pluck('name', 'id'),
             'categories' => Category::where('type', 'product')->active()->orderBy('name')->pluck('name', 'id'),
-            'services' => Service::active()->orderBy('name')->pluck('name', 'id'),
             'posts' => Post::active()->published()->orderBy('title')->pluck('title', 'id'),
             'pages' => Page::active()->orderBy('title')->pluck('title', 'id'),
         ];
@@ -212,7 +210,6 @@ class MenuController extends Controller
         $map = [
             'product' => Product::class,
             'product_category' => Category::class,
-            'service' => Service::class,
             'post' => Post::class,
             'page' => Page::class,
         ];

@@ -31,14 +31,16 @@ class TranslateController extends Controller
         if (! $key) {
             return response()->json(['error' => 'Chưa cấu hình GOOGLE_TRANSLATE_KEY trong file .env nên chưa dịch tự động được. Bạn vẫn nhập tay bản EN/中文.'], 422);
         }
-        $chars = array_sum(array_map(fn ($t) => mb_strlen((string) $t), $texts)) * 2; // 2 ngôn ngữ đích
+        // Chỉ dịch ngôn ngữ được yêu cầu (mặc định cả hai) để không tốn hạn mức vô ích
+        $targets = array_values(array_intersect(['en', 'zh'], (array) $request->input('langs', ['en', 'zh']))) ?: ['en', 'zh'];
+        $chars = array_sum(array_map(fn ($t) => mb_strlen((string) $t), $texts)) * count($targets);
         $usage = self::usage();
         if ($usage['chars'] + $chars > self::MONTHLY_LIMIT) {
             return response()->json(['error' => 'Đã hết hạn mức dịch tự động tháng này (500.000 ký tự).'], 429);
         }
 
         $out = [];
-        foreach (['en' => 'en', 'zh' => 'zh-CN'] as $lang => $code) {
+        foreach (array_intersect_key(['en' => 'en', 'zh' => 'zh-CN'], array_flip($targets)) as $lang => $code) {
             $res = Http::timeout(15)->post('https://translation.googleapis.com/language/translate/v2?key='.$key, [
                 'q' => array_values($texts), 'source' => 'vi', 'target' => $code, 'format' => $request->input('format') === 'html' ? 'html' : 'text',
             ]);

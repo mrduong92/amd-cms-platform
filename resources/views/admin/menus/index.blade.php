@@ -45,7 +45,7 @@
                         </h2>
                         <div id="collapseHome" class="accordion-collapse collapse" data-bs-parent="#addMenuAccordion">
                             <div class="accordion-body">
-                                <button type="button" class="btn btn-sm btn-primary" onclick="addHomeLink()">
+                                <button type="button" class="btn btn-sm btn-primary" data-name="Trang chủ" onclick="addHomeLink(this)">
                                     <i class="bi bi-plus"></i> Thêm trang chủ
                                 </button>
                             </div>
@@ -104,28 +104,21 @@
                         </div>
                     </div>
 
-                    <!-- Services -->
+                    <!-- Trang hệ thống (liên kết sẵn của website) -->
                     <div class="accordion-item">
                         <h2 class="accordion-header">
-                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseServices">
-                                <i class="bi bi-gear me-2"></i> Dịch vụ
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSystem">
+                                <i class="bi bi-window me-2"></i> Trang hệ thống
                             </button>
                         </h2>
-                        <div id="collapseServices" class="accordion-collapse collapse" data-bs-parent="#addMenuAccordion">
-                            <div class="accordion-body" style="max-height: 200px; overflow-y: auto;">
-                                @if($linkOptions['services']->count() > 0)
-                                    @foreach($linkOptions['services'] as $id => $name)
-                                        <div class="form-check">
-                                            <input class="form-check-input" type="checkbox" id="service_{{ $id }}" data-type="service" data-id="{{ $id }}" data-name="{{ $name }}">
-                                            <label class="form-check-label" for="service_{{ $id }}">{{ $name }}</label>
-                                        </div>
-                                    @endforeach
-                                    <button type="button" class="btn btn-sm btn-primary mt-2" onclick="addSelectedItems('service')">
-                                        <i class="bi bi-plus"></i> Thêm đã chọn
-                                    </button>
-                                @else
-                                    <p class="text-muted mb-0">Chưa có dịch vụ</p>
-                                @endif
+                        <div id="collapseSystem" class="accordion-collapse collapse" data-bs-parent="#addMenuAccordion">
+                            <div class="accordion-body d-flex flex-column gap-1">
+                                @foreach([
+                                    ['Tất cả sản phẩm', '/san-pham'], ['Tư vấn theo vấn đề', '/tu-van'], ['Tài liệu', '/tai-lieu'], ['Cẩm nang (blog)', '/tin-tuc'],
+                                    ['Danh sách báo giá', '/bao-gia'], ['Đại lý (khối trên trang chủ)', '/#dai-ly'], ['Hỏi đáp (khối trên trang chủ)', '/#hoi-dap'], ['Chứng chỉ (khối trên trang chủ)', '/#chung-chi'],
+                                ] as [$label, $url])
+                                <button type="button" class="btn btn-sm btn-outline-primary text-start" data-name="{{ Str::before($label, ' (') }}" data-url="{{ $url }}" onclick="addMenuItem({name: this.dataset.name, link_type: 'custom', url: this.dataset.url, linkable_id: null})"><i class="bi bi-plus"></i> {{ $label }}</button>
+                                @endforeach
                             </div>
                         </div>
                     </div>
@@ -550,9 +543,9 @@
         document.getElementById('custom_url').value = '';
     }
 
-    function addHomeLink() {
+    function addHomeLink(btn) {
         addMenuItem({
-            name: 'Trang chủ',
+            name: btn.dataset.name,
             link_type: 'home',
             url: '/',
             linkable_id: null

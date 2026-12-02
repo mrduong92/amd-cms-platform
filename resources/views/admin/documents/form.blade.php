@@ -11,9 +11,9 @@
         <div class="mb-3">
             <label class="form-label fw-semibold" for="type">Loại</label>
             <select class="form-select" id="type" name="type">
-                @foreach (config('mixiang.document_types') as $k => $l)<option value="{{ $k }}" @selected(old('type', $item->type) === $k)>{{ $l }}</option>@endforeach
+                @foreach (collect(config('mixiang.document_types'))->except('cert') as $k => $l)<option value="{{ $k }}" @selected(old('type', $item->type) === $k)>{{ $l }}</option>@endforeach
             </select>
-            <small class="text-muted">Chứng chỉ: chọn ảnh scan (JPG/PNG, khổ A4 dọc) — hiện trong "Chứng chỉ &amp; hồ sơ chất lượng". Bảng giá đại lý chỉ hiện sau khi khách đăng ký đại lý.</small>
+            <small class="text-muted">Chứng chỉ có màn riêng ở menu <b>Sản phẩm → Chứng chỉ</b>. Bảng giá đại lý chỉ hiện sau khi khách đăng ký đại lý.</small>
         </div>
         @include('admin.partials.file-picker', ['id' => 'file', 'name' => 'file', 'value' => $item->file, 'type' => 'file', 'label' => 'File (PDF hoặc ảnh scan)'])
         <div class="mb-3">
@@ -25,9 +25,9 @@
         </div>
         <div class="mb-3"><label class="form-label fw-semibold" for="sort">Thứ tự</label><input type="number" min="0" class="form-control" id="sort" name="sort" value="{{ old('sort', $item->sort ?? 0) }}" style="max-width:120px"></div>
     </div></div></div>
-    <div class="col-lg-4"><div class="card"><div class="card-body">
-        <button type="submit" class="btn btn-primary w-100 mb-2"><i class="bi bi-check-circle me-1"></i> Lưu</button>
-        <a href="{{ route('admin.documents.index') }}" class="btn btn-secondary w-100"><i class="bi bi-x-circle me-1"></i> Hủy</a>
-    </div></div></div></div>
+    <div class="col-lg-4 mx-side">
+        @include('admin.partials.publish-box', ['back' => route('admin.documents.index'), 'label' => 'Lưu', 'model' => $item])
+    </div>
+    </div>
 </form>
 @endsection

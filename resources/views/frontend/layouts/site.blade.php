@@ -4,9 +4,63 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="csrf-token" content="{{ csrf_token() }}">
-  <title>{{ trim($__env->yieldContent('title')) ?: 'Mixiang Paint' }} — {{ setting('company_name', 'Mixiang') }}</title>
-  <meta name="description" content="@yield('description', 'Sơn chống thấm, vật tư bơm keo, màng và lưới chống thấm — giá phân phối cho đại lý, cửa hàng vật liệu và nhà thầu.')">
-  <link rel="icon" href="{{ asset('images/mixiang/logo.png') }}">
+  @php
+    $seoTitle = trim($__env->yieldContent('title')) ?: (setting('seo_meta_title') ?: setting('site_name', 'Mixiang'));
+    $seoDesc = trim($__env->yieldContent('description')) ?: (setting('seo_meta_description') ?: setting('site_description'));
+    $seoImg = setting('seo_og_image') ? storage_url(setting('seo_og_image')) : asset('images/mixiang/logo.png');
+    $favicon = setting('site_favicon') ? storage_url(setting('site_favicon')) : asset('images/mixiang/logo.png');
+    // SEO: mỗi ngôn ngữ một URL (?lang=en|zh; tiếng Việt là URL gốc), canonical tự trỏ đúng bản đang xem; bỏ các tham số lọc/tìm kiếm khỏi canonical
+    $seoKeep = collect(request()->query())->only(['nhom', 'muc', 'van-de', 'page'])->all();
+    $seoBase = url()->current().(parse_url(url()->current(), PHP_URL_PATH) === null ? '/' : '');
+    $seoUrl = fn (string $l) => $seoBase.(($qs = http_build_query($seoKeep + ($l === 'vi' ? [] : ['lang' => $l]))) ? '?'.$qs : '');
+    $seoNoindex = $__env->hasSection('noindex') || request()->filled('q');
+  @endphp
+  <title>{{ $seoTitle }} — {{ setting('company_name', 'Mixiang') }}</title>
+  <meta name="description" content="{{ $seoDesc }}">
+  @if (setting('seo_meta_keywords'))<meta name="keywords" content="{{ setting('seo_meta_keywords') }}">@endif
+  <meta property="og:type" content="website"><meta property="og:site_name" content="{{ setting('site_name', 'Mixiang') }}">
+  <meta property="og:title" content="{{ $seoTitle }}"><meta property="og:description" content="{{ $seoDesc }}"><meta property="og:image" content="{{ $seoImg }}"><meta property="og:url" content="{{ $seoUrl(app()->getLocale()) }}">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="{{ $seoUrl(app()->getLocale()) }}">
+  @foreach (['vi' => 'vi', 'en' => 'en', 'zh' => 'zh-CN'] as $hl => $hc)<link rel="alternate" hreflang="{{ $hc }}" href="{{ $seoUrl($hl) }}">@endforeach
+  <link rel="alternate" hreflang="x-default" href="{{ $seoUrl('vi') }}">
+  <meta property="og:locale" content="{{ ['vi' => 'vi_VN', 'en' => 'en_US', 'zh' => 'zh_CN'][app()->getLocale()] ?? 'vi_VN' }}">
+  @if ($seoNoindex)<meta name="robots" content="noindex, follow">@endif
+  <script type="application/ld+json">{!! json_encode(['@context' => 'https://schema.org', '@graph' => [
+    ['@type' => 'Organization', '@id' => url('/').'#org', 'name' => setting('company_name') ?: setting('site_name'), 'url' => url('/'), 'logo' => setting('site_logo') ? storage_url(setting('site_logo')) : asset('images/mixiang/logo.png'),
+      'telephone' => setting('contact_hotline') ?: setting('contact_phone'), 'email' => setting('contact_email'),
+      'address' => ['@type' => 'PostalAddress', 'streetAddress' => setting('contact_warehouse_address') ?: setting('contact_address'), 'addressCountry' => 'VN'],
+      'sameAs' => array_values(array_filter([setting('social_facebook'), setting('social_youtube'), setting('social_tiktok')]))],
+    ['@type' => 'WebSite', '@id' => url('/').'#site', 'url' => url('/'), 'name' => setting('site_name'), 'inLanguage' => ['vi', 'en', 'zh-CN'],
+      'potentialAction' => ['@type' => 'SearchAction', 'target' => url('/san-pham').'?q={search_term_string}', 'query-input' => 'required name=search_term_string']],
+  ]], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) !!}</script>
+  <link rel="icon" href="{{ $favicon }}">
+  @if (setting('google_site_verification'))<meta name="google-site-verification" content="{{ setting('google_site_verification') }}">@endif
+  @php
+    $ga4 = preg_match('/^G-[A-Z0-9]{4,14}$/', (string) setting('ga4_id')) ? setting('ga4_id') : null;
+    $gads = preg_match('/^AW-\d{6,14}$/', (string) setting('google_ads_id')) ? setting('google_ads_id') : null;
+    $gtm = preg_match('/^GTM-[A-Z0-9]{4,10}$/', (string) setting('gtm_id')) ? setting('gtm_id') : null;
+    $ttq = preg_match('/^[A-Z0-9]{10,30}$/', (string) setting('tiktok_pixel_id')) ? setting('tiktok_pixel_id') : null;
+    $clarity = preg_match('/^[a-z0-9]{8,12}$/', (string) setting('clarity_id')) ? setting('clarity_id') : null;
+    $adsLabel = preg_match('/^[A-Za-z0-9_\-]{6,40}$/', (string) setting('google_ads_lead_label')) ? setting('google_ads_lead_label') : null;
+  @endphp
+  @if ($gtm)
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer',@json($gtm));</script>
+  @endif
+  @if ($ga4 || $gads)
+  <script async src="https://www.googletagmanager.com/gtag/js?id={{ $ga4 ?: $gads }}"></script>
+  <script>window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date());@if ($ga4) gtag('config', @json($ga4));@endif @if ($gads) gtag('config', @json($gads));@endif</script>
+  @endif
+  @if ($clarity)
+  <script>(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script",@json($clarity));</script>
+  @endif
+  @if ($ttq)
+  <script>!function (w, d, t) {w.TiktokAnalyticsObject=t;var ttq=w[t]=w[t]||[];ttq.methods=["page","track","identify","instances","debug","on","off","once","ready","alias","group","enableCookie","disableCookie"],ttq.setAndDefer=function(t,e){t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}};for(var i=0;i<ttq.methods.length;i++)ttq.setAndDefer(ttq,ttq.methods[i]);ttq.instance=function(t){for(var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n]);return e},ttq.load=function(e,n){var i="https://analytics.tiktok.com/i18n/pixel/events.js";ttq._i=ttq._i||{},ttq._i[e]=[],ttq._i[e]._u=i,ttq._t=ttq._t||{},ttq._t[e]=+new Date,ttq._o=ttq._o||{},ttq._o[e]=n||{};var o=document.createElement("script");o.type="text/javascript",o.async=!0,o.src=i+"?sdkid="+e+"&lib="+t;var a=document.getElementsByTagName("script")[0];a.parentNode.insertBefore(o,a)};ttq.load(@json($ttq));ttq.page();}(window, document, 'ttq');</script>
+  @endif
+  @if (preg_match('/^\d{6,20}$/', (string) setting('fb_pixel_id')))
+  <script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init', @json(setting('fb_pixel_id'))); fbq('track', 'PageView');</script>
+  @endif
+  {!! setting('custom_head_code') !!}
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
   <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
 globalThis.tailwind = globalThis.tailwind || {};
@@ -15,6 +69,9 @@ globalThis.tailwind.config = {
   theme: {
     extend: {
       colors: {
+        'brand': '#0F4C81',
+        'brand-dark': '#0A3A64',
+        'brand-soft': '#F4F8FB',
         'primary': '#1261A6',
         'on-primary': '#FFFFFF',
         'primary-hover': '#126DA6',
@@ -55,19 +112,19 @@ globalThis.tailwind.config = {
         'page-margin': '24px',
       },
       fontFamily: {
-        'display': ['"Be Vietnam Pro"', 'sans-serif'],
-        'headline': ['"Be Vietnam Pro"', 'sans-serif'],
-        'title': ['"Be Vietnam Pro"', 'sans-serif'],
-        'body': ['"Be Vietnam Pro"', 'sans-serif'],
-        'label': ['"Be Vietnam Pro"', 'sans-serif'],
+        'display': ['Inter', '"Noto Sans SC"', 'system-ui', 'sans-serif'],
+        'headline': ['Inter', '"Noto Sans SC"', 'system-ui', 'sans-serif'],
+        'title': ['Inter', '"Noto Sans SC"', 'system-ui', 'sans-serif'],
+        'body': ['Inter', '"Noto Sans SC"', 'system-ui', 'sans-serif'],
+        'label': ['Inter', '"Noto Sans SC"', 'system-ui', 'sans-serif'],
       },
       fontSize: {
-        'display-lg': ['52px', { lineHeight: '58px', letterSpacing: '-1.5px', fontWeight: '800' }],
-        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.75px', fontWeight: '800' }],
-        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.75px', fontWeight: '800' }],
-        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '800' }],
-        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.5px', fontWeight: '800' }],
-        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'display-lg': ['50.4px', { lineHeight: '56.4px', letterSpacing: '-0.025em', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.02em', fontWeight: '800' }],
+        'headline-lg': ['38.4px', { lineHeight: '46px', letterSpacing: '-0.02em', fontWeight: '800' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.02em', fontWeight: '800' }],
+        'headline-md': ['20.8px', { lineHeight: '27px', letterSpacing: '-0.015em', fontWeight: '800' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.02em', fontWeight: '700' }],
         'body-lg': ['18px', { lineHeight: '28px', fontWeight: '400' }],
         'body-md': ['16px', { lineHeight: '24px', fontWeight: '400' }],
         'label-lg': ['15px', { lineHeight: '20px', fontWeight: '600' }],
@@ -88,7 +145,7 @@ globalThis.tailwind.config = {
 };
 if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 </script>
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
   <style>
     .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
@@ -165,6 +222,26 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 </style>
   <style id="mx-style">
     /* Nút gọi nổi: vòng sóng nháy + chuông rung */
+    /* Hero: ảnh tròn xoay chậm như chiếc đĩa, quầng sáng "thở", đốm sáng bay lên */
+    .hero-spin { animation: hero-spin 60s linear infinite; }
+    .hero-glow { background: radial-gradient(closest-side, rgb(255 255 255 / .28), rgb(255 255 255 / 0) 72%); animation: hero-breathe 6s ease-in-out infinite alternate; }
+    .hero-spark { position: absolute; bottom: 8%; width: 4px; height: 4px; border-radius: 9999px; background: #fff; opacity: 0; animation: hero-rise 5.5s linear infinite; }
+    @keyframes hero-spin { to { transform: rotate(360deg); } }
+    @keyframes hero-breathe { from { transform: scale(.92); opacity: .7; } to { transform: scale(1.06); opacity: 1; } }
+    @keyframes hero-rise { 0% { transform: translate3d(0,0,0) scale(1); opacity: 0; } 15% { opacity: 1; } 100% { transform: translate3d(var(--dx,0),-240px,0) scale(.3); opacity: 0; } }
+    @media (prefers-reduced-motion: reduce) { .hero-spin, .hero-glow, .hero-spark { animation: none; } }
+    /* Thẻ sản phẩm: nâng lên, ảnh phóng nhẹ, vệt sáng chạy theo con trỏ */
+    .mx-card { position: relative; transition: transform .6s cubic-bezier(.2,.8,.2,1), box-shadow .5s, border-color .3s; }
+    .mx-card .mx-img { position: relative; overflow: hidden; height: 232px; }
+    .mx-card .mx-img img { transition: transform .6s cubic-bezier(.2,.8,.2,1); }
+    .mx-glare { position: absolute; inset: 0; z-index: 2; pointer-events: none; opacity: 0; transition: opacity .4s;
+      background: radial-gradient(260px at var(--gx,50%) var(--gy,30%), rgba(255,255,255,.7), rgba(255,255,255,0) 62%); }
+    @media (hover: hover) {
+      .mx-card:hover { transform: translateY(-8px); border-color: rgb(15 76 129 / .35); box-shadow: 0 0 0 1px rgb(15 76 129 / .08), 0 30px 50px -30px rgb(15 76 129 / .45); }
+      .mx-card:hover .mx-img img { transform: scale(1.06); }
+      .mx-card:hover .mx-glare { opacity: 1; }
+    }
+    @media (prefers-reduced-motion: reduce) { .mx-card, .mx-card .mx-img img { transition: none; } .mx-card:hover { transform: none; } .mx-card:hover .mx-img img { transform: none; } }
     .mx-call { position: relative; isolation: isolate; }
     .mx-call::before, .mx-call::after {
       content: ''; position: absolute; inset: 0; border-radius: 9999px; background: #1261A6; z-index: -1;
@@ -188,6 +265,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     .mx-qty input { -moz-appearance: textfield; }
   </style>
   <style>
+    .hero-pattern{background-color:#0F4C81;background-image:radial-gradient(circle at 88% 15%,rgba(115,198,217,.28),transparent 42%),radial-gradient(circle at 8% 95%,rgba(255,255,255,.07),transparent 38%),repeating-radial-gradient(circle at 50% 135%,rgba(255,255,255,.05) 0 2px,transparent 2px 30px)}
+    .hero-hl{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:10px;text-decoration-color:rgba(255,255,255,.75)}
+    @media (min-width:768px){.process-line{grid-template-columns:repeat(var(--n,5),minmax(0,1fr))}}
+    .process-line::before{content:'';position:absolute;left:8%;right:8%;top:34px;height:2px;background:rgba(255,255,255,.35)}
+    .faq-item summary{list-style:none}.faq-item summary::-webkit-details-marker{display:none}
+    .faq-item[open] .faq-ico:before{content:'remove'}.faq-ico:before{content:'add'}
     .prose-mx h2{font-size:1.5rem;font-weight:800;margin:1.6rem 0 .6rem}.prose-mx h3{font-size:1.15rem;font-weight:700;margin:1.2rem 0 .4rem}
     .prose-mx p{margin:.7rem 0;line-height:1.8;color:#34404a}.prose-mx ul{list-style:disc;padding-left:1.4rem}
     .prose-mx ol{list-style:decimal;padding-left:1.4rem;margin:.7rem 0}.prose-mx li{margin:.25rem 0;line-height:1.75}.prose-mx a{color:#1261A6;text-decoration:underline}
@@ -196,7 +279,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   </style>
 @php
   $h = request()->routeIs('home') ? '' : route('home');
-  $zaloNo = preg_replace('/\D/', '', setting('zalo_phone') ?: setting('contact_hotline', '0393265582'));
+  $zaloNo = preg_replace('/\D/', '', setting('contact_zalo_phone') ?: setting('contact_hotline', '0393265582'));
+  if (trim((string) setting('social_zalo_oa_id')) !== '') { $zaloNo = trim(setting('social_zalo_oa_id')); }
 @endphp
   <script id="mx-core">
     (function () {
@@ -252,15 +336,85 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       };
     })();
 
+    window.mxEmailOk = function (v) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(v).trim()); };
     window.mxPhoneOk = function (v) { v = String(v).replace(/[\s.\-()]/g, ''); return /^(0|\+?84)(3|5|7|8|9)\d{8}$/.test(v) || /^\+?\d{8,15}$/.test(v); };
     // URL nhận dữ liệu form (Google Apps Script / API của Mixiang). Để trống = chỉ ghi ra console.
     window.MX_ENDPOINT = @json(route('lead'));
-    window.mxSend = function (data) {
-      data.page = location.href; data.time = new Date().toISOString();
+    // CAPTCHA (Cloudflare Turnstile / Google reCAPTCHA v3): chạy ẩn, chỉ bật khi đã cấu hình ở Cài đặt → Chống spam
+    window.MX_CAPTCHA = @json(\App\Support\Captcha::config());
+    (function () {
+      var C = window.MX_CAPTCHA; if (!C) return;
+      var s = document.createElement('script'); s.async = true; s.defer = true;
+      s.src = C.provider === 'turnstile' ? 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit' : 'https://www.google.com/recaptcha/api.js?render=' + encodeURIComponent(C.site_key);
+      document.head.appendChild(s);
+    })();
+    window.mxCaptcha = function () {
+      var C = window.MX_CAPTCHA; if (!C) return Promise.resolve('');
+      return new Promise(function (resolve) {
+        var done = false, tries = 0, fin = function (t) { if (!done) { done = true; resolve(t || ''); } };
+        setTimeout(function () { fin(''); }, 12000);
+        (function go() {
+          if (C.provider === 'turnstile') {
+            if (!window.turnstile) { if (++tries < 50) return setTimeout(go, 200); return fin(''); }
+            var box = document.getElementById('mx-cf');
+            if (!box) { box = document.createElement('div'); box.id = 'mx-cf'; box.style.cssText = 'position:fixed;left:12px;bottom:12px;z-index:70'; document.body.appendChild(box); }
+            box.innerHTML = '';
+            turnstile.render(box, { sitekey: C.site_key, appearance: 'interaction-only', callback: fin, 'error-callback': function () { fin(''); } });
+          } else {
+            if (!window.grecaptcha || !grecaptcha.execute) { if (++tries < 50) return setTimeout(go, 200); return fin(''); }
+            grecaptcha.ready(function () { grecaptcha.execute(C.site_key, { action: 'lead' }).then(fin, function () { fin(''); }); });
+          }
+        })();
+      });
+    };
+    // ---- Nguồn khách (tracking): lưu lần đầu và lần gần nhất đến website (UTM, gclid/fbclid, trang giới thiệu) trong trình duyệt, gửi kèm khi khách để lại số
+    (function () {
+      var KEY = 'mx_src', P = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'gclid', 'fbclid', 'ttclid', 'zarsrc'];
       try {
-        return fetch(MX_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json', 'X-CSRF-TOKEN': document.querySelector('meta[name=csrf-token]').content }, body: JSON.stringify(data) }).catch(function () {});
+        var q = new URLSearchParams(location.search), touch = { landing: location.origin + location.pathname, at: new Date().toISOString() }, hasParam = false;
+        P.forEach(function (k) { var v = q.get(k); if (v) { touch[k] = v.slice(0, 200); hasParam = true; } });
+        var ref = ''; try { ref = document.referrer && new URL(document.referrer).host !== location.host ? document.referrer.slice(0, 300) : ''; } catch (e) {}
+        if (ref) touch.referrer = ref;
+        var st = JSON.parse(localStorage.getItem(KEY) || 'null') || {};
+        if (!st.first) st.first = touch;
+        if (hasParam || ref || !st.last) st.last = touch;   // chỉ ghi đè "lần gần nhất" khi có UTM hoặc đến từ trang ngoài
+        localStorage.setItem(KEY, JSON.stringify(st));
+      } catch (e) {}
+    })();
+    window.mxTracking = function () { try { var st = JSON.parse(localStorage.getItem('mx_src') || 'null') || {}; st.page = location.href.slice(0, 300); return st; } catch (e) { return { page: location.href }; } };
+    // Sự kiện chuyển đổi khi khách gửi yêu cầu thành công: GA4 / GTM / Google Ads / Facebook / TikTok (chỉ kích hoạt cái nào đã cấu hình)
+    window.MX_ADS = @json(['id' => $gads ?? null, 'label' => $adsLabel ?? null]);
+    window.mxTrackLead = function (kind) {
+      try {
+        var p = { form_type: kind || 'bao-gia', value: 1, currency: 'VND' };
+        (window.dataLayer = window.dataLayer || []).push({ event: 'generate_lead', form_type: p.form_type });
+        if (window.gtag) { gtag('event', 'generate_lead', p); if (MX_ADS.id && MX_ADS.label) gtag('event', 'conversion', { send_to: MX_ADS.id + '/' + MX_ADS.label }); }
+        if (window.fbq) fbq('track', 'Lead');
+        if (window.ttq) ttq.track('SubmitForm');
       } catch (e) {}
     };
+    window.mxSend = function (data) {
+      data.page = location.href; data.tracking = window.mxTracking(); data.time = new Date().toISOString();
+      return mxCaptcha().then(function (tok) {
+        if (tok) data.captcha_token = tok;
+        return fetch(MX_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json', 'X-CSRF-TOKEN': document.querySelector('meta[name=csrf-token]').content }, body: JSON.stringify(data) });
+      }).then(function (r) {
+        if (r && r.ok && data.type) mxTrackLead(data.type);
+        if (r && r.status === 422) r.json().then(function (j) { if (window.mxToast) mxToast(j.message || @json(__('Chưa gửi được yêu cầu. Vui lòng thử lại.')), true); }).catch(function () {});
+        return r;
+      }).catch(function () { if (window.mxToast) mxToast(@json(__('Chưa gửi được yêu cầu. Vui lòng thử lại.')), true); });
+    };
+
+    // Nhận báo giá: thêm sản phẩm (quy cách đang chọn, SL 1) rồi mở danh sách để nhập số điện thoại / chỉnh số lượng
+    function mxQuoteNow(btn) {
+      var p = MXQ.add(btn.getAttribute('data-id'), btn.getAttribute('data-size'), 1);
+      if (!p) return;
+      mxOpenQuote();
+    }
+    document.addEventListener('pointermove', function (e) {
+      var c = e.target.closest && e.target.closest('.mx-card'); if (!c) return;
+      var r = c.getBoundingClientRect(); c.style.setProperty('--gx', (e.clientX - r.left) + 'px'); c.style.setProperty('--gy', (e.clientY - r.top) + 'px');
+    }, { passive: true });
 
     // Nút "Thêm vào báo giá" dùng chung: data-id, data-size (tuỳ chọn), data-qty (tuỳ chọn)
   
@@ -280,39 +434,26 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   @stack('head')
 </head>
 <body class="bg-surface text-on-surface font-body antialiased">
+@if ($gtm)<noscript><iframe src="https://www.googletagmanager.com/ns.html?id={{ $gtm }}" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>@endif
 <div class="min-h-screen flex flex-col">
-    <header class="sticky top-0 z-30 bg-surface/95 border-b border-outline-variant">
-      <div class="max-w-[1200px] mx-auto px-page-margin h-20 flex items-center justify-between gap-gutter-md">
-        <!-- Logo: Black circle with stylized M + MIXIANG below -->
-        <a href="{{ route('home') }}" class="flex flex-col items-center shrink-0">
-          <span class="w-9 h-9 rounded-full bg-on-surface text-surface flex items-center justify-center font-display text-title-md tracking-tight">M</span>
-          <span class="font-display text-label-sm text-on-surface tracking-widest mt-0.5">MIXIANG</span>
-        </a>
-
-        <!-- Navigation -->
-        <nav aria-label="Điều hướng chính" class="hidden lg:flex items-center gap-6">
-          <a href="{{ $h }}#tat-ca-san-pham" class="font-label text-label-md text-on-surface hover:text-primary whitespace-nowrap">Sản phẩm</a>
-          <a href="{{ $h }}#ve-mixiang" class="font-label text-label-md text-on-surface-variant hover:text-primary whitespace-nowrap">Về Mixiang</a>
-          <a href="{{ $h }}#giai-phap-pin" class="font-label text-label-md text-on-surface-variant hover:text-primary whitespace-nowrap">Giải pháp</a>
-          <a href="{{ $h }}#dai-ly" class="font-label text-label-md text-on-surface-variant hover:text-primary whitespace-nowrap">Đại lý</a>
-          <a href="{{ $h }}#tai-lieu" class="font-label text-label-md text-on-surface-variant hover:text-primary whitespace-nowrap">Tài liệu</a>
-          <a href="{{ route('blog') }}" class="font-label text-label-md text-on-surface-variant hover:text-primary whitespace-nowrap">Tin tức</a>
-          <a href="{{ $h }}#lien-he" class="font-label text-label-md text-on-surface-variant hover:text-primary whitespace-nowrap">Liên hệ</a>
-        </nav>
-
-        <!-- Right Actions -->
-        <div class="flex items-center gap-gutter-sm shrink-0">
+    <!-- Tầng 1: thanh thông tin -->
+    <div class="bg-brand-dark text-white">
+      <div class="max-w-[1440px] mx-auto px-page-margin py-1.5 flex items-center justify-between gap-4 text-[13px]">
+        <p class="hidden md:block truncate text-white/85">{!! hl(ct('top.msg'), 'font-bold text-white') !!}</p>
+        <div class="flex items-center gap-3 ml-auto">
+          <a href="tel:{{ hotline_tel() }}" class="hidden sm:inline-flex items-center gap-1.5 text-white/90 hover:text-white"><span class="material-symbols-outlined text-[16px]" aria-hidden="true">call</span><span class="tabular-nums">{{ __('Hotline') }}: <b>{{ setting('contact_hotline') ?: setting('contact_phone') }}</b></span></a>
+          @if (!empty($mxCatalog))<a href="{{ $mxCatalog }}" target="_blank" rel="noopener" class="hidden sm:inline-flex items-center gap-1.5 min-h-[30px] px-3 rounded-full border border-white/25 bg-white/10 hover:bg-white/20 font-label text-label-md"><span class="material-symbols-outlined text-[16px]" aria-hidden="true">download</span>Catalogue</a>@endif
           <!-- Language select (dropdown) -->
           <div class="relative" id="lang-box">
-            <button type="button" id="lang-btn" aria-haspopup="listbox" aria-expanded="false" aria-label="Chọn ngôn ngữ" class="inline-flex items-center gap-1.5 min-h-[44px] pl-2.5 pr-2 rounded-full border border-outline-variant bg-surface font-label text-label-md text-on-surface hover:bg-surface-container-low transition-colors duration-state-change">
+            <button type="button" id="lang-btn" aria-haspopup="listbox" aria-expanded="false" aria-label="Chọn ngôn ngữ" class="inline-flex items-center gap-1.5 min-h-[30px] pl-2 pr-1.5 rounded-full border border-white/25 bg-white/10 font-label text-label-md text-white hover:bg-white/20">
               <span id="lang-flag" class="inline-flex">@switch(app()->getLocale())@case('en')<svg class="w-5 h-5 rounded-full shrink-0" viewBox="0 0 24 24" aria-hidden="true"><clipPath id="uk-clip"><circle cx="12" cy="12" r="12"></circle></clipPath><g clip-path="url(#uk-clip)"><rect width="24" height="24" fill="#012169"></rect><path d="M0,0 L24,24 M24,0 L0,24" stroke="#FFFFFF" stroke-width="4"></path><path d="M0,0 L24,24 M24,0 L0,24" stroke="#C8102E" stroke-width="2"></path><path d="M12,0 V24 M0,12 H24" stroke="#FFFFFF" stroke-width="6"></path><path d="M12,0 V24 M0,12 H24" stroke="#C8102E" stroke-width="3.5"></path></g></svg>@break @case('zh')<svg class="w-5 h-5 rounded-full shrink-0" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#DE2910"></circle><polygon points="7,5.5 7.9,8.2 10.7,8.2 8.4,9.8 9.3,12.5 7,10.8 4.7,12.5 5.6,9.8 3.3,8.2 6.1,8.2" fill="#FFDE00"></polygon></svg>@break @default <svg class="w-5 h-5 rounded-full shrink-0" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#DA251D"></circle><polygon points="12,5 13.8,10.5 19.6,10.5 14.9,13.9 16.7,19.4 12,16 7.3,19.4 9.1,13.9 4.4,10.5 10.2,10.5" fill="#FFFF00"></polygon></svg>@endswitch</span>
               <span id="lang-code" class="hidden sm:inline">{{ config('mixiang.locales')[app()->getLocale()] }}</span>
-              <span class="material-symbols-outlined text-[18px] text-on-surface-variant" aria-hidden="true">expand_more</span>
+              <span class="material-symbols-outlined text-[18px] text-white/80" aria-hidden="true">expand_more</span>
             </button>
             <ul id="lang-menu" role="listbox" aria-label="Ngôn ngữ" hidden class="absolute right-0 top-[calc(100%+6px)] w-44 p-1.5 rounded-xl border border-outline-variant bg-surface shadow-lg z-40">
               @foreach (['vi' => 'Tiếng Việt', 'en' => 'English', 'zh' => '中文'] as $code => $label)
               <li role="option" aria-selected="{{ app()->getLocale() === $code ? 'true' : 'false' }}" class="lang-opt">
-                <a href="{{ route('lang', $code) }}" hreflang="{{ $code }}" class="flex items-center gap-2.5 px-3 py-2.5 rounded-lg font-label text-label-md text-on-surface hover:bg-surface-container-low {{ app()->getLocale() === $code ? 'bg-primary-container' : '' }}">
+                <a href="{{ request()->fullUrlWithQuery(['lang' => $code]) }}" hreflang="{{ $code }}" class="flex items-center gap-2.5 px-3 py-2.5 rounded-lg font-label text-label-md text-on-surface hover:bg-surface-container-low {{ app()->getLocale() === $code ? 'bg-primary-container' : '' }}">
                   @if ($code === 'vi')<svg class="w-5 h-5 rounded-full shrink-0" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#DA251D"></circle><polygon points="12,5 13.8,10.5 19.6,10.5 14.9,13.9 16.7,19.4 12,16 7.3,19.4 9.1,13.9 4.4,10.5 10.2,10.5" fill="#FFFF00"></polygon></svg>@elseif ($code === 'en')<svg class="w-5 h-5 rounded-full shrink-0" viewBox="0 0 24 24" aria-hidden="true"><clipPath id="uk-clip2"><circle cx="12" cy="12" r="12"></circle></clipPath><g clip-path="url(#uk-clip2)"><rect width="24" height="24" fill="#012169"></rect><path d="M0,0 L24,24 M24,0 L0,24" stroke="#FFFFFF" stroke-width="4"></path><path d="M0,0 L24,24 M24,0 L0,24" stroke="#C8102E" stroke-width="2"></path><path d="M12,0 V24 M0,12 H24" stroke="#FFFFFF" stroke-width="6"></path><path d="M12,0 V24 M0,12 H24" stroke="#C8102E" stroke-width="3.5"></path></g></svg>@else <svg class="w-5 h-5 rounded-full shrink-0" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#DE2910"></circle><polygon points="7,5.5 7.9,8.2 10.7,8.2 8.4,9.8 9.3,12.5 7,10.8 4.7,12.5 5.6,9.8 3.3,8.2 6.1,8.2" fill="#FFDE00"></polygon></svg>@endif
                   <span class="flex-1">{{ $label }}</span><span class="material-symbols-outlined text-[18px] text-primary lang-check" aria-hidden="true">check</span></a>
               </li>
@@ -330,88 +471,187 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           })();
           </script>
 
-          <!-- Quote List Icon + Badge -->
+          
+        </div>
+      </div>
+    </div>
+
+    <!-- Tầng 2: logo, tìm kiếm, hotline, báo giá -->
+    <div class="bg-surface border-b border-outline-variant">
+      <div class="max-w-[1440px] mx-auto px-page-margin py-3 flex items-center gap-4 lg:gap-6">
+        <a href="{{ route('home') }}" class="flex items-center gap-2.5 shrink-0" aria-label="Mixiang">
+          @if (setting('header_logo'))
+          <img src="{{ storage_url(setting('header_logo')) }}" alt="{{ setting('company_name') }}" class="h-11 sm:h-[52px] w-auto max-w-[240px] object-contain">
+          @else
+          @if (setting('site_logo'))<img src="{{ storage_url(setting('site_logo')) }}" alt="{{ setting('company_name') }}" class="w-11 h-11 rounded-full object-contain bg-white">@else<span class="w-11 h-11 rounded-full bg-on-surface text-surface flex items-center justify-center font-display text-title-md">M</span>@endif
+          <span class="flex flex-col leading-none"><span class="font-display text-[18px] sm:text-[20px] font-extrabold tracking-widest text-on-surface">MIXIANG</span><span class="font-label text-[10px] tracking-wide text-on-surface-variant mt-1">{{ __('Sơn & vật tư chống thấm') }}</span></span>
+          @endif
+        </a>
+        <form action="{{ route('products') }}" method="GET" role="search" class="flex-1 min-w-0 hidden md:flex items-center h-12 pl-4 pr-1.5 rounded-full border border-outline-variant bg-surface-container-low focus-within:border-primary focus-within:bg-surface">
+          <span class="material-symbols-outlined text-[20px] text-on-surface-variant mr-2" aria-hidden="true">search</span>
+          <input type="search" name="q" value="{{ request('q') }}" placeholder="{{ __('Tìm sơn, keo, màng chống thấm…') }}" aria-label="{{ __('Tìm sản phẩm') }}" class="flex-1 min-w-0 bg-transparent border-0 focus:ring-0 p-0 text-body-md placeholder:text-outline">
+          <button type="submit" class="h-9 px-5 rounded-full bg-brand text-white font-label text-label-md hover:bg-brand-dark">{{ __('Tìm kiếm') }}</button>
+        </form>
+        <div class="flex items-center gap-2 shrink-0">
           <a href="{{ route('quote') }}" onclick="event.preventDefault();mxOpenQuote()" aria-label="Danh sách báo giá" class="inline-flex items-center gap-2 min-h-[44px] px-3.5 py-2 rounded-full bg-surface-container-low text-on-surface hover:bg-primary-container">
-            <span class="material-symbols-outlined text-[20px] text-primary" aria-hidden="true">request_quote</span>
+            <span class="material-symbols-outlined text-[20px] text-primary" aria-hidden="true">shopping_cart</span>
             <span id="quote-count-badge" class="inline-flex items-center justify-center min-w-6 h-6 px-1.5 rounded-full bg-primary text-on-primary font-label text-label-sm tabular-nums">0</span>
           </a>
+          <a href="{{ $h }}#lien-he" class="hidden sm:inline-flex items-center justify-center min-h-[48px] px-7 rounded-full bg-brand text-white font-label text-label-lg whitespace-nowrap shadow-md hover:bg-brand-dark">{{ __('Nhận báo giá') }}</a>
+        </div>
+      </div>
+    </div>
 
-          <!-- Primary Pill CTA -->
-          <a href="{{ $h }}#lien-he" class="hidden sm:inline-flex items-center justify-center min-h-[44px] px-6 py-2.5 rounded-full bg-primary text-on-primary font-label text-label-lg whitespace-nowrap hover:bg-primary-hover">
-            <span>Nhận báo giá</span>
-          </a>
+    <!-- Tầng 3: thanh menu màu thương hiệu (dính khi cuộn) -->
+    <header class="sticky top-0 z-30 bg-brand text-white shadow-md">
+      <div class="max-w-[1440px] mx-auto px-page-margin">
+        @php
+          $navPath = rtrim(request()->getPathInfo(), '/') ?: '/';
+          $navOn = function ($u) use ($navPath) {
+            if (str_contains($u, '#')) { return false; }
+            $p = rtrim((string) parse_url($u, PHP_URL_PATH), '/') ?: '/';
+            return $p === '/' ? $navPath === '/' : ($navPath === $p || str_starts_with($navPath, $p.'/'));
+          };
+        @endphp
+        <nav aria-label="Điều hướng chính" class="hidden lg:flex items-center justify-between h-[52px] font-label text-[13.5px] font-semibold uppercase tracking-[0.03em]">
+          @foreach ($mxNav as $it)
+          @php $on = $navOn($it['url']) || collect($it['children'])->contains(fn ($c) => $navOn($c['url'])); @endphp
+          @if ($it['children'])
+          <div class="group relative h-full">
+            <a href="{{ $it['url'] }}" class="h-full inline-flex items-center gap-1 border-b-[3px] {{ $on ? 'border-white' : 'border-transparent group-hover:border-white/50' }}">{{ $it['name'] }}<span class="material-symbols-outlined text-[18px]" aria-hidden="true">expand_more</span></a>
+            <div class="invisible opacity-0 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100 transition absolute left-0 top-full min-w-[280px] bg-surface text-on-surface rounded-b-xl shadow-xl border border-outline-variant py-2 normal-case tracking-normal font-normal">
+              @foreach ($it['children'] as $c)
+              <a href="{{ $c['url'] }}" target="{{ $c['target'] }}" class="flex items-center gap-3 px-4 py-2.5 hover:bg-brand-soft">@if ($c['image'])<img src="{{ $c['image'] }}" alt="" class="w-9 h-9 rounded-lg object-cover bg-surface-container-low">@endif<span class="font-label text-label-lg">{{ $c['name'] }}</span></a>
+              @endforeach
+              <a href="{{ $it['url'] }}" class="flex items-center gap-1 px-4 py-2.5 mt-1 border-t border-outline-variant text-primary font-label text-label-md hover:bg-brand-soft">{{ __('Xem tất cả sản phẩm') }}<span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span></a>
+            </div>
+          </div>
+          @else
+          <a href="{{ $it['url'] }}" target="{{ $it['target'] }}" class="h-full inline-flex items-center border-b-[3px] {{ $on ? 'border-white' : 'border-transparent hover:border-white/50' }}">{{ $it['name'] }}</a>
+          @endif
+          @endforeach
+        </nav>
+        <!-- Mobile -->
+        <div class="lg:hidden flex items-center justify-between h-12">
+          <button type="button" id="mnav-btn" aria-expanded="false" aria-controls="mnav" class="inline-flex items-center gap-2 font-label text-[13.5px] font-semibold uppercase tracking-[0.03em]"><span class="material-symbols-outlined" aria-hidden="true">menu</span>Menu</button>
+          <form action="{{ route('products') }}" method="GET" role="search" class="flex items-center h-9 pl-3 pr-1 rounded-full bg-white/15"><input type="search" name="q" placeholder="{{ __('Tìm sản phẩm') }}" aria-label="{{ __('Tìm sản phẩm') }}" class="w-32 bg-transparent border-0 focus:ring-0 p-0 text-[14px] text-white placeholder:text-white/70"><button class="w-8 h-8 flex items-center justify-center" aria-label="{{ __('Tìm kiếm') }}"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">search</span></button></form>
+        </div>
+        <div id="mnav" hidden class="lg:hidden pb-3 grid gap-1 font-label text-[13.5px] font-semibold uppercase tracking-[0.03em]">
+          @foreach ($mxNav as $it)
+          <a href="{{ $it['url'] }}" target="{{ $it['target'] }}" class="py-2.5 border-t border-white/15">{{ $it['name'] }}</a>
+          @foreach ($it['children'] as $c)<a href="{{ $c['url'] }}" class="py-2.5 border-t border-white/15 pl-4 font-normal normal-case">{{ $c['name'] }}</a>@endforeach
+          @endforeach
         </div>
       </div>
     </header>
+    <script>
+      (function () { var b = document.getElementById('mnav-btn'), m = document.getElementById('mnav'); if (!b) return; b.addEventListener('click', function () { m.hidden = !m.hidden; b.setAttribute('aria-expanded', !m.hidden); }); })();
+    </script>
 
 <main id="top" class="flex-1">
 @yield('content')
 </main>
 
-    <footer class="bg-on-surface text-surface">
-      <div class="max-w-[1200px] mx-auto px-page-margin py-14 grid grid-cols-1 md:grid-cols-12 gap-gutter-xl">
-        <!-- Col 1: Company Info + Fanpage -->
-        <div class="md:col-span-4 flex flex-col gap-4">
-          <div class="flex items-center gap-3">
-            <div class="flex flex-col items-center">
-              <span class="w-10 h-10 rounded-full bg-surface text-on-surface flex items-center justify-center font-display text-title-md">M</span>
-              <span class="font-display text-label-sm text-surface tracking-widest mt-0.5">MIXIANG</span>
+    @php
+      $mxHot = collect([setting('contact_hotline') ?: setting('contact_phone')])->merge(array_filter(array_map('trim', explode('|', (string) setting('contact_hotlines_extra')))))->filter()->unique()->values();
+      $mxFan = fanpage_src(500, 380); $mxMap = map_src();
+      $mxAddr = setting('contact_address'); $mxWh = setting('contact_warehouse_address');
+    @endphp
+    <footer class="bg-brand-dark text-surface">
+      <!-- Hàng 1: thông tin công ty (ngang) -->
+      <div class="max-w-[1440px] mx-auto px-page-margin pt-14 pb-10 flex flex-col gap-gutter-xl">
+        <div class="flex flex-wrap items-start justify-between gap-gutter-lg">
+          <div class="max-w-[520px] flex flex-col gap-3">
+            <div class="flex items-center gap-3">
+              @php $flogo = setting('footer_logo') ?: setting('header_logo'); @endphp
+              @if ($flogo)
+              <img src="{{ storage_url($flogo) }}" alt="{{ setting('company_name') }}" class="h-12 w-auto max-w-[240px] object-contain">
+              @else
+              @if (setting('site_logo'))<img src="{{ storage_url(setting('site_logo')) }}" alt="{{ setting('company_name') }}" class="w-11 h-11 rounded-full object-contain bg-white shrink-0">@else<span class="w-11 h-11 rounded-full bg-surface text-on-surface flex items-center justify-center font-display text-title-md shrink-0">M</span>@endif
+              <div>
+                <p class="font-display text-[18px] font-extrabold tracking-widest leading-none">MIXIANG</p>
+                <p class="font-label text-label-md text-surface/75 mt-1 uppercase">{{ setting('company_name') }}</p>
+              </div>
+              @endif
             </div>
-            <div>
-              <p class="font-title text-title-md text-surface">CÔNG TY TNHH TM MIXIANG</p>
-              <p class="font-label text-label-md text-surface/75 tabular-nums">MST: {{ setting('company_tax_code') }}</p>
-            </div>
+            @if (setting('footer_about'))<p class="text-body-md text-surface/75 text-pretty">{{ setting('footer_about') }}</p>@endif
+          </div>
+          <div class="flex items-center gap-2" aria-label="{{ __('Liên hệ') }}">
+            <a href="tel:{{ preg_replace('/[^0-9+]/', '', (string) $mxHot->first()) }}" aria-label="{{ __('Gọi') }} {{ $mxHot->first() }}" class="w-11 h-11 rounded-xl bg-white/10 hover:bg-white/20 flex items-center justify-center"><span class="material-symbols-outlined text-[22px]" aria-hidden="true">call</span></a>
+            <a href="https://zalo.me/{{ $zaloNo }}" target="_blank" rel="noopener" aria-label="Zalo" class="w-11 h-11 rounded-xl bg-white/10 hover:bg-white/20 flex items-center justify-center font-display text-[13px] font-bold">Zalo</a>
+            @if (setting('contact_email'))<a href="mailto:{{ setting('contact_email') }}" aria-label="Email" class="w-11 h-11 rounded-xl bg-white/10 hover:bg-white/20 flex items-center justify-center"><span class="material-symbols-outlined text-[22px]" aria-hidden="true">mail</span></a>@endif
+            @if ($mxCatalog ?? null)<a href="{{ $mxCatalog }}" target="_blank" rel="noopener" aria-label="Catalogue" class="w-11 h-11 rounded-xl bg-white/10 hover:bg-white/20 flex items-center justify-center"><span class="material-symbols-outlined text-[22px]" aria-hidden="true">download</span></a>@endif
+          </div>
+        </div>
+
+        <ul class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-gutter-lg gap-y-gutter-md border-t border-surface/15 pt-gutter-xl">
+          <li class="flex items-start gap-3"><span class="w-10 h-10 rounded-full bg-white/10 text-accent-light flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">call</span></span><span class="flex flex-col gap-1"><span class="font-label text-label-sm text-surface/65">Hotline</span>@foreach ($mxHot as $hn)<a href="tel:{{ preg_replace('/[^0-9+]/', '', $hn) }}" class="font-title text-title-md tabular-nums hover:underline">{{ $hn }}</a>@endforeach</span></li>
+          <li class="flex items-start gap-3"><span class="w-10 h-10 rounded-full bg-white/10 text-accent-light flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">mail</span></span><span class="flex flex-col gap-1 min-w-0"><span class="font-label text-label-sm text-surface/65">Email &amp; Zalo</span>@if (setting('contact_email'))<a href="mailto:{{ setting('contact_email') }}" class="font-title text-title-md hover:underline break-all">{{ setting('contact_email') }}</a>@endif<a href="https://zalo.me/{{ $zaloNo }}" target="_blank" rel="noopener" class="font-title text-title-md tabular-nums hover:underline">Zalo: {{ setting('contact_zalo_phone') ?: $mxHot->first() }}</a></span></li>
+          <li class="flex items-start gap-3"><span class="w-10 h-10 rounded-full bg-white/10 text-accent-light flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">location_on</span></span><span class="flex flex-col gap-1"><span class="font-label text-label-sm text-surface/65">{{ __('Địa chỉ') }}</span>@if ($mxAddr)<span class="font-label text-label-lg text-surface">{{ $mxAddr }}</span>@endif @if ($mxWh && $mxWh !== $mxAddr)<span class="font-label text-label-md text-surface/80"><span class="text-surface/65">{{ __('Kho') }}:</span> {{ $mxWh }}</span>@endif</span></li>
+          <li class="flex items-start gap-3"><span class="w-10 h-10 rounded-full bg-white/10 text-accent-light flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">schedule</span></span><span class="flex flex-col gap-1"><span class="font-label text-label-sm text-surface/65">{{ __('Giờ làm việc') }}</span><span class="font-title text-title-md tabular-nums">{{ setting('contact_working_hours') }}</span></span></li>
+        </ul>
+      </div>
+
+      <!-- Hàng 2: Danh mục | Chính sách | Fanpage | Bản đồ -->
+      <div class="border-t border-surface/15">
+        <div class="max-w-[1440px] mx-auto px-page-margin py-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-[1fr_1fr_1.35fr_1.35fr] gap-gutter-xl items-start">
+          <div class="flex flex-col gap-2.5">
+            <h3 class="font-label text-label-lg text-surface mb-1 uppercase tracking-wider">Danh mục</h3>
+            @foreach ($mxCategories as $c)
+            <a href="{{ route('products', ['nhom' => $c['slug']]) }}" class="text-body-md text-surface/75 hover:text-surface">{{ $c['name'] }}</a>
+            @endforeach
           </div>
 
-          <div class="flex flex-col gap-1.5 text-surface/80">
-            <p class="font-body text-body-md">Kho: {{ setting('contact_warehouse_address') }}</p>
-            <p class="font-label text-label-md text-surface tabular-nums">Hotline: {{ setting('contact_hotline') ?: setting('contact_phone') }}@if (setting('contact_hotlines_extra')) · {{ str_replace('|', ' · ', setting('contact_hotlines_extra')) }}@endif</p>
+          <div class="flex flex-col gap-2.5">
+            <h3 class="font-label text-label-lg text-surface mb-1 uppercase tracking-wider">Chính sách &amp; Hỗ trợ</h3>
+            @foreach ($mxFooterNav as $it)
+            <a href="{{ $it['url'] }}" target="{{ $it['target'] }}" class="text-body-md text-surface/75 hover:text-surface">{{ $it['name'] }}</a>
+            @endforeach
           </div>
 
-          <a href="{{ setting('social_facebook') }}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 self-start px-4 py-2 rounded-full bg-primary text-on-primary font-label text-label-md hover:bg-primary-hover">
-            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">share</span>
-            <span>Fanpage Mixiang</span>
-          </a>
-        </div>
-
-        <!-- Col 2: Danh mục -->
-        <div class="md:col-span-2 flex flex-col gap-2.5">
-          <h3 class="font-label text-label-lg text-surface mb-1">Danh mục</h3>
-          @foreach ($mxCategories as $c)
-          <a href="{{ route('products', ['nhom' => $c['slug']]) }}" class="text-body-md text-surface/75 hover:text-surface">{{ $c['name'] }}</a>
-          @endforeach
-          <a href="{{ route('documents') }}" class="text-body-md text-surface/75 hover:text-surface">Catalog &amp; MSDS</a>
-          <a href="{{ $h }}#chung-chi" class="text-body-md text-surface/75 hover:text-surface">Chứng chỉ</a>
-        </div>
-
-        <!-- Col 3: Chính sách & Trang -->
-        <div class="md:col-span-3 flex flex-col gap-2.5">
-          <h3 class="font-label text-label-lg text-surface mb-1">Chính sách &amp; Hỗ trợ</h3>
-          <a href="{{ $h }}#lien-he" class="text-body-md text-surface/75 hover:text-surface">Chính sách bảo mật</a>
-          <a href="{{ $h }}#lien-he" class="text-body-md text-surface/75 hover:text-surface">Điều khoản sử dụng</a>
-          <a href="{{ $h }}#dai-ly" class="text-body-md text-surface/75 hover:text-surface">Chính sách đại lý &amp; sỉ</a>
-          <a href="{{ $h }}#lien-he" class="text-body-md text-surface/75 hover:text-surface">Hướng dẫn đặt báo giá</a>
-        </div>
-
-        <!-- Col 4: Map Card -->
-        <div class="md:col-span-3 flex flex-col gap-2.5">
-          <h3 class="font-label text-label-lg text-surface mb-1">Bản đồ kho Hà Nội</h3>
-          <div class="rounded-xl bg-surface/10 border border-surface/20 p-4 flex flex-col gap-3">
-            <div class="flex items-start gap-2.5">
-              <span class="material-symbols-outlined text-[22px] text-accent-light shrink-0" aria-hidden="true">location_on</span>
-              <p class="font-label text-label-md text-surface/90">{{ setting('contact_warehouse_address') }}</p>
+          <div class="flex flex-col gap-3 min-w-0">
+            <h3 class="font-label text-label-lg text-surface mb-1 uppercase tracking-wider">Fanpage Mixiang</h3>
+            @if ($mxFan)
+            <div id="fb-box" class="rounded-xl overflow-hidden bg-surface/10 border border-surface/20 h-[380px]">
+              <iframe id="fb-frame" title="Facebook Fanpage Mixiang" data-src="{{ $mxFan }}" height="380" class="block border-0" style="max-width:100%;overflow:hidden" scrolling="no" allow="encrypted-media" referrerpolicy="origin-when-cross-origin"></iframe>
             </div>
-            <a href="{{ setting('contact_map_url') }}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1.5 min-h-[40px] px-4 py-2 rounded-full bg-surface text-on-surface font-label text-label-md hover:bg-primary-container">
-              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">map</span>
-              <span>Mở Google Maps</span>
-            </a>
+            <script>
+            (function () {
+              var f = document.getElementById('fb-frame'); if (!f) return;
+              function load() {
+                var w = Math.min(500, Math.max(180, Math.floor(f.parentElement.clientWidth))), u = new URL(f.getAttribute('data-src'));
+                u.searchParams.set('width', w); f.width = w; f.src = u.toString();
+              }
+              if ('IntersectionObserver' in window) { new IntersectionObserver(function (e, o) { if (e[0].isIntersecting) { o.disconnect(); load(); } }, { rootMargin: '400px' }).observe(f); } else { load(); }
+            })();
+            </script>
+            @endif
+            @if (setting('social_facebook'))
+            <a href="{{ setting('social_facebook') }}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 self-start px-4 py-2 rounded-full bg-primary text-on-primary font-label text-label-md hover:bg-primary-hover"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">open_in_new</span><span>{{ __('Mở Fanpage') }}</span></a>
+            @endif
+            @php $mxSocial = array_filter(['YouTube' => setting('social_youtube'), 'TikTok' => setting('social_tiktok'), 'WhatsApp' => setting('social_whatsapp') ? 'https://wa.me/'.preg_replace('/\D/', '', setting('social_whatsapp')) : null]); @endphp
+            @if ($mxSocial || setting('social_wechat'))
+            <div class="flex flex-wrap gap-2">@foreach ($mxSocial as $nm => $lk)<a href="{{ $lk }}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-full border border-surface/25 text-surface/85 hover:bg-white/10 font-label text-label-md">{{ $nm }}</a>@endforeach @if (setting('social_wechat'))<span class="px-3 py-1.5 rounded-full border border-surface/25 text-surface/85 font-label text-label-md">WeChat: <b class="select-all">{{ setting('social_wechat') }}</b></span>@endif</div>
+            @endif
+          </div>
+
+          <div class="flex flex-col gap-3 min-w-0">
+            <h3 class="font-label text-label-lg text-surface mb-1 uppercase tracking-wider">{{ __('Bản đồ kho Hà Nội') }}</h3>
+            @if ($mxMap)
+            <div class="rounded-xl overflow-hidden border border-surface/20 h-[380px]">
+              <iframe title="{{ __('Bản đồ') }}" src="{{ $mxMap }}" class="block w-full h-full border-0" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+            </div>
+            @endif
+            @if (map_link())
+            <a href="{{ map_link() }}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 self-start px-4 py-2 rounded-full bg-surface text-on-surface font-label text-label-md hover:bg-primary-container"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">map</span><span>{{ __('Mở Google Maps') }}</span></a>
+            @endif
           </div>
         </div>
       </div>
 
       <div class="border-t border-surface/15">
-        <div class="max-w-[1200px] mx-auto px-page-margin py-5 flex flex-wrap items-center justify-between gap-gutter-md text-surface/65">
-          <p class="font-label text-label-md">© {{ date('Y') }} {{ setting('company_name') }}.</p>
+        <div class="max-w-[1440px] mx-auto px-page-margin py-5 flex flex-wrap items-center justify-between gap-x-gutter-lg gap-y-2 text-surface/65">
+          <p class="font-label text-label-md">{{ setting('footer_copyright') ?: '© '.date('Y').' '.setting('company_name') }}@if (setting('company_tax_code')) · {{ __('Mã số thuế') }}: <span class="tabular-nums">{{ setting('company_tax_code') }}</span>@endif @if (setting('company_license')) · {{ setting('company_license') }}@endif @if (setting('company_legal_rep')) · {{ __('Người đại diện') }}: {{ setting('company_legal_rep') }}@endif</p>
           <p class="font-label text-label-md">{{ setting('site_domain') }}</p>
         </div>
       </div>
@@ -421,15 +661,15 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
 </div>
 
-  <!-- Nút nổi: Zalo + Gọi điện (nháy) -->
-  <div class="fixed right-4 bottom-4 sm:right-6 sm:bottom-6 z-40 flex flex-col items-end gap-3">
-    <a href="https://zalo.me/{{ $zaloNo }}" target="_blank" rel="noopener" aria-label="Nhắn Zalo Mixiang" class="w-14 h-14 rounded-full bg-[#0068FF] text-white shadow-lg flex items-center justify-center font-display text-[13px] font-bold tracking-tight hover:scale-105 transition-transform">Zalo</a>
-    <a href="tel:{{ hotline_tel() }}" aria-label="Gọi Mixiang {{ setting('contact_hotline') ?: setting('contact_phone') }}" class="group flex items-center gap-2">
-      <span class="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-surface text-on-surface border border-outline-variant shadow-md font-label text-label-lg tabular-nums"><span class="w-2 h-2 rounded-full bg-error mx-blink" aria-hidden="true"></span>{{ setting('contact_hotline') ?: setting('contact_phone') }}</span>
-      <span class="mx-call w-14 h-14 rounded-full bg-primary text-on-primary shadow-lg flex items-center justify-center">
+  <!-- Nút nổi bên phải: Gọi (nháy) + Zalo -->
+  <div class="fixed right-3 bottom-4 sm:right-5 sm:bottom-6 z-40 flex flex-col items-end gap-3">
+    <a href="tel:{{ hotline_tel() }}" aria-label="Gọi Mixiang {{ setting('contact_hotline') ?: setting('contact_phone') }}" class="group flex flex-row-reverse items-center gap-2">
+      <span class="mx-call w-[52px] h-[52px] rounded-full bg-surface text-brand ring-2 ring-brand ring-offset-2 ring-offset-white shadow-lg flex items-center justify-center">
         <span class="material-symbols-outlined mx-ring text-[26px]" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">call</span>
       </span>
+      <span class="hidden group-hover:sm:inline-flex group-focus-visible:sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-surface text-on-surface border border-outline-variant shadow-md font-label text-label-lg tabular-nums"><span class="w-2 h-2 rounded-full bg-error mx-blink" aria-hidden="true"></span>{{ setting('contact_hotline') ?: setting('contact_phone') }}</span>
     </a>
+    <a href="https://zalo.me/{{ $zaloNo }}" target="_blank" rel="noopener" aria-label="Nhắn Zalo Mixiang" class="w-[52px] h-[52px] rounded-full bg-surface text-[#0068FF] ring-2 ring-[#0068FF] ring-offset-2 ring-offset-white shadow-lg flex items-center justify-center font-display text-[13px] font-bold tracking-tight hover:scale-105 transition-transform">Zalo</a>
   </div>
 
   <!-- Thông báo nhỏ khi thêm vào báo giá -->
@@ -449,7 +689,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       </div>
       <div id="qd-list" class="flex-1 overflow-y-auto p-4 flex flex-col gap-3"></div>
       <div class="p-4 border-t border-outline-variant flex flex-col gap-3">
-        <p class="font-label text-label-sm text-on-surface-variant">Giá đại lý đã gồm VAT, chưa gồm vận chuyển. Mixiang báo giá theo số lượng và khu vực.</p>
+        <p class="font-label text-label-sm text-on-surface-variant">{{ ct('quote.note') }}</p>
         <div class="flex items-center gap-2">
           <button type="button" id="qd-clear" class="min-h-[48px] px-4 rounded-full font-label text-label-md text-on-surface-variant hover:text-error">Xóa hết</button>
           <button type="button" id="qd-go" class="flex-1 inline-flex items-center justify-center gap-2 min-h-[48px] px-5 rounded-full bg-primary text-on-primary font-label text-label-lg hover:bg-primary-hover">Điền thông tin nhận báo giá<span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span></button>
@@ -491,7 +731,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       }
       function emptyHtml(compact) {
         return '<div class="flex flex-col items-center justify-center text-center gap-2 ' + (compact ? 'py-4' : 'py-12') + ' text-on-surface-variant">' +
-          '<span class="material-symbols-outlined text-[32px]" aria-hidden="true">request_quote</span>' +
+          '<span class="material-symbols-outlined text-[32px]" aria-hidden="true">shopping_cart</span>' +
           '<span class="text-body-md">' + T('Chưa chọn sản phẩm nào.') + (compact ? ' ' + T('Bạn có thể ghi nhu cầu vào ô Ghi chú.') : '') + '</span>' +
           '<a href="' + MX_HOME + '#tat-ca-san-pham" ' + (compact ? '' : 'data-qd-close ') + 'class="font-label text-label-md text-primary hover:underline">Xem tất cả sản phẩm</a></div>';
       }
@@ -556,24 +796,29 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         var ph = form.elements['phone'], ok = mxPhoneOk(ph.value);
         form.querySelector('.lf-err').classList.toggle('hidden', ok);
         ph.classList.toggle('border-error', !ok);
+        var em = form.elements['email'], eok = mxEmailOk(em.value);
+        form.querySelector('.lf-err-mail').classList.toggle('hidden', eok);
+        em.classList.toggle('border-error', !eok);
         if (!ok) { ph.focus(); return; }
+        if (!eok) { em.focus(); return; }
         var ctype = (form.querySelector('[name=ctype]:checked') || {}).value || '';
         var data = {
-          type: 'bao-gia', phone: ph.value.trim(), name: form.elements['name'].value.trim(), ctype: ctype,
-          province: form.elements['province'].value.trim(), shop: form.elements['shop'].value.trim(), note: form.elements['note'].value.trim(),
+          type: 'bao-gia', website: form.elements['website'] ? form.elements['website'].value : '', phone: ph.value.trim(), email: em.value.trim(), ctype: ctype,
+          shop: form.elements['shop'].value.trim(), note: form.elements['note'].value.trim(),
           items: MXQ.get().map(function (x) { return { id: x.id, name: mxProduct(x.id).name, size: x.size, qty: x.qty }; })
         };
         lastText = 'Yêu cầu báo giá Mixiang\n' +
-          'SĐT: ' + data.phone + (data.name ? ' · ' + data.name : '') + '\n' +
+          'SĐT: ' + data.phone + '\nEmail: ' + data.email + '\n' +
           (ctype ? 'Khách: ' + ctype + '\n' : '') +
           (data.shop ? 'Cửa hàng/Công ty: ' + data.shop + '\n' : '') +
-          (data.province ? 'Khu vực: ' + data.province + '\n' : '') +
           (data.items.length ? 'Sản phẩm:\n' + MXQ.text() + '\n' : '') +
           (data.note ? 'Ghi chú: ' + data.note : '');
-        mxSend(data);
-        document.getElementById('lead-phone').textContent = data.phone;
-        document.getElementById('lead-done').hidden = false;
-        MXQ.clear(); form.elements['note'].value = '';
+        mxSend(data).then(function (r) {
+          if (!r || !r.ok) return;
+          document.getElementById('lead-phone').textContent = data.phone;
+          document.getElementById('lead-done').hidden = false;
+          MXQ.clear(); form.elements['note'].value = '';
+        });
       });
       var zb = document.getElementById('lead-zalo');
       if (zb) zb.addEventListener('click', function () {
@@ -585,5 +830,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   </script>
 @include('frontend.partials.product-popup')
 @stack('scripts')
+  {!! setting('custom_body_code') !!}
 </body>
 </html>

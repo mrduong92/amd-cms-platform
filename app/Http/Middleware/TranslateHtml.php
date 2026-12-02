@@ -16,9 +16,12 @@ class TranslateHtml
     public function handle(Request $request, Closure $next)
     {
         $response = $next($request);
-        $locale = app()->getLocale();
+        $admin = $request->is('admin*');
+        // Trang quản trị dịch nhãn theo ngôn ngữ đang chọn ở công tắc VI/EN/中文; website theo ngôn ngữ của khách.
+        $locale = $admin ? admin_lang() : app()->getLocale();
         $type = (string) $response->headers->get('Content-Type');
-        if ($locale === 'vi' || ! str_contains($type, 'text/html') || $request->is('admin*', 'filemanager*')) {
+        // Trang Hướng dẫn là tài liệu dài tiếng Việt, không dịch bằng từ điển.
+        if ($locale === 'vi' || ! str_contains($type, 'text/html') || $request->is('filemanager*', 'admin/huong-dan*')) {
             return $response;
         }
 
@@ -26,6 +29,14 @@ class TranslateHtml
         $dict = is_file($path) ? (json_decode(file_get_contents($path), true) ?: []) : [];
         $html = $response->getContent();
         $missing = [];
+
+        // Nội dung ô nhập (<textarea>) không bao giờ được dịch: nó được gửi lại khi lưu form.
+        $keep = [];
+        $html = preg_replace_callback('/<textarea\b[^>]*>.*?<\/textarea>/su', function ($m) use (&$keep) {
+            $keep[] = $m[0];
+
+            return '<!--mxkeep'.(count($keep) - 1).'-->';
+        }, $html);
 
         $look = function (string $raw) use ($dict, &$missing): ?string {
             $key = trim(html_entity_decode($raw, ENT_QUOTES | ENT_HTML5, 'UTF-8'));
@@ -82,6 +93,7 @@ class TranslateHtml
             file_put_contents($file, implode("\n", array_unique(array_merge($old, array_keys($missing))))."\n");
         }
 
+        $html = preg_replace_callback('/<!--mxkeep(\d+)-->/', fn ($m) => $keep[(int) $m[1]], $html);
         $response->setContent($html);
 
         return $response;

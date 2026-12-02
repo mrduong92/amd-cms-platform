@@ -16,7 +16,7 @@
         @csrf
         @method('PUT')
         <div class="row">
-            <div class="col-md-8">
+            <div class="col-lg-8">
                 <!-- Basic Info -->
                 <div class="card">
                     <div class="card-header">
@@ -132,9 +132,11 @@
                         </button>
                     </div>
                 </div>
+            @include('admin.partials.translations', ['model' => $product, 'fields' => \App\Models\Product::TRANSLATABLE])
             </div>
 
-            <div class="col-md-4">
+            <div class="col-lg-4 mx-side">
+                @include('admin.partials.publish-box', ['back' => route('admin.products.index'), 'label' => 'Cập nhật', 'model' => $product])
                 <!-- Settings -->
                 <div class="card">
                     <div class="card-header">
@@ -194,7 +196,7 @@
 
                         <div class="mb-3">
                             <p class="text-muted mb-1">Slug: <code>{{ $product->slug }}</code></p>
-                            <p class="text-muted mb-0">Tạo: {{ $product->created_at->format('d/m/Y H:i') }}</p>
+                            <p class="text-muted mb-0">Tạo: <span>{{ $product->created_at->format('d/m/Y H:i') }}</span></p>
                         </div>
                     </div>
                 </div>
@@ -241,7 +243,7 @@
                                 <div class="invalid-feedback">{{ $message }}</div>
                             @enderror
                             <div class="mt-2">
-                                <img id="image_preview" src="{{ $product->image ? asset('storage/' . $product->image) : '' }}" alt="" class="img-thumbnail" style="max-width: 200px; {{ $product->image ? '' : 'display:none;' }}">
+                                <img id="image_preview" src="{{ $product->image ? storage_url($product->image) : '' }}" alt="" class="img-thumbnail" style="max-width: 200px; {{ $product->image ? '' : 'display:none;' }}">
                             </div>
                         </div>
 
@@ -273,7 +275,7 @@
                                 @foreach($product->images as $img)
                                     <div class="col-4" data-id="{{ $img->id }}">
                                         <div class="position-relative">
-                                            <img src="{{ asset('storage/' . $img->image) }}" alt="" class="img-thumbnail w-100" style="height: 80px; object-fit: cover;">
+                                            <img src="{{ storage_url($img->image) }}" alt="" class="img-thumbnail w-100" style="height: 80px; object-fit: cover;">
                                             <button type="button" class="btn btn-sm btn-danger position-absolute top-0 end-0" onclick="deleteImage({{ $img->id }})">
                                                 <i class="bi bi-x"></i>
                                             </button>
@@ -285,22 +287,10 @@
                     </div>
                 </div>
 
-                <!-- Actions -->
-                <div class="card">
-                    <div class="card-body">
-                        <button type="submit" class="btn btn-primary w-100 mb-2">
-                            <i class="bi bi-check-circle me-1"></i> Cập nhật
-                        </button>
-                        <a href="{{ route('admin.products.index') }}" class="btn btn-secondary w-100">
-                            <i class="bi bi-x-circle me-1"></i> Hủy
-                        </a>
-                    </div>
-                </div>
             </div>
         </div>
     
-    @include('admin.partials.translations', ['model' => $product, 'fields' => \App\Models\Product::TRANSLATABLE])
-    </form>
+</form>
 @endsection
 
 @push('scripts')

@@ -15,7 +15,7 @@
     <form action="{{ route('admin.products.store') }}" method="POST" enctype="multipart/form-data">
         @csrf
         <div class="row">
-            <div class="col-md-8">
+            <div class="col-lg-8">
                 <!-- Basic Info -->
                 <div class="card">
                     <div class="card-header">
@@ -115,9 +115,11 @@
                         </button>
                     </div>
                 </div>
+            @include('admin.partials.translations', ['model' => new \App\Models\Product, 'fields' => \App\Models\Product::TRANSLATABLE])
             </div>
 
-            <div class="col-md-4">
+            <div class="col-lg-4 mx-side">
+                @include('admin.partials.publish-box', ['back' => route('admin.products.index'), 'label' => 'Lưu'])
                 <!-- Settings -->
                 <div class="card">
                     <div class="card-header">
@@ -248,22 +250,10 @@
                     </div>
                 </div>
 
-                <!-- Actions -->
-                <div class="card">
-                    <div class="card-body">
-                        <button type="submit" class="btn btn-primary w-100 mb-2">
-                            <i class="bi bi-check-circle me-1"></i> Lưu sản phẩm
-                        </button>
-                        <a href="{{ route('admin.products.index') }}" class="btn btn-secondary w-100">
-                            <i class="bi bi-x-circle me-1"></i> Hủy
-                        </a>
-                    </div>
-                </div>
             </div>
         </div>
     
-    @include('admin.partials.translations', ['model' => new \App\Models\Product, 'fields' => \App\Models\Product::TRANSLATABLE])
-    </form>
+</form>
 @endsection
 
 @push('scripts')

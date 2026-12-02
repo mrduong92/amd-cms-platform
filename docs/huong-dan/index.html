@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hướng dẫn sử dụng website & trang quản trị Mixiang</title>
+<style>
+  :root{--brand:#0F4C81;--brand-dark:#0A3A64;--soft:#F1F6FA;--line:#D5E7F2;--ink:#0E1116;--mute:#5B6670;--warn:#FFF4DB;--warn-line:#F2C94C;--ok:#E8F6EE;--ok-line:#2E9E6B;--tip:#E8F0F8}
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;scroll-padding-top:20px}
+  body{margin:0;font:16px/1.7 Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:#fff}
+  .layout{display:grid;grid-template-columns:290px minmax(0,1fr);min-height:100vh}
+  nav.toc{position:sticky;top:0;height:100vh;overflow-y:auto;background:var(--brand-dark);color:#fff;padding:24px 18px}
+  nav.toc .logo{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.18em;margin-bottom:4px}
+  nav.toc .logo b{width:34px;height:34px;border-radius:50%;background:#fff;color:var(--brand);display:flex;align-items:center;justify-content:center;letter-spacing:0}
+  nav.toc small{display:block;color:#9ec4e6;margin-bottom:18px}
+  nav.toc a{display:block;color:#dbe9f6;text-decoration:none;padding:6px 10px;border-radius:8px;font-size:14px;line-height:1.35}
+  nav.toc a:hover{background:rgba(255,255,255,.1);color:#fff}
+  nav.toc a.h{font-weight:700;color:#fff;margin-top:10px}
+  nav.toc a.s{padding-left:22px;font-size:13px;color:#b9d3ec}
+  main{max-width:1020px;padding:0 48px 80px}
+  .cover{padding:64px 0 36px;border-bottom:1px solid var(--line);margin-bottom:12px}
+  .cover .tag{display:inline-block;background:var(--tip);color:var(--brand);font-weight:700;font-size:12px;letter-spacing:.14em;text-transform:uppercase;padding:5px 12px;border-radius:99px}
+  .cover h1{font-size:40px;line-height:1.15;letter-spacing:-.02em;margin:16px 0 10px;color:var(--brand)}
+  .cover p{color:var(--mute);font-size:18px;margin:6px 0}
+  h2{font-size:30px;letter-spacing:-.015em;color:var(--brand);margin:56px 0 8px;padding-top:12px;border-top:3px solid var(--line)}
+  h2 .n{display:inline-flex;width:40px;height:40px;border-radius:12px;background:var(--brand);color:#fff;align-items:center;justify-content:center;font-size:20px;margin-right:12px;vertical-align:middle}
+  h3{font-size:21px;margin:34px 0 6px;color:var(--ink)}
+  h4{font-size:16px;margin:22px 0 4px;color:var(--brand)}
+  p{margin:10px 0}
+  ul,ol{padding-left:24px;margin:10px 0}
+  li{margin:5px 0}
+  code,kbd{background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:1px 6px;font:13.5px ui-monospace,Menlo,Consolas,monospace}
+  a{color:#1261A6}
+  figure{margin:18px 0 26px}
+  figure img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:14px;box-shadow:0 8px 28px rgba(15,76,129,.12)}
+  figure.half{max-width:640px}
+  figcaption{font-size:14px;color:var(--mute);margin-top:8px}
+  figcaption b{color:var(--brand)}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .box{border-radius:12px;padding:14px 18px;margin:18px 0;border:1px solid}
+  .box.tip{background:var(--tip);border-color:#c9d8e8}
+  .box.warn{background:var(--warn);border-color:var(--warn-line)}
+  .box.ok{background:var(--ok);border-color:var(--ok-line)}
+  .box b.t{display:block;margin-bottom:2px}
+  table{border-collapse:collapse;width:100%;margin:16px 0;font-size:15px}
+  th,td{border:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top}
+  th{background:var(--soft);color:var(--brand)}
+  .steps{counter-reset:s;list-style:none;padding:0}
+  .steps>li{counter-increment:s;position:relative;padding:4px 0 4px 48px;margin:10px 0}
+  .steps>li::before{content:counter(s);position:absolute;left:0;top:2px;width:34px;height:34px;border-radius:50%;background:var(--brand);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center}
+  .flow{display:flex;flex-wrap:wrap;gap:10px;align-items:stretch;margin:22px 0}
+  .flow div{flex:1 1 130px;background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:12px;font-size:14px;position:relative}
+  .flow div b{display:block;color:var(--brand);margin-bottom:2px}
+  .flow div:not(:last-child)::after{content:"›";position:absolute;right:-12px;top:50%;transform:translateY(-50%);font-size:26px;color:var(--brand);z-index:1}
+  .pill{display:inline-block;padding:1px 10px;border-radius:99px;font-size:13px;font-weight:700;color:#fff}
+  .pill.new{background:#dc3545}.pill.call{background:#e0a800}.pill.quo{background:#f97316}.pill.won{background:#198754}.pill.lost{background:#6c757d}
+  footer.end{margin-top:60px;padding-top:20px;border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+  @media (max-width:980px){.layout{grid-template-columns:1fr}nav.toc{position:static;height:auto}main{padding:0 20px 60px}.grid2{grid-template-columns:1fr}.cover h1{font-size:30px}}
+  @media print{nav.toc{display:none}.layout{display:block}main{max-width:none;padding:0}h2{break-before:page}figure,table,.box{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="layout">
+<nav class="toc" aria-label="Mục lục">
+  <div class="logo"><b>M</b> MIXIANG</div>
+  <small>Hướng dẫn sử dụng · 12/2026</small>
+  <a class="h" href="#tong-quan">1. Tổng quan</a>
+  <a class="h" href="#website">2. Website khách thấy gì</a>
+  <a class="s" href="#web-trang-chu">Trang chủ</a>
+  <a class="s" href="#web-san-pham">Sản phẩm & báo giá</a>
+  <a class="s" href="#web-khac">Tài liệu, blog, giới thiệu, liên hệ</a>
+  <a class="s" href="#web-ngon-ngu">3 ngôn ngữ</a>
+  <a class="h" href="#dang-nhap">3. Đăng nhập & vai trò</a>
+  <a class="h" href="#yeu-cau">4. Xử lý yêu cầu của khách</a>
+  <a class="h" href="#san-pham">5. Sản phẩm & tài liệu</a>
+  <a class="s" href="#sp-them">Thêm / sửa sản phẩm</a>
+  <a class="s" href="#sp-danh-muc">Danh mục</a>
+  <a class="s" href="#sp-tags">Tags & tình huống tư vấn</a>
+  <a class="s" href="#sp-tai-lieu">Tài liệu, MSDS, chứng chỉ</a>
+  <a class="h" href="#trang-chu-cms">6. Nội dung trang chủ</a>
+  <a class="s" href="#tc-banner">Banner</a>
+  <a class="s" href="#tc-danh-sach">Danh sách động & icon</a>
+  <a class="s" href="#tc-video">Video, đánh giá, hỏi đáp</a>
+  <a class="h" href="#bai-viet">7. Bài viết, trang tĩnh, menu</a>
+  <a class="h" href="#dich">8. Ngôn ngữ & dịch tự động</a>
+  <a class="h" href="#zalo">9. Người dùng & thông báo Zalo</a>
+  <a class="h" href="#cai-dat">10. Cài đặt</a>
+  <a class="s" href="#cd-lien-he">Liên hệ, mạng xã hội</a>
+  <a class="s" href="#cd-seo">SEO & theo dõi</a>
+  <a class="s" href="#cd-spam">Chống spam</a>
+  <a class="h" href="#dinh-ky">11. Việc định kỳ & sự cố</a>
+  <a class="h" href="#bang-tra">Phụ lục: sửa ở đâu?</a>
+</nav>
+
+<main>
+<header class="cover">
+  <span class="tag">Dành cho Giám đốc & nhân viên Mixiang</span>
+  <h1>Hướng dẫn sử dụng website và trang quản trị Mixiang</h1>
+  <p>Không cần biết lập trình. Mọi ảnh minh họa trong tài liệu được chụp từ chính website và trang quản trị đang chạy.</p>
+  <p><b>Website:</b> mixiangpaint.com · <b>Trang quản trị:</b> mixiangpaint.com/admin · <b>Hỗ trợ:</b> AMD AI Solutions, 033 588 9293, amdnewtech68@gmail.com</p>
+</header>
+
+<!-- ============ 1 ============ -->
+<h2 id="tong-quan"><span class="n">1</span>Tổng quan</h2>
+<p>Website Mixiang giới thiệu sản phẩm sơn và vật tư chống thấm, <b>không hiển thị giá</b>. Khách chọn sản phẩm, để lại số điện thoại; nhân viên nhận tin Zalo và gọi lại báo giá.</p>
+<div class="flow">
+  <div><b>1. Khách xem</b>Danh mục, chi tiết, tư vấn theo vấn đề</div>
+  <div><b>2. Thêm vào danh sách</b>Chọn quy cách, số lượng (không bắt buộc)</div>
+  <div><b>3. Gửi form</b>Số điện thoại + email, ghi chú</div>
+  <div><b>4. Lưu vào CMS</b>Mục “Yêu cầu báo giá”, kèm nguồn khách</div>
+  <div><b>5. Báo Zalo</b>Giám đốc và nhân viên đã gắn Zalo</div>
+  <div><b>6. Sale gọi lại</b>Báo giá, ghi chú, cập nhật trạng thái</div>
+</div>
+<div class="box tip"><b class="t">Ba việc quản trị làm nhiều nhất</b>
+  ① Xử lý yêu cầu khách mới (mục 4) · ② Cập nhật sản phẩm và tài liệu (mục 5) · ③ Sửa chữ, ảnh, banner ở trang chủ (mục 6).</div>
+
+<!-- ============ 2 ============ -->
+<h2 id="website"><span class="n">2</span>Website khách thấy gì</h2>
+<p>Phần này giúp bạn biết từng khối trên website do đâu mà có và sửa ở đâu (bảng tra nhanh ở cuối tài liệu).</p>
+
+<h3 id="web-trang-chu">2.1 Trang chủ</h3>
+<figure><img src="img/fe-home-hero.jpg" alt="Banner trang chủ" loading="lazy">
+<figcaption><b>Banner đầu trang:</b> các slide tự chuyển mỗi 6 giây (có mũi tên và chấm điều hướng), dòng nhãn ngắn bên dưới tiêu đề, nút <b>Nhận báo giá</b> và nút gọi hotline. Thanh xanh phía trên có hotline, nút Catalogue và chọn ngôn ngữ.</figcaption></figure>
+<div class="grid2">
+<figure><img src="img/fe-home-categories.jpg" alt="Dòng sản phẩm" loading="lazy"><figcaption><b>Dòng sản phẩm:</b> 3 nhóm; bấm vào để lọc danh sách sản phẩm ngay bên dưới.</figcaption></figure>
+<figure><img src="img/fe-home-orbit.jpg" alt="Sản phẩm nổi bật dạng bánh xe" loading="lazy"><figcaption><b>Sản phẩm nổi bật:</b> kéo “bánh xe” để xoay; tự xoay mỗi 5 giây. Sản phẩm nào được bật “Nổi bật” sẽ hiện ở đây.</figcaption></figure>
+<figure><img src="img/fe-home-advisor.jpg" alt="Tư vấn theo vấn đề" loading="lazy"><figcaption><b>Bạn đang gặp vấn đề gì?</b> Khách chọn tình huống (thấm, nứt, rỉ…), website gợi ý vật tư phù hợp.</figcaption></figure>
+<figure><img src="img/fe-home-dealer.jpg" alt="Mục đại lý" loading="lazy"><figcaption><b>Đại lý:</b> quyền lợi và form nhận bảng giá đại lý (số điện thoại + email).</figcaption></figure>
+<figure><img src="img/fe-home-docs.jpg" alt="Tài liệu và chứng chỉ" loading="lazy"><figcaption><b>Tài liệu & chứng chỉ:</b> catalog, MSDS theo sản phẩm, hướng dẫn thi công, thư viện chứng chỉ.</figcaption></figure>
+<figure><img src="img/fe-home-video.jpg" alt="Video thi công" loading="lazy"><figcaption><b>Video thi công:</b> bấm vào thẻ video sẽ mở cửa sổ phát ngay trên trang.</figcaption></figure>
+<figure><img src="img/fe-home-faq.jpg" alt="Câu hỏi thường gặp" loading="lazy"><figcaption><b>Hỏi đáp:</b> đồng thời cung cấp dữ liệu FAQ cho Google.</figcaption></figure>
+<figure><img src="img/fe-home-lead.jpg" alt="Form nhận báo giá" loading="lazy"><figcaption><b>Form nhận báo giá:</b> bắt buộc số điện thoại và email; có ô ghi chú và chọn “Bạn là”.</figcaption></figure>
+</div>
+<figure><img src="img/fe-footer.jpg" alt="Chân trang" loading="lazy"><figcaption><b>Chân trang:</b> thông tin công ty (hotline bấm gọi được), Danh mục, Chính sách & Hỗ trợ, Fanpage Facebook và bản đồ kho.</figcaption></figure>
+
+<h3 id="web-san-pham">2.2 Sản phẩm và danh sách báo giá</h3>
+<div class="grid2">
+<figure><img src="img/fe-products.jpg" alt="Danh sách sản phẩm" loading="lazy"><figcaption><b>Danh sách sản phẩm:</b> lọc theo nhóm, theo ứng dụng/vấn đề, tìm kiếm; 12 sản phẩm mỗi trang.</figcaption></figure>
+<figure><img src="img/fe-product-detail.jpg" alt="Chi tiết sản phẩm" loading="lazy"><figcaption><b>Chi tiết sản phẩm:</b> gallery có phóng to, quy cách, thông số, nút <b>Nhận báo giá sỉ</b>.</figcaption></figure>
+<figure><img src="img/fe-product-detail2.jpg" alt="Mô tả, hướng dẫn thi công, tài liệu" loading="lazy"><figcaption>Phía dưới: các tab <b>Mô tả</b>, <b>Hướng dẫn thi công</b>, <b>Tài liệu</b> và danh mục ở cột trái.</figcaption></figure>
+<figure><img src="img/fe-advisor.jpg" alt="Trang tư vấn theo vấn đề" loading="lazy"><figcaption><b>Tư vấn theo vấn đề:</b> chọn tình huống, có nút “Thêm tất cả vào báo giá”.</figcaption></figure>
+<figure><img src="img/fe-quote-drawer.jpg" alt="Ngăn kéo danh sách báo giá" loading="lazy"><figcaption><b>Danh sách báo giá</b> (biểu tượng giỏ ở đầu trang): khách chỉnh quy cách và số lượng.</figcaption></figure>
+<figure><img src="img/fe-quote.jpg" alt="Trang báo giá" loading="lazy"><figcaption><b>Trang /bao-gia:</b> form gửi yêu cầu kèm danh sách đã chọn.</figcaption></figure>
+</div>
+
+<h3 id="web-khac">2.3 Tài liệu, blog, giới thiệu, liên hệ</h3>
+<div class="grid2">
+<figure><img src="img/fe-documents.jpg" alt="Tài liệu" loading="lazy"><figcaption><b>Tài liệu:</b> Catalogue, TDS/MSDS theo sản phẩm, chứng chỉ.</figcaption></figure>
+<figure><img src="img/fe-blog.jpg" alt="Cẩm nang" loading="lazy"><figcaption><b>Cẩm nang (blog):</b> lọc theo chuyên mục, có thanh số liệu.</figcaption></figure>
+<figure><img src="img/fe-post.jpg" alt="Chi tiết bài viết" loading="lazy"><figcaption><b>Bài viết:</b> mục lục tự động ở cột phải, hộp báo giá, bài liên quan.</figcaption></figure>
+<figure><img src="img/fe-about.jpg" alt="Về Mixiang" loading="lazy"><figcaption><b>Về Mixiang:</b> trang tĩnh, kèm thông tin công ty và ảnh.</figcaption></figure>
+</div>
+<figure><img src="img/fe-contact.jpg" alt="Liên hệ" loading="lazy"><figcaption><b>Liên hệ:</b> thông tin liên hệ, bản đồ kho và form nhận báo giá.</figcaption></figure>
+
+<h3 id="web-ngon-ngu">2.4 Ba ngôn ngữ</h3>
+<p>Khách đổi ngôn ngữ ở nút trên cùng bên phải: <b>Tiếng Việt, English, 中文</b>. Mỗi ngôn ngữ có địa chỉ riêng (<code>?lang=en</code>, <code>?lang=zh</code>) nên Google lập chỉ mục cả ba bản.</p>
+<figure class="half"><img src="img/fe-home-en.jpg" alt="Trang chủ bản English" loading="lazy"><figcaption>Trang chủ bản English.</figcaption></figure>
+
+<!-- ============ 3 ============ -->
+<h2 id="dang-nhap"><span class="n">3</span>Đăng nhập và vai trò</h2>
+<ol class="steps">
+  <li>Mở <code>mixiangpaint.com/login</code>, nhập email và mật khẩu do quản trị cấp.</li>
+  <li>Sau khi đăng nhập, bạn vào <b>Dashboard</b>. Bấm tên của bạn (góc trên bên phải) → <b>Đăng xuất</b> khi dùng xong, nhất là máy dùng chung.</li>
+</ol>
+<figure class="half"><img src="img/ad-login.jpg" alt="Trang đăng nhập" loading="lazy"><figcaption>Trang đăng nhập quản trị.</figcaption></figure>
+<table>
+  <tr><th>Vai trò</th><th>Làm được</th></tr>
+  <tr><td><b>Quản trị</b></td><td>Mọi việc, kể cả <b>Cài đặt</b> và <b>Người dùng & Zalo</b>.</td></tr>
+  <tr><td><b>Nhân viên</b></td><td>Xử lý yêu cầu khách và sửa nội dung website; không vào được Cài đặt và Người dùng.</td></tr>
+</table>
+<div class="box warn"><b class="t">Khi bàn giao</b>Đổi ngay mật khẩu mặc định của mọi tài khoản. Website không có đăng ký công khai: chỉ quản trị mới tạo được tài khoản mới.</div>
+<p>Bố cục chung của trang quản trị: <b>menu bên trái</b> (nhóm theo công việc), <b>thanh trên</b> có công tắc ngôn ngữ <b>VI / EN / 中文</b>, nút xóa cache và chuông báo yêu cầu mới. Ở mọi form, thanh <b>Lưu / Hủy</b> luôn dính ở cuối màn hình nên không phải cuộn mới thấy nút Lưu.</p>
+<figure><img src="img/ad-dashboard.jpg" alt="Dashboard" loading="lazy"><figcaption><b>Dashboard:</b> số yêu cầu hôm nay, yêu cầu mới chưa gọi lại, đã báo giá, chốt đơn; danh sách yêu cầu mới nhất và sản phẩm được quan tâm nhiều nhất.</figcaption></figure>
+
+<!-- ============ 4 ============ -->
+<h2 id="yeu-cau"><span class="n">4</span>Xử lý yêu cầu của khách <small style="font-size:14px;color:var(--mute)">(việc hằng ngày)</small></h2>
+<p>Menu <b>Khách hàng → Yêu cầu báo giá</b>. Con số đỏ là số yêu cầu mới chưa gọi lại (cũng hiện ở biểu tượng chuông). Mỗi khi khách gửi form báo giá hoặc đăng ký đại lý, hệ thống lưu yêu cầu và báo Zalo cho những người đã bật thông báo (mục 9).</p>
+<figure><img src="img/ad-quotes.jpg" alt="Danh sách yêu cầu" loading="lazy"><figcaption><b>Danh sách:</b> số điện thoại, email, sản phẩm khách chọn, loại form, <b>kênh khách đến</b> (Google Ads, Facebook, Zalo, trực tiếp…), trạng thái, nhân viên phụ trách. Dùng ô lọc phía trên để tìm theo số điện thoại, trạng thái, loại form hoặc kênh.</figcaption></figure>
+<h4>Cách xử lý một yêu cầu</h4>
+<ol class="steps">
+  <li>Bấm số điện thoại của yêu cầu để mở chi tiết: xem email, ghi chú của khách và <b>danh sách sản phẩm đã chọn</b> (quy cách, số lượng).</li>
+  <li>Gọi khách bằng số điện thoại, hoặc bấm <b>Mở Zalo</b>.</li>
+  <li>Ở khung <b>Xử lý</b> bên phải: đổi <b>Trạng thái</b>, chọn <b>Nhân viên phụ trách</b>, viết <b>Ghi chú nội bộ</b> (khách không thấy), bấm <b>Lưu</b>.</li>
+</ol>
+<figure><img src="img/ad-quote-detail.jpg" alt="Chi tiết yêu cầu" loading="lazy"><figcaption><b>Chi tiết yêu cầu:</b> thông tin khách, khối <b>Nguồn khách (tracking)</b> cho biết khách đến từ đâu (UTM, chiến dịch quảng cáo, trang giới thiệu), sản phẩm đã chọn và nhật ký Zalo của yêu cầu.</figcaption></figure>
+<p>Các trạng thái: <span class="pill new">Mới</span> → <span class="pill call">Đã gọi lại</span> → <span class="pill quo">Đã báo giá</span> → <span class="pill won">Chốt đơn</span> hoặc <span class="pill lost">Không chốt</span>.</p>
+<div class="box tip"><b class="t">Nguồn khách</b>Để biết quảng cáo nào hiệu quả, hãy gắn UTM vào link quảng cáo, ví dụ <code>https://mixiangpaint.com/?utm_source=facebook&amp;utm_medium=cpc&amp;utm_campaign=son-san-epoxy</code>. Cột <b>Kênh</b> và tên chiến dịch sẽ hiện trong CMS và trong tin Zalo.</div>
+
+<!-- ============ 5 ============ -->
+<h2 id="san-pham"><span class="n">5</span>Sản phẩm và tài liệu</h2>
+<h3 id="sp-them">5.1 Thêm và sửa sản phẩm</h3>
+<p>Menu <b>Sản phẩm → Danh sách sản phẩm</b> → <b>Thêm sản phẩm</b> (hoặc biểu tượng bút ở từng dòng).</p>
+<figure><img src="img/ad-products.jpg" alt="Danh sách sản phẩm trong CMS" loading="lazy"><figcaption>Danh sách sản phẩm: tìm kiếm, lọc theo nhóm, bật/tắt hiển thị và đánh dấu nổi bật.</figcaption></figure>
+<figure><img src="img/ad-product-edit.jpg" alt="Form sửa sản phẩm" loading="lazy"><figcaption>Form sửa sản phẩm: cột trái là nội dung, cột phải là nhóm, tags, nổi bật, kích hoạt. Thanh <b>Cập nhật / Hủy</b> luôn ở cuối màn hình.</figcaption></figure>
+<figure><img src="img/ad-product-edit2.jpg" alt="Quy cách, thông số, ảnh" loading="lazy"><figcaption>Cuộn xuống: <b>Quy cách</b>, <b>Hướng dẫn thi công</b>, <b>Thông số kỹ thuật</b>, ảnh đại diện, ảnh tách nền và thư viện ảnh.</figcaption></figure>
+<table>
+  <tr><th style="width:26%">Ô</th><th>Cách điền</th></tr>
+  <tr><td>Tên, mô tả ngắn, mô tả chi tiết</td><td>Nhập tiếng Việt. Mô tả chi tiết dùng trình soạn thảo (chữ đậm, danh sách, liên kết, chèn ảnh, bảng).</td></tr>
+  <tr><td>Quy cách</td><td>Cách nhau dấu chấm phẩy, ví dụ <code>5kg;20kg;25kg</code>. Khách chọn các quy cách này khi thêm vào báo giá.</td></tr>
+  <tr><td>Hướng dẫn thi công</td><td>Mỗi dòng là một bước, website tự đánh số.</td></tr>
+  <tr><td>Thông số kỹ thuật</td><td>Thêm từng dòng “Tên thông số / Giá trị”.</td></tr>
+  <tr><td>Danh mục</td><td>Chọn nhóm: Sơn & keo chống thấm, Vật tư bơm keo, Màng & lưới chống thấm.</td></tr>
+  <tr><td>Tags</td><td>Gõ tag rồi Enter. Tag được đánh dấu “tình huống tư vấn” sẽ gợi ý sản phẩm này ở mục “Bạn đang gặp vấn đề gì?”.</td></tr>
+  <tr><td>Sản phẩm nổi bật</td><td>Bật để đưa vào “bánh xe” ở trang chủ. Nên để 6–10 sản phẩm.</td></tr>
+  <tr><td>Kích hoạt</td><td>Tắt để ẩn khỏi website mà không mất dữ liệu.</td></tr>
+  <tr><td>Ảnh đại diện / ảnh tách nền / thư viện</td><td>Bấm <b>Chọn ảnh</b> để mở File Manager (tải lên hoặc chọn ảnh có sẵn). Ảnh nền trắng, rõ, từ 600px. Ảnh tách nền (PNG trong suốt) dùng cho “bánh xe”.</td></tr>
+</table>
+<div class="box warn"><b class="t">Về giá</b>Website không hiển thị giá. Ô “Giá” trong form không dùng; giá do nhân viên báo khi gọi lại khách.</div>
+
+<h3 id="sp-danh-muc">5.2 Danh mục</h3>
+<p>Menu <b>Danh mục</b> (ngay dưới Dashboard) dùng chung cho hai nơi, phân biệt bằng <b>Loại</b>: <b>Nhóm sản phẩm</b> (hiện ở menu Sản phẩm, trang chủ, bộ lọc; có ảnh đại diện) và <b>Chuyên mục bài viết</b> (Kiến thức, Công trình, Kỹ thuật, Cẩm nang…). Form sản phẩm chỉ cho chọn nhóm sản phẩm; form bài viết chỉ cho chọn chuyên mục bài viết.</p>
+<figure><img src="img/ad-categories.jpg" alt="Danh mục" loading="lazy"><figcaption>Danh sách danh mục.</figcaption></figure>
+
+<h3 id="sp-tags">5.3 Tags và tình huống tư vấn</h3>
+<p>Menu <b>Sản phẩm → Tags & tình huống</b>. Muốn một tag trở thành tình huống tư vấn trên trang chủ: bật <b>Là tình huống tư vấn</b>, chọn icon, viết mô tả ngắn, rồi vào từng sản phẩm phù hợp và gắn tag đó. Bỏ tick “Hiển thị” để ẩn.</p>
+<figure class="half"><img src="img/ad-tags.jpg" alt="Tags" loading="lazy"><figcaption>Danh sách tags và tình huống tư vấn.</figcaption></figure>
+
+<h3 id="sp-tai-lieu">5.4 Tài liệu, MSDS, chứng chỉ</h3>
+<p>Menu <b>Sản phẩm → Tài liệu & MSDS</b>: bấm <b>Chọn file</b> (File Manager, chỉ nhận ảnh và PDF) rồi chọn <b>Loại</b>:</p>
+<table>
+  <tr><th>Loại</th><th>Hiển thị ở đâu</th></tr>
+  <tr><td>Catalogue</td><td>Nút “Tải catalog” trên website.</td></tr>
+  <tr><td>MSDS / TDS</td><td>Gắn với <b>một sản phẩm</b>; khách tải ở trang chi tiết và trang Tài liệu.</td></tr>
+  <tr><td>Bảng giá đại lý</td><td>Chỉ hiện <b>sau khi khách đăng ký đại lý</b> (nhập số điện thoại và email).</td></tr>
+</table>
+<figure><img src="img/ad-documents.jpg" alt="Tài liệu" loading="lazy"><figcaption>Danh sách tài liệu.</figcaption></figure>
+<p><b>Chứng chỉ:</b> menu <b>Sản phẩm → Chứng chỉ</b>. Tải nhiều ảnh scan hoặc PDF cùng lúc (tối đa 30 file, mỗi file 12MB), rồi bấm <b>Sửa</b> để đặt tên 3 ngôn ngữ và thứ tự. Với file PDF, chọn thêm <b>ảnh xem trước</b>: trang chủ hiện ảnh đó kèm nhãn PDF, khách bấm vào để xem lớn và có nút “Mở PDF đầy đủ”.</p>
+<figure><img src="img/ad-certificates.jpg" alt="Chứng chỉ" loading="lazy"><figcaption>Quản lý chứng chỉ.</figcaption></figure>
+
+<!-- ============ 6 ============ -->
+<h2 id="trang-chu-cms"><span class="n">6</span>Nội dung trang chủ</h2>
+<p>Menu <b>Trang chủ & menu → Nội dung trang chủ</b>: nơi sửa mọi chữ và ảnh cố định ở trang chủ, <b>theo từng khối, đúng thứ tự trên trang</b>. Menu bên trái nhảy nhanh tới từng khối. Bấm <b>Lưu nội dung</b> ở thanh cuối màn hình.</p>
+<figure><img src="img/ad-content.jpg" alt="Nội dung trang chủ" loading="lazy"><figcaption>Khối đầu tiên là <b>Đầu trang (banner)</b>. Ô để trống nghĩa là website dùng chữ mặc định (hiện mờ trong ô).</figcaption></figure>
+<h3 id="tc-banner">6.1 Banner đầu trang</h3>
+<p>Mỗi <b>slide</b> có ảnh, dòng nhỏ, tiêu đề và mô tả (3 ngôn ngữ). Bấm <b>Thêm slide</b> để thêm, mũi tên ↑ ↓ để đổi thứ tự, biểu tượng thùng rác để xóa. Nên có 3 slide, ảnh ngang tỉ lệ khoảng 4:3. Trong tiêu đề, đặt <code>*cụm từ nổi bật*</code> giữa hai dấu sao để chữ được gạch chân.</p>
+<h3 id="tc-danh-sach">6.2 Danh sách động và chọn icon</h3>
+<p>Các mục lặp (nhãn dưới banner, lý do chọn Mixiang, quyền lợi đại lý, các bước đặt hàng, số liệu Về Mixiang, điểm mạnh ở trang sản phẩm) đều là <b>danh sách động</b>: thêm, bớt, đổi thứ tự bằng nút. Nút <b>Khôi phục mặc định</b> đưa danh sách về nội dung gốc.</p>
+<figure><img src="img/ad-content-why.jpg" alt="Danh sách động" loading="lazy"><figcaption>Ví dụ danh sách <b>Các lý do chọn Mixiang</b>. Mỗi mục có icon, tiêu đề và mô tả.</figcaption></figure>
+<p>Bấm nút lưới cạnh ô <b>Icon</b> để mở bộ chọn: gõ từ khóa tiếng Anh (ví dụ <code>truck</code>, <code>shield</code>, <code>phone</code>) rồi bấm icon muốn dùng. Bộ icon là Material Symbols, cùng bộ đang dùng trên website.</p>
+<figure><img src="img/ad-icon-picker.jpg" alt="Chọn icon" loading="lazy"><figcaption>Cửa sổ chọn icon (hơn 4.000 icon).</figcaption></figure>
+<h3 id="tc-video">6.3 Video thi công, đánh giá khách hàng, hỏi đáp</h3>
+<ul>
+  <li><b>Video:</b> dán link YouTube, Vimeo, Facebook video/reel rồi bấm <b>Lấy thông tin tự động</b>: hệ thống điền thời lượng và ảnh bìa (YouTube/Vimeo còn lấy cả tiêu đề). Facebook không cung cấp tiêu đề, bạn cần tự gõ.</li>
+  <li><b>Đánh giá:</b> tên, chức danh/nơi ở, nội dung, số sao 1–5. Chỉ đăng đánh giá thật.</li>
+  <li><b>Hỏi đáp:</b> câu hỏi và câu trả lời 3 ngôn ngữ; chỉ ghi nội dung đúng chính sách thật của Mixiang.</li>
+  <li>Mỗi mục có công tắc <b>Hiển thị</b> để tạm ẩn mà không phải xóa.</li>
+</ul>
+<div class="grid2">
+<figure><img src="img/ad-content-video.jpg" alt="Video" loading="lazy"><figcaption>Khối video.</figcaption></figure>
+<figure><img src="img/ad-content-faq.jpg" alt="Hỏi đáp" loading="lazy"><figcaption>Khối hỏi đáp.</figcaption></figure>
+</div>
+<figure><img src="img/ad-content-about.jpg" alt="Về Mixiang" loading="lazy"><figcaption><b>Mục Về Mixiang:</b> chọn <b>ảnh</b> (hiện cả ở trang Về Mixiang), tiêu đề, đoạn giới thiệu và 4 số liệu nổi bật.</figcaption></figure>
+<div class="box tip"><b class="t">Chỗ ghi “[Mixiang bổ sung …]”</b>Là chỗ cần điền thông tin thật (mức chiết khấu, đơn tối thiểu, điều kiện công nợ…). Sửa ở khối <b>Mục Đại lý</b> và <b>Mục Về Mixiang</b>.</div>
+
+<!-- ============ 7 ============ -->
+<h2 id="bai-viet"><span class="n">7</span>Bài viết, trang tĩnh, menu</h2>
+<h3>7.1 Bài viết (blog)</h3>
+<p>Menu <b>Bài viết & trang → Bài viết / Blog</b> → thêm bài viết. Nhập <b>tiêu đề, tóm tắt, nội dung</b>; chọn <b>danh mục</b> (chuyên mục), ngày đăng, ảnh đại diện và các ô SEO (Meta title, Meta description).</p>
+<figure><img src="img/ad-posts.jpg" alt="Danh sách bài viết" loading="lazy"><figcaption>Danh sách bài viết.</figcaption></figure>
+<figure><img src="img/ad-post-edit.jpg" alt="Soạn bài viết" loading="lazy"><figcaption>Soạn bài viết bằng trình soạn thảo.</figcaption></figure>
+<div class="box tip"><b class="t">Mục lục tự động</b>Trong trình soạn thảo, chọn đoạn chữ rồi chọn <b>Heading 2</b> hoặc <b>Heading 3</b> ở ô định dạng. Website tự tạo <b>mục lục bài viết</b> ở cột phải từ các tiêu đề này.</div>
+<p>Dán nội dung từ Word hoặc web: nếu chữ bị lệch kiểu, chọn lại và dùng <i>Xóa định dạng</i>. Vì an toàn, hệ thống tự loại bỏ mã lạ (script, iframe…) khi lưu.</p>
+<h3>7.2 Trang tĩnh</h3>
+<p>Menu <b>Bài viết & trang → Trang tĩnh</b>. Menu “Về Mixiang” và “Liên hệ” trỏ tới hai trang có <b>slug</b> <code>ve-mixiang</code> và <code>lien-he</code>: sửa nội dung ngay trong trang đó, <b>không đổi slug</b>.</p>
+<figure><img src="img/ad-pages.jpg" alt="Trang tĩnh" loading="lazy"><figcaption>Danh sách trang tĩnh.</figcaption></figure>
+<h3>7.3 Menu header / footer</h3>
+<p>Menu <b>Trang chủ & menu → Menu header / footer</b>: kéo thả để sắp xếp (tối đa 3 cấp). Liên kết nội bộ nhập dạng <code>/tu-van</code>, <code>/tai-lieu</code>, <code>/tin-tuc</code>, <code>/#dai-ly</code>; mục gắn với danh mục, trang hoặc bài viết tự lấy tên theo ngôn ngữ đang xem. Để trống toàn bộ thì website dùng menu mặc định.</p>
+<figure><img src="img/ad-menus.jpg" alt="Menu" loading="lazy"><figcaption>Quản lý menu.</figcaption></figure>
+
+<!-- ============ 8 ============ -->
+<h2 id="dich"><span class="n">8</span>Ngôn ngữ và dịch tự động</h2>
+<p><b>Công tắc VI / EN / 中文</b> ở thanh trên cùng đổi ngôn ngữ của <b>cả trang quản trị</b>: nhãn, nút, gợi ý và nội dung đang soạn. Mỗi trường nội dung chỉ có <b>một ô</b>: chọn EN thì mọi ô tên, mô tả, nội dung chuyển sang bản English; chọn 中文 thì sang bản tiếng Trung. Ô để trống thì website dùng tiếng Việt.</p>
+<figure><img src="img/ad-lang-en.jpg" alt="Soạn bản tiếng Anh" loading="lazy"><figcaption>Đang soạn bản English. Thanh xanh phía trên có nút <b>Dịch tự động từ tiếng Việt</b>: dịch cả trang một lần, chỉ điền các ô còn trống, không ghi đè phần đã soạn tay.</figcaption></figure>
+<ul>
+  <li>Dịch tự động dùng Google Cloud Translation, hạn mức <b>500.000 ký tự mỗi tháng</b> (số đã dùng hiện ở màn Nội dung trang chủ). Hết hạn mức, bạn vẫn nhập tay được.</li>
+  <li>Luôn đọc lại bản dịch trước khi lưu, nhất là tiếng Trung.</li>
+  <li>Dịch chỉ chạy khi bạn bấm nút, không chạy ngầm; bản dịch chỉ được lưu khi bạn bấm Lưu.</li>
+  <li>Nếu nút báo “Chưa cấu hình khóa dịch”: nhờ AMD gắn khóa dịch vụ (một lần).</li>
+</ul>
+
+<!-- ============ 9 ============ -->
+<h2 id="zalo"><span class="n">9</span>Người dùng và thông báo Zalo <small style="font-size:14px;color:var(--mute)">(chỉ quản trị)</small></h2>
+<p>Menu <b>Hệ thống → Người dùng & Zalo</b>: thêm nhân viên (tên, email, mật khẩu, vai trò), đổi mật khẩu, xóa.</p>
+<figure><img src="img/ad-users.jpg" alt="Người dùng" loading="lazy"><figcaption>Danh sách người dùng.</figcaption></figure>
+<h4>Để một người nhận tin Zalo khi có yêu cầu mới</h4>
+<ol class="steps">
+  <li>Mở người dùng đó, bật <b>Nhận thông báo Zalo khi có yêu cầu mới</b>, bấm <b>Cập nhật</b>.</li>
+  <li>Ở khung <b>Liên kết Zalo nhận thông báo</b>, bấm <b>Tạo mã Zalo</b>: hiện mã dạng <code>/noti ABCD1234</code> (dùng một lần, hạn vài ngày).</li>
+  <li>Người đó mở Zalo, tìm <b>Bot Mixiang</b> và nhắn đúng nội dung <code>/noti ABCD1234</code>.</li>
+  <li>Bot trả lời đã liên kết; từ đó người này nhận tin mỗi khi có yêu cầu mới. Muốn đổi người: bấm <b>Gỡ Zalo</b>.</li>
+</ol>
+<figure><img src="img/ad-user-edit.jpg" alt="Liên kết Zalo" loading="lazy"><figcaption>Form người dùng: phân quyền, bật nhận thông báo và khung <b>Liên kết Zalo</b>.</figcaption></figure>
+<p>Menu <b>Khách hàng → Nhật ký Zalo</b> ghi lại mọi tin đã gửi: <code>sent</code> đã gửi, <code>failed</code> lỗi (kèm lý do màu đỏ), <code>dry-run</code> chế độ thử chưa gửi thật.</p>
+<figure><img src="img/ad-zalo-logs.jpg" alt="Nhật ký Zalo" loading="lazy"><figcaption>Nhật ký Zalo (dữ liệu minh họa). Tin báo gồm số điện thoại, email, kênh khách đến và danh sách sản phẩm.</figcaption></figure>
+
+<!-- ============ 10 ============ -->
+<h2 id="cai-dat"><span class="n">10</span>Cài đặt <small style="font-size:14px;color:var(--mute)">(chỉ quản trị)</small></h2>
+<p>Menu <b>Hệ thống → Cài đặt chung</b>. Màn hình chia thành các khối (Chung, Giao diện, Liên hệ, Mạng xã hội, SEO & theo dõi, Chống spam, Footer); menu bên trái nhảy nhanh tới từng khối, một nút <b>Lưu cài đặt</b> ở cuối áp dụng cho tất cả.</p>
+<figure><img src="img/ad-settings.jpg" alt="Cài đặt" loading="lazy"><figcaption>Màn Cài đặt chung. Mọi ô ảnh (logo, favicon, ảnh nền…) mở File Manager để chọn hoặc tải lên.</figcaption></figure>
+<h3 id="cd-lien-he">10.1 Liên hệ và mạng xã hội</h3>
+<figure><img src="img/ad-settings-contact.jpg" alt="Cài đặt liên hệ" loading="lazy"><figcaption>Khối <b>Liên hệ</b>: hotline (nút Gọi và số hiển thị khắp website), hotline phụ (cách nhau dấu <code>|</code>, mỗi số một dòng), email, địa chỉ văn phòng, <b>địa chỉ kho</b>, giờ làm việc, số Zalo.</figcaption></figure>
+<ul>
+  <li><b>Bản đồ</b> trên website tự dựng từ <b>Địa chỉ kho hàng</b>, không cần dán mã nhúng. Ô <i>Link nút “Mở Google Maps”</i> để trống thì tự tạo từ địa chỉ kho.</li>
+  <li><b>Fanpage Facebook</b> ở footer lấy từ ô <b>Facebook</b> (nhóm Mạng xã hội). Dùng dạng <code>https://www.facebook.com/profile.php?id=…</code> hoặc <code>https://www.facebook.com/&lt;tên trang&gt;</code>; link dạng <code>/share/…</code> không nhúng được.</li>
+  <li>Mạng xã hội khác: YouTube, TikTok, Zalo OA, WhatsApp, WeChat; chỉ hiện ở footer khi có nhập.</li>
+</ul>
+<h3 id="cd-seo">10.2 SEO và theo dõi</h3>
+<figure><img src="img/ad-settings-seo.jpg" alt="SEO và theo dõi" loading="lazy"><figcaption>Khối <b>SEO & theo dõi</b>: tiêu đề, mô tả, từ khóa mặc định, ảnh chia sẻ, mã xác minh Search Console và các mã theo dõi.</figcaption></figure>
+<ul>
+  <li><b>SEO tự động:</b> mỗi trang có <code>canonical</code> và <code>hreflang</code> cho 3 ngôn ngữ; <code>sitemap.xml</code> tự cập nhật; dữ liệu cấu trúc cho tổ chức, bài viết, sản phẩm, hỏi đáp. Sau khi lên tên miền thật, gửi <code>https://mixiangpaint.com/sitemap.xml</code> vào <b>Google Search Console</b>.</li>
+  <li><b>Mã theo dõi:</b> Google Analytics 4, Google Tag Manager, Google Ads (ID và nhãn chuyển đổi), Facebook Pixel, TikTok Pixel, Microsoft Clarity. Chỉ ô nào có mã mới được gắn. Dùng GTM thì để trống GA4 và Pixel để khỏi đếm trùng.</li>
+  <li>Khi khách gửi yêu cầu thành công, website tự bắn sự kiện chuyển đổi tới các nền tảng đã gắn mã.</li>
+  <li>Từng bài viết, trang, sản phẩm có ô <b>Meta title</b> và <b>Meta description</b> riêng; nên điền cho nội dung quan trọng.</li>
+</ul>
+<h3 id="cd-spam">10.3 Chống spam (CAPTCHA)</h3>
+<figure><img src="img/ad-settings-security.jpg" alt="Chống spam" loading="lazy"><figcaption>Khối <b>Chống spam</b>.</figcaption></figure>
+<ol class="steps">
+  <li>Chọn <b>Dịch vụ CAPTCHA</b>: <i>Cloudflare Turnstile</i> (khuyến nghị, miễn phí) hoặc <i>Google reCAPTCHA v3</i>. <i>Tắt</i> thì không kiểm tra.</li>
+  <li>Turnstile: vào dash.cloudflare.com → Turnstile → Add widget (chế độ Managed). reCAPTCHA: vào google.com/recaptcha/admin, tạo khóa loại v3. Lấy <b>Site key</b> và <b>Secret key</b>.</li>
+  <li>Dán hai khóa vào ô tương ứng, bấm <b>Lưu cài đặt</b>. Phải có cả hai khóa thì mới bật.</li>
+</ol>
+<p>Khách thật không phải bấm gì (CAPTCHA chạy ẩn). Ngoài ra form còn có ô bẫy bot ẩn và giới hạn 20 lượt gửi mỗi phút mỗi IP.</p>
+
+<!-- ============ 11 ============ -->
+<h2 id="dinh-ky"><span class="n">11</span>Việc định kỳ và xử lý sự cố</h2>
+<h3>Việc nên làm</h3>
+<ul>
+  <li><b>Mỗi ngày:</b> xử lý yêu cầu mới; xem Nhật ký Zalo nếu nghi ngờ không nhận tin.</li>
+  <li><b>Khi có sản phẩm hoặc quy cách mới:</b> thêm/sửa ở Sản phẩm và cập nhật bảng giá đại lý ở Tài liệu.</li>
+  <li><b>Hằng tuần/tháng:</b> đăng bài mới ở Bài viết, thay banner theo chương trình.</li>
+  <li><b>Sao lưu:</b> nhờ AMD cài sao lưu tự động (cơ sở dữ liệu và thư mục <code>storage/app/public</code>).</li>
+</ul>
+<h3>Gặp sự cố?</h3>
+<table>
+  <tr><th style="width:32%">Hiện tượng</th><th>Cách xử lý</th></tr>
+  <tr><td>Tải ảnh/file báo lỗi</td><td>Kiểm tra định dạng (ảnh JPG/PNG/WEBP, tài liệu PDF) và dung lượng.</td></tr>
+  <tr><td>Sửa xong website chưa đổi</td><td>Bấm biểu tượng xóa cache (mũi tên vòng ở thanh trên) rồi tải lại trang bằng Ctrl+F5.</td></tr>
+  <tr><td>Không nhận được tin Zalo</td><td>Xem <b>Nhật ký Zalo</b> để biết lý do; làm lại bước liên kết ở mục 9. Mỗi người phải bật “Nhận thông báo Zalo” và đã nhắn <code>/noti &lt;mã&gt;</code> cho bot.</td></tr>
+  <tr><td>Khách báo gửi form không được</td><td>Nếu đã bật CAPTCHA, kiểm tra Site key và Secret key ở Cài đặt → Chống spam; khách thử tải lại trang.</td></tr>
+  <tr><td>Quên mật khẩu</td><td>Nhờ quản trị đặt lại ở <b>Người dùng & Zalo</b>.</td></tr>
+  <tr><td>Vẫn lỗi</td><td>Liên hệ AMD AI Solutions: 033 588 9293 · amdnewtech68@gmail.com</td></tr>
+</table>
+
+<!-- ============ Phụ lục ============ -->
+<h2 id="bang-tra"><span class="n">★</span>Phụ lục: khối trên website → sửa ở đâu</h2>
+<table>
+  <tr><th style="width:48%">Trên website</th><th>Sửa ở menu CMS</th></tr>
+  <tr><td>Thanh trên cùng, chữ và nhãn ở banner, mô tả dưới tiêu đề các mục, khối Đại lý / Quy trình / Về Mixiang / Chứng chỉ, form báo giá, trang chi tiết sản phẩm (ô Giá, Giao hàng, dải điểm mạnh)</td><td><b>Trang chủ & menu → Nội dung trang chủ</b></td></tr>
+  <tr><td>Slide banner (ảnh + chữ)</td><td>Nội dung trang chủ → Đầu trang (banner)</td></tr>
+  <tr><td>Video thi công, đánh giá khách hàng, hỏi đáp</td><td>Nội dung trang chủ → các khối Video / Đánh giá / Hỏi đáp</td></tr>
+  <tr><td>Menu trên cùng và cột “Chính sách & Hỗ trợ” ở footer</td><td>Trang chủ & menu → Menu header / footer</td></tr>
+  <tr><td>Sản phẩm (kể cả “Nổi bật”), nhóm sản phẩm, tình huống tư vấn</td><td>Sản phẩm → Danh sách sản phẩm; Danh mục; Tags & tình huống</td></tr>
+  <tr><td>Catalogue, bảng giá đại lý, MSDS, TDS</td><td>Sản phẩm → Tài liệu & MSDS</td></tr>
+  <tr><td>Chứng chỉ & hồ sơ chất lượng</td><td>Sản phẩm → Chứng chỉ</td></tr>
+  <tr><td>Blog, trang Về Mixiang, trang Liên hệ</td><td>Bài viết & trang → Bài viết / Trang tĩnh</td></tr>
+  <tr><td>Logo, favicon, tên website, SEO, hotline, địa chỉ, giờ làm việc, MST, Fanpage, Zalo, mạng xã hội, bản quyền, mã theo dõi, CAPTCHA</td><td><b>Hệ thống → Cài đặt chung</b></td></tr>
+  <tr><td>Khách để lại số điện thoại / đăng ký đại lý</td><td>Khách hàng → Yêu cầu báo giá; tin Zalo xem ở Nhật ký Zalo</td></tr>
+  <tr><td>Tài khoản nhân viên, liên kết Zalo</td><td>Hệ thống → Người dùng & Zalo</td></tr>
+</table>
+
+<footer class="end">Tài liệu này đi kèm website Mixiang do AMD AI Solutions xây dựng. Phiên bản 12/2026. Ảnh minh họa dùng dữ liệu mẫu; số điện thoại và email trong ví dụ là giả định.</footer>
+</main>
+</div>
+</body>
+</html>

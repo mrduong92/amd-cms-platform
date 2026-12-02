@@ -6,7 +6,7 @@
 <form action="{{ route('admin.pages.update', $page) }}" method="POST">
     @csrf @method('PUT')
     <div class="row">
-        <div class="col-md-8">
+        <div class="col-lg-8">
             <div class="card">
                 <div class="card-header"><h3 class="card-title">Nội dung</h3></div>
                 <div class="card-body">
@@ -29,8 +29,10 @@
                     <div class="mb-3"><label for="meta_description" class="form-label">Meta Description</label><textarea class="form-control" id="meta_description" name="meta_description" rows="2">{{ old('meta_description', $page->meta_description) }}</textarea></div>
                 </div>
             </div>
+            @include('admin.partials.translations', ['model' => $page, 'fields' => \App\Models\Page::TRANSLATABLE])
         </div>
-        <div class="col-md-4">
+        <div class="col-lg-4 mx-side">
+                @include('admin.partials.publish-box', ['back' => route('admin.pages.index'), 'label' => 'Cập nhật', 'model' => $page])
             <div class="card">
                 <div class="card-header"><h3 class="card-title">Cài đặt</h3></div>
                 <div class="card-body">
@@ -44,7 +46,7 @@
                         </div>
                         @error('image')<div class="invalid-feedback d-block">{{ $message }}</div>@enderror
                         <div class="mt-2">
-                            <img id="image_preview" src="{{ $page->image ? asset('storage/' . $page->image) : '' }}" alt="" class="img-thumbnail" style="max-width: 100%; {{ $page->image ? '' : 'display:none;' }}">
+                            <img id="image_preview" src="{{ $page->image ? storage_url($page->image) : '' }}" alt="" class="img-thumbnail" style="max-width: 100%; {{ $page->image ? '' : 'display:none;' }}">
                         </div>
                     </div>
                     <div class="mb-3"><label for="template" class="form-label">Template</label><select class="form-select" id="template" name="template"><option value="default" {{ $page->template == 'default' ? 'selected' : '' }}>Mặc định</option><option value="contact" {{ $page->template == 'contact' ? 'selected' : '' }}>Liên hệ</option><option value="about" {{ $page->template == 'about' ? 'selected' : '' }}>Giới thiệu</option></select></div>
@@ -52,12 +54,10 @@
                     <p class="text-muted">Slug: <code>/{{ $page->slug }}</code></p>
                 </div>
             </div>
-            <div class="card"><div class="card-body"><button type="submit" class="btn btn-primary w-100 mb-2"><i class="bi bi-check-circle me-1"></i> Cập nhật</button><a href="{{ route('admin.pages.index') }}" class="btn btn-secondary w-100">Hủy</a></div></div>
         </div>
     </div>
 
-    @include('admin.partials.translations', ['model' => $page, 'fields' => \App\Models\Page::TRANSLATABLE])
-    </form>
+</form>
 @endsection
 
 @push('scripts')

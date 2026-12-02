@@ -29,14 +29,14 @@ class PostController extends Controller
         }
 
         $posts = $query->latest()->paginate(15);
-        $categories = Category::with('posts')->orderBy('name')->get();
+        $categories = Category::where('type', 'post')->orderBy('name')->get();
 
         return view('admin.posts.index', compact('posts', 'categories'));
     }
 
     public function create()
     {
-        $categories = Category::with('posts')->orderBy('name')->get();
+        $categories = Category::where('type', 'post')->orderBy('name')->get();
         return view('admin.posts.create', compact('categories'));
     }
 
@@ -44,7 +44,7 @@ class PostController extends Controller
     {
         $validated = $request->validate([
             'title' => 'required|string|max:255',
-            'category_id' => 'nullable|exists:categories,id',
+            'category_id' => 'nullable|exists:categories,id,type,post',
             'excerpt' => 'nullable|string',
             'content' => 'nullable|string',
             'type' => 'required|in:news,project,success_story',
@@ -74,7 +74,7 @@ class PostController extends Controller
 
     public function edit(Post $post)
     {
-        $categories = Category::with('posts')->orderBy('name')->get();
+        $categories = Category::where('type', 'post')->orderBy('name')->get();
         return view('admin.posts.edit', compact('post', 'categories'));
     }
 
@@ -82,7 +82,7 @@ class PostController extends Controller
     {
         $validated = $request->validate([
             'title' => 'required|string|max:255',
-            'category_id' => 'nullable|exists:categories,id',
+            'category_id' => 'nullable|exists:categories,id,type,post',
             'excerpt' => 'nullable|string',
             'content' => 'nullable|string',
             'type' => 'required|in:news,project,success_story',
@@ -128,6 +128,9 @@ class PostController extends Controller
      */
     private function convertUrlToStoragePath(?string $url): ?string
     {
+        if (is_string($url) && str_starts_with($url, '/images/')) {
+            return $url;   // ảnh mẫu nằm trong public/images, không phải file trong storage
+        }
         if (empty($url)) {
             return null;
         }

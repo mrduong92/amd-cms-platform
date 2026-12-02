@@ -55,6 +55,18 @@ class MixiangSeeder extends Seeder
             return null;
         }
         $base = basename($path);
+        $dirs = ['images/banners/' => 'banners', 'images/videos/' => 'videos'];
+        $dir = collect($dirs)->first(fn ($v, $k) => str_starts_with($path, $k));
+        if ($dir) {
+            $src = $this->assets.'/'.$dir.'/'.$base;
+            if (!is_file($src)) {
+                return null;
+            }
+            $dest = 'photos/shares/mixiang/'.$dir.'/'.$base;
+            Storage::disk('public')->put($dest, file_get_contents($src));
+
+            return $dest;
+        }
         if (str_starts_with($path, 'images/site/')) {
             return '/images/mixiang/'.$base;
         }
@@ -79,6 +91,7 @@ class MixiangSeeder extends Seeder
 
         // ---- Cài đặt ----
         $this->settings();
+        $this->pages();
 
         // ---- Nhóm sản phẩm + chuyên mục bài viết ----
         $cats = [];
@@ -136,7 +149,12 @@ class MixiangSeeder extends Seeder
             $dest = 'photos/shares/mixiang/docs/'.basename($d['file']);
             Storage::disk('public')->put($dest, file_get_contents($src));
             [$vi] = $this->split($d['title']);
-            Document::create(['type' => $d['type'], 'title' => $d['title'], 'file' => $dest, 'sort' => $d['sort'], 'product_id' => ($products[$d['product']] ?? null)?->id]);
+            $preview = null;
+            if (!empty($d['preview']) && is_file($pv = $this->assets.'/docs/previews/'.basename($d['preview']))) {
+                $preview = 'photos/shares/mixiang/docs/previews/'.basename($d['preview']);
+                Storage::disk('public')->put($preview, file_get_contents($pv));
+            }
+            Document::create(['type' => $d['type'], 'title' => $d['title'], 'file' => $dest, 'preview' => $preview, 'sort' => $d['sort'], 'product_id' => ($products[$d['product']] ?? null)?->id]);
         }
 
         // ---- Banner (slider), video, đánh giá, bài viết ----
@@ -152,6 +170,9 @@ class MixiangSeeder extends Seeder
         foreach ($this->data['reviews'] as $r) {
             Review::create(['author' => $r['author'], 'role' => $r['role'], 'content' => $r['content'], 'rating' => $r['rating'], 'sort' => $r['sort']]);
         }
+        foreach ($this->data['faqs'] ?? [] as $f) {
+            \App\Models\Faq::create(['question' => $f['question'], 'answer' => $f['answer'], 'sort' => $f['sort']]);
+        }
         foreach ($this->data['posts'] as $p) {
             $tr = $this->trans(['title' => $p['title'], 'excerpt' => $p['excerpt'], 'content' => $p['content']]);
             Post::create(['category_id' => $sections[$p['section']]->id ?? null, 'title' => $p['title']['vi'], 'slug' => $p['slug'], 'excerpt' => $p['excerpt']['vi'], 'content' => $p['content']['vi'],
@@ -159,6 +180,9 @@ class MixiangSeeder extends Seeder
         }
 
         Cache::flush();
+
+        $this->menus();
+        \Illuminate\Support\Facades\Cache::flush();
     }
 
     private function settings(): void
@@ -170,22 +194,130 @@ class MixiangSeeder extends Seeder
             'company_name' => 'CÔNG TY TNHH THƯƠNG MẠI MIXIANG', 'contact_phone' => '0393 265 582', 'contact_hotline' => '0393 265 582',
             'contact_email' => 'contact@mixiang.vn', 'contact_address' => 'LK1-C05 KĐT Splendora An Khánh, Sơn Đồng, Hà Nội',
             'contact_warehouse_address' => 'LK1-C05 KĐT Splendora An Khánh, Sơn Đồng, Hà Nội', 'contact_working_hours' => '08:00 – 21:00',
-            'social_facebook' => 'https://www.facebook.com/share/1CuXexnTev/?mibextid=wwXIfr',
+            'social_facebook' => 'https://www.facebook.com/profile.php?id=61584317206396',
             'footer_copyright' => '© '.date('Y').' CÔNG TY TNHH THƯƠNG MẠI MIXIANG.',
+            // giá trị mặc định cũ của CMS gốc (NMT AUTO): thay bằng nội dung Mixiang / để trống
+            'footer_about' => 'Mixiang sản xuất và phân phối sơn, vật tư chống thấm cho đại lý, cửa hàng vật liệu xây dựng và nhà thầu.',
+            'seo_meta_title' => 'Mixiang — Sơn & vật tư chống thấm giá phân phối đại lý',
+            'seo_meta_description' => 'Nhà máy sản xuất và phân phối sơn chống thấm, sơn sàn Epoxy, vật tư bơm keo, màng và lưới chống thấm. Báo giá theo đơn, kho tại Hà Nội.',
+            'seo_meta_keywords' => 'sơn chống thấm, vật tư chống thấm, sơn sàn epoxy, keo chống thấm, màng chống thấm, Mixiang',
+            'social_tiktok' => '', 'social_youtube' => '',
         ];
         foreach ($values as $k => $v) {
             Setting::set($k, $v);
         }
+        // Khóa của CMS gốc không dùng ở website Mixiang: xóa để không gây rối ở màn Cài đặt
+        Setting::whereIn('key', ['home_services_title', 'home_products_title', 'home_news_title', 'home_news_description', 'home_partners_title', 'home_social_title', 'fanpage_embed', 'contact_map_embed', 'social_messenger', 'social_instagram', 'notification_email'])->delete();
         $new = [
-            ['company_tax_code', '0111293471', 'text', 'general', 'Mã số thuế', 20],
-            ['site_domain', 'mixiangpaint.com', 'text', 'general', 'Tên miền', 21],
+            // [key, value mặc định, kiểu, nhóm, nhãn, thứ tự, mô tả]
+            // --- Chung ---
+            ['site_name', 'Mixiang', 'text', 'general', 'Tên website', 1],
+            ['site_description', 'Nhà máy sản xuất và phân phối sơn, vật tư chống thấm cho đại lý, nhà thầu.', 'textarea', 'general', 'Mô tả ngắn website', 2],
+            ['company_name', 'CÔNG TY TNHH THƯƠNG MẠI MIXIANG', 'text', 'general', 'Tên công ty', 3],
+            ['company_tax_code', '0111293471', 'text', 'general', 'Mã số thuế', 4],
+            ['company_legal_rep', '', 'text', 'general', 'Người đại diện theo pháp luật', 5, 'Không bắt buộc. Hiện ở dòng pháp lý cuối footer.'],
+            ['company_license', '', 'text', 'general', 'Giấy chứng nhận đăng ký kinh doanh', 6, 'Không bắt buộc. VD: "GCN ĐKKD số 0111293471 do Sở KH&ĐT Hà Nội cấp ngày 01/01/2024".'],
+            ['site_domain', 'mixiangpaint.com', 'text', 'general', 'Tên miền', 7],
+            ['default_locale', 'vi', 'select', 'general', 'Ngôn ngữ mặc định của website', 8, 'Ngôn ngữ hiển thị cho khách lần đầu vào (khách vẫn tự đổi được ở nút ngôn ngữ).'],
+            ['products_per_page', '12', 'number', 'general', 'Số sản phẩm mỗi trang (danh sách sản phẩm)', 9],
+            ['posts_per_page', '6', 'number', 'general', 'Số bài viết mỗi trang (blog)', 10],
+            // --- Giao diện ---
+            ['site_logo', '', 'image', 'appearance', 'Logo vuông / tròn', 1, 'Hiện cạnh chữ MIXIANG ở header và footer khi chưa có logo header. Để trống = vòng tròn chữ "M".'],
+            ['header_logo', '', 'image', 'appearance', 'Logo header (ảnh ngang)', 2, 'Thay cho cụm "vòng tròn M + chữ MIXIANG" ở header. Nên dùng PNG/SVG nền trong suốt, cao khoảng 44–60px.'],
+            ['footer_logo', '', 'image', 'appearance', 'Logo footer', 3, 'Để trống = dùng logo header (hoặc logo vuông). Footer nền xanh đậm nên chọn logo màu sáng.'],
+            ['site_favicon', '', 'image', 'appearance', 'Favicon (biểu tượng tab trình duyệt)', 4, 'Ảnh vuông, tối thiểu 64×64px.'],
+            ['page_head_image', '', 'image', 'appearance', 'Ảnh nền dải tiêu đề các trang trong', 5, 'Tùy chọn: ảnh ngang sáng (khoảng 1600×400). Website tự phủ lớp màu nhạt để chữ dễ đọc.'],
+            ['about_image', $this->store('images/banners/about.jpg'), 'image', 'appearance', 'Ảnh khối "Về Mixiang" (trang chủ)', 6],
+            // --- Liên hệ ---
             ['contact_hotlines_extra', '0862 659 978|0398 293 881', 'text', 'contact', 'Hotline phụ (cách nhau dấu |)', 20],
             ['contact_zalo_phone', '', 'text', 'contact', 'Số Zalo (để trống = dùng hotline)', 21],
-            ['contact_map_url', 'https://maps.google.com/?q=KDT+Splendora+An+Khanh+Hoai+Duc+Ha+Noi', 'text', 'contact', 'Link Google Maps', 22],
+            ['contact_map_url', '', 'text', 'contact', 'Link nút "Mở Google Maps" (không bắt buộc)', 22, 'Bản đồ trên website tự dựng từ địa chỉ kho. Ô này chỉ dùng cho nút "Mở Google Maps" ở footer: để trống = tự tạo link từ địa chỉ kho; muốn ghim đúng điểm thì dán link chia sẻ của Google Maps.'],
+            // --- Mạng xã hội ---
+            ['social_zalo_oa_id', '', 'text', 'social', 'Mã Zalo OA (nếu có)', 20, 'Có thì nút Zalo trỏ tới trang OA: https://zalo.me/<mã>.'],
+            ['social_whatsapp', '', 'text', 'social', 'WhatsApp (số điện thoại quốc tế)', 21, 'VD: 84393265582 (không dấu + hoặc khoảng trắng). Hiện ở footer cho khách nước ngoài.'],
+            ['social_wechat', '', 'text', 'social', 'WeChat ID', 22, 'Hiện ở footer cho khách Trung Quốc.'],
+            // --- SEO & theo dõi ---
+            ['google_site_verification', '', 'text', 'seo', 'Mã xác minh Google Search Console', 20, 'Chỉ dán phần mã trong content="…" của thẻ meta google-site-verification.'],
+            ['ga4_id', '', 'text', 'seo', 'Google Analytics 4 (Measurement ID)', 21, 'VD: G-XXXXXXXXXX. Để trống = không gắn.'],
+            ['fb_pixel_id', '', 'text', 'seo', 'Facebook Pixel ID', 22, 'Chỉ gồm chữ số. Để trống = không gắn.'],
+            ['gtm_id', '', 'text', 'seo', 'Google Tag Manager (Container ID)', 25, 'VD: GTM-XXXXXXX. Nếu dùng GTM để gắn GA4/Pixel thì để trống ô GA4 và Pixel bên dưới cho khỏi đếm trùng.'],
+            ['google_ads_id', '', 'text', 'seo', 'Google Ads (ID chuyển đổi)', 26, 'VD: AW-123456789. Để trống = không gắn.'],
+            ['google_ads_lead_label', '', 'text', 'seo', 'Google Ads — nhãn chuyển đổi khi khách gửi yêu cầu', 27, 'Phần sau dấu "/" của "send_to" trong đoạn mã chuyển đổi Google Ads. Chỉ cần khi chạy quảng cáo Google.'],
+            ['tiktok_pixel_id', '', 'text', 'seo', 'TikTok Pixel ID', 28, 'VD: C1ABCDEF2GHIJKLMNO. Để trống = không gắn.'],
+            ['clarity_id', '', 'text', 'seo', 'Microsoft Clarity (Project ID)', 29, 'Xem video ghi lại cách khách dùng website (miễn phí). VD: abcd1234ef. Để trống = không gắn.'],
+            ['custom_head_code', '', 'code', 'seo', 'Mã tùy chỉnh trong <head>', 23, 'Dán nguyên đoạn mã (Google Tag Manager, Zalo/Facebook chat plugin…). Chỉ quản trị cấp cao được sửa; mã sai có thể làm hỏng giao diện.'],
+            ['custom_body_code', '', 'code', 'seo', 'Mã tùy chỉnh cuối <body>', 24, 'Ví dụ thẻ noscript của Google Tag Manager hoặc widget chat.'],
+            // --- Chống spam ---
+            ['captcha_provider', 'none', 'select', 'security', 'Dịch vụ CAPTCHA', 1, 'Bật để chặn bot gửi form báo giá / đăng ký đại lý. Khách thật không phải bấm gì (chạy ẩn). Cần nhập Site key và Secret key bên dưới.'],
+            ['captcha_site_key', '', 'text', 'security', 'Site key (công khai)', 2, 'Turnstile: Cloudflare Dashboard → Turnstile → Add widget (chế độ Managed). reCAPTCHA: Google reCAPTCHA Admin → tạo khóa loại v3.'],
+            ['captcha_secret_key', '', 'text', 'security', 'Secret key (bí mật)', 3, 'Chỉ dùng ở máy chủ để xác minh. Không chia sẻ cho người ngoài.'],
         ];
-        foreach ($new as [$key, $value, $type, $group, $label, $order]) {
-            Setting::updateOrCreate(['key' => $key], ['value' => $value, 'type' => $type, 'group' => $group, 'label' => $label, 'order' => $order]);
+        foreach ($new as $row) {
+            [$key, $value, $type, $group, $label, $order] = $row;
+            $attrs = ['value' => $value, 'type' => $type, 'group' => $group, 'label' => $label, 'order' => $order];
+            if (isset($row[6])) {
+                $attrs['description'] = $row[6];
+            }
+            Setting::updateOrCreate(['key' => $key], $attrs);
             Cache::forget("setting_{$key}");
         }
+        Cache::flush();   // migrate:fresh không xóa cache: tránh hiện giá trị cài đặt cũ
+    }
+
+    /** Trang tĩnh mà menu trỏ tới (sửa ở Quản trị → Trang tĩnh; template "about" / "contact" quyết định khối hiển thị kèm). */
+    private function pages(): void
+    {
+        $pages = [
+            ['slug' => \App\Http\Controllers\Frontend\PageController::ABOUT, 'template' => 'about',
+                'title' => ['vi' => 'Về Mixiang', 'en' => 'About Mixiang', 'zh' => '关于 Mixiang'],
+                'content' => [
+                    'vi' => '<p>Công ty TNHH Thương mại Mixiang sản xuất và phân phối sơn chống thấm, sơn sàn Epoxy, vật tư bơm keo, màng và lưới chống thấm cho đại lý, cửa hàng vật liệu xây dựng và nhà thầu.</p><h2>Cung ứng sỉ toàn cầu</h2><p>Mixiang trực tiếp cung cấp đơn hàng số lượng lớn cho đại lý, nhà thầu trong nước và nhà phân phối nước ngoài, hỗ trợ xuất khẩu và gia công nhãn riêng (OEM).</p><h2>Xuất khẩu &amp; OEM</h2><p>Hỗ trợ đơn hàng container FOB/CIF, bao bì in nhãn riêng và tài liệu kỹ thuật đi kèm (TDS, MSDS, COA).</p>',
+                    'en' => '<p>Mixiang Trading Co., Ltd. manufactures and distributes waterproofing paint, Epoxy floor paint, grouting supplies, membranes and mesh for dealers, building-materials stores and contractors.</p><h2>Global wholesale supply</h2><p>Mixiang directly supplies large orders to dealers and contractors at home and distributors abroad, with export and private-label (OEM) support.</p><h2>Export &amp; OEM</h2><p>Container orders FOB/CIF, private-label packaging and accompanying technical documents (TDS, MSDS, COA).</p>',
+                    'zh' => '<p>Mixiang 贸易有限公司生产并分销防水涂料、环氧地坪漆、灌浆材料、防水卷材和网布，服务经销商、建材店和承包商。</p><h2>全球批发供应</h2><p>Mixiang 直接向国内经销商、承包商及海外分销商供应大宗订单，支持出口和自有品牌（OEM）加工。</p><h2>出口与 OEM</h2><p>支持 FOB/CIF 整柜订单、自有品牌包装及随附技术文件（TDS、MSDS、COA）。</p>'],
+                'meta' => 'Giới thiệu Mixiang: nhà máy sản xuất và phân phối sơn, vật tư chống thấm cho đại lý, nhà thầu; hỗ trợ xuất khẩu và OEM.'],
+            ['slug' => \App\Http\Controllers\Frontend\PageController::CONTACT, 'template' => 'contact',
+                'title' => ['vi' => 'Liên hệ', 'en' => 'Contact', 'zh' => '联系我们'],
+                'content' => [
+                    'vi' => '<p>Gọi hotline hoặc để lại số điện thoại ở form bên dưới — nhân viên Mixiang sẽ gọi lại báo giá theo số lượng và khu vực.</p>',
+                    'en' => '<p>Call the hotline or leave your phone number in the form below — Mixiang staff will call back with a quote by quantity and region.</p>',
+                    'zh' => '<p>请致电热线，或在下方表单留下电话号码——Mixiang 工作人员将按数量和地区回电报价。</p>'],
+                'meta' => 'Liên hệ Mixiang: hotline, email, địa chỉ kho Hà Nội và form nhận báo giá.'],
+        ];
+        foreach ($pages as $pg) {
+            $tr = ['en' => ['title' => $pg['title']['en'], 'content' => $pg['content']['en']], 'zh' => ['title' => $pg['title']['zh'], 'content' => $pg['content']['zh']]];
+            \App\Models\Page::updateOrCreate(['slug' => $pg['slug']], ['title' => $pg['title']['vi'], 'content' => $pg['content']['vi'], 'template' => $pg['template'],
+                'meta_description' => $pg['meta'], 'is_active' => true, 'translations' => $tr]);
+        }
+    }
+
+    /** Menu header/footer mặc định (sửa ở Quản trị → Menu). */
+    private function menus(): void
+    {
+        \App\Models\Menu::query()->delete();
+        $pageId = fn (string $slug) => \App\Models\Page::where('slug', $slug)->value('id');
+        $add = function (string $loc, string $name, string $type, ?string $url = null, $id = null, $parent = null, int $order = 0) {
+            return \App\Models\Menu::create(['name' => $name, 'location' => $loc, 'link_type' => $type, 'url' => $url, 'linkable_type' => $id ? match ($type) { 'page' => \App\Models\Page::class, 'product_category' => Category::class, default => null } : null,
+                'linkable_id' => $id, 'parent_id' => $parent, 'order' => $order, 'target' => '_self', 'is_active' => true]);
+        };
+        $o = 0;
+        $add('header', 'Trang chủ', 'home', '/', null, null, ++$o);
+        $sp = $add('header', 'Sản phẩm', 'custom', '/san-pham', null, null, ++$o);
+        foreach (Category::where('type', 'product')->orderBy('order')->get() as $k => $c) {
+            $add('header', $c->name, 'product_category', null, $c->id, $sp->id, $k + 1);
+        }
+        $add('header', 'Tư vấn theo vấn đề', 'custom', '/tu-van', null, null, ++$o);
+        $add('header', 'Đại lý', 'custom', '/#dai-ly', null, null, ++$o);
+        $add('header', 'Tài liệu', 'custom', '/tai-lieu', null, null, ++$o);
+        $add('header', 'Cẩm nang', 'custom', '/tin-tuc', null, null, ++$o);
+        $add('header', 'Về Mixiang', 'page', null, $pageId(\App\Http\Controllers\Frontend\PageController::ABOUT), null, ++$o);
+        $add('header', 'Liên hệ', 'page', null, $pageId(\App\Http\Controllers\Frontend\PageController::CONTACT), null, ++$o);
+
+        $o = 0;
+        $add('footer', 'Về Mixiang', 'page', null, $pageId(\App\Http\Controllers\Frontend\PageController::ABOUT), null, ++$o);
+        $add('footer', 'Liên hệ', 'page', null, $pageId(\App\Http\Controllers\Frontend\PageController::CONTACT), null, ++$o);
+        $add('footer', 'Chính sách đại lý & sỉ', 'custom', '/#dai-ly', null, null, ++$o);
+        $add('footer', 'Hỏi đáp', 'custom', '/#hoi-dap', null, null, ++$o);
+        $add('footer', 'Catalog & MSDS', 'custom', '/tai-lieu', null, null, ++$o);
+        $add('footer', 'Chứng chỉ', 'custom', '/#chung-chi', null, null, ++$o);
     }
 }

@@ -21,7 +21,7 @@
                 <div class="table-responsive"><table class="table mb-0 align-middle"><tbody>
                     @forelse ($latest as $r)
                         <tr>
-                            <td><a href="{{ route('admin.quote-requests.show', $r) }}" class="fw-bold">#{{ $r->id }} · {{ $r->phone }}</a><div class="small text-muted">{{ $r->name }} · {{ $r->items->count() }} sản phẩm</div></td>
+                            <td><a href="{{ route('admin.quote-requests.show', $r) }}" class="fw-bold">#{{ $r->id }} · {{ $r->phone }}</a><div class="small text-muted"><span>{{ $r->name }}</span> · {{ __(':n sản phẩm', ['n' => $r->items->count()]) }}</div></td>
                             <td>@include('admin.quote-requests.status', ['s' => $r->status])</td>
                             <td class="text-end text-muted">{{ $r->created_at->diffForHumans() }}</td>
                         </tr>
@@ -33,7 +33,7 @@
             <div class="card">
                 <div class="card-header"><h3 class="card-title">Sản phẩm được quan tâm nhiều nhất</h3></div>
                 <ul class="list-group list-group-flush">
-                    @forelse ($topProducts as $t)<li class="list-group-item d-flex justify-content-between"><span>{{ $t->product_name }}</span><b>{{ $t->n }} lượt</b></li>
+                    @forelse ($topProducts as $t)<li class="list-group-item d-flex justify-content-between"><span>{{ $t->product_name }}</span><b>{{ __(':n lượt', ['n' => $t->n]) }}</b></li>
                     @empty<li class="list-group-item text-center text-muted py-4">Chưa có dữ liệu.</li>@endforelse
                 </ul>
             </div>

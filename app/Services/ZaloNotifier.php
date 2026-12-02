@@ -19,6 +19,7 @@ class ZaloNotifier
     {
         $lines = $q->items->map(fn ($i) => "- {$i->product_name}".($i->spec ? " ({$i->spec})" : '')." x{$i->quantity}")->implode("\n");
         $message = "[Mixiang] Yêu cầu mới #{$q->id}\nSĐT: {$q->phone}".($q->name ? "\nTên: {$q->name}" : '').($q->email ? "\nEmail: {$q->email}" : '')
+            .(($ch = $q->tracking['channel'] ?? null) ? "\nKênh: ".(\App\Models\QuoteRequest::CHANNELS[$ch] ?? $ch).(($c = $q->tracking['last']['utm_campaign'] ?? null) ? " ({$c})" : '') : '')
             .($q->note ? "\nGhi chú: {$q->note}" : '').($lines ? "\nSản phẩm:\n{$lines}" : '');
 
         $bot = app(ZaloBot::class);
@@ -26,7 +27,7 @@ class ZaloNotifier
             if ($bot->enabled() && ! $user->zalo_id) {
                 // Zalo Bot chỉ gửi được tới chat_id đã gắn; không gọi API với giá trị sai.
                 ZaloLog::create(['quote_request_id' => $q->id, 'recipient' => $user->name, 'message' => $message,
-                    'status' => 'failed', 'response' => 'Chưa gắn Zalo: nhân viên cần nhắn bot /noti <số điện thoại>']);
+                    'status' => 'failed', 'response' => 'Chưa gắn Zalo: nhân viên cần nhắn bot /noti <mã> (mã tạo ở Người dùng & Zalo → Tạo mã Zalo)']);
 
                 continue;
             }
@@ -64,6 +65,12 @@ class ZaloNotifier
                 $status = 'failed';
                 $response = $e->getMessage();
             }
+        }
+
+        if (! $dry && ! $bot->enabled() && ! $token) {
+            // Tắt chế độ thử nhưng chưa có khóa nào: không được ghi "dry-run" gây hiểu nhầm là đã chạy thử
+            $status = 'failed';
+            $response = 'Chưa cấu hình ZALO_BOT_TOKEN (hoặc ZALO_OA_TOKEN) trong .env nên không gửi được.';
         }
 
         ZaloLog::create(['quote_request_id' => $q->id, 'recipient' => $recipient, 'message' => $message, 'status' => $status, 'response' => $response]);

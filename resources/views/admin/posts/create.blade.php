@@ -6,7 +6,7 @@
 <form action="{{ route('admin.posts.store') }}" method="POST" enctype="multipart/form-data">
     @csrf
     <div class="row">
-        <div class="col-md-8">
+        <div class="col-lg-8">
             <div class="card">
                 <div class="card-header"><h3 class="card-title">Nội dung bài viết</h3></div>
                 <div class="card-body">
@@ -39,8 +39,10 @@
                     </div>
                 </div>
             </div>
+            @include('admin.partials.translations', ['model' => new \App\Models\Post, 'fields' => \App\Models\Post::TRANSLATABLE])
         </div>
-        <div class="col-md-4">
+        <div class="col-lg-4 mx-side">
+                @include('admin.partials.publish-box', ['back' => route('admin.posts.index'), 'label' => 'Lưu'])
             <div class="card">
                 <div class="card-header"><h3 class="card-title">Cài đặt</h3></div>
                 <div class="card-body">
@@ -84,17 +86,10 @@
                     </div>
                 </div>
             </div>
-            <div class="card">
-                <div class="card-body">
-                    <button type="submit" class="btn btn-primary w-100 mb-2"><i class="bi bi-check-circle me-1"></i> Lưu</button>
-                    <a href="{{ route('admin.posts.index') }}" class="btn btn-secondary w-100">Hủy</a>
-                </div>
-            </div>
         </div>
     </div>
 
-    @include('admin.partials.translations', ['model' => new \App\Models\Post, 'fields' => \App\Models\Post::TRANSLATABLE])
-    </form>
+</form>
 @endsection
 
 @push('scripts')

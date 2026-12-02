@@ -1,0 +1,1 @@
+@include('errors.layout', ['code' => 404, 'title' => __('Không tìm thấy trang'), 'message' => __('Trang bạn tìm không tồn tại hoặc đã được chuyển đi. Hãy quay lại trang chủ hoặc xem danh sách sản phẩm.')])

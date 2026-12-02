@@ -2,83 +2,61 @@
 @section('title', 'Mixiang Paint — '.__('Chống thấm. Bảo vệ. Giá tận xưởng.'))
 @section('content')
 @if ($banners->count())
-      <section class="bg-surface">
-        <div class="relative w-full overflow-hidden bg-surface-container-low border-b border-outline-variant">
-          <div class="max-w-[1200px] mx-auto px-page-margin py-10 lg:py-16 grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
-            <!-- Slide Text Content -->
-            <div class="lg:col-span-6 flex flex-col gap-gutter-lg z-10">
-              <div class="flex flex-col gap-gutter-md">
-                <span id="hero-eyebrow" class="font-label text-label-md text-primary">{{ $banners[0]->t('subtitle') ?? '' }}</span>
-                <h1 id="hero-title" class="font-display text-display-lg-mobile lg:text-display-lg text-on-surface text-balance">{{ $banners[0]->t('title') ?? '' }}</h1>
-                <p id="hero-desc" class="font-body text-body-lg text-on-surface-variant text-pretty max-w-lg">{{ $banners[0]->t('description') ?? '' }}</p>
-              </div>
-
-              <div class="flex flex-wrap items-center gap-gutter-md">
-                <a href="#san-pham" class="inline-flex items-center justify-center min-h-[44px] px-6 py-2.5 rounded-full bg-primary text-on-primary font-label text-label-lg whitespace-nowrap hover:bg-primary-hover">
-                  <span>Xem sản phẩm</span>
-                </a>
-                <a href="tel:{{ hotline_tel() }}" class="inline-flex items-center justify-center gap-2 min-h-[44px] px-6 py-2.5 rounded-full border border-outline-variant bg-surface text-on-surface font-label text-label-lg whitespace-nowrap hover:bg-primary-container">
-                  <span class="material-symbols-outlined text-[20px] text-primary" aria-hidden="true">call</span>
-                  <span class="tabular-nums">{{ __('Gọi') }} {{ setting('contact_hotline') ?: setting('contact_phone') }}</span>
-                </a>
-              </div>
-
-              <!-- Slider Controls -->
-              <div class="flex items-center gap-4 pt-2">
-                <div class="flex items-center gap-2">
-                  <button type="button" onclick="prevSlide()" aria-label="Slide trước" class="w-10 h-10 rounded-full bg-surface border border-outline-variant text-on-surface flex items-center justify-center hover:border-primary">
-                    <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
-                  </button>
-                  <button type="button" onclick="nextSlide()" aria-label="Slide tiếp theo" class="w-10 h-10 rounded-full bg-surface border border-outline-variant text-on-surface flex items-center justify-center hover:border-primary">
-                    <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_forward</span>
-                  </button>
-                </div>
-                <div class="flex items-center gap-2" role="tablist" aria-label="Chọn slide">
-                  @foreach ($banners as $i => $b)
-                  <button type="button" onclick="goToSlide({{ $i }})" aria-label="Slide {{ $i + 1 }}" class="hero-dot {{ $i === 0 ? 'w-7 bg-primary' : 'w-2.5 bg-outline/40' }} h-2.5 rounded-full"></button>
-                  @endforeach
-                </div>
-              </div>
+      <section class="hero-pattern text-white relative overflow-hidden">
+        <div class="max-w-[1440px] mx-auto px-page-margin py-12 lg:py-16 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          <div class="lg:col-span-7 flex flex-col gap-6 z-10">
+            <div class="flex items-center gap-3">
+              <span class="w-10 h-10 rounded-lg bg-white text-brand font-display font-extrabold text-[14px] flex items-center justify-center shrink-0">MX</span>
+              <span id="hero-eyebrow" class="font-label text-[12px] font-bold tracking-[0.16em] uppercase text-white/90">{{ $banners[0]->t('subtitle') }}</span>
             </div>
-
-            <!-- Slide Full-Width Image -->
-            <div class="lg:col-span-6">
-              <div class="rounded-2xl overflow-hidden bg-primary-container border border-outline-variant">
-                <img id="hero-image" src="{{ $banners[0]->imageUrl() }}" alt="{{ $banners[0]->t('title') }}" class="w-full h-[340px] lg:h-[420px] object-cover">
+            <h1 id="hero-title" class="font-display text-[34px] leading-[40px] lg:text-[50.4px] lg:leading-[56.4px] font-extrabold tracking-[-0.025em]">{!! preg_replace('/([^.<>]+\.)(\s+|$)/u', '<span class="inline-block">$1</span> ', hl($banners[0]->t('title'), 'hero-hl')) !!}</h1>
+            <div class="rounded-2xl bg-white/10 border border-white/15 p-5 max-w-[620px]">
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 mb-2 rounded-full bg-white text-brand font-label text-[11px] font-bold tracking-wider uppercase"><span class="material-symbols-outlined text-[14px]" aria-hidden="true">bolt</span>{{ __('Trả lời nhanh') }}</span>
+              <p id="hero-desc" class="text-body-lg text-white/90 text-pretty">{{ $banners[0]->t('description') }}</p>
+            </div>
+            <ul class="flex flex-wrap gap-2.5 max-w-[780px]" aria-label="{{ __('Điểm nổi bật') }}">
+              @foreach (cl('hero.k') as $it)
+              <li class="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-white/10 border border-white/15 font-label text-label-md text-white whitespace-nowrap"><span class="material-symbols-outlined text-[18px] text-white/80" aria-hidden="true">{{ $it['icon'] ?: 'check_circle' }}</span>{{ $it['t'] }}</li>
+              @endforeach
+            </ul>
+            <div class="flex flex-wrap items-center gap-3">
+              <a href="#lien-he" class="inline-flex items-center justify-center gap-2 min-h-[52px] px-7 rounded-full bg-white text-brand font-label text-label-lg font-bold shadow-lg hover:bg-brand-soft">{{ __('Nhận báo giá') }}<span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_forward</span></a>
+              <a href="tel:{{ hotline_tel() }}" class="inline-flex items-center justify-center gap-2 min-h-[52px] px-6 rounded-full border border-white/50 text-white font-label text-label-lg hover:bg-white/10"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">call</span><span class="tabular-nums">{{ setting('contact_hotline') ?: setting('contact_phone') }}</span></a>
+              <a href="#san-pham" class="font-label text-label-lg text-white/90 underline underline-offset-4 hover:text-white">{{ __('Xem sản phẩm') }}</a>
+            </div>
+            <div class="flex items-center gap-4">
+              <div class="flex items-center gap-2">
+                <button type="button" onclick="prevSlide()" aria-label="Slide trước" class="w-10 h-10 rounded-full border border-white/40 text-white flex items-center justify-center hover:bg-white/10"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span></button>
+                <button type="button" onclick="nextSlide()" aria-label="Slide tiếp theo" class="w-10 h-10 rounded-full border border-white/40 text-white flex items-center justify-center hover:bg-white/10"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_forward</span></button>
+              </div>
+              <div class="flex items-center gap-2" role="tablist" aria-label="Chọn slide">
+                @foreach ($banners as $i => $b)
+                <button type="button" onclick="goToSlide({{ $i }})" aria-label="Slide {{ $i + 1 }}" class="hero-dot {{ $i === 0 ? 'w-7 bg-white' : 'w-2.5 bg-white/40' }} h-2.5 rounded-full"></button>
+                @endforeach
               </div>
             </div>
           </div>
+          <div class="lg:col-span-5 relative flex items-center justify-center">
+            <div class="hero-plate relative w-full max-w-[500px] aspect-square">
+              <div class="hero-glow absolute -inset-[7%] rounded-full" aria-hidden="true"></div>
+              <span class="hero-spark" style="left:12%;--dx:-18px;animation-delay:0s" aria-hidden="true"></span>
+              <span class="hero-spark" style="left:30%;--dx:14px;animation-delay:1.1s" aria-hidden="true"></span>
+              <span class="hero-spark" style="left:52%;--dx:-10px;animation-delay:2.2s" aria-hidden="true"></span>
+              <span class="hero-spark" style="left:70%;--dx:20px;animation-delay:3.3s" aria-hidden="true"></span>
+              <span class="hero-spark" style="left:86%;--dx:-14px;animation-delay:4.4s" aria-hidden="true"></span>
+              <img id="hero-image" src="{{ $banners[0]->imageUrl() }}" alt="{{ $banners[0]->t('title') }}" class="hero-spin absolute inset-0 w-full h-full rounded-full object-cover ring-[10px] ring-white/25 shadow-2xl">
+            </div>
+            <span class="absolute top-4 left-0 lg:-left-4 inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white text-brand shadow-lg font-label text-label-md font-bold"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">sell</span>{{ ct('usp.1') }}</span>
+          </div>
         </div>
       </section>
-
 @endif
-      <section class="bg-surface border-b border-outline-variant">
-        <div class="max-w-[1200px] mx-auto px-page-margin py-6 grid grid-cols-1 sm:grid-cols-3 gap-gutter-md">
-          <div class="flex items-center justify-center sm:justify-start gap-3">
-            <span class="w-10 h-10 rounded-full bg-primary-container text-primary flex items-center justify-center shrink-0">
-              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">sell</span>
-            </span>
-            <span class="font-title text-title-md text-on-surface whitespace-nowrap">{{ ct('usp.1') }}</span>
-          </div>
-          <div class="flex items-center justify-center gap-3">
-            <span class="w-10 h-10 rounded-full bg-primary-container text-primary flex items-center justify-center shrink-0">
-              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">inventory_2</span>
-            </span>
-            <span class="font-title text-title-md text-on-surface whitespace-nowrap">{{ ct('usp.2', ['n' => $mxProducts->count()]) }}</span>
-          </div>
-          <div class="flex items-center justify-center sm:justify-end gap-3">
-            <span class="w-10 h-10 rounded-full bg-primary-container text-primary flex items-center justify-center shrink-0">
-              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">local_shipping</span>
-            </span>
-            <span class="font-title text-title-md text-on-surface whitespace-nowrap">{{ ct('usp.3') }}</span>
-          </div>
-        </div>
-      </section>
+
 
       <!-- 3. 3 ô danh mục lớn với ảnh full-width -->
       <section class="bg-surface py-section-sm lg:py-section">
-        <div class="max-w-[1200px] mx-auto px-page-margin flex flex-col gap-gutter-xl">
-          <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface text-balance">Danh mục sản phẩm</h2>
+        <div class="max-w-[1440px] mx-auto px-page-margin flex flex-col gap-gutter-xl">
+          <div class="flex flex-col gap-1"><span class="font-label text-[12px] font-bold tracking-[0.18em] uppercase text-primary">{{ ct('h.cats.e') }}</span><h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface text-balance">{!! hl(ct('h.cats.t')) !!}</h2><svg class="text-primary mt-1" width="64" height="8" viewBox="0 0 64 8" fill="none" aria-hidden="true"><path d="M1 4c5-6 10-6 15 0s10 6 15 0 10-6 15 0 10 6 15 0" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div>
 
           <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
             @foreach ($mxCategories as $c)
@@ -86,7 +64,7 @@
               <div class="p-6 pb-4">
                 <h3 class="font-headline text-headline-md text-on-surface">{{ $c['name'] }}</h3>
               </div>
-              <img src="{{ $c['image'] }}" alt="{{ $c['name'] }}" class="w-full h-60 object-cover">
+              <span class="block mx-4 mb-4 rounded-xl bg-white border border-outline-variant aspect-[16/10] overflow-hidden flex items-center justify-center"><img src="{{ $c['image'] }}" alt="{{ $c['name'] }}" loading="lazy" class="max-w-full max-h-full w-auto h-auto object-contain p-3 transition-transform duration-300 group-hover:scale-105"></span>
             </a>
 @endforeach
           </div>
@@ -146,12 +124,13 @@
       <!-- 4b. Toàn bộ sản phẩm theo bảng giá đại lý -->
 @endif
       <section id="tat-ca-san-pham" class="bg-surface py-section-sm lg:py-section border-t border-outline-variant scroll-mt-20">
-        <div class="max-w-[1200px] mx-auto px-page-margin flex flex-col gap-gutter-lg">
+        <div class="max-w-[1440px] mx-auto px-page-margin flex flex-col gap-gutter-lg">
           <div class="flex flex-wrap items-end justify-between gap-gutter-md">
             <div class="flex flex-col gap-1">
-              <span class="font-label text-label-md text-primary">Đủ quy cách cho đại lý</span>
-              <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface text-balance">Tất cả sản phẩm</h2>
-              <p class="text-on-surface-variant">Chọn quy cách và số lượng, thêm vào danh sách để nhận báo giá theo đơn.</p>
+              <span class="font-label text-[12px] font-bold tracking-[0.18em] uppercase text-primary">{{ ct('h.all.e') }}</span>
+              <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface text-balance">{!! hl(ct('h.all.t')) !!}</h2>
+<svg class="text-primary mt-1" width="64" height="8" viewBox="0 0 64 8" fill="none" aria-hidden="true"><path d="M1 4c5-6 10-6 15 0s10 6 15 0 10-6 15 0 10 6 15 0" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+              <p class="text-on-surface-variant">{{ ct('h.all.d') }}</p>
             </div>
           </div>
           <div id="cat-tabs" class="flex gap-2 overflow-x-auto pb-1 -mx-1 px-1" role="tablist" aria-label="Nhóm sản phẩm"></div>
@@ -173,26 +152,19 @@
         function card(p) {
           var gname = (MX_GROUPS.filter(function (x) { return x.id === p.g; })[0] || {}).name || '';
           var pic = p.img
-            ? '<img src="' + p.img + '" alt="' + mxEsc(p.name) + '" loading="lazy" class="w-full h-full object-contain p-3 mix-blend-multiply">'
+            ? '<img src="' + p.img + '" alt="' + mxEsc(p.name) + '" loading="lazy" class="max-w-full max-h-full object-contain p-4 mix-blend-multiply">'
             : '<span class="flex flex-col items-center gap-2 text-on-surface-variant"><span class="w-10 h-10 rounded-full bg-on-surface text-surface flex items-center justify-center font-display">M</span><span class="font-label text-label-sm">Ảnh đang cập nhật</span></span>';
           var sizes = p.sizes.map(function (s, k) {
             return '<button type="button" data-s="' + mxEsc(s) + '" aria-pressed="' + (k === 0) + '" class="cat-size px-2.5 py-1 rounded-full border font-label text-label-sm transition-colors ' +
               (k === 0 ? 'bg-primary-container border-primary text-on-surface' : 'bg-surface border-outline-variant text-on-surface-variant hover:border-primary') + '">' + mxEsc(s) + '</button>';
           }).join('');
-          return '<article class="cat-card bg-surface-container-low rounded-2xl border border-outline-variant overflow-hidden flex flex-col" data-id="' + p.id + '">' +
-            '<div class="aspect-square bg-surface flex items-center justify-center border-b border-outline-variant"><a href="' + p.url + '" class="w-full h-full flex items-center justify-center">' + pic + '</a></div>' +
+          return '<article class="cat-card mx-card bg-surface rounded-2xl border border-outline-variant overflow-hidden flex flex-col" data-id="' + p.id + '">' +
+            '<div class="mx-img bg-gradient-to-b from-brand-soft to-white border-b border-outline-variant"><span class="mx-glare" aria-hidden="true"></span><a href="' + p.url + '" tabindex="-1" aria-hidden="true" class="w-full h-full flex items-center justify-center">' + pic + '</a></div>' +
             '<div class="p-3 sm:p-4 flex flex-col gap-2.5 flex-1">' +
               '<div><span class="block font-label text-label-sm text-primary">' + mxEsc(gname) + '</span><h3 class="font-title text-title-md text-on-surface leading-snug"><a href="' + p.url + '" class="hover:text-primary">' + mxEsc(p.name) + '</a></h3></div>' +
               '<div class="flex flex-wrap gap-1.5" role="group" aria-label="Quy cách">' + sizes + '</div>' +
-              '<div class="mt-auto flex flex-col sm:flex-row sm:items-center gap-2 pt-1">' +
-                '<div class="mx-qty flex items-center justify-between rounded-full border border-outline-variant bg-surface h-10 shrink-0">' +
-                  '<button type="button" data-q="-1" aria-label="Giảm số lượng" class="w-8 h-10 text-on-surface-variant hover:text-primary">−</button>' +
-                  '<input type="number" min="1" value="1" inputmode="numeric" aria-label="' + T('Số lượng') + ' ' + mxEsc(p.name) + '" class="w-10 h-10 p-0 border-0 bg-transparent text-center text-body-md tabular-nums focus:ring-0">' +
-                  '<button type="button" data-q="1" aria-label="Tăng số lượng" class="w-8 h-10 text-on-surface-variant hover:text-primary">+</button>' +
-                '</div>' +
-                '<button type="button" data-add aria-label="' + T('Thêm vào báo giá') + ': ' + mxEsc(p.name) + '" class="sm:flex-1 w-full sm:w-auto inline-flex items-center justify-center gap-1 h-10 px-3 rounded-full bg-primary text-on-primary font-label text-label-md hover:bg-primary-hover transition-colors">' +
-                  '<span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span><span>Thêm</span></button>' +
-              '</div>' +
+              '<div class="mt-auto pt-1"><button type="button" data-add aria-label="' + T('Nhận báo giá') + ': ' + mxEsc(p.name) + '" class="w-full inline-flex items-center justify-center gap-2 h-11 px-4 rounded-full bg-brand text-white font-label text-label-md hover:bg-brand-dark transition-colors">' +
+                  '<span class="material-symbols-outlined text-[18px]" aria-hidden="true">shopping_cart</span><span>' + T('Nhận báo giá') + '</span></button></div>' +
             '</div></article>';
         }
         function render() {
@@ -202,21 +174,18 @@
         tabs.addEventListener('click', function (e) { var b = e.target.closest('[data-g]'); if (b) { g = b.dataset.g; render(); } });
         grid.addEventListener('click', function (e) {
           var c = e.target.closest('.cat-card'); if (!c) return;
-          var s = e.target.closest('.cat-size'), q = e.target.closest('[data-q]'), a = e.target.closest('[data-add]'), inp = c.querySelector('input');
+          var s = e.target.closest('.cat-size'), a = e.target.closest('[data-add]');
           if (s) {
             c.querySelectorAll('.cat-size').forEach(function (b) {
               var on = b === s; b.setAttribute('aria-pressed', on);
               b.classList.toggle('bg-primary-container', on); b.classList.toggle('border-primary', on); b.classList.toggle('text-on-surface', on);
               b.classList.toggle('bg-surface', !on); b.classList.toggle('border-outline-variant', !on); b.classList.toggle('text-on-surface-variant', !on);
             });
-          } else if (q) {
-            inp.value = Math.max(1, (parseInt(inp.value, 10) || 1) + (+q.dataset.q));
           } else if (a) {
             var picked = c.querySelector('.cat-size[aria-pressed="true"]');
             a.setAttribute('data-id', c.dataset.id);
             a.setAttribute('data-size', picked ? picked.dataset.s : '');
-            a.setAttribute('data-qty', Math.max(1, parseInt(inp.value, 10) || 1));
-            addToQuote(a);
+            mxQuoteNow(a);
           }
         });
         window.MXCat = { filter: function (id) { g = id; render(); } };
@@ -224,11 +193,12 @@
       })();
       </script>
       <section id="giai-phap-pin" class="bg-surface-container-low py-section-sm lg:py-section border-y border-outline-variant">
-        <div class="max-w-[1200px] mx-auto px-page-margin flex flex-col gap-gutter-xl">
+        <div class="max-w-[1440px] mx-auto px-page-margin flex flex-col gap-gutter-xl">
           <div class="flex flex-col gap-1">
-            <span class="font-label text-label-md text-primary">Tư vấn nhanh</span>
-            <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface text-balance">Bạn đang gặp vấn đề gì?</h2>
-            <p class="text-on-surface-variant max-w-[560px]">Chọn tình huống, Mixiang gợi ý vật tư phù hợp để thêm thẳng vào danh sách báo giá.</p>
+            <span class="font-label text-[12px] font-bold tracking-[0.18em] uppercase text-primary">{{ ct('h.advisor.e') }}</span>
+            <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface text-balance">{!! hl(ct('h.advisor.t')) !!}</h2>
+<svg class="text-primary mt-1" width="64" height="8" viewBox="0 0 64 8" fill="none" aria-hidden="true"><path d="M1 4c5-6 10-6 15 0s10 6 15 0 10-6 15 0 10 6 15 0" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            <p class="text-on-surface-variant max-w-[560px]">{{ ct('h.advisor.d') }}</p>
           </div>
 
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
@@ -244,7 +214,7 @@
                 <button type="button" id="pb-bundle" onclick="pbAddAll(this)" class="flex-1 inline-flex items-center justify-center min-h-[44px] px-6 py-2.5 rounded-full bg-primary text-on-primary font-label text-label-lg hover:bg-primary-hover"><span></span></button>
                 <a href="#lien-he" class="inline-flex items-center justify-center min-h-[44px] px-6 py-2.5 rounded-full border border-outline-variant text-on-surface font-label text-label-lg hover:bg-surface-container-low">Hỏi kỹ thuật</a>
               </div>
-              <p class="font-label text-label-sm text-on-surface-variant">Định mức và cách thi công do kỹ thuật Mixiang tư vấn khi báo giá.</p>
+              <p class="font-label text-label-sm text-on-surface-variant">{{ ct('advisor.note') }}</p>
             </div>
           </div>
         </div>
@@ -291,55 +261,50 @@
         renderList(); renderItems();
       })();
       </script>
+      <!-- Vì sao chọn Mixiang -->
+      <section class="bg-brand-soft py-section-sm lg:py-section border-y border-outline-variant">
+        <div class="max-w-[1440px] mx-auto px-page-margin flex flex-col gap-gutter-xl">
+          <div class="flex flex-col gap-1 max-w-[980px]"><span class="font-label text-[12px] font-bold tracking-[0.18em] uppercase text-primary">{{ ct('why.e') }}</span><h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface text-balance">{!! hl(ct('why.t')) !!}</h2><svg class="text-primary mt-1" width="64" height="8" viewBox="0 0 64 8" fill="none" aria-hidden="true"><path d="M1 4c5-6 10-6 15 0s10 6 15 0 10-6 15 0 10 6 15 0" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-gutter-md">
+            @foreach (cl('why') as $it)
+            <article class="bg-surface rounded-2xl border border-outline-variant p-6 flex flex-col gap-3 shadow-sm hover:shadow-md transition">
+              <span class="w-12 h-12 rounded-xl bg-brand text-white flex items-center justify-center"><span class="material-symbols-outlined" aria-hidden="true">{{ $it['icon'] ?: 'check_circle' }}</span></span>
+              <h3 class="font-title text-title-md text-on-surface">{{ $it['t'] }}</h3>
+              <p class="text-body-md text-on-surface-variant">{{ $it['d'] }}</p>
+            </article>
+            @endforeach
+          </div>
+        </div>
+      </section>
+
       <section id="dai-ly" class="bg-surface py-section-sm lg:py-section scroll-mt-20">
-        <div class="max-w-[1200px] mx-auto px-page-margin grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+        <div class="max-w-[1440px] mx-auto px-page-margin grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
           <div class="lg:col-span-7 flex flex-col gap-gutter-lg">
             <div class="flex flex-col gap-2">
-              <span class="font-label text-label-md text-primary">{{ ct('dealer.eyebrow') }}</span>
-              <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface text-balance">{{ ct('dealer.title') }}</h2>
+              <span class="font-label text-[12px] font-bold tracking-[0.18em] uppercase text-primary">{{ ct('dealer.eyebrow') }}</span>
+              <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface text-balance">{!! hl(ct('dealer.title')) !!}</h2>
+<svg class="text-primary mt-1" width="64" height="8" viewBox="0 0 64 8" fill="none" aria-hidden="true"><path d="M1 4c5-6 10-6 15 0s10 6 15 0 10-6 15 0 10 6 15 0" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
               <p class="text-body-lg text-on-surface-variant text-pretty">{{ ct('dealer.intro') }}</p>
             </div>
 
             <dl class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              @foreach (cl('dealer.b') as $it)
               <div class="p-4 rounded-xl bg-surface-container-low border border-outline-variant">
-                <dt class="flex items-center gap-2 font-title text-title-md text-on-surface"><span class="material-symbols-outlined text-[20px] text-primary" aria-hidden="true">sell</span>{{ ct('dealer.b1.t') }}</dt>
-                <dd class="mt-1 text-body-md text-on-surface-variant">{{ ct('dealer.b1.d') }}</dd>
+                <dt class="flex items-center gap-2 font-title text-title-md text-on-surface"><span class="material-symbols-outlined text-[20px] text-primary" aria-hidden="true">{{ $it['icon'] ?: 'check_circle' }}</span>{{ $it['t'] }}</dt>
+                <dd class="mt-1 text-body-md text-on-surface-variant">{{ $it['d'] }}</dd>
               </div>
-              <div class="p-4 rounded-xl bg-surface-container-low border border-outline-variant">
-                <dt class="flex items-center gap-2 font-title text-title-md text-on-surface"><span class="material-symbols-outlined text-[20px] text-primary" aria-hidden="true">percent</span>{{ ct('dealer.b2.t') }}</dt>
-                <dd class="mt-1 text-body-md text-on-surface-variant">{{ ct('dealer.b2.d') }}</dd>
-              </div>
-              <div class="p-4 rounded-xl bg-surface-container-low border border-outline-variant">
-                <dt class="flex items-center gap-2 font-title text-title-md text-on-surface"><span class="material-symbols-outlined text-[20px] text-primary" aria-hidden="true">inventory_2</span>{{ ct('dealer.b3.t') }}</dt>
-                <dd class="mt-1 text-body-md text-on-surface-variant">{{ ct('dealer.b3.d') }}</dd>
-              </div>
-              <div class="p-4 rounded-xl bg-surface-container-low border border-outline-variant">
-                <dt class="flex items-center gap-2 font-title text-title-md text-on-surface"><span class="material-symbols-outlined text-[20px] text-primary" aria-hidden="true">local_shipping</span>{{ ct('dealer.b4.t') }}</dt>
-                <dd class="mt-1 text-body-md text-on-surface-variant">{{ ct('dealer.b4.d') }}</dd>
-              </div>
-              <div class="p-4 rounded-xl bg-surface-container-low border border-outline-variant">
-                <dt class="flex items-center gap-2 font-title text-title-md text-on-surface"><span class="material-symbols-outlined text-[20px] text-primary" aria-hidden="true">account_balance_wallet</span>{{ ct('dealer.b5.t') }}</dt>
-                <dd class="mt-1 text-body-md text-on-surface-variant">{{ ct('dealer.b5.d') }}</dd>
-              </div>
-              <div class="p-4 rounded-xl bg-surface-container-low border border-outline-variant">
-                <dt class="flex items-center gap-2 font-title text-title-md text-on-surface"><span class="material-symbols-outlined text-[20px] text-primary" aria-hidden="true">support_agent</span>{{ ct('dealer.b6.t') }}</dt>
-                <dd class="mt-1 text-body-md text-on-surface-variant">{{ ct('dealer.b6.d') }}</dd>
-              </div>
+              @endforeach
             </dl>
 
-            <ol class="grid grid-cols-2 md:grid-cols-4 gap-3" aria-label="Quy trình làm đại lý">
-              <li class="flex flex-col gap-1"><span class="font-headline text-headline-md text-primary tabular-nums">01</span><span class="font-title text-title-md text-on-surface">{{ ct('dealer.s1.t') }}</span><span class="text-label-md text-on-surface-variant">{{ ct('dealer.s1.d') }}</span></li>
-              <li class="flex flex-col gap-1"><span class="font-headline text-headline-md text-primary tabular-nums">02</span><span class="font-title text-title-md text-on-surface">{{ ct('dealer.s2.t') }}</span><span class="text-label-md text-on-surface-variant">{{ ct('dealer.s2.d') }}</span></li>
-              <li class="flex flex-col gap-1"><span class="font-headline text-headline-md text-primary tabular-nums">03</span><span class="font-title text-title-md text-on-surface">{{ ct('dealer.s3.t') }}</span><span class="text-label-md text-on-surface-variant">{{ ct('dealer.s3.d') }}</span></li>
-              <li class="flex flex-col gap-1"><span class="font-headline text-headline-md text-primary tabular-nums">04</span><span class="font-title text-title-md text-on-surface">{{ ct('dealer.s4.t') }}</span><span class="text-label-md text-on-surface-variant">{{ ct('dealer.s4.d') }}</span></li>
-            </ol>
+            
           </div>
 
-          <div class="lg:col-span-5 lg:sticky lg:top-24">
+          <div class="lg:col-span-5">
             <form id="dl-form" novalidate class="bg-surface-container-low rounded-2xl border border-outline-variant p-6 flex flex-col gap-gutter-md">
+              <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="absolute -left-[9999px] w-px h-px opacity-0">
               <div>
-                <h3 class="font-headline text-headline-md text-on-surface">Nhận bảng giá đại lý</h3>
-                <p class="text-body-md text-on-surface-variant mt-1">Điền số điện thoại để tải 3 bảng giá (PDF).</p>
+                <h3 class="font-headline text-headline-md text-on-surface">{{ ct('dealer.form.t') }}</h3>
+                <p class="text-body-md text-on-surface-variant mt-1">{{ ct('dealer.form.d') }}</p>
               </div>
               <label class="flex flex-col gap-1.5">
                 <span class="font-label text-label-md text-on-surface">Số điện thoại *</span>
@@ -347,12 +312,13 @@
                 <span class="dl-err hidden font-label text-label-sm text-error">Số điện thoại chưa hợp lệ.</span>
               </label>
               <label class="flex flex-col gap-1.5">
-                <span class="font-label text-label-md text-on-surface">Tên cửa hàng / công ty</span>
-                <input name="shop" type="text" autocomplete="organization" placeholder="Ví dụ: VLXD Minh Phát" class="w-full min-h-[44px] px-4 py-2.5 rounded-full border border-outline-variant bg-surface text-body-md focus:border-primary focus:ring-1 focus:ring-primary">
+                <span class="font-label text-label-md text-on-surface">Email *</span>
+                <input name="email" type="email" required inputmode="email" autocomplete="email" placeholder="ten@congty.vn" class="w-full min-h-[44px] px-4 py-2.5 rounded-full border border-outline-variant bg-surface text-body-md focus:border-primary focus:ring-1 focus:ring-primary">
+                <span class="dl-err-mail hidden font-label text-label-sm text-error">Email chưa hợp lệ.</span>
               </label>
               <label class="flex flex-col gap-1.5">
-                <span class="font-label text-label-md text-on-surface">Tỉnh / thành phố</span>
-                <input name="province" type="text" autocomplete="address-level1" placeholder="Ví dụ: Bắc Ninh" class="w-full min-h-[44px] px-4 py-2.5 rounded-full border border-outline-variant bg-surface text-body-md focus:border-primary focus:ring-1 focus:ring-primary">
+                <span class="font-label text-label-md text-on-surface">Tên cửa hàng / công ty</span>
+                <input name="shop" type="text" autocomplete="organization" placeholder="Ví dụ: VLXD Minh Phát" class="w-full min-h-[44px] px-4 py-2.5 rounded-full border border-outline-variant bg-surface text-body-md focus:border-primary focus:ring-1 focus:ring-primary">
               </label>
               <button type="submit" class="w-full inline-flex items-center justify-center gap-2 min-h-[48px] px-6 rounded-full bg-primary text-on-primary font-label text-label-lg hover:bg-primary-hover transition-colors">
                 <span class="material-symbols-outlined text-[20px]" aria-hidden="true">download</span>Đăng ký &amp; tải bảng giá
@@ -380,35 +346,65 @@
           var ph = f.elements['phone'], ok = mxPhoneOk(ph.value);
           f.querySelector('.dl-err').classList.toggle('hidden', ok);
           ph.classList.toggle('border-error', !ok);
+          var em = f.elements['email'], eok = mxEmailOk(em.value);
+          f.querySelector('.dl-err-mail').classList.toggle('hidden', eok);
+          em.classList.toggle('border-error', !eok);
           if (!ok) { ph.focus(); return; }
-          mxSend({ type: 'dang-ky-dai-ly', phone: ph.value.trim(), shop: f.elements['shop'].value.trim(), province: f.elements['province'].value.trim() });
-          document.getElementById('dl-files').hidden = false;
-          f.querySelector('button[type=submit]').hidden = true;
+          if (!eok) { em.focus(); return; }
+          mxSend({ type: 'dang-ky-dai-ly', website: f.elements['website'] ? f.elements['website'].value : '', phone: ph.value.trim(), email: em.value.trim(), shop: f.elements['shop'].value.trim() }).then(function (r) {
+            if (!r || !r.ok) return;
+            document.getElementById('dl-files').hidden = false;
+            f.querySelector('button[type=submit]').hidden = true;
+          });
         });
       })();
       </script>
+      <!-- Quy trình đặt hàng -->
+      <section class="bg-brand-dark text-white py-section-sm lg:py-section">
+        <div class="max-w-[1440px] mx-auto px-page-margin flex flex-col gap-10">
+          <div class="flex flex-col items-center text-center gap-1">
+            <span class="font-label text-[12px] font-bold tracking-[0.18em] uppercase text-accent-light">{{ ct('process.e') }}</span>
+            <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-white text-balance">{!! hl(ct('process.t'), 'text-accent-light') !!}</h2>
+            <svg class="text-accent-light mt-1" width="64" height="8" viewBox="0 0 64 8" fill="none" aria-hidden="true"><path d="M1 4c5-6 10-6 15 0s10 6 15 0 10-6 15 0 10 6 15 0" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          </div>
+          @php $proc = cl('process'); @endphp
+          <ol class="process-line relative grid grid-cols-1 gap-8 md:gap-4 md:[grid-template-columns:repeat(var(--n,5),minmax(0,1fr))]" style="--n:{{ max(count($proc), 1) }}">
+            @foreach ($proc as $k0 => $it) @php $k = $k0 + 1; @endphp
+            <li class="relative flex md:flex-col items-start md:items-center gap-4 md:gap-3 md:text-center">
+              <span class="relative w-[68px] h-[68px] rounded-full {{ $k <= 2 ? 'bg-white text-brand' : 'bg-brand text-white ring-1 ring-white/40' }} flex items-center justify-center shrink-0 shadow-lg">
+                <span class="material-symbols-outlined text-[28px]" aria-hidden="true">{{ $it['icon'] ?: 'check_circle' }}</span>
+                <span class="absolute -top-1 -right-1 w-6 h-6 rounded-full bg-white text-brand text-[12px] font-bold flex items-center justify-center shadow">{{ $k }}</span>
+              </span>
+              <div><h3 class="font-title text-title-md">{{ $it['t'] }}</h3><p class="text-body-md text-white/80 mt-1">{{ $it['d'] }}</p></div>
+            </li>
+            @endforeach
+          </ol>
+        </div>
+      </section>
+
       <section id="tai-lieu" class="bg-surface-container-low py-section-sm lg:py-section border-y border-outline-variant scroll-mt-20">
-        <div class="max-w-[1200px] mx-auto px-page-margin flex flex-col gap-gutter-xl">
+        <div class="max-w-[1440px] mx-auto px-page-margin flex flex-col gap-gutter-xl">
           <div class="flex flex-col gap-1">
-            <span class="font-label text-label-md text-primary">Tài liệu kỹ thuật</span>
-            <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface text-balance">Catalog, MSDS &amp; chứng chỉ</h2>
-            <p class="text-on-surface-variant max-w-[640px]">Hồ sơ để đại lý tư vấn, bán lại và nộp kèm hồ sơ công trình.</p>
+            <span class="font-label text-[12px] font-bold tracking-[0.18em] uppercase text-primary">{{ ct('h.docs.e') }}</span>
+            <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface text-balance">{!! hl(ct('h.docs.t')) !!}</h2>
+<svg class="text-primary mt-1" width="64" height="8" viewBox="0 0 64 8" fill="none" aria-hidden="true"><path d="M1 4c5-6 10-6 15 0s10 6 15 0 10-6 15 0 10 6 15 0" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            <p class="text-on-surface-variant max-w-[640px]">{{ ct('h.docs.d') }}</p>
           </div>
 
           <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md">
             <!-- Catalog -->
             <article class="bg-surface rounded-2xl border border-outline-variant p-5 flex flex-col gap-3">
               <span class="w-11 h-11 rounded-xl bg-primary-container text-primary flex items-center justify-center"><span class="material-symbols-outlined" aria-hidden="true">menu_book</span></span>
-              <h3 class="font-title text-title-md text-on-surface">Catalog sản phẩm</h3>
-              <p class="text-body-md text-on-surface-variant flex-1">{{ __(':n sản phẩm, 3 nhóm vật tư, đầy đủ quy cách đóng gói.', ['n' => $mxProducts->count()]) }}</p>
+              <h3 class="font-title text-title-md text-on-surface">{{ ct('docs.catalog.t') }}</h3>
+              <p class="text-body-md text-on-surface-variant flex-1">{{ ct('docs.catalog.d', ['n' => $mxProducts->count()]) }}</p>
               <a href="#" id="doc-catalog" class="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 rounded-full bg-primary text-on-primary font-label text-label-lg hover:bg-primary-hover"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">download</span>Tải catalog (PDF)</a>
             </article>
 
             <!-- MSDS theo sản phẩm -->
             <article class="bg-surface rounded-2xl border border-outline-variant p-5 flex flex-col gap-3">
               <span class="w-11 h-11 rounded-xl bg-primary-container text-primary flex items-center justify-center"><span class="material-symbols-outlined" aria-hidden="true">health_and_safety</span></span>
-              <h3 class="font-title text-title-md text-on-surface">Phiếu an toàn hóa chất (MSDS)</h3>
-              <p class="text-body-md text-on-surface-variant">Thành phần, cảnh báo, xử lý sự cố, vận chuyển và lưu kho.</p>
+              <h3 class="font-title text-title-md text-on-surface">{{ ct('docs.msds.t') }}</h3>
+              <p class="text-body-md text-on-surface-variant">{{ ct('docs.msds.d') }}</p>
               <label class="sr-only" for="msds-pick">Chọn sản phẩm</label>
               <select id="msds-pick" class="w-full h-11 pl-4 pr-9 rounded-full border border-outline-variant bg-surface text-body-md focus:border-primary focus:ring-1 focus:ring-primary"></select>
               <a href="#" id="msds-dl" class="mt-auto inline-flex items-center justify-center gap-2 min-h-[44px] px-5 rounded-full border border-primary text-primary font-label text-label-lg hover:bg-primary-container"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">download</span>Tải MSDS</a>
@@ -417,8 +413,8 @@
             <!-- Hướng dẫn thi công -->
             <article class="bg-surface rounded-2xl border border-outline-variant p-5 flex flex-col gap-3">
               <span class="w-11 h-11 rounded-xl bg-primary-container text-primary flex items-center justify-center"><span class="material-symbols-outlined" aria-hidden="true">construction</span></span>
-              <h3 class="font-title text-title-md text-on-surface">Hướng dẫn thi công</h3>
-              <p class="text-body-md text-on-surface-variant flex-1">Xử lý bề mặt, pha trộn, số lớp và lưu ý cho từng sản phẩm.</p>
+              <h3 class="font-title text-title-md text-on-surface">{{ ct('docs.guide.t') }}</h3>
+              <p class="text-body-md text-on-surface-variant flex-1">{{ ct('docs.guide.d') }}</p>
               <a href="#video-thi-cong" class="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 rounded-full border border-outline-variant text-on-surface font-label text-label-lg hover:border-primary"><span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">play_circle</span>Xem video thi công</a>
             </article>
           </div>
@@ -427,8 +423,8 @@
           <div id="chung-chi" class="flex flex-col gap-gutter-md scroll-mt-24">
             <div class="flex flex-wrap items-end justify-between gap-3">
               <div>
-                <h3 class="font-headline text-headline-md text-on-surface">Chứng chỉ &amp; hồ sơ chất lượng</h3>
-                <p class="text-body-md text-on-surface-variant">Bấm vào ảnh để xem lớn.</p>
+                <h3 class="font-headline text-headline-md text-on-surface">{{ ct('docs.cert.t') }}</h3>
+                <p class="text-body-md text-on-surface-variant">{{ ct('docs.cert.d') }}</p>
               </div>
               <div class="hidden sm:flex gap-2">
                 <button type="button" data-cert-scroll="-1" aria-label="Xem chứng chỉ trước" class="w-11 h-11 rounded-full border border-outline-variant bg-surface flex items-center justify-center hover:border-primary"><span class="material-symbols-outlined" aria-hidden="true">arrow_back</span></button>
@@ -446,6 +442,7 @@
         <figure class="max-w-[min(92vw,720px)] max-h-[90vh] flex flex-col items-center gap-3">
           <img id="cert-box-img" src="" alt="" class="max-h-[80vh] w-auto rounded-lg bg-white">
           <figcaption id="cert-box-title" class="text-white font-title text-title-md text-center"></figcaption>
+          <a id="cert-box-pdf" hidden href="#" target="_blank" rel="noopener" class="inline-flex items-center gap-2 min-h-[44px] px-5 rounded-full bg-white text-brand font-label text-label-lg font-bold hover:bg-brand-soft"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">picture_as_pdf</span>{{ __('Mở PDF đầy đủ') }}</a>
         </figure>
       </div>
 
@@ -475,12 +472,12 @@
         DOCS.certs = Object.keys(DOCS.certs || {}).map(function (k) { return DOCS.certs[k]; });
         track.innerHTML = DOCS.certs.map(function (c, i) {
           var inner = c.img
-            ? '<img src="' + c.img + '" alt="' + mxEsc(c.title) + '" loading="lazy" class="w-full h-full object-cover">'
+            ? '<img src="' + c.img + '" alt="' + mxEsc(c.title) + '" loading="lazy" class="w-full h-full object-cover">' + (c.pdf ? '<span class="absolute top-2 right-2 px-2 py-0.5 rounded-full bg-brand text-white font-label text-label-sm">PDF</span>' : '')
             : c.pdf
             ? '<span class="flex flex-col items-center justify-center gap-2 h-full text-on-surface-variant p-4 text-center"><span class="material-symbols-outlined text-[40px] text-primary" aria-hidden="true">picture_as_pdf</span><span class="font-label text-label-sm">PDF</span></span>'
             : '<span class="flex flex-col items-center justify-center gap-2 h-full text-on-surface-variant p-4 text-center"><span class="material-symbols-outlined text-[40px]" aria-hidden="true">workspace_premium</span><span class="font-label text-label-sm">Ảnh scan A4</span></span>';
           return '<button type="button" data-cert="' + i + '" class="snap-start shrink-0 w-[62%] sm:w-[38%] md:w-[28%] lg:w-[calc(25%-18px)] text-left flex flex-col gap-2 group">' +
-            '<span class="block aspect-[210/297] rounded-xl overflow-hidden bg-surface border border-outline-variant shadow-sm group-hover:border-primary transition-colors">' + inner + '</span>' +
+            '<span class="relative block aspect-[210/297] rounded-xl overflow-hidden bg-surface border border-outline-variant shadow-sm group-hover:border-primary transition-colors">' + inner + '</span>' +
             '<span class="font-label text-label-md text-on-surface">' + mxEsc(c.title) + '</span></button>';
         }).join('');
         track.addEventListener('click', function (e) {
@@ -489,6 +486,7 @@
           if (!c.img && c.pdf) { window.open(c.pdf, '_blank', 'noopener'); return; }
           if (!c.img) { mxToast('Chứng chỉ đang cập nhật', true); return; }
           last = b; bImg.src = c.img; bImg.alt = c.title; bTitle.textContent = c.title;
+          var pl = document.getElementById('cert-box-pdf'); if (c.pdf) { pl.href = c.pdf; pl.hidden = false; } else { pl.hidden = true; }
           box.hidden = false; box.querySelector('[data-cert-close]').focus();
         });
         function closeBox() { box.hidden = true; if (last) last.focus(); }
@@ -500,39 +498,31 @@
       })();
       </script>
       <section id="ve-mixiang" class="bg-surface py-section-sm lg:py-section">
-        <div class="max-w-[1200px] mx-auto px-page-margin grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+        <div class="max-w-[1440px] mx-auto px-page-margin grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
           <div class="lg:col-span-6 rounded-2xl overflow-hidden border border-outline-variant bg-surface-container-low">
-            <img src="{{ asset('images/mixiang/factory.svg') }}" alt="Mixiang" class="w-full h-[360px] lg:h-[440px] object-cover">
+            <img src="{{ setting('about_image') ? storage_url(setting('about_image')) : asset('images/mixiang/factory.svg') }}" alt="{{ setting('company_name') }}" loading="lazy" class="w-full h-[360px] lg:h-[440px] object-cover">
           </div>
 
           <div class="lg:col-span-6 flex flex-col gap-gutter-md">
-            <span class="font-label text-label-md text-primary">{{ ct('about.eyebrow') }}</span>
-            <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface text-balance">{{ ct('about.title') }}</h2>
+            <span class="font-label text-[12px] font-bold tracking-[0.18em] uppercase text-primary">{{ ct('about.eyebrow') }}</span>
+            <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface text-balance">{!! hl(ct('about.title')) !!}</h2>
+<svg class="text-primary mt-1" width="64" height="8" viewBox="0 0 64 8" fill="none" aria-hidden="true"><path d="M1 4c5-6 10-6 15 0s10 6 15 0 10-6 15 0 10 6 15 0" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
             <p class="font-body text-body-lg text-on-surface-variant text-pretty">{{ ct('about.text') }}</p>
 
             <div class="grid grid-cols-2 gap-gutter-md pt-2">
+              @foreach (cl('about.k', ['n' => $mxProducts->count()]) as $it)
               <div class="bg-surface-container-low rounded-xl p-4 border border-outline-variant">
-                <p class="font-headline text-headline-md text-primary tabular-nums">{{ ct('about.k1.v', ['n' => $mxProducts->count()]) }}</p>
-                <p class="font-label text-label-md text-on-surface-variant mt-1">{{ ct('about.k1.l') }}</p>
+                <p class="font-headline text-headline-md text-primary tabular-nums">{{ $it['v'] }}</p>
+                <p class="font-label text-label-md text-on-surface-variant mt-1">{{ $it['l'] }}</p>
               </div>
-              <div class="bg-surface-container-low rounded-xl p-4 border border-outline-variant">
-                <p class="font-headline text-headline-md text-primary">{{ ct('about.k2.v') }}</p>
-                <p class="font-label text-label-md text-on-surface-variant mt-1">{{ ct('about.k2.l') }}</p>
-              </div>
-              <div class="bg-surface-container-low rounded-xl p-4 border border-outline-variant">
-                <p class="font-headline text-headline-md text-primary">{{ ct('about.k3.v') }}</p>
-                <p class="font-label text-label-md text-on-surface-variant mt-1">{{ ct('about.k3.l') }}</p>
-              </div>
-              <div class="bg-surface-container-low rounded-xl p-4 border border-outline-variant">
-                <p class="font-headline text-headline-md text-primary">{{ ct('about.k4.v') }}</p>
-                <p class="font-label text-label-md text-on-surface-variant mt-1">{{ ct('about.k4.l') }}</p>
-              </div>
+              @endforeach
             </div>
 
             <div class="flex flex-wrap items-center gap-gutter-md pt-2">
               <a href="#dai-ly" class="inline-flex items-center justify-center min-h-[44px] px-6 py-2.5 rounded-full bg-primary text-on-primary font-label text-label-lg whitespace-nowrap hover:bg-primary-hover">
                 <span>Nhận bảng giá đại lý</span>
               </a>
+              <a href="{{ route('about') }}" class="inline-flex items-center gap-1 font-label text-label-lg text-primary hover:text-primary-hover whitespace-nowrap">{{ __('Tìm hiểu thêm') }}<span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span></a>
             </div>
           </div>
         </div>
@@ -541,24 +531,24 @@
       <!-- 7. Video thi công thực tế -->
 @if ($videos->count())
       <section id="video-thi-cong" class="bg-surface-container-low py-section-sm lg:py-section border-y border-outline-variant">
-        <div class="max-w-[1200px] mx-auto px-page-margin flex flex-col gap-gutter-xl">
+        <div class="max-w-[1440px] mx-auto px-page-margin flex flex-col gap-gutter-xl">
           <div class="flex flex-wrap items-end justify-between gap-gutter-md">
-            <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface text-balance">Video thi công thực tế</h2>
+            <div class="flex flex-col gap-1"><h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface text-balance">{!! hl(ct('h.video.t')) !!}</h2><svg class="text-primary mt-1" width="64" height="8" viewBox="0 0 64 8" fill="none" aria-hidden="true"><path d="M1 4c5-6 10-6 15 0s10 6 15 0 10-6 15 0 10 6 15 0" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div>
             <a href="{{ setting('social_facebook') }}" target="_blank" rel="noopener noreferrer" class="font-label text-label-lg text-primary hover:text-primary-hover inline-flex items-center gap-1 whitespace-nowrap">
-              Xem thêm trên Fanpage
+              {{ ct('h.video.link') }}
               <span class="material-symbols-outlined text-[18px]" aria-hidden="true">open_in_new</span>
             </a>
           </div>
 
           <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
             @foreach ($videos as $v)
-<a href="{{ $v->url ?: '#' }}" target="_blank" rel="noopener" class="bg-surface rounded-xl overflow-hidden border border-outline-variant flex flex-col hover:border-primary">
-              <div class="relative h-52 overflow-hidden bg-primary-container">
+<a href="{{ $v->url ?: '#' }}" data-video="{{ $v->url }}" data-video-title="{{ $v->t('title') }}" target="_blank" rel="noopener" class="mx-card group bg-surface rounded-2xl overflow-hidden border border-outline-variant flex flex-col">
+              <div class="relative h-52 overflow-hidden bg-primary-container mx-img"><span class="mx-glare" aria-hidden="true"></span>
                 <img src="{{ $v->imageUrl() }}" alt="{{ $v->t('title') }}" class="w-full h-full object-cover">
                 <span class="w-12 h-12 rounded-full bg-primary text-on-primary flex items-center justify-center absolute inset-0 m-auto shadow-md">
                   <span class="material-symbols-outlined text-[26px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">play_arrow</span>
                 </span>
-                <span class="absolute bottom-3 right-3 px-2.5 py-1 rounded-full bg-on-surface/80 text-surface font-label text-label-sm tabular-nums">{{ $v->duration }}</span>
+                @if ($v->duration)<span class="absolute bottom-3 right-3 px-2.5 py-1 rounded-full bg-on-surface/80 text-surface font-label text-label-sm tabular-nums">{{ $v->duration }}</span>@endif
               </div>
               <div class="p-5 flex flex-col gap-1">
                 <h3 class="font-title text-title-md text-on-surface">{{ $v->t('title') }}</h3>
@@ -569,24 +559,69 @@
           </div>
         </div>
       </section>
+      <!-- Xem video ngay trên trang -->
+      <div id="vid-modal" hidden class="fixed inset-0 z-[70] flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-label="{{ __('Xem video') }}">
+        <div data-vid-close class="absolute inset-0 bg-black/80"></div>
+        <div class="relative w-full max-w-[960px]">
+          <button type="button" data-vid-close aria-label="{{ __('Đóng') }}" class="absolute -top-12 right-0 w-10 h-10 rounded-full bg-white/15 text-white flex items-center justify-center hover:bg-white/25"><span class="material-symbols-outlined" aria-hidden="true">close</span></button>
+          <div id="vid-box" class="aspect-video w-full max-h-[78vh] mx-auto rounded-2xl overflow-hidden bg-black shadow-2xl"></div>
+          <p id="vid-title" class="mt-3 text-white font-title text-title-md"></p>
+        </div>
+      </div>
+      <script>
+      (function () {
+        var modal = document.getElementById('vid-modal'), box = document.getElementById('vid-box'), ttl = document.getElementById('vid-title'), last = null;
+        function embed(u) {
+          var m;
+          if ((m = u.match(/(?:youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/|live\/)|youtu\.be\/)([\w-]{6,})/))) return { t: 'i', src: 'https://www.youtube-nocookie.com/embed/' + m[1] + '?autoplay=1&rel=0' };
+          if ((m = u.match(/vimeo\.com\/(?:video\/)?(\d+)/))) return { t: 'i', src: 'https://player.vimeo.com/video/' + m[1] + '?autoplay=1' };
+          if (/^https:\/\/(www\.|m\.|web\.)?(facebook\.com|fb\.watch)\//.test(u)) return { t: 'i', src: 'https://www.facebook.com/plugins/video.php?show_text=false&autoplay=true&href=' + encodeURIComponent(u) };
+          if (/\.(mp4|webm|ogg)(\?|$)/i.test(u)) return { t: 'v', src: u };
+          return null;
+        }
+        function open(a) {
+          var u = a.getAttribute('data-video') || '', e = u && /^https:\/\//.test(u) ? embed(u) : null;
+          if (!e) { if (u) window.open(u, '_blank', 'noopener'); return; }
+          box.innerHTML = '';
+          var el;
+          if (e.t === 'v') { el = document.createElement('video'); el.controls = true; el.autoplay = true; el.playsInline = true; el.src = e.src; }
+          else { el = document.createElement('iframe'); el.src = e.src; el.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; el.allowFullscreen = true; el.referrerPolicy = 'strict-origin-when-cross-origin'; el.title = a.getAttribute('data-video-title') || ''; }
+          var portrait = /facebook\.com\/reel\/|\/shorts\//i.test(u);
+          box.style.aspectRatio = portrait ? '9 / 16' : '16 / 9'; box.style.width = portrait ? 'min(100%, calc(78vh * 9 / 16))' : '';
+          el.className = 'w-full h-full border-0'; box.appendChild(el);
+          ttl.textContent = a.getAttribute('data-video-title') || '';
+          last = a; modal.hidden = false; document.body.style.overflow = 'hidden';
+          modal.querySelector('button[data-vid-close]').focus();
+        }
+        function close() { modal.hidden = true; box.innerHTML = ''; document.body.style.overflow = ''; if (last) last.focus(); }
+        document.addEventListener('click', function (e) {
+          var a = e.target.closest('[data-video]');
+          if (a && !(e.metaKey || e.ctrlKey || e.shiftKey)) { e.preventDefault(); open(a); return; }
+          if (e.target.closest('[data-vid-close]')) close();
+        });
+        document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !modal.hidden) close(); });
+      })();
+      </script>
+
 
       <!-- 8. Đánh giá từ khách hàng & đối tác sỉ (Review) -->
 @endif
 @if ($reviews->count())
       <section class="bg-surface py-section-sm lg:py-section">
-        <div class="max-w-[1200px] mx-auto px-page-margin flex flex-col gap-gutter-xl">
-          <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface text-balance">Khách hàng &amp; đối tác đánh giá</h2>
+        <div class="max-w-[1440px] mx-auto px-page-margin flex flex-col gap-gutter-xl">
+          <div class="flex flex-col gap-1"><span class="font-label text-[12px] font-bold tracking-[0.18em] uppercase text-primary">{{ ct('h.review.e') }}</span><h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface text-balance">{!! hl(ct('h.review.t')) !!}</h2><svg class="text-primary mt-1" width="64" height="8" viewBox="0 0 64 8" fill="none" aria-hidden="true"><path d="M1 4c5-6 10-6 15 0s10 6 15 0 10-6 15 0 10 6 15 0" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div>
 
           <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
             @foreach ($reviews as $r)
-<article class="bg-surface-container-low rounded-xl p-6 flex flex-col justify-between gap-4 border border-outline-variant">
+<article class="bg-surface rounded-2xl p-6 flex flex-col justify-between gap-4 border border-outline-variant shadow-sm hover:shadow-md transition">
               <div class="flex flex-col gap-3">
                 <div class="flex items-center gap-0.5 text-primary" aria-label="{{ $r->rating }}/5">@for ($i = 0; $i < $r->rating; $i++)<span class="material-symbols-outlined" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>@endfor</div>
                 <p class="font-body text-body-md text-on-surface text-pretty">“{{ $r->t('content') }}”</p>
               </div>
-              <div class="pt-3 border-t border-outline-variant">
-                <p class="font-title text-title-md text-on-surface">{{ $r->author }}</p>
-                <p class="font-label text-label-md text-on-surface-variant">{{ $r->t('role') }}</p>
+              <div class="pt-3 border-t border-outline-variant flex items-center gap-3">
+                <span class="w-11 h-11 rounded-full bg-brand text-white font-title text-title-md flex items-center justify-center shrink-0">{{ mb_strtoupper(mb_substr(preg_replace('/^(Ông|Bà|Anh|Chị|Mr\.?|Ms\.?)\s+/u', '', $r->author), 0, 1)) }}</span>
+                <div><p class="font-title text-title-md text-on-surface">{{ $r->author }}</p>
+                <p class="font-label text-label-md text-on-surface-variant">{{ $r->t('role') }}</p></div>
               </div>
             </article>
 @endforeach
@@ -596,10 +631,32 @@
 
       <!-- 9. Tin tức & Công trình -->
 @endif
-      <section id="tin-tuc" class="bg-surface pb-section-sm lg:pb-section">
-        <div class="max-w-[1200px] mx-auto px-page-margin flex flex-col gap-gutter-xl">
+      <!-- Hỏi đáp (FAQ) + dữ liệu cấu trúc cho tìm kiếm -->
+      @if ($faqs->count())
+      <section id="hoi-dap" class="bg-surface-container-low py-section-sm lg:py-section border-y border-outline-variant scroll-mt-20">
+        <div class="max-w-[1440px] mx-auto px-page-margin flex flex-col gap-gutter-xl">
+          <div class="flex flex-col items-center text-center gap-1"><span class="font-label text-[12px] font-bold tracking-[0.18em] uppercase text-primary">{{ ct('faq.e') }}</span><h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface text-balance">{!! hl(ct('faq.t')) !!}</h2><svg class="text-primary mt-1" width="64" height="8" viewBox="0 0 64 8" fill="none" aria-hidden="true"><path d="M1 4c5-6 10-6 15 0s10 6 15 0 10-6 15 0 10 6 15 0" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div>
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-x-8 gap-y-3 items-start">
+            @foreach ($faqs as $f)
+            <details class="faq-item group rounded-2xl border border-outline-variant bg-surface px-5 py-1 hover:border-primary" @if ($loop->first) open @endif>
+              <summary class="flex items-center justify-between gap-4 py-4 cursor-pointer font-title text-title-md text-on-surface">
+                <span>{{ $f->t('question') }}</span><span class="faq-ico material-symbols-outlined shrink-0 w-8 h-8 rounded-full bg-brand-soft text-brand flex items-center justify-center text-[20px]" aria-hidden="true"></span>
+              </summary>
+              <div class="pb-4 text-body-md text-on-surface-variant whitespace-pre-line">{{ $f->t('answer') }}</div>
+            </details>
+            @endforeach
+          </div>
+        </div>
+      </section>
+      @push('head')
+      <script type="application/ld+json">{!! json_encode(['@context' => 'https://schema.org', '@type' => 'FAQPage', 'mainEntity' => $faqs->map(fn ($f) => ['@type' => 'Question', 'name' => $f->t('question'), 'acceptedAnswer' => ['@type' => 'Answer', 'text' => $f->t('answer')]])->values()], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) !!}</script>
+      @endpush
+      @endif
+
+      <section id="tin-tuc" class="bg-surface py-section-sm lg:py-section">
+        <div class="max-w-[1440px] mx-auto px-page-margin flex flex-col gap-gutter-xl">
           <div class="flex flex-wrap items-end justify-between gap-gutter-md">
-            <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface text-balance">Tin tức &amp; Công trình</h2>
+            <div class="flex flex-col gap-1"><span class="font-label text-[12px] font-bold tracking-[0.18em] uppercase text-primary">{{ ct('h.news.e') }}</span><h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface text-balance">{!! hl(ct('h.news.t')) !!}</h2><svg class="text-primary mt-1" width="64" height="8" viewBox="0 0 64 8" fill="none" aria-hidden="true"><path d="M1 4c5-6 10-6 15 0s10 6 15 0 10-6 15 0 10 6 15 0" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div>
             <a href="{{ route('blog') }}" class="font-label text-label-lg text-primary hover:text-primary-hover inline-flex items-center gap-1 whitespace-nowrap">
               Xem tất cả bài viết
               <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
@@ -626,13 +683,14 @@
 @endsection
 @push('scripts')
 <script>
+  function mxHl(t) { return mxEsc(t || '').replace(/\*(.+?)\*/g, '<span class="hero-hl">$1</span>'); }
   var currentSlide = 0;
   var slides = {!! $slides->toJson(JSON_UNESCAPED_UNICODE|JSON_UNESCAPED_SLASHES) !!};
   var FEATURED_URLS = {!! $featured->map(fn ($f) => route('product', $f->slug))->values()->toJson(JSON_UNESCAPED_SLASHES) !!};
     function renderSlide() {
       var s = slides[currentSlide];
       document.getElementById('hero-eyebrow').textContent = s.eyebrow;
-      document.getElementById('hero-title').textContent = s.title;
+      document.getElementById('hero-title').innerHTML = mxHl(s.title).replace(/([^.<>]+\.)(\s+|$)/g, '<span class="inline-block">$1</span> ');
       document.getElementById('hero-desc').textContent = s.desc;
       var img = document.getElementById('hero-image');
       img.src = s.image;
@@ -641,15 +699,27 @@
       var dots = document.querySelectorAll('.hero-dot');
       dots.forEach(function (dot, idx) {
         if (idx === currentSlide) {
-          dot.classList.remove('w-2.5', 'bg-outline/40');
-          dot.classList.add('w-7', 'bg-primary');
+          dot.classList.remove('w-2.5', 'bg-white/40');
+          dot.classList.add('w-7', 'bg-white');
         } else {
-          dot.classList.remove('w-7', 'bg-primary');
-          dot.classList.add('w-2.5', 'bg-outline/40');
+          dot.classList.remove('w-7', 'bg-white');
+          dot.classList.add('w-2.5', 'bg-white/40');
         }
       });
     }
 
+  // Tự chuyển slide mỗi 6 giây; tạm dừng 8 giây sau khi người dùng bấm mũi tên/chấm hoặc dùng bàn phím, dừng khi tab ẩn / banner khuất, và tôn trọng "giảm chuyển động" của hệ điều hành
+  (function () {
+    var box = document.getElementById('hero-title') && document.getElementById('hero-title').closest('section');
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches, last = 0;
+    if (!box || reduce) return;
+    ['pointerdown', 'keydown', 'touchstart'].forEach(function (e) { box.addEventListener(e, function () { last = Date.now(); }, { passive: true }); });
+    setInterval(function () {
+      if (document.hidden || slides.length < 2 || Date.now() - last < 8000) return;
+      var r = box.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return;
+      nextSlide();
+    }, 6000);
+  })();
   function nextSlide() { goToSlide(currentSlide + 1); }
   function prevSlide() { goToSlide(currentSlide - 1); }
   function goToSlide(index) { if (!slides.length) return; currentSlide = (index + slides.length) % slides.length; renderSlide(); }
@@ -753,6 +823,17 @@
       function goTo(t) { target = t; kick(); }
       function step(dir) { goTo(Math.round(target) + dir); }
       function goToIndex(i) { goTo(Math.round(target + wrapD(i - target))); }
+      // Tự xoay sang sản phẩm kế tiếp mỗi 5 giây; tạm dừng 8 giây sau khi người dùng chạm/kéo/cuộn/bấm phím trong khu vực này
+      (function () {
+        var last = 0, mark = function () { last = Date.now(); };
+        ['pointerdown', 'wheel', 'keydown', 'touchstart'].forEach(function (ev) { sec.addEventListener(ev, mark, { passive: true }); });
+        if (reduce) return;
+        setInterval(function () {
+          if (dragging || document.hidden || n < 2 || Date.now() - last < 8000) return;
+          var r = sec.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return;   // chỉ chạy khi đang nhìn thấy
+          goTo(Math.round(target) + 1);
+        }, 5000);
+      })();
 
       // thông tin + quy cách của sản phẩm đang ở trước
       var picked = 0;
