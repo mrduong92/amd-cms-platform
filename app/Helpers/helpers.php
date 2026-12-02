@@ -190,13 +190,9 @@ if (!function_exists('embed_src')) {
 }
 
 if (!function_exists('fanpage_src')) {
-    /** Link khung Facebook Page plugin: ưu tiên mã nhúng admin dán (fanpage_embed), nếu không thì dựng từ link Fanpage. */
+    /** Link khung Facebook Page plugin, dựng từ link Fanpage ở Cài đặt → Mạng xã hội → Facebook (social_facebook). */
     function fanpage_src(int $w = 340, int $h = 360): string
     {
-        $src = embed_src(setting('fanpage_embed'), ['facebook.com']);
-        if ($src !== '' && str_contains($src, '/plugins/')) {
-            return $src;
-        }
         $fb = trim((string) setting('social_facebook'));
         if ($fb === '') {
             return '';
@@ -207,13 +203,9 @@ if (!function_exists('fanpage_src')) {
 }
 
 if (!function_exists('map_src')) {
-    /** Link khung Google Maps: ưu tiên mã nhúng admin dán (contact_map_embed), nếu không thì dựng từ địa chỉ kho. */
+    /** Link khung Google Maps, dựng từ địa chỉ kho (hoặc địa chỉ văn phòng) ở Cài đặt → Liên hệ. */
     function map_src(): string
     {
-        $src = embed_src(setting('contact_map_embed'), ['google.com', 'google.com.vn']);
-        if ($src !== '') {
-            return $src;
-        }
         $addr = trim((string) (setting('contact_warehouse_address') ?: setting('contact_address')));
 
         return $addr === '' ? '' : 'https://www.google.com/maps?'.http_build_query(['q' => $addr, 'output' => 'embed', 'hl' => app()->getLocale() === 'vi' ? 'vi' : 'en']);
@@ -228,3 +220,16 @@ if (!function_exists('admin_lang')) {
     }
 }
 
+if (!function_exists('map_link')) {
+    /** Link nút "Mở Google Maps": link nhập tay ở Cài đặt (contact_map_url) hoặc tự tạo từ địa chỉ kho. */
+    function map_link(): string
+    {
+        $u = trim((string) setting('contact_map_url'));
+        if ($u !== '') {
+            return $u;
+        }
+        $addr = trim((string) (setting('contact_warehouse_address') ?: setting('contact_address')));
+
+        return $addr === '' ? '' : 'https://www.google.com/maps/search/?'.http_build_query(['api' => 1, 'query' => $addr]);
+    }
+}

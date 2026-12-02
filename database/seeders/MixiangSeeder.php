@@ -201,13 +201,13 @@ class MixiangSeeder extends Seeder
             'seo_meta_title' => 'Mixiang — Sơn & vật tư chống thấm giá phân phối đại lý',
             'seo_meta_description' => 'Nhà máy sản xuất và phân phối sơn chống thấm, sơn sàn Epoxy, vật tư bơm keo, màng và lưới chống thấm. Báo giá theo đơn, kho tại Hà Nội.',
             'seo_meta_keywords' => 'sơn chống thấm, vật tư chống thấm, sơn sàn epoxy, keo chống thấm, màng chống thấm, Mixiang',
-            'social_tiktok' => '', 'social_youtube' => '', 'fanpage_embed' => '', 'contact_map_embed' => '',
+            'social_tiktok' => '', 'social_youtube' => '',
         ];
         foreach ($values as $k => $v) {
             Setting::set($k, $v);
         }
         // Khóa của CMS gốc không dùng ở website Mixiang: xóa để không gây rối ở màn Cài đặt
-        Setting::whereIn('key', ['home_services_title', 'home_products_title', 'home_news_title', 'home_news_description', 'home_partners_title', 'home_social_title', 'notification_email'])->delete();
+        Setting::whereIn('key', ['home_services_title', 'home_products_title', 'home_news_title', 'home_news_description', 'home_partners_title', 'home_social_title', 'fanpage_embed', 'contact_map_embed', 'social_messenger', 'social_instagram', 'notification_email'])->delete();
         $new = [
             // [key, value mặc định, kiểu, nhóm, nhãn, thứ tự, mô tả]
             // --- Chung ---
@@ -231,7 +231,7 @@ class MixiangSeeder extends Seeder
             // --- Liên hệ ---
             ['contact_hotlines_extra', '0862 659 978|0398 293 881', 'text', 'contact', 'Hotline phụ (cách nhau dấu |)', 20],
             ['contact_zalo_phone', '', 'text', 'contact', 'Số Zalo (để trống = dùng hotline)', 21],
-            ['contact_map_url', 'https://maps.google.com/?q=KDT+Splendora+An+Khanh+Hoai+Duc+Ha+Noi', 'text', 'contact', 'Link Google Maps', 22],
+            ['contact_map_url', '', 'text', 'contact', 'Link nút "Mở Google Maps" (không bắt buộc)', 22, 'Bản đồ trên website tự dựng từ địa chỉ kho. Ô này chỉ dùng cho nút "Mở Google Maps" ở footer: để trống = tự tạo link từ địa chỉ kho; muốn ghim đúng điểm thì dán link chia sẻ của Google Maps.'],
             // --- Mạng xã hội ---
             ['social_zalo_oa_id', '', 'text', 'social', 'Mã Zalo OA (nếu có)', 20, 'Có thì nút Zalo trỏ tới trang OA: https://zalo.me/<mã>.'],
             ['social_whatsapp', '', 'text', 'social', 'WhatsApp (số điện thoại quốc tế)', 21, 'VD: 84393265582 (không dấu + hoặc khoảng trắng). Hiện ở footer cho khách nước ngoài.'],

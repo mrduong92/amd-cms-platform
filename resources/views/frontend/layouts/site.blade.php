@@ -30,7 +30,7 @@
     ['@type' => 'Organization', '@id' => url('/').'#org', 'name' => setting('company_name') ?: setting('site_name'), 'url' => url('/'), 'logo' => setting('site_logo') ? storage_url(setting('site_logo')) : asset('images/mixiang/logo.png'),
       'telephone' => setting('contact_hotline') ?: setting('contact_phone'), 'email' => setting('contact_email'),
       'address' => ['@type' => 'PostalAddress', 'streetAddress' => setting('contact_warehouse_address') ?: setting('contact_address'), 'addressCountry' => 'VN'],
-      'sameAs' => array_values(array_filter([setting('social_facebook'), setting('social_youtube'), setting('social_tiktok'), setting('social_instagram')]))],
+      'sameAs' => array_values(array_filter([setting('social_facebook'), setting('social_youtube'), setting('social_tiktok')]))],
     ['@type' => 'WebSite', '@id' => url('/').'#site', 'url' => url('/'), 'name' => setting('site_name'), 'inLanguage' => ['vi', 'en', 'zh-CN'],
       'potentialAction' => ['@type' => 'SearchAction', 'target' => url('/san-pham').'?q={search_term_string}', 'query-input' => 'required name=search_term_string']],
   ]], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) !!}</script>
@@ -629,7 +629,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             @if (setting('social_facebook'))
             <a href="{{ setting('social_facebook') }}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 self-start px-4 py-2 rounded-full bg-primary text-on-primary font-label text-label-md hover:bg-primary-hover"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">open_in_new</span><span>{{ __('Mở Fanpage') }}</span></a>
             @endif
-            @php $mxSocial = array_filter(['YouTube' => setting('social_youtube'), 'TikTok' => setting('social_tiktok'), 'Instagram' => setting('social_instagram'), 'Messenger' => setting('social_messenger') ? (str_starts_with(setting('social_messenger'), 'http') ? setting('social_messenger') : 'https://m.me/'.setting('social_messenger')) : null, 'WhatsApp' => setting('social_whatsapp') ? 'https://wa.me/'.preg_replace('/\D/', '', setting('social_whatsapp')) : null]); @endphp
+            @php $mxSocial = array_filter(['YouTube' => setting('social_youtube'), 'TikTok' => setting('social_tiktok'), 'WhatsApp' => setting('social_whatsapp') ? 'https://wa.me/'.preg_replace('/\D/', '', setting('social_whatsapp')) : null]); @endphp
             @if ($mxSocial || setting('social_wechat'))
             <div class="flex flex-wrap gap-2">@foreach ($mxSocial as $nm => $lk)<a href="{{ $lk }}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-full border border-surface/25 text-surface/85 hover:bg-white/10 font-label text-label-md">{{ $nm }}</a>@endforeach @if (setting('social_wechat'))<span class="px-3 py-1.5 rounded-full border border-surface/25 text-surface/85 font-label text-label-md">WeChat: <b class="select-all">{{ setting('social_wechat') }}</b></span>@endif</div>
             @endif
@@ -642,8 +642,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <iframe title="{{ __('Bản đồ') }}" src="{{ $mxMap }}" class="block w-full h-full border-0" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
             </div>
             @endif
-            @if (setting('contact_map_url'))
-            <a href="{{ setting('contact_map_url') }}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 self-start px-4 py-2 rounded-full bg-surface text-on-surface font-label text-label-md hover:bg-primary-container"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">map</span><span>{{ __('Mở Google Maps') }}</span></a>
+            @if (map_link())
+            <a href="{{ map_link() }}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 self-start px-4 py-2 rounded-full bg-surface text-on-surface font-label text-label-md hover:bg-primary-container"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">map</span><span>{{ __('Mở Google Maps') }}</span></a>
             @endif
           </div>
         </div>
