@@ -15,6 +15,7 @@ class SettingController extends Controller
         'contact' => ['Liên hệ', 'bi-telephone', 'Thông tin liên hệ'],
         'social' => ['Mạng xã hội', 'bi-share', 'Mạng xã hội'],
         'seo' => ['SEO & theo dõi', 'bi-search', 'SEO, theo dõi và mã tùy chỉnh'],
+        'security' => ['Chống spam', 'bi-shield-check', 'Chống spam (CAPTCHA) cho form báo giá / đại lý'],
         'footer' => ['Footer', 'bi-layout-text-sidebar', 'Cài đặt Footer'],
     ];
 

@@ -6,7 +6,8 @@
             <p class="font-body text-body-md text-on-surface-variant">{{ ct('lead.d') }}</p>
           </div>
 
-          <form id="lead-form" novalidate class="w-full bg-surface rounded-2xl p-5 sm:p-8 border border-outline-variant grid grid-cols-1 lg:grid-cols-2 gap-gutter-lg text-left">
+          <form id="lead-form" novalidate class="relative w-full bg-surface rounded-2xl p-5 sm:p-8 border border-outline-variant grid grid-cols-1 lg:grid-cols-2 gap-gutter-lg text-left">
+            <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="absolute -left-[9999px] w-px h-px opacity-0">
             <!-- Cột trái: danh sách đang chọn -->
             <div class="flex flex-col gap-3">
               <div class="flex items-center justify-between gap-3">

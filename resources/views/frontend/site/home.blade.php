@@ -301,6 +301,7 @@
 
           <div class="lg:col-span-5">
             <form id="dl-form" novalidate class="bg-surface-container-low rounded-2xl border border-outline-variant p-6 flex flex-col gap-gutter-md">
+              <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="absolute -left-[9999px] w-px h-px opacity-0">
               <div>
                 <h3 class="font-headline text-headline-md text-on-surface">{{ ct('dealer.form.t') }}</h3>
                 <p class="text-body-md text-on-surface-variant mt-1">{{ ct('dealer.form.d') }}</p>
@@ -350,9 +351,11 @@
           em.classList.toggle('border-error', !eok);
           if (!ok) { ph.focus(); return; }
           if (!eok) { em.focus(); return; }
-          mxSend({ type: 'dang-ky-dai-ly', phone: ph.value.trim(), email: em.value.trim(), shop: f.elements['shop'].value.trim() });
-          document.getElementById('dl-files').hidden = false;
-          f.querySelector('button[type=submit]').hidden = true;
+          mxSend({ type: 'dang-ky-dai-ly', website: f.elements['website'] ? f.elements['website'].value : '', phone: ph.value.trim(), email: em.value.trim(), shop: f.elements['shop'].value.trim() }).then(function (r) {
+            if (!r || !r.ok) return;
+            document.getElementById('dl-files').hidden = false;
+            f.querySelector('button[type=submit]').hidden = true;
+          });
         });
       })();
       </script>

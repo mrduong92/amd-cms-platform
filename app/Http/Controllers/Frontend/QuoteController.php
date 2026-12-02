@@ -7,6 +7,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Product;
 use App\Models\QuoteRequest;
 use App\Services\ZaloNotifier;
+use App\Support\Captcha;
 use Illuminate\Http\Request;
 
 /**
@@ -22,6 +23,13 @@ class QuoteController extends Controller
 
     public function lead(Request $request, ZaloNotifier $zalo)
     {
+        // Ô bẫy bot: người thật không thấy nên không điền; bot điền thì giả vờ thành công, không lưu gì
+        if (filled($request->input('website'))) {
+            return response()->json(['ok' => true, 'id' => 0]);
+        }
+        if (! Captcha::verify($request)) {
+            return response()->json(['ok' => false, 'message' => __('Không xác minh được bạn là người thật. Vui lòng tải lại trang và thử lại.')], 422);
+        }
         $d = $request->validate([
             'type' => 'nullable|in:bao-gia,dang-ky-dai-ly',
             'phone' => ['required', 'regex:/^[0-9+\s().\-]{8,20}$/'],

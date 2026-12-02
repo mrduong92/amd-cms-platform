@@ -305,11 +305,42 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     window.mxPhoneOk = function (v) { v = String(v).replace(/[\s.\-()]/g, ''); return /^(0|\+?84)(3|5|7|8|9)\d{8}$/.test(v) || /^\+?\d{8,15}$/.test(v); };
     // URL nhận dữ liệu form (Google Apps Script / API của Mixiang). Để trống = chỉ ghi ra console.
     window.MX_ENDPOINT = @json(route('lead'));
+    // CAPTCHA (Cloudflare Turnstile / Google reCAPTCHA v3): chạy ẩn, chỉ bật khi đã cấu hình ở Cài đặt → Chống spam
+    window.MX_CAPTCHA = @json(\App\Support\Captcha::config());
+    (function () {
+      var C = window.MX_CAPTCHA; if (!C) return;
+      var s = document.createElement('script'); s.async = true; s.defer = true;
+      s.src = C.provider === 'turnstile' ? 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit' : 'https://www.google.com/recaptcha/api.js?render=' + encodeURIComponent(C.site_key);
+      document.head.appendChild(s);
+    })();
+    window.mxCaptcha = function () {
+      var C = window.MX_CAPTCHA; if (!C) return Promise.resolve('');
+      return new Promise(function (resolve) {
+        var done = false, tries = 0, fin = function (t) { if (!done) { done = true; resolve(t || ''); } };
+        setTimeout(function () { fin(''); }, 12000);
+        (function go() {
+          if (C.provider === 'turnstile') {
+            if (!window.turnstile) { if (++tries < 50) return setTimeout(go, 200); return fin(''); }
+            var box = document.getElementById('mx-cf');
+            if (!box) { box = document.createElement('div'); box.id = 'mx-cf'; box.style.cssText = 'position:fixed;left:12px;bottom:12px;z-index:70'; document.body.appendChild(box); }
+            box.innerHTML = '';
+            turnstile.render(box, { sitekey: C.site_key, appearance: 'interaction-only', callback: fin, 'error-callback': function () { fin(''); } });
+          } else {
+            if (!window.grecaptcha || !grecaptcha.execute) { if (++tries < 50) return setTimeout(go, 200); return fin(''); }
+            grecaptcha.ready(function () { grecaptcha.execute(C.site_key, { action: 'lead' }).then(fin, function () { fin(''); }); });
+          }
+        })();
+      });
+    };
     window.mxSend = function (data) {
       data.page = location.href; data.time = new Date().toISOString();
-      try {
-        return fetch(MX_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json', 'X-CSRF-TOKEN': document.querySelector('meta[name=csrf-token]').content }, body: JSON.stringify(data) }).catch(function () {});
-      } catch (e) {}
+      return mxCaptcha().then(function (tok) {
+        if (tok) data.captcha_token = tok;
+        return fetch(MX_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json', 'X-CSRF-TOKEN': document.querySelector('meta[name=csrf-token]').content }, body: JSON.stringify(data) });
+      }).then(function (r) {
+        if (r && r.status === 422) r.json().then(function (j) { if (window.mxToast) mxToast(j.message || @json(__('Chưa gửi được yêu cầu. Vui lòng thử lại.')), true); }).catch(function () {});
+        return r;
+      }).catch(function () { if (window.mxToast) mxToast(@json(__('Chưa gửi được yêu cầu. Vui lòng thử lại.')), true); });
     };
 
     // Nhận báo giá: thêm sản phẩm (quy cách đang chọn, SL 1) rồi mở danh sách để nhập số điện thoại / chỉnh số lượng
@@ -709,7 +740,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         if (!eok) { em.focus(); return; }
         var ctype = (form.querySelector('[name=ctype]:checked') || {}).value || '';
         var data = {
-          type: 'bao-gia', phone: ph.value.trim(), email: em.value.trim(), ctype: ctype,
+          type: 'bao-gia', website: form.elements['website'] ? form.elements['website'].value : '', phone: ph.value.trim(), email: em.value.trim(), ctype: ctype,
           shop: form.elements['shop'].value.trim(), note: form.elements['note'].value.trim(),
           items: MXQ.get().map(function (x) { return { id: x.id, name: mxProduct(x.id).name, size: x.size, qty: x.qty }; })
         };
@@ -719,10 +750,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           (data.shop ? 'Cửa hàng/Công ty: ' + data.shop + '\n' : '') +
           (data.items.length ? 'Sản phẩm:\n' + MXQ.text() + '\n' : '') +
           (data.note ? 'Ghi chú: ' + data.note : '');
-        mxSend(data);
-        document.getElementById('lead-phone').textContent = data.phone;
-        document.getElementById('lead-done').hidden = false;
-        MXQ.clear(); form.elements['note'].value = '';
+        mxSend(data).then(function (r) {
+          if (!r || !r.ok) return;
+          document.getElementById('lead-phone').textContent = data.phone;
+          document.getElementById('lead-done').hidden = false;
+          MXQ.clear(); form.elements['note'].value = '';
+        });
       });
       var zb = document.getElementById('lead-zalo');
       if (zb) zb.addEventListener('click', function () {

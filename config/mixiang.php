@@ -206,6 +206,7 @@ return [
     // Các ô chọn trong màn Cài đặt
     'setting_options' => [
         'default_locale' => ['vi' => 'Tiếng Việt', 'en' => 'English', 'zh' => '中文'],
+        'captcha_provider' => ['none' => 'Tắt', 'turnstile' => 'Cloudflare Turnstile (khuyến nghị)', 'recaptcha' => 'Google reCAPTCHA v3'],
     ],
 
     'document_types' => ['catalog' => 'Catalogue', 'msds' => 'MSDS', 'tds' => 'TDS / Thông số kỹ thuật', 'cert' => 'Chứng chỉ', 'pricelist' => 'Bảng giá đại lý'],

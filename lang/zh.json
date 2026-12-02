@@ -989,5 +989,9 @@
     "Ảnh khối Về Mixiang (cũng hiện ở trang Về Mixiang)": "“关于 Mixiang”板块图片（也显示在“关于”页面）",
     "Để trống = dùng ảnh mặc định. Nên dùng ảnh ngang, tỉ lệ khoảng 4:3.": "留空则使用默认图片。建议使用约 4:3 的横向图片。",
     "Email *": "邮箱 *",
-    "Email chưa hợp lệ.": "邮箱格式不正确。"
+    "Email chưa hợp lệ.": "邮箱格式不正确。",
+    "Không xác minh được bạn là người thật. Vui lòng tải lại trang và thử lại.": "无法验证您是真人。请刷新页面后重试。",
+    "Chưa gửi được yêu cầu. Vui lòng thử lại.": "请求未能发送，请重试。",
+    "Chống spam": "防垃圾信息",
+    "Chống spam (CAPTCHA) cho form báo giá / đại lý": "报价/经销商表单防垃圾（CAPTCHA）"
 }

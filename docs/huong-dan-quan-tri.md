@@ -201,3 +201,13 @@ Các nhóm: **Chung** (tên website/công ty, MST, người đại diện, giấ
 
 Gói Basic v2 hỗ trợ API key (Advanced v3 thì không). Theo trang giá của Google, 500.000 ký tự đầu mỗi tháng miễn phí, vượt mức tính khoảng 20 USD cho mỗi triệu ký tự; hệ thống cũng tự chặn ở 500.000 ký tự/tháng.
 
+## Chống spam (CAPTCHA) cho form báo giá / đăng ký đại lý
+
+Vào **Hệ thống → Cài đặt chung → Chống spam**:
+
+1. **Dịch vụ CAPTCHA:** chọn *Cloudflare Turnstile* (khuyến nghị, miễn phí) hoặc *Google reCAPTCHA v3*. Chọn *Tắt* thì không kiểm tra.
+2. **Turnstile:** vào dash.cloudflare.com → *Turnstile* → *Add widget* → nhập tên miền website, chế độ **Managed** → lấy *Site key* và *Secret key*.
+   **reCAPTCHA v3:** vào google.com/recaptcha/admin → tạo khóa loại **v3** (thêm tên miền) → lấy *Site key* và *Secret key*.
+3. Dán hai khóa vào ô tương ứng rồi **Lưu**. Cả hai khóa phải có thì mới bật.
+
+Khách thật không phải bấm gì (CAPTCHA chạy ẩn; Turnstile chỉ hiện ô xác nhận khi nghi ngờ). Ngoài ra form còn có ô bẫy bot ẩn và giới hạn 20 lượt gửi/phút/IP. Nếu dịch vụ CAPTCHA tạm thời không truy cập được, website vẫn nhận yêu cầu (có ghi log) để không mất khách.

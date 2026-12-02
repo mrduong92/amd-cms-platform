@@ -207,7 +207,7 @@ class MixiangSeeder extends Seeder
             Setting::set($k, $v);
         }
         // Khóa của CMS gốc không dùng ở website Mixiang: xóa để không gây rối ở màn Cài đặt
-        Setting::whereIn('key', ['home_services_title', 'home_products_title', 'home_news_title', 'home_news_description', 'home_partners_title', 'home_social_title', 'recaptcha_site_key', 'recaptcha_secret_key', 'notification_email'])->delete();
+        Setting::whereIn('key', ['home_services_title', 'home_products_title', 'home_news_title', 'home_news_description', 'home_partners_title', 'home_social_title', 'notification_email'])->delete();
         $new = [
             // [key, value mặc định, kiểu, nhóm, nhãn, thứ tự, mô tả]
             // --- Chung ---
@@ -242,6 +242,10 @@ class MixiangSeeder extends Seeder
             ['fb_pixel_id', '', 'text', 'seo', 'Facebook Pixel ID', 22, 'Chỉ gồm chữ số. Để trống = không gắn.'],
             ['custom_head_code', '', 'code', 'seo', 'Mã tùy chỉnh trong <head>', 23, 'Dán nguyên đoạn mã (Google Tag Manager, Zalo/Facebook chat plugin…). Chỉ quản trị cấp cao được sửa; mã sai có thể làm hỏng giao diện.'],
             ['custom_body_code', '', 'code', 'seo', 'Mã tùy chỉnh cuối <body>', 24, 'Ví dụ thẻ noscript của Google Tag Manager hoặc widget chat.'],
+            // --- Chống spam ---
+            ['captcha_provider', 'none', 'select', 'security', 'Dịch vụ CAPTCHA', 1, 'Bật để chặn bot gửi form báo giá / đăng ký đại lý. Khách thật không phải bấm gì (chạy ẩn). Cần nhập Site key và Secret key bên dưới.'],
+            ['captcha_site_key', '', 'text', 'security', 'Site key (công khai)', 2, 'Turnstile: Cloudflare Dashboard → Turnstile → Add widget (chế độ Managed). reCAPTCHA: Google reCAPTCHA Admin → tạo khóa loại v3.'],
+            ['captcha_secret_key', '', 'text', 'security', 'Secret key (bí mật)', 3, 'Chỉ dùng ở máy chủ để xác minh. Không chia sẻ cho người ngoài.'],
         ];
         foreach ($new as $row) {
             [$key, $value, $type, $group, $label, $order] = $row;
