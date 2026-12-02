@@ -56,9 +56,9 @@ Menu **Danh mục**. Loại *product* = nhóm sản phẩm (hiện ở trang ch�
 ## 5. Banner, Video, Đánh giá
 
 - **Banner đầu trang chủ:** quản lý trong **Nội dung trang chủ → Đầu trang (banner) → Slide banner** (thêm/bớt/đổi thứ tự bằng nút; mỗi slide có ảnh, dòng nhỏ, tiêu đề, mô tả, 3 ngôn ngữ). Nên có 3 slide.
-- **Video thi công:** tiêu đề, thời lượng (ví dụ `02:45`), link video (Facebook/YouTube), ảnh bìa; mỗi trường có 3 ô Tiếng Việt / English / 中文.
-- **Đánh giá khách hàng:** tên, chức danh/nơi ở, nội dung, số sao 1–5. Chỉ đăng đánh giá thật.
-- **Hỏi đáp (FAQ):** câu hỏi và câu trả lời (3 ngôn ngữ), thứ tự, bật/tắt hiển thị. Hiện ở mục "Câu hỏi thường gặp" trên trang chủ và tự sinh dữ liệu cấu trúc FAQ cho Google. Tiêu đề mục sửa ở **Nội dung trang chủ → Hỏi đáp (FAQ)**. Chỉ ghi nội dung đúng với chính sách thật của Mixiang.
+- **Video thi công** (Trang chủ & menu → Nội dung trang chủ → *Mục Video thi công*): tiêu đề, thời lượng (ví dụ `02:45`), link video (Facebook/YouTube), ảnh bìa; mỗi trường có 3 ô Tiếng Việt / English / 中文.
+- **Đánh giá khách hàng** (… → *Mục Đánh giá khách hàng*): tên, chức danh/nơi ở, nội dung, số sao 1–5. Chỉ đăng đánh giá thật.
+- **Hỏi đáp (FAQ)** (… → *Mục Hỏi đáp*): câu hỏi và câu trả lời (3 ngôn ngữ), thứ tự (nút ↑ ↓), bật/tắt hiển thị. Hiện ở mục "Câu hỏi thường gặp" trên trang chủ và tự sinh dữ liệu cấu trúc FAQ cho Google. Tiêu đề mục sửa ở **Nội dung trang chủ → Hỏi đáp (FAQ)**. Chỉ ghi nội dung đúng với chính sách thật của Mixiang.
 
 ## 6. Tags và tình huống tư vấn ("Bạn đang gặp vấn đề gì?")
 
@@ -159,7 +159,7 @@ Menu **Cài đặt** chia theo nhóm: tên công ty, MST, **hotline** (nút Gọ
 | Thanh trên cùng, chữ trên banner, nhãn, các mô tả dưới tiêu đề, khối Đại lý / Quy trình / Về Mixiang / Chứng chỉ, form báo giá | **Trang chủ & menu → Nội dung trang chủ** |
 | Ảnh + chữ banner (slide) | Trang chủ & menu → Banner trang chủ |
 | Menu trên cùng (header) và cột "Chính sách & Hỗ trợ" ở footer | **Trang chủ & menu → Menu header / footer** (kéo thả, tối đa 3 cấp; có sẵn mục "Trang hệ thống") |
-| Video thi công, Đánh giá, Hỏi đáp | Trang chủ & menu → Video / Đánh giá / Hỏi đáp (FAQ) |
+| Video thi công, Đánh giá, Hỏi đáp | Trang chủ & menu → Nội dung trang chủ → các khối Video / Đánh giá / Hỏi đáp |
 | Sản phẩm (kể cả "Nổi bật" ở vòng Orbit), nhóm sản phẩm, tình huống tư vấn | Sản phẩm → Danh sách sản phẩm / Danh mục / Tags & tình huống tư vấn |
 | Catalogue, bảng giá đại lý, MSDS, TDS | Sản phẩm → Tài liệu & MSDS |
 | Chứng chỉ & hồ sơ chất lượng | Sản phẩm → Chứng chỉ |

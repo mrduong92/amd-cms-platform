@@ -6,13 +6,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet">
 <style>.mx-icg{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:.4rem}.mx-icb{display:flex;flex-direction:column;align-items:center;gap:.25rem;padding:.55rem .25rem;border:1px solid var(--bs-border-color);border-radius:.5rem;background:var(--bs-body-bg);cursor:pointer;min-width:0}.mx-icb:hover,.mx-icb.on{border-color:#0F4C81;background:#e8f0f8}.mx-icb .material-symbols-outlined{font-size:28px;color:#0F4C81}.mx-icb small{font-size:.68rem;line-height:1.1;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#667}</style>
 <style>
-  .mx-sec { scroll-margin-top: 5rem; }
-  .mx-sec > .card-header { background: #e8f0f8; border-bottom: 1px solid #c9d8e8; }
-  .mx-sec > .card-header .card-title { color: #0f3a64; font-weight: 600; }
   .mx-subhead { font-weight: 600; color: #0f3a64; border-left: 3px solid #0F4C81; padding-left: .6rem; margin: 1.25rem 0 .75rem; display: flex; align-items: center; gap: .5rem; flex-wrap: wrap; }
   .mx-item:hover { border-color: #9db8d4 !important; }
-  .mx-secnav a { font-size: .9rem; }
-  .mx-secnav a.active { background: #0F4C81; border-color: #0F4C81; color: #fff; }
 </style>
 <p class="text-muted mb-3">{{ __('Sửa chữ trên trang chủ theo từng khối, đúng thứ tự trên trang. Ô để trống = website dùng chữ mặc định (hiện mờ trong ô). Các mục lặp (lý do, quyền lợi, bước…) thêm/bớt/đổi thứ tự bằng nút bên dưới. Đổi ngôn ngữ ở góc trên để nhập bản English / 中文.') }}
   <span class="ms-1">{{ __('Dịch tự động đã dùng tháng này: :a / :b ký tự.', ['a' => number_format($usage['chars']), 'b' => number_format($usage['limit'])]) }}</span></p>
@@ -75,6 +70,25 @@
               </div>
             @endif
 
+            @if (!empty($sec['models']))
+              @php
+                $mk = $sec['models'];
+                $mcfg = ['video' => ['Danh sách video', 'Thêm video', 'has_v', 12], 'review' => ['Danh sách đánh giá', 'Thêm đánh giá', 'has_r', 12], 'faq' => ['Danh sách câu hỏi', 'Thêm câu hỏi', 'has_q', 40]][$mk];
+                $rows = ['video' => $videos, 'review' => $reviews, 'faq' => $faqs][$mk];
+              @endphp
+              <div class="mx-subhead">{{ __($mcfg[0]) }} <span class="badge text-bg-secondary mx-count"></span></div>
+              <input type="hidden" name="{{ $mcfg[2] }}" value="1">
+              <div class="mx-list" data-mx-list data-max="{{ $mcfg[3] }}">
+                <div class="mx-items">
+                  @foreach ($rows as $row)
+                    @include('admin.partials.content-item', ['kind' => $mk, 'uid' => $mk[0].$row->id, 'item' => $row->toArray()])
+                  @endforeach
+                </div>
+                <template>@include('admin.partials.content-item', ['kind' => $mk, 'uid' => '__I__', 'item' => []])</template>
+                <button type="button" class="btn btn-outline-primary btn-sm" data-mx-add><i class="bi bi-plus-lg me-1"></i> {{ __($mcfg[1]) }}</button>
+              </div>
+            @endif
+
             @foreach ($sec['lists'] ?? [] as $ln)
               @php $def = $lists[$ln]; $lid = str_replace('.', '_', $ln); @endphp
               <div class="mx-subhead">{{ __($def['label']) }} <span class="badge text-bg-secondary mx-count"></span>
@@ -128,7 +142,7 @@
     var its = items(list), max = parseInt(list.dataset.max, 10) || 99;
     its.forEach(function (it, i) {
       it.querySelector('.mx-no').textContent = i + 1;
-      var t = it.querySelector('[data-lang=vi]'); var s = it.querySelector('.mx-sum');
+      var t = it.querySelector('[data-mx-sum],[data-lang=vi]'); var s = it.querySelector('.mx-sum');
       if (s && t) s.textContent = (t.value || t.getAttribute('placeholder') || '').slice(0, 70);
       it.querySelector('[data-mx-up]').disabled = i === 0;
       it.querySelector('[data-mx-down]').disabled = i === its.length - 1;
@@ -168,6 +182,25 @@
     var it = e.target.closest('[data-mx-item]'); if (it) refresh(it.closest('[data-mx-list]'));
   });
 
+
+  // ===== Video: lấy thời lượng / ảnh bìa / tiêu đề từ link =====
+  document.addEventListener('click', async function (e) {
+    var b = e.target.closest('[data-mx-vid-fetch]'); if (!b) return;
+    var it = b.closest('[data-mx-item]'), url = it.querySelector('[data-mx-url]').value.trim(), note = it.querySelector('.mx-vid-note');
+    function esc(t) { var d = document.createElement('div'); d.textContent = t; return d.innerHTML; }
+    if (!url) { note.textContent = @json(__('Vui lòng dán link video trước.')); return; }
+    b.disabled = true; var old = b.innerHTML; b.innerHTML = '<span class="spinner-border spinner-border-sm me-1"></span> ' + esc(@json(__('Đang lấy…')));
+    try {
+      var r = await fetch(@json(route('admin.content.video-meta')), { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json', 'X-CSRF-TOKEN': document.querySelector('meta[name=csrf-token]').content }, body: JSON.stringify({ url: url }) });
+      var m = await r.json(), got = [];
+      if (m.duration) { it.querySelector('[data-mx-dur]').value = m.duration; got.push(@json(__('thời lượng')) + ' ' + m.duration); }
+      if (m.image) { var inp = it.querySelector('input[name$="[image]"]'); inp.value = m.image; var pv = document.getElementById(inp.id + '_preview'); if (pv) { pv.src = m.image_url; pv.style.display = ''; } got.push(@json(__('ảnh bìa'))); }
+      var t = it.querySelector('[data-lang=vi]'); if (m.title && t && !t.value.trim()) { t.value = m.title; t.dispatchEvent(new Event('input', { bubbles: true })); got.push(@json(__('tiêu đề'))); }
+      note.innerHTML = (got.length ? '<span class="text-success">' + esc(@json(__('Đã điền:')) + ' ' + got.join(', ') + '.') + '</span> ' : '<span class="text-danger">' + esc(@json(__('Không lấy được thông tin nào.'))) + '</span> ') + esc((m.notes || []).join(' '));
+    } catch (err) { note.innerHTML = '<span class="text-danger">' + esc(@json(__('Lỗi kết nối, thử lại.'))) + '</span>'; }
+    b.disabled = false; b.innerHTML = old;
+  });
+
   // ===== Bộ chọn icon (Material Symbols) =====
   var iconNames = null, iconTarget = null, iconModal = null;
   function renderIcons() {
@@ -196,13 +229,6 @@
   });
   document.getElementById('mx-icon-q').addEventListener('input', renderIcons);
   document.getElementById('mx-icon-modal').addEventListener('shown.bs.modal', function () { document.getElementById('mx-icon-q').focus(); });
-  // Menu bên trái: tô sáng khối đang xem
-  var links = document.querySelectorAll('.mx-secnav a');
-  function spy() {
-    var cur = null; document.querySelectorAll('.mx-sec').forEach(function (s) { if (s.getBoundingClientRect().top < 140) cur = s.id; });
-    links.forEach(function (a) { a.classList.toggle('active', a.getAttribute('href') === '#' + cur); });
-  }
-  window.addEventListener('scroll', spy, { passive: true }); spy();
 })();
 </script>
 @endsection

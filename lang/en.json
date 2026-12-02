@@ -989,5 +989,12 @@
     "Không xác minh được bạn là người thật. Vui lòng tải lại trang và thử lại.": "We could not verify that you are human. Please reload the page and try again.",
     "Chưa gửi được yêu cầu. Vui lòng thử lại.": "The request could not be sent. Please try again.",
     "Chống spam": "Anti-spam",
-    "Chống spam (CAPTCHA) cho form báo giá / đại lý": "Anti-spam (CAPTCHA) for quote / dealer forms"
+    "Chống spam (CAPTCHA) cho form báo giá / đại lý": "Anti-spam (CAPTCHA) for quote / dealer forms",
+    "Danh sách video": "Video list",
+    "Danh sách đánh giá": "Review list",
+    "Danh sách câu hỏi": "Question list",
+    "Để trống: hệ thống tự lấy ảnh bìa từ link video khi lưu.": "Leave empty: the cover image is fetched automatically from the video link on save.",
+    "Link video (YouTube, Facebook video/reel, Vimeo)": "Video link (YouTube, Facebook video/reel, Vimeo)",
+    "Dán link rồi bấm nút: điền thời lượng, ảnh bìa (YouTube/Vimeo còn lấy cả tiêu đề).": "Paste the link and click the button: duration and cover image are filled in (YouTube/Vimeo also give the title).",
+    "Lỗi kết nối, thử lại.": "Connection error, please retry."
 }

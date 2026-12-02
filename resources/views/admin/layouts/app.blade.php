@@ -85,6 +85,12 @@
         .app-main { overflow: visible !important; }   /* AdminLTE đặt overflow:auto khiến position:sticky không hoạt động */
         .mx-side { position: sticky; top: 4.5rem; align-self: flex-start; max-height: calc(100vh - 5.5rem); overflow-y: auto; scrollbar-width: thin; }
         /* Thanh Lưu / Hủy khi TẠO MỚI: dính đáy màn hình, cùng bề rộng và căn trái với nội dung form */
+        /* Màn có menu trái + các khối (Nội dung trang chủ, Cài đặt) */
+        .mx-sec { scroll-margin-top: 5rem; }
+        .mx-sec > .card-header { background: #e8f0f8; border-bottom: 1px solid #c9d8e8; }
+        .mx-sec > .card-header .card-title { color: #0f3a64; font-weight: 600; }
+        .mx-secnav a { font-size: .9rem; }
+        .mx-secnav a.active { background: #0F4C81; border-color: #0F4C81; color: #fff; }
         .mx-form-bar { position: sticky; bottom: 0; z-index: 5; display: flex; gap: .5rem; align-items: center; padding: .75rem 0; margin-top: .5rem; background: var(--bs-body-tertiary-bg, #f8f9fa); border-top: 1px solid var(--bs-border-color, #dee2e6); }
         .mx-publish .card-footer { border-top: 1px solid var(--bs-border-color); }
         /* Sidebar: menu con thụt lề, chữ nhỏ hơn, nền tối hơn và có vạch dẫn để phân biệt với nhóm cha */
@@ -232,6 +238,30 @@
             });
         }
 
+
+        // Menu trái của màn nhiều khối: bấm = cuộn mượt tới khối, tô sáng khối đang xem
+        (function () {
+            var links = document.querySelectorAll('.mx-secnav a'); if (!links.length) return;
+            var lock = 0;
+            function mark(id) { links.forEach(function (a) { a.classList.toggle('active', a.getAttribute('href') === '#' + id); }); }
+            function spy() {
+                if (Date.now() < lock) return;
+                var secs = document.querySelectorAll('.mx-sec'), cur = secs[0] && secs[0].id;
+                secs.forEach(function (s) { if (s.getBoundingClientRect().top < 140) cur = s.id; });
+                if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4 && secs.length) cur = secs[secs.length - 1].id;
+                if (cur) mark(cur);
+            }
+            links.forEach(function (a) {
+                a.addEventListener('click', function (e) {
+                    var t = document.getElementById(a.getAttribute('href').slice(1)); if (!t) return;
+                    e.preventDefault();   // tránh trình duyệt cuộn nhầm các khung ẩn của AdminLTE
+                    lock = Date.now() + 900; mark(t.id);
+                    window.scrollTo({ top: Math.max(0, t.getBoundingClientRect().top + window.scrollY - 80), behavior: 'smooth' });
+                    history.replaceState(null, '', '#' + t.id);
+                });
+            });
+            window.addEventListener('scroll', spy, { passive: true }); window.addEventListener('load', spy); spy();
+        })();
 
         // ===== Ngôn ngữ nội dung: một ô cho mỗi trường, đổi bằng công tắc VI / EN / 中文 ở thanh trên =====
         (function () {

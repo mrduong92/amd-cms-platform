@@ -19,23 +19,19 @@ class SettingController extends Controller
         'footer' => ['Footer', 'bi-layout-text-sidebar', 'Cài đặt Footer'],
     ];
 
-    public function index(Request $request)
+    public function index()
     {
-        $group = $request->get('group', 'general');
-        $settings = Setting::getByGroup($group);
-        $present = Setting::distinct()->pluck('group')->all();
-        $groups = collect(array_keys(self::GROUPS))->filter(fn ($g) => in_array($g, $present, true))->merge(collect($present)->diff(array_keys(self::GROUPS)))->values();
-        $meta = self::GROUPS;
+        // chỉ các cài đặt có nhãn; các khóa nội bộ (content.*, list.*, translate_usage…) do màn khác quản lý
+        $all = Setting::whereNotNull('label')->where('label', '!=', '')->orderBy('order')->get()->groupBy('group');
+        $order = collect(array_keys(self::GROUPS))->merge($all->keys())->unique()->filter(fn ($g) => $all->has($g));
+        $sections = $order->map(fn ($g) => ['id' => $g, 'meta' => self::GROUPS[$g] ?? [ucfirst($g), 'bi-sliders', ucfirst($g)], 'settings' => $all[$g]])->values();
 
-        return view('admin.settings.index', compact('settings', 'groups', 'group', 'meta'));
+        return view('admin.settings.index', compact('sections'));
     }
 
     public function update(Request $request)
     {
-        $group = (string) $request->input('group', 'general');
-        $settings = Setting::where('group', $group)->get();
-
-        foreach ($settings as $setting) {
+        foreach (Setting::whereNotNull('label')->where('label', '!=', '')->get() as $setting) {
             $key = $setting->key;
             if ($setting->type === 'boolean') {
                 $value = $request->boolean($key) ? '1' : '0';
@@ -55,7 +51,7 @@ class SettingController extends Controller
             Setting::set($key, $value);
         }
 
-        return redirect()->route('admin.settings.index', ['group' => $group])->with('success', 'Cài đặt đã được lưu.');
+        return redirect()->route('admin.settings.index')->with('success', 'Cài đặt đã được lưu.');
     }
 
     /** URL do File Manager trả về -> đường dẫn tương đối trong storage. */

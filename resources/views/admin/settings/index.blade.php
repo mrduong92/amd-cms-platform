@@ -7,31 +7,22 @@
 @endsection
 
 @section('content')
-    <div class="row">
-        <div class="col-lg-3">
-            <div class="card">
-                <div class="card-header"><h3 class="card-title">Nhóm cài đặt</h3></div>
-                <div class="card-body p-0">
-                    <ul class="nav flex-column nav-pills">
-                        @foreach ($groups as $g)
-                            <li class="nav-item">
-                                <a href="{{ route('admin.settings.index', ['group' => $g]) }}" class="nav-link {{ $group == $g ? 'active' : '' }}">
-                                    <i class="bi {{ $meta[$g][1] ?? 'bi-sliders' }} me-2"></i> {{ $meta[$g][0] ?? ucfirst($g) }}
-                                </a>
-                            </li>
-                        @endforeach
-                    </ul>
+    <form action="{{ route('admin.settings.update') }}" method="POST" id="settings-form">
+        @csrf
+        <div class="row">
+            <div class="col-lg-3 col-xl-2 mx-side d-none d-lg-block">
+                <div class="list-group mx-secnav">
+                    @foreach ($sections as $sec)
+                        <a href="#sec-{{ $sec['id'] }}" class="list-group-item list-group-item-action py-2"><i class="bi {{ $sec['meta'][1] }} me-2"></i>{{ __($sec['meta'][0]) }}</a>
+                    @endforeach
                 </div>
             </div>
-        </div>
-
-        <div class="col-lg-9">
-            <form action="{{ route('admin.settings.update') }}" method="POST" id="settings-form">
-                @csrf
-                <input type="hidden" name="group" value="{{ $group }}">
-                <div class="card">
-                    <div class="card-header"><h3 class="card-title">{{ $meta[$group][2] ?? ucfirst($group) }}</h3></div>
-                    <div class="card-body">
+            <div class="col-lg-9 col-xl-10">
+                @foreach ($sections as $sec)
+                    @php $settings = $sec['settings']; @endphp
+                    <div class="card mx-sec" id="sec-{{ $sec['id'] }}">
+                        <div class="card-header"><h3 class="card-title"><i class="bi {{ $sec['meta'][1] }} me-2"></i>{{ __($sec['meta'][2]) }}</h3></div>
+                        <div class="card-body">
                         @foreach ($settings as $setting)
                             @php $key = $setting->key; $val = old($key, $setting->value); @endphp
                             @if ($setting->type === 'image')
@@ -65,10 +56,11 @@
                                 </div>
                             @endif
                         @endforeach
+                        </div>
                     </div>
-                </div>
-                @include('admin.partials.publish-box', ['back' => route('admin.dashboard'), 'label' => 'Lưu cài đặt', 'form' => 'settings-form', 'flat' => true])
-            </form>
+                @endforeach
+            </div>
         </div>
-    </div>
+        @include('admin.partials.publish-box', ['back' => route('admin.dashboard'), 'label' => 'Lưu cài đặt', 'form' => 'settings-form'])
+    </form>
 @endsection

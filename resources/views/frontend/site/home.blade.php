@@ -64,7 +64,7 @@
               <div class="p-6 pb-4">
                 <h3 class="font-headline text-headline-md text-on-surface">{{ $c['name'] }}</h3>
               </div>
-              <img src="{{ $c['image'] }}" alt="{{ $c['name'] }}" class="w-full h-60 object-cover">
+              <span class="block mx-4 mb-4 rounded-xl bg-white border border-outline-variant aspect-[16/10] overflow-hidden flex items-center justify-center"><img src="{{ $c['image'] }}" alt="{{ $c['name'] }}" loading="lazy" class="max-w-full max-h-full w-auto h-auto object-contain p-3 transition-transform duration-300 group-hover:scale-105"></span>
             </a>
 @endforeach
           </div>
@@ -708,15 +708,17 @@
       });
     }
 
-  // Tự chuyển slide mỗi 6 giây; dừng khi rê chuột/focus vào banner, khi tab ẩn, hoặc khi người dùng bật giảm chuyển động
+  // Tự chuyển slide mỗi 6 giây; tạm dừng 8 giây sau khi người dùng bấm mũi tên/chấm hoặc dùng bàn phím, dừng khi tab ẩn / banner khuất, và tôn trọng "giảm chuyển động" của hệ điều hành
   (function () {
     var box = document.getElementById('hero-title') && document.getElementById('hero-title').closest('section');
-    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches, hold = false, timer = null;
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches, last = 0;
     if (!box || reduce) return;
-    function tick() { if (!hold && !document.hidden && slides.length > 1) nextSlide(); }
-    timer = setInterval(tick, 6000);
-    ['mouseenter', 'focusin'].forEach(function (e) { box.addEventListener(e, function () { hold = true; }); });
-    ['mouseleave', 'focusout'].forEach(function (e) { box.addEventListener(e, function () { hold = false; }); });
+    ['pointerdown', 'keydown', 'touchstart'].forEach(function (e) { box.addEventListener(e, function () { last = Date.now(); }, { passive: true }); });
+    setInterval(function () {
+      if (document.hidden || slides.length < 2 || Date.now() - last < 8000) return;
+      var r = box.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return;
+      nextSlide();
+    }, 6000);
   })();
   function nextSlide() { goToSlide(currentSlide + 1); }
   function prevSlide() { goToSlide(currentSlide - 1); }
@@ -821,6 +823,17 @@
       function goTo(t) { target = t; kick(); }
       function step(dir) { goTo(Math.round(target) + dir); }
       function goToIndex(i) { goTo(Math.round(target + wrapD(i - target))); }
+      // Tự xoay sang sản phẩm kế tiếp mỗi 5 giây; tạm dừng 8 giây sau khi người dùng chạm/kéo/cuộn/bấm phím trong khu vực này
+      (function () {
+        var last = 0, mark = function () { last = Date.now(); };
+        ['pointerdown', 'wheel', 'keydown', 'touchstart'].forEach(function (ev) { sec.addEventListener(ev, mark, { passive: true }); });
+        if (reduce) return;
+        setInterval(function () {
+          if (dragging || document.hidden || n < 2 || Date.now() - last < 8000) return;
+          var r = sec.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return;   // chỉ chạy khi đang nhìn thấy
+          goTo(Math.round(target) + 1);
+        }, 5000);
+      })();
 
       // thông tin + quy cách của sản phẩm đang ở trước
       var picked = 0;

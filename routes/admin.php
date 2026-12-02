@@ -73,10 +73,7 @@ Route::prefix('admin')->middleware(['auth', 'admin', 'admin.lang'])->name('admin
     Route::post('certificates/bulk', [\App\Http\Controllers\Admin\CertificateController::class, 'bulk'])->name('certificates.bulk');
     Route::resource('certificates', \App\Http\Controllers\Admin\CertificateController::class)->except('show');
     Route::resource('documents', \App\Http\Controllers\Admin\DocumentController::class)->except('show');
-    Route::post('videos/meta', [\App\Http\Controllers\Admin\VideoController::class, 'meta'])->name('videos.meta');
-    Route::resource('videos', \App\Http\Controllers\Admin\VideoController::class)->except('show');
-    Route::resource('reviews', \App\Http\Controllers\Admin\ReviewController::class)->except('show');
-    Route::resource('faqs', \App\Http\Controllers\Admin\FaqController::class)->except('show');
+    Route::post('content/video-meta', [\App\Http\Controllers\Admin\ContentController::class, 'videoMeta'])->name('content.video-meta');
     Route::get('content', [\App\Http\Controllers\Admin\ContentController::class, 'index'])->name('content');
     Route::put('content', [\App\Http\Controllers\Admin\ContentController::class, 'update'])->name('content.update');
     Route::get('zalo-logs', [\App\Http\Controllers\Admin\ZaloLogController::class, 'index'])->name('zalo-logs');

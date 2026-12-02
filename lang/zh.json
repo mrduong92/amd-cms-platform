@@ -993,5 +993,12 @@
     "Không xác minh được bạn là người thật. Vui lòng tải lại trang và thử lại.": "无法验证您是真人。请刷新页面后重试。",
     "Chưa gửi được yêu cầu. Vui lòng thử lại.": "请求未能发送，请重试。",
     "Chống spam": "防垃圾信息",
-    "Chống spam (CAPTCHA) cho form báo giá / đại lý": "报价/经销商表单防垃圾（CAPTCHA）"
+    "Chống spam (CAPTCHA) cho form báo giá / đại lý": "报价/经销商表单防垃圾（CAPTCHA）",
+    "Danh sách video": "视频列表",
+    "Danh sách đánh giá": "评价列表",
+    "Danh sách câu hỏi": "问题列表",
+    "Để trống: hệ thống tự lấy ảnh bìa từ link video khi lưu.": "留空：保存时自动从视频链接获取封面。",
+    "Link video (YouTube, Facebook video/reel, Vimeo)": "视频链接（YouTube、Facebook 视频/reel、Vimeo）",
+    "Dán link rồi bấm nút: điền thời lượng, ảnh bìa (YouTube/Vimeo còn lấy cả tiêu đề).": "粘贴链接并点击按钮：自动填写时长和封面（YouTube/Vimeo 还会获取标题）。",
+    "Lỗi kết nối, thử lại.": "连接错误，请重试。"
 }

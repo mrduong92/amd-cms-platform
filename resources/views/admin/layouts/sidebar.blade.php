@@ -17,9 +17,6 @@
         'Trang chủ & menu' => ['bi-house-door', [
             ['Nội dung trang chủ', 'admin.content', 'admin.content*', 'bi-pencil-square'],
             ['Menu header / footer', 'admin.menus.index', 'admin.menus.*', 'bi-list-nested'],
-            ['Video thi công', 'admin.videos.index', 'admin.videos.*', 'bi-play-circle'],
-            ['Đánh giá khách hàng', 'admin.reviews.index', 'admin.reviews.*', 'bi-star'],
-            ['Hỏi đáp (FAQ)', 'admin.faqs.index', 'admin.faqs.*', 'bi-question-circle'],
         ]],
         'Bài viết & trang' => ['bi-journal-text', [
             ['Bài viết / Blog', 'admin.posts.index', 'admin.posts.*', 'bi-newspaper'],

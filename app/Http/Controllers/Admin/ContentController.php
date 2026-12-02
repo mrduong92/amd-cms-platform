@@ -4,7 +4,11 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Setting;
+use App\Models\Faq;
+use App\Models\Review;
 use App\Models\Slider;
+use App\Models\Video;
+use App\Support\VideoMeta;
 use Illuminate\Http\Request;
 
 /**
@@ -39,7 +43,7 @@ class ContentController extends Controller
 
         return view('admin.content', [
             'sections' => $sections, 'flat' => $flat, 'lists' => $lists, 'listItems' => $listItems,
-            'slides' => Slider::orderBy('order')->get(), 'usage' => TranslateController::usage(),
+            'slides' => Slider::orderBy('order')->get(), 'videos' => Video::orderBy('sort')->get(), 'reviews' => Review::orderBy('sort')->get(), 'faqs' => Faq::orderBy('sort')->get(), 'usage' => TranslateController::usage(),
         ]);
     }
 
@@ -124,7 +128,82 @@ class ContentController extends Controller
             Slider::whereNotIn('id', $keep)->delete();
         }
 
+        // 4) video / đánh giá / hỏi đáp
+        if ($request->has('has_v')) {
+            $this->syncRows($request->input('v', []), Video::class, function (array $row) {
+                $title = $this->tri($row['title'] ?? []);
+                $url = trim((string) ($row['url'] ?? ''));
+                if (!$title && $url === '') {
+                    return null;
+                }
+                $image = $this->storagePath(trim((string) ($row['image'] ?? '')));
+                $duration = trim((string) ($row['duration'] ?? ''));
+                if ($url !== '' && (!$image || !$duration)) {   // thiếu ảnh bìa / thời lượng thì thử lấy tự động (không báo lỗi nếu không lấy được)
+                    $m = app(VideoMeta::class)->fetch($url);
+                    $image = $image ?: $m['image'];
+                    $duration = $duration ?: $m['duration'];
+                    if (!$title && !empty($m['title'])) {
+                        $title = ['vi' => $m['title']];
+                    }
+                }
+
+                return ['title' => $title, 'description' => $this->tri($row['description'] ?? []), 'duration' => mb_substr($duration, 0, 20) ?: null, 'url' => mb_substr($url, 0, 500) ?: null, 'image' => $image];
+            });
+        }
+        if ($request->has('has_r')) {
+            $this->syncRows($request->input('r', []), Review::class, function (array $row) {
+                $content = $this->tri($row['content'] ?? []);
+                $author = trim((string) ($row['author'] ?? ''));
+                if ($author === '' || !$content) {
+                    return null;
+                }
+
+                return ['author' => mb_substr($author, 0, 255), 'role' => $this->tri($row['role'] ?? []), 'content' => $content, 'rating' => max(1, min(5, (int) ($row['rating'] ?? 5)))];
+            });
+        }
+        if ($request->has('has_q')) {
+            $this->syncRows($request->input('q', []), Faq::class, function (array $row) {
+                $q = $this->tri($row['question'] ?? []);
+                $a = $this->tri($row['answer'] ?? []);
+
+                return $q && $a ? ['question' => $q, 'answer' => $a] : null;
+            });
+        }
+
         return back()->with('success', 'Đã lưu nội dung trang chủ.');
+    }
+
+    /** Đồng bộ danh sách dòng từ form với bảng: có id thì cập nhật, không có thì tạo, dòng bị xóa trên form thì xóa; thứ tự = vị trí trên form. */
+    private function syncRows(array $rows, string $model, callable $map): void
+    {
+        $keep = [];
+        $sort = 0;
+        foreach ($rows as $row) {
+            $data = $map((array) $row);
+            if ($data === null) {
+                continue;
+            }
+            $data += ['sort' => ++$sort, 'is_active' => !empty($row['is_active'])];
+            $id = (int) ($row['id'] ?? 0);
+            $m = $id ? $model::find($id) : null;
+            if ($m) {
+                $m->update($data);
+            } else {
+                $m = $model::create($data);
+            }
+            $keep[] = $m->id;
+        }
+        $model::whereNotIn('id', $keep)->delete();
+    }
+
+    /** Nút "Lấy thông tin tự động" của video: trả tiêu đề / thời lượng / ảnh bìa của link. */
+    public function videoMeta(Request $request, VideoMeta $meta)
+    {
+        $request->validate(['url' => 'required|string|max:500']);
+        $m = $meta->fetch($request->input('url'));
+        $m['image_url'] = $m['image'] ? storage_url($m['image']) : null;
+
+        return response()->json($m);
     }
 
     /** {"vi","en","zh"} đã cắt khoảng trắng, bỏ ô trống. */
