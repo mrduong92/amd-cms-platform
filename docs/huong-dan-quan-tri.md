@@ -211,3 +211,15 @@ Vào **Hệ thống → Cài đặt chung → Chống spam**:
 3. Dán hai khóa vào ô tương ứng rồi **Lưu**. Cả hai khóa phải có thì mới bật.
 
 Khách thật không phải bấm gì (CAPTCHA chạy ẩn; Turnstile chỉ hiện ô xác nhận khi nghi ngờ). Ngoài ra form còn có ô bẫy bot ẩn và giới hạn 20 lượt gửi/phút/IP. Nếu dịch vụ CAPTCHA tạm thời không truy cập được, website vẫn nhận yêu cầu (có ghi log) để không mất khách.
+
+## SEO và theo dõi (tracking)
+
+**SEO (tự động, không cần cấu hình):**
+- Mỗi trang có thẻ `canonical` và `hreflang` cho 3 ngôn ngữ. Tiếng Việt là địa chỉ gốc, bản English/中文 là `?lang=en` / `?lang=zh`, nên Google lập chỉ mục được cả ba bản.
+- `sitemap.xml` tự cập nhật (trang chủ, nhóm và chi tiết sản phẩm, bài viết, trang tĩnh, kèm bản ngôn ngữ); `robots.txt` trỏ tới sitemap và chặn `/admin`, `/bao-gia`, kết quả tìm kiếm.
+- Dữ liệu có cấu trúc: Tổ chức + Website (mọi trang), Bài viết, Sản phẩm, Hỏi đáp. Sau khi lên tên miền thật, gửi `https://<tên-miền>/sitemap.xml` vào Google Search Console (mã xác minh dán ở Cài đặt → SEO).
+- Từng bài viết/trang/sản phẩm có ô Meta title và Meta description riêng; nên điền cho bài quan trọng.
+
+**Mã theo dõi (Cài đặt → SEO & theo dõi):** Google Analytics 4, Google Tag Manager, Google Ads (ID + nhãn chuyển đổi), Facebook Pixel, TikTok Pixel, Microsoft Clarity. Chỉ ô nào có mã mới gắn. Khi khách gửi yêu cầu thành công, website bắn sự kiện chuyển đổi `generate_lead` (GA4/GTM), chuyển đổi Google Ads, `Lead` (Facebook), `SubmitForm` (TikTok). Dùng GTM thì để trống GA4/Pixel để khỏi đếm trùng.
+
+**Nguồn khách:** website lưu UTM (`utm_source`, `utm_medium`, `utm_campaign`…), `gclid`, `fbclid`, trang giới thiệu của lần đầu và lần gần nhất khách vào, rồi gửi kèm yêu cầu. Ở **Yêu cầu báo giá**, mỗi yêu cầu có cột **Kênh** (Google Ads, Facebook Ads, Google tìm kiếm, Zalo, Truy cập trực tiếp…), lọc được theo kênh, và trang chi tiết có đủ thông số. Tin Zalo báo nhân viên cũng ghi kênh và chiến dịch. Gắn UTM vào link quảng cáo, ví dụ `https://<tên-miền>/?utm_source=facebook&utm_medium=cpc&utm_campaign=son-san-epoxy`.

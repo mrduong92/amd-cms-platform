@@ -18,6 +18,9 @@ class QuoteRequestController extends Controller
         if ($src = $request->query('source')) {
             $q->where('source', $src);
         }
+        if ($ch = $request->query('channel')) {
+            $q->where('tracking->channel', $ch);
+        }
         if ($term = trim((string) $request->query('q'))) {
             $q->where(fn ($w) => $w->where('phone', 'like', "%$term%")->orWhere('name', 'like', "%$term%"));
         }

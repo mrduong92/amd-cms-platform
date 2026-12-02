@@ -240,6 +240,11 @@ class MixiangSeeder extends Seeder
             ['google_site_verification', '', 'text', 'seo', 'Mã xác minh Google Search Console', 20, 'Chỉ dán phần mã trong content="…" của thẻ meta google-site-verification.'],
             ['ga4_id', '', 'text', 'seo', 'Google Analytics 4 (Measurement ID)', 21, 'VD: G-XXXXXXXXXX. Để trống = không gắn.'],
             ['fb_pixel_id', '', 'text', 'seo', 'Facebook Pixel ID', 22, 'Chỉ gồm chữ số. Để trống = không gắn.'],
+            ['gtm_id', '', 'text', 'seo', 'Google Tag Manager (Container ID)', 25, 'VD: GTM-XXXXXXX. Nếu dùng GTM để gắn GA4/Pixel thì để trống ô GA4 và Pixel bên dưới cho khỏi đếm trùng.'],
+            ['google_ads_id', '', 'text', 'seo', 'Google Ads (ID chuyển đổi)', 26, 'VD: AW-123456789. Để trống = không gắn.'],
+            ['google_ads_lead_label', '', 'text', 'seo', 'Google Ads — nhãn chuyển đổi khi khách gửi yêu cầu', 27, 'Phần sau dấu "/" của "send_to" trong đoạn mã chuyển đổi Google Ads. Chỉ cần khi chạy quảng cáo Google.'],
+            ['tiktok_pixel_id', '', 'text', 'seo', 'TikTok Pixel ID', 28, 'VD: C1ABCDEF2GHIJKLMNO. Để trống = không gắn.'],
+            ['clarity_id', '', 'text', 'seo', 'Microsoft Clarity (Project ID)', 29, 'Xem video ghi lại cách khách dùng website (miễn phí). VD: abcd1234ef. Để trống = không gắn.'],
             ['custom_head_code', '', 'code', 'seo', 'Mã tùy chỉnh trong <head>', 23, 'Dán nguyên đoạn mã (Google Tag Manager, Zalo/Facebook chat plugin…). Chỉ quản trị cấp cao được sửa; mã sai có thể làm hỏng giao diện.'],
             ['custom_body_code', '', 'code', 'seo', 'Mã tùy chỉnh cuối <body>', 24, 'Ví dụ thẻ noscript của Google Tag Manager hoặc widget chat.'],
             // --- Chống spam ---

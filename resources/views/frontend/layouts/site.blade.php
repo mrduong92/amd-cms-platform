@@ -9,18 +9,53 @@
     $seoDesc = trim($__env->yieldContent('description')) ?: (setting('seo_meta_description') ?: setting('site_description'));
     $seoImg = setting('seo_og_image') ? storage_url(setting('seo_og_image')) : asset('images/mixiang/logo.png');
     $favicon = setting('site_favicon') ? storage_url(setting('site_favicon')) : asset('images/mixiang/logo.png');
+    // SEO: mỗi ngôn ngữ một URL (?lang=en|zh; tiếng Việt là URL gốc), canonical tự trỏ đúng bản đang xem; bỏ các tham số lọc/tìm kiếm khỏi canonical
+    $seoKeep = collect(request()->query())->only(['nhom', 'muc', 'van-de', 'page'])->all();
+    $seoBase = url()->current().(parse_url(url()->current(), PHP_URL_PATH) === null ? '/' : '');
+    $seoUrl = fn (string $l) => $seoBase.(($qs = http_build_query($seoKeep + ($l === 'vi' ? [] : ['lang' => $l]))) ? '?'.$qs : '');
+    $seoNoindex = $__env->hasSection('noindex') || request()->filled('q');
   @endphp
   <title>{{ $seoTitle }} — {{ setting('company_name', 'Mixiang') }}</title>
   <meta name="description" content="{{ $seoDesc }}">
   @if (setting('seo_meta_keywords'))<meta name="keywords" content="{{ setting('seo_meta_keywords') }}">@endif
   <meta property="og:type" content="website"><meta property="og:site_name" content="{{ setting('site_name', 'Mixiang') }}">
-  <meta property="og:title" content="{{ $seoTitle }}"><meta property="og:description" content="{{ $seoDesc }}"><meta property="og:image" content="{{ $seoImg }}"><meta property="og:url" content="{{ url()->current() }}">
+  <meta property="og:title" content="{{ $seoTitle }}"><meta property="og:description" content="{{ $seoDesc }}"><meta property="og:image" content="{{ $seoImg }}"><meta property="og:url" content="{{ $seoUrl(app()->getLocale()) }}">
   <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="{{ $seoUrl(app()->getLocale()) }}">
+  @foreach (['vi' => 'vi', 'en' => 'en', 'zh' => 'zh-CN'] as $hl => $hc)<link rel="alternate" hreflang="{{ $hc }}" href="{{ $seoUrl($hl) }}">@endforeach
+  <link rel="alternate" hreflang="x-default" href="{{ $seoUrl('vi') }}">
+  <meta property="og:locale" content="{{ ['vi' => 'vi_VN', 'en' => 'en_US', 'zh' => 'zh_CN'][app()->getLocale()] ?? 'vi_VN' }}">
+  @if ($seoNoindex)<meta name="robots" content="noindex, follow">@endif
+  <script type="application/ld+json">{!! json_encode(['@context' => 'https://schema.org', '@graph' => [
+    ['@type' => 'Organization', '@id' => url('/').'#org', 'name' => setting('company_name') ?: setting('site_name'), 'url' => url('/'), 'logo' => setting('site_logo') ? storage_url(setting('site_logo')) : asset('images/mixiang/logo.png'),
+      'telephone' => setting('contact_hotline') ?: setting('contact_phone'), 'email' => setting('contact_email'),
+      'address' => ['@type' => 'PostalAddress', 'streetAddress' => setting('contact_warehouse_address') ?: setting('contact_address'), 'addressCountry' => 'VN'],
+      'sameAs' => array_values(array_filter([setting('social_facebook'), setting('social_youtube'), setting('social_tiktok'), setting('social_instagram')]))],
+    ['@type' => 'WebSite', '@id' => url('/').'#site', 'url' => url('/'), 'name' => setting('site_name'), 'inLanguage' => ['vi', 'en', 'zh-CN'],
+      'potentialAction' => ['@type' => 'SearchAction', 'target' => url('/san-pham').'?q={search_term_string}', 'query-input' => 'required name=search_term_string']],
+  ]], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) !!}</script>
   <link rel="icon" href="{{ $favicon }}">
   @if (setting('google_site_verification'))<meta name="google-site-verification" content="{{ setting('google_site_verification') }}">@endif
-  @if (preg_match('/^G-[A-Z0-9]{4,14}$/', (string) setting('ga4_id')))
-  <script async src="https://www.googletagmanager.com/gtag/js?id={{ setting('ga4_id') }}"></script>
-  <script>window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', @json(setting('ga4_id')));</script>
+  @php
+    $ga4 = preg_match('/^G-[A-Z0-9]{4,14}$/', (string) setting('ga4_id')) ? setting('ga4_id') : null;
+    $gads = preg_match('/^AW-\d{6,14}$/', (string) setting('google_ads_id')) ? setting('google_ads_id') : null;
+    $gtm = preg_match('/^GTM-[A-Z0-9]{4,10}$/', (string) setting('gtm_id')) ? setting('gtm_id') : null;
+    $ttq = preg_match('/^[A-Z0-9]{10,30}$/', (string) setting('tiktok_pixel_id')) ? setting('tiktok_pixel_id') : null;
+    $clarity = preg_match('/^[a-z0-9]{8,12}$/', (string) setting('clarity_id')) ? setting('clarity_id') : null;
+    $adsLabel = preg_match('/^[A-Za-z0-9_\-]{6,40}$/', (string) setting('google_ads_lead_label')) ? setting('google_ads_lead_label') : null;
+  @endphp
+  @if ($gtm)
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer',@json($gtm));</script>
+  @endif
+  @if ($ga4 || $gads)
+  <script async src="https://www.googletagmanager.com/gtag/js?id={{ $ga4 ?: $gads }}"></script>
+  <script>window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date());@if ($ga4) gtag('config', @json($ga4));@endif @if ($gads) gtag('config', @json($gads));@endif</script>
+  @endif
+  @if ($clarity)
+  <script>(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script",@json($clarity));</script>
+  @endif
+  @if ($ttq)
+  <script>!function (w, d, t) {w.TiktokAnalyticsObject=t;var ttq=w[t]=w[t]||[];ttq.methods=["page","track","identify","instances","debug","on","off","once","ready","alias","group","enableCookie","disableCookie"],ttq.setAndDefer=function(t,e){t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}};for(var i=0;i<ttq.methods.length;i++)ttq.setAndDefer(ttq,ttq.methods[i]);ttq.instance=function(t){for(var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n]);return e},ttq.load=function(e,n){var i="https://analytics.tiktok.com/i18n/pixel/events.js";ttq._i=ttq._i||{},ttq._i[e]=[],ttq._i[e]._u=i,ttq._t=ttq._t||{},ttq._t[e]=+new Date,ttq._o=ttq._o||{},ttq._o[e]=n||{};var o=document.createElement("script");o.type="text/javascript",o.async=!0,o.src=i+"?sdkid="+e+"&lib="+t;var a=document.getElementsByTagName("script")[0];a.parentNode.insertBefore(o,a)};ttq.load(@json($ttq));ttq.page();}(window, document, 'ttq');</script>
   @endif
   @if (preg_match('/^\d{6,20}$/', (string) setting('fb_pixel_id')))
   <script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init', @json(setting('fb_pixel_id'))); fbq('track', 'PageView');</script>
@@ -332,12 +367,39 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         })();
       });
     };
+    // ---- Nguồn khách (tracking): lưu lần đầu và lần gần nhất đến website (UTM, gclid/fbclid, trang giới thiệu) trong trình duyệt, gửi kèm khi khách để lại số
+    (function () {
+      var KEY = 'mx_src', P = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'gclid', 'fbclid', 'ttclid', 'zarsrc'];
+      try {
+        var q = new URLSearchParams(location.search), touch = { landing: location.origin + location.pathname, at: new Date().toISOString() }, hasParam = false;
+        P.forEach(function (k) { var v = q.get(k); if (v) { touch[k] = v.slice(0, 200); hasParam = true; } });
+        var ref = ''; try { ref = document.referrer && new URL(document.referrer).host !== location.host ? document.referrer.slice(0, 300) : ''; } catch (e) {}
+        if (ref) touch.referrer = ref;
+        var st = JSON.parse(localStorage.getItem(KEY) || 'null') || {};
+        if (!st.first) st.first = touch;
+        if (hasParam || ref || !st.last) st.last = touch;   // chỉ ghi đè "lần gần nhất" khi có UTM hoặc đến từ trang ngoài
+        localStorage.setItem(KEY, JSON.stringify(st));
+      } catch (e) {}
+    })();
+    window.mxTracking = function () { try { var st = JSON.parse(localStorage.getItem('mx_src') || 'null') || {}; st.page = location.href.slice(0, 300); return st; } catch (e) { return { page: location.href }; } };
+    // Sự kiện chuyển đổi khi khách gửi yêu cầu thành công: GA4 / GTM / Google Ads / Facebook / TikTok (chỉ kích hoạt cái nào đã cấu hình)
+    window.MX_ADS = @json(['id' => $gads ?? null, 'label' => $adsLabel ?? null]);
+    window.mxTrackLead = function (kind) {
+      try {
+        var p = { form_type: kind || 'bao-gia', value: 1, currency: 'VND' };
+        (window.dataLayer = window.dataLayer || []).push({ event: 'generate_lead', form_type: p.form_type });
+        if (window.gtag) { gtag('event', 'generate_lead', p); if (MX_ADS.id && MX_ADS.label) gtag('event', 'conversion', { send_to: MX_ADS.id + '/' + MX_ADS.label }); }
+        if (window.fbq) fbq('track', 'Lead');
+        if (window.ttq) ttq.track('SubmitForm');
+      } catch (e) {}
+    };
     window.mxSend = function (data) {
-      data.page = location.href; data.time = new Date().toISOString();
+      data.page = location.href; data.tracking = window.mxTracking(); data.time = new Date().toISOString();
       return mxCaptcha().then(function (tok) {
         if (tok) data.captcha_token = tok;
         return fetch(MX_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json', 'X-CSRF-TOKEN': document.querySelector('meta[name=csrf-token]').content }, body: JSON.stringify(data) });
       }).then(function (r) {
+        if (r && r.ok && data.type) mxTrackLead(data.type);
         if (r && r.status === 422) r.json().then(function (j) { if (window.mxToast) mxToast(j.message || @json(__('Chưa gửi được yêu cầu. Vui lòng thử lại.')), true); }).catch(function () {});
         return r;
       }).catch(function () { if (window.mxToast) mxToast(@json(__('Chưa gửi được yêu cầu. Vui lòng thử lại.')), true); });
@@ -372,6 +434,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   @stack('head')
 </head>
 <body class="bg-surface text-on-surface font-body antialiased">
+@if ($gtm)<noscript><iframe src="https://www.googletagmanager.com/ns.html?id={{ $gtm }}" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>@endif
 <div class="min-h-screen flex flex-col">
     <!-- Tầng 1: thanh thông tin -->
     <div class="bg-brand-dark text-white">
@@ -390,7 +453,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <ul id="lang-menu" role="listbox" aria-label="Ngôn ngữ" hidden class="absolute right-0 top-[calc(100%+6px)] w-44 p-1.5 rounded-xl border border-outline-variant bg-surface shadow-lg z-40">
               @foreach (['vi' => 'Tiếng Việt', 'en' => 'English', 'zh' => '中文'] as $code => $label)
               <li role="option" aria-selected="{{ app()->getLocale() === $code ? 'true' : 'false' }}" class="lang-opt">
-                <a href="{{ route('lang', $code) }}" hreflang="{{ $code }}" class="flex items-center gap-2.5 px-3 py-2.5 rounded-lg font-label text-label-md text-on-surface hover:bg-surface-container-low {{ app()->getLocale() === $code ? 'bg-primary-container' : '' }}">
+                <a href="{{ request()->fullUrlWithQuery(['lang' => $code]) }}" hreflang="{{ $code }}" class="flex items-center gap-2.5 px-3 py-2.5 rounded-lg font-label text-label-md text-on-surface hover:bg-surface-container-low {{ app()->getLocale() === $code ? 'bg-primary-container' : '' }}">
                   @if ($code === 'vi')<svg class="w-5 h-5 rounded-full shrink-0" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#DA251D"></circle><polygon points="12,5 13.8,10.5 19.6,10.5 14.9,13.9 16.7,19.4 12,16 7.3,19.4 9.1,13.9 4.4,10.5 10.2,10.5" fill="#FFFF00"></polygon></svg>@elseif ($code === 'en')<svg class="w-5 h-5 rounded-full shrink-0" viewBox="0 0 24 24" aria-hidden="true"><clipPath id="uk-clip2"><circle cx="12" cy="12" r="12"></circle></clipPath><g clip-path="url(#uk-clip2)"><rect width="24" height="24" fill="#012169"></rect><path d="M0,0 L24,24 M24,0 L0,24" stroke="#FFFFFF" stroke-width="4"></path><path d="M0,0 L24,24 M24,0 L0,24" stroke="#C8102E" stroke-width="2"></path><path d="M12,0 V24 M0,12 H24" stroke="#FFFFFF" stroke-width="6"></path><path d="M12,0 V24 M0,12 H24" stroke="#C8102E" stroke-width="3.5"></path></g></svg>@else <svg class="w-5 h-5 rounded-full shrink-0" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#DE2910"></circle><polygon points="7,5.5 7.9,8.2 10.7,8.2 8.4,9.8 9.3,12.5 7,10.8 4.7,12.5 5.6,9.8 3.3,8.2 6.1,8.2" fill="#FFDE00"></polygon></svg>@endif
                   <span class="flex-1">{{ $label }}</span><span class="material-symbols-outlined text-[18px] text-primary lang-check" aria-hidden="true">check</span></a>
               </li>

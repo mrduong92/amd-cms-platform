@@ -15,6 +15,8 @@ Route::post('/zalo/webhook', ZaloWebhookController::class)->name('zalo.webhook')
 
 // ---------- Website Mixiang ----------
 Route::get('/', [HomeController::class, 'index'])->name('home');
+Route::get('/sitemap.xml', [\App\Http\Controllers\Frontend\SeoController::class, 'sitemap'])->name('sitemap');
+Route::get('/robots.txt', [\App\Http\Controllers\Frontend\SeoController::class, 'robots'])->name('robots');
 Route::get('/lang/{locale}', [HomeController::class, 'lang'])->name('lang');
 Route::get('/ve-mixiang', [PageController::class, 'about'])->name('about');
 Route::get('/lien-he', [PageController::class, 'contact'])->name('contact');

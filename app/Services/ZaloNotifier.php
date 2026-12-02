@@ -19,6 +19,7 @@ class ZaloNotifier
     {
         $lines = $q->items->map(fn ($i) => "- {$i->product_name}".($i->spec ? " ({$i->spec})" : '')." x{$i->quantity}")->implode("\n");
         $message = "[Mixiang] Yêu cầu mới #{$q->id}\nSĐT: {$q->phone}".($q->name ? "\nTên: {$q->name}" : '').($q->email ? "\nEmail: {$q->email}" : '')
+            .(($ch = $q->tracking['channel'] ?? null) ? "\nKênh: ".(\App\Models\QuoteRequest::CHANNELS[$ch] ?? $ch).(($c = $q->tracking['last']['utm_campaign'] ?? null) ? " ({$c})" : '') : '')
             .($q->note ? "\nGhi chú: {$q->note}" : '').($lines ? "\nSản phẩm:\n{$lines}" : '');
 
         $bot = app(ZaloBot::class);

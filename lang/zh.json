@@ -1000,5 +1000,20 @@
     "Để trống: hệ thống tự lấy ảnh bìa từ link video khi lưu.": "留空：保存时自动从视频链接获取封面。",
     "Link video (YouTube, Facebook video/reel, Vimeo)": "视频链接（YouTube、Facebook 视频/reel、Vimeo）",
     "Dán link rồi bấm nút: điền thời lượng, ảnh bìa (YouTube/Vimeo còn lấy cả tiêu đề).": "粘贴链接并点击按钮：自动填写时长和封面（YouTube/Vimeo 还会获取标题）。",
-    "Lỗi kết nối, thử lại.": "连接错误，请重试。"
+    "Lỗi kết nối, thử lại.": "连接错误，请重试。",
+    "Loại form": "表单类型",
+    "Mọi kênh": "全部渠道",
+    "Kênh": "渠道",
+    "Nguồn khách (tracking)": "访客来源（追踪）",
+    "Kênh gần nhất:": "最近渠道：",
+    "Lần đầu đến từ:": "首次来自：",
+    "Lần gần nhất": "最近一次访问",
+    "Lần đầu tiên": "首次访问",
+    "Trang giới thiệu": "来源页面",
+    "Trang đầu vào": "落地页",
+    "Thời điểm": "时间",
+    "Trang gửi form:": "提交表单页面：",
+    "Google (tìm kiếm)": "Google（搜索）",
+    "Website khác": "其他网站",
+    "Truy cập trực tiếp": "直接访问"
 }
