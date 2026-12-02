@@ -78,6 +78,8 @@ Route::prefix('admin')->middleware(['auth', 'admin', 'admin.lang'])->name('admin
     Route::put('content', [\App\Http\Controllers\Admin\ContentController::class, 'update'])->name('content.update');
     Route::get('zalo-logs', [\App\Http\Controllers\Admin\ZaloLogController::class, 'index'])->name('zalo-logs');
     Route::get('huong-dan', [\App\Http\Controllers\Admin\GuideController::class, 'show'])->name('guide');
+    Route::get('huong-dan/doc', [\App\Http\Controllers\Admin\GuideController::class, 'doc'])->name('guide.doc');
+    Route::get('huong-dan/img/{file}', [\App\Http\Controllers\Admin\GuideController::class, 'image'])->where('file', '[A-Za-z0-9_-]+\.jpg')->name('guide.image');
 
     // Cache Management
     Route::post('cache/clear-homepage', [CacheController::class, 'clearHomepage'])->name('cache.clear-homepage');

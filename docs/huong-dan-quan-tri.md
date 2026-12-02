@@ -1,6 +1,6 @@
 # Hướng dẫn sử dụng trang quản trị Mixiang
 
-> Bản có ảnh minh họa: mở `docs/huong-dan/index.html` bằng trình duyệt.
+> Bản có ảnh minh họa: mở `docs/huong-dan/index.html` bằng trình duyệt, hoặc xem ngay trong CMS ở **Hệ thống → Hướng dẫn sử dụng** (`/admin/huong-dan`).
 
 Dành cho Giám đốc và nhân viên Mixiang. Không cần biết lập trình.
 Địa chỉ trang quản trị: **tên-miền/admin** (ví dụ `mixiangpaint.com/admin`). Đăng nhập tại `tên-miền/login`.

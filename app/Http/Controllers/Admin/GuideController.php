@@ -3,15 +3,26 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
-use Illuminate\Support\Str;
 
-/** Hiển thị docs/huong-dan-quan-tri.md ngay trong trang quản trị (một nguồn duy nhất, cũng dùng làm tài liệu bàn giao). */
+/** Hướng dẫn sử dụng (docs/huong-dan/index.html + ảnh trong docs/huong-dan/img) hiển thị ngay trong trang quản trị; cũng là tài liệu bàn giao. */
 class GuideController extends Controller
 {
     public function show()
     {
-        $md = file_get_contents(base_path('docs/huong-dan-quan-tri.md'));
+        return view('admin.guide');
+    }
 
-        return view('admin.guide', ['html' => Str::markdown($md, ['html_input' => 'strip'])]);
+    /** Nội dung HTML của tài liệu (nhúng bằng iframe, ảnh tương đối `img/...` trỏ về route image bên dưới). */
+    public function doc()
+    {
+        return response()->file(base_path('docs/huong-dan/index.html'), ['Content-Type' => 'text/html; charset=UTF-8']);
+    }
+
+    public function image(string $file)
+    {
+        $path = base_path('docs/huong-dan/img/'.$file);
+        abort_unless(is_file($path), 404);
+
+        return response()->file($path, ['Content-Type' => 'image/jpeg', 'Cache-Control' => 'public, max-age=86400']);
     }
 }
