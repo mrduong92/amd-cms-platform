@@ -122,7 +122,7 @@
   </ul>
 
   {{-- ===== Hàng 2: sidebar + nội dung chi tiết ===== --}}
-  <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start lg:items-stretch">
     <aside class="lg:col-span-3 flex flex-col gap-gutter-md order-2 lg:order-1">
       <nav class="rounded-2xl border border-outline-variant bg-surface overflow-hidden" aria-label="{{ __('Danh mục sản phẩm') }}">
         <h2 class="flex items-center gap-2 bg-brand text-white px-4 py-3 font-label text-label-lg uppercase tracking-wider"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>{{ __('Danh mục sản phẩm') }}</h2>
@@ -145,15 +145,15 @@
       @endif
     </aside>
 
-    <div class="lg:col-span-9 order-1 lg:order-2 min-w-0">
+    <div class="lg:col-span-9 order-1 lg:order-2 min-w-0 flex flex-col">
       @if ($tabs)
-      <div class="rounded-2xl border border-outline-variant bg-surface overflow-hidden">
+      <div class="flex-1 flex flex-col rounded-2xl border border-outline-variant bg-surface overflow-hidden">
         <div role="tablist" aria-label="{{ __('Chi tiết sản phẩm') }}" class="flex gap-1 overflow-x-auto border-b border-outline-variant bg-surface-container-low px-2 pt-2">
           @foreach ($tabs as $id => $label)
           <button type="button" role="tab" id="tab-{{ $id }}" aria-controls="panel-{{ $id }}" aria-selected="{{ $id === $firstTab ? 'true' : 'false' }}" data-tab="{{ $id }}" class="pd-tab shrink-0 px-5 py-3 rounded-t-xl font-label text-label-lg uppercase tracking-wide whitespace-nowrap {{ $id === $firstTab ? 'bg-brand text-white' : 'text-on-surface-variant hover:text-brand' }}">{{ $label }}</button>
           @endforeach
         </div>
-        <div class="p-5 sm:p-8">
+        <div class="flex-1 p-5 sm:p-8">
           @if (isset($tabs['mo-ta']))
           <div role="tabpanel" id="panel-mo-ta" aria-labelledby="tab-mo-ta" class="pd-panel prose-mx max-w-none {{ $firstTab === 'mo-ta' ? '' : 'hidden' }}">{!! $product->t('description') !!}</div>
           @endif
@@ -178,7 +178,7 @@
         </div>
       </div>
       @else
-      <div class="rounded-2xl border border-outline-variant bg-surface-container-low p-8 text-center text-on-surface-variant">{{ __('Nội dung chi tiết đang được cập nhật. Vui lòng liên hệ hotline để được tư vấn.') }}</div>
+      <div class="flex-1 rounded-2xl border border-outline-variant bg-surface-container-low p-8 text-center text-on-surface-variant">{{ __('Nội dung chi tiết đang được cập nhật. Vui lòng liên hệ hotline để được tư vấn.') }}</div>
       @endif
     </div>
   </div>
