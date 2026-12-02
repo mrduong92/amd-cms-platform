@@ -301,6 +301,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       };
     })();
 
+    window.mxEmailOk = function (v) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(v).trim()); };
     window.mxPhoneOk = function (v) { v = String(v).replace(/[\s.\-()]/g, ''); return /^(0|\+?84)(3|5|7|8|9)\d{8}$/.test(v) || /^\+?\d{8,15}$/.test(v); };
     // URL nhận dữ liệu form (Google Apps Script / API của Mixiang). Để trống = chỉ ghi ra console.
     window.MX_ENDPOINT = @json(route('lead'));
@@ -701,18 +702,21 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         var ph = form.elements['phone'], ok = mxPhoneOk(ph.value);
         form.querySelector('.lf-err').classList.toggle('hidden', ok);
         ph.classList.toggle('border-error', !ok);
+        var em = form.elements['email'], eok = mxEmailOk(em.value);
+        form.querySelector('.lf-err-mail').classList.toggle('hidden', eok);
+        em.classList.toggle('border-error', !eok);
         if (!ok) { ph.focus(); return; }
+        if (!eok) { em.focus(); return; }
         var ctype = (form.querySelector('[name=ctype]:checked') || {}).value || '';
         var data = {
-          type: 'bao-gia', phone: ph.value.trim(), name: form.elements['name'].value.trim(), ctype: ctype,
-          province: form.elements['province'].value.trim(), shop: form.elements['shop'].value.trim(), note: form.elements['note'].value.trim(),
+          type: 'bao-gia', phone: ph.value.trim(), email: em.value.trim(), ctype: ctype,
+          shop: form.elements['shop'].value.trim(), note: form.elements['note'].value.trim(),
           items: MXQ.get().map(function (x) { return { id: x.id, name: mxProduct(x.id).name, size: x.size, qty: x.qty }; })
         };
         lastText = 'Yêu cầu báo giá Mixiang\n' +
-          'SĐT: ' + data.phone + (data.name ? ' · ' + data.name : '') + '\n' +
+          'SĐT: ' + data.phone + '\nEmail: ' + data.email + '\n' +
           (ctype ? 'Khách: ' + ctype + '\n' : '') +
           (data.shop ? 'Cửa hàng/Công ty: ' + data.shop + '\n' : '') +
-          (data.province ? 'Khu vực: ' + data.province + '\n' : '') +
           (data.items.length ? 'Sản phẩm:\n' + MXQ.text() + '\n' : '') +
           (data.note ? 'Ghi chú: ' + data.note : '');
         mxSend(data);

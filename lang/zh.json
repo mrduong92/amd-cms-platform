@@ -987,5 +987,7 @@
     "Trang": "页",
     "Đọc tiếp": "阅读更多",
     "Ảnh khối Về Mixiang (cũng hiện ở trang Về Mixiang)": "“关于 Mixiang”板块图片（也显示在“关于”页面）",
-    "Để trống = dùng ảnh mặc định. Nên dùng ảnh ngang, tỉ lệ khoảng 4:3.": "留空则使用默认图片。建议使用约 4:3 的横向图片。"
+    "Để trống = dùng ảnh mặc định. Nên dùng ảnh ngang, tỉ lệ khoảng 4:3.": "留空则使用默认图片。建议使用约 4:3 的横向图片。",
+    "Email *": "邮箱 *",
+    "Email chưa hợp lệ.": "邮箱格式不正确。"
 }

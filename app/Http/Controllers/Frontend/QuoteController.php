@@ -25,6 +25,7 @@ class QuoteController extends Controller
         $d = $request->validate([
             'type' => 'nullable|in:bao-gia,dang-ky-dai-ly',
             'phone' => ['required', 'regex:/^[0-9+\s().\-]{8,20}$/'],
+            'email' => 'required|email:rfc|max:160',
             'name' => 'nullable|string|max:120', 'shop' => 'nullable|string|max:160', 'province' => 'nullable|string|max:120',
             'ctype' => 'nullable|string|max:80', 'note' => 'nullable|string|max:2000',
             'items' => 'nullable|array|max:60',
@@ -33,7 +34,7 @@ class QuoteController extends Controller
 
         $agent = ($d['type'] ?? 'bao-gia') === 'dang-ky-dai-ly';
         $req = QuoteRequest::create([
-            'source' => $agent ? 'agent' : 'quote', 'phone' => trim($d['phone']), 'name' => $d['name'] ?? null,
+            'source' => $agent ? 'agent' : 'quote', 'phone' => trim($d['phone']), 'email' => $d['email'], 'name' => $d['name'] ?? null,
             'note' => $d['note'] ?? null, 'lang' => app()->getLocale(),
             'extra' => array_filter(['shop' => $d['shop'] ?? null, 'province' => $d['province'] ?? null, 'ctype' => $d['ctype'] ?? null]),
         ]);

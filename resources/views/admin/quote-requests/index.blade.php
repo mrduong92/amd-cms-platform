@@ -18,7 +18,7 @@
         @forelse ($rows as $r)
             <tr>
                 <td>{{ $r->id }}</td>
-                <td><a href="{{ route('admin.quote-requests.show', $r) }}" class="fw-bold">{{ $r->phone }}</a><div class="small text-muted">{{ $r->name }}</div></td>
+                <td><a href="{{ route('admin.quote-requests.show', $r) }}" class="fw-bold">{{ $r->phone }}</a><div class="small text-muted">{{ $r->name ?: $r->email }}</div></td>
                 <td style="max-width:320px">{{ $r->items->pluck('product_name')->take(3)->implode(', ') ?: '—' }}@if ($r->items->count() > 3) <span class="text-muted">+{{ $r->items->count() - 3 }}</span>@endif</td>
                 <td>{{ \App\Models\QuoteRequest::SOURCES[$r->source] ?? $r->source }}</td>
                 <td>@include('admin.quote-requests.status', ['s' => $r->status])</td>

@@ -278,7 +278,7 @@
       </section>
 
       <section id="dai-ly" class="bg-surface py-section-sm lg:py-section scroll-mt-20">
-        <div class="max-w-[1440px] mx-auto px-page-margin grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+        <div class="max-w-[1440px] mx-auto px-page-margin grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
           <div class="lg:col-span-7 flex flex-col gap-gutter-lg">
             <div class="flex flex-col gap-2">
               <span class="font-label text-[12px] font-bold tracking-[0.18em] uppercase text-primary">{{ ct('dealer.eyebrow') }}</span>
@@ -299,7 +299,7 @@
             
           </div>
 
-          <div class="lg:col-span-5 lg:sticky lg:top-24">
+          <div class="lg:col-span-5">
             <form id="dl-form" novalidate class="bg-surface-container-low rounded-2xl border border-outline-variant p-6 flex flex-col gap-gutter-md">
               <div>
                 <h3 class="font-headline text-headline-md text-on-surface">{{ ct('dealer.form.t') }}</h3>
@@ -311,12 +311,13 @@
                 <span class="dl-err hidden font-label text-label-sm text-error">Số điện thoại chưa hợp lệ.</span>
               </label>
               <label class="flex flex-col gap-1.5">
-                <span class="font-label text-label-md text-on-surface">Tên cửa hàng / công ty</span>
-                <input name="shop" type="text" autocomplete="organization" placeholder="Ví dụ: VLXD Minh Phát" class="w-full min-h-[44px] px-4 py-2.5 rounded-full border border-outline-variant bg-surface text-body-md focus:border-primary focus:ring-1 focus:ring-primary">
+                <span class="font-label text-label-md text-on-surface">Email *</span>
+                <input name="email" type="email" required inputmode="email" autocomplete="email" placeholder="ten@congty.vn" class="w-full min-h-[44px] px-4 py-2.5 rounded-full border border-outline-variant bg-surface text-body-md focus:border-primary focus:ring-1 focus:ring-primary">
+                <span class="dl-err-mail hidden font-label text-label-sm text-error">Email chưa hợp lệ.</span>
               </label>
               <label class="flex flex-col gap-1.5">
-                <span class="font-label text-label-md text-on-surface">Tỉnh / thành phố</span>
-                <input name="province" type="text" autocomplete="address-level1" placeholder="Ví dụ: Bắc Ninh" class="w-full min-h-[44px] px-4 py-2.5 rounded-full border border-outline-variant bg-surface text-body-md focus:border-primary focus:ring-1 focus:ring-primary">
+                <span class="font-label text-label-md text-on-surface">Tên cửa hàng / công ty</span>
+                <input name="shop" type="text" autocomplete="organization" placeholder="Ví dụ: VLXD Minh Phát" class="w-full min-h-[44px] px-4 py-2.5 rounded-full border border-outline-variant bg-surface text-body-md focus:border-primary focus:ring-1 focus:ring-primary">
               </label>
               <button type="submit" class="w-full inline-flex items-center justify-center gap-2 min-h-[48px] px-6 rounded-full bg-primary text-on-primary font-label text-label-lg hover:bg-primary-hover transition-colors">
                 <span class="material-symbols-outlined text-[20px]" aria-hidden="true">download</span>Đăng ký &amp; tải bảng giá
@@ -344,8 +345,12 @@
           var ph = f.elements['phone'], ok = mxPhoneOk(ph.value);
           f.querySelector('.dl-err').classList.toggle('hidden', ok);
           ph.classList.toggle('border-error', !ok);
+          var em = f.elements['email'], eok = mxEmailOk(em.value);
+          f.querySelector('.dl-err-mail').classList.toggle('hidden', eok);
+          em.classList.toggle('border-error', !eok);
           if (!ok) { ph.focus(); return; }
-          mxSend({ type: 'dang-ky-dai-ly', phone: ph.value.trim(), shop: f.elements['shop'].value.trim(), province: f.elements['province'].value.trim() });
+          if (!eok) { em.focus(); return; }
+          mxSend({ type: 'dang-ky-dai-ly', phone: ph.value.trim(), email: em.value.trim(), shop: f.elements['shop'].value.trim() });
           document.getElementById('dl-files').hidden = false;
           f.querySelector('button[type=submit]').hidden = true;
         });

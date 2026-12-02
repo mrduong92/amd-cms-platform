@@ -30,6 +30,18 @@
                 </div>
                 <span class="lf-err hidden font-label text-label-sm text-error">Số điện thoại chưa hợp lệ.</span>
               </label>
+              <label class="flex flex-col gap-1.5">
+                <span class="font-label text-label-md text-on-surface">Email *</span>
+                <div class="relative flex items-center">
+                  <span class="material-symbols-outlined text-[20px] text-on-surface-variant absolute left-4 pointer-events-none" aria-hidden="true">mail</span>
+                  <input name="email" type="email" required inputmode="email" autocomplete="email" placeholder="ten@congty.vn" class="w-full min-h-[44px] pl-11 pr-4 py-2.5 rounded-full border border-outline-variant bg-surface text-body-md text-on-surface placeholder:text-outline focus:border-primary focus:ring-1 focus:ring-primary">
+                </div>
+                <span class="lf-err-mail hidden font-label text-label-sm text-error">Email chưa hợp lệ.</span>
+              </label>
+              <label class="flex flex-col gap-1.5">
+                <span class="font-label text-label-md text-on-surface">Tên cửa hàng / công ty</span>
+                <input name="shop" type="text" autocomplete="organization" placeholder="Không bắt buộc" class="w-full min-h-[44px] px-4 py-2.5 rounded-full border border-outline-variant bg-surface text-body-md text-on-surface placeholder:text-outline focus:border-primary focus:ring-1 focus:ring-primary">
+              </label>
               <fieldset class="flex flex-col gap-1.5">
                 <legend class="font-label text-label-md text-on-surface mb-1.5">Bạn là</legend>
                 <div class="flex flex-wrap gap-2">
@@ -38,20 +50,6 @@
                   <label class="cursor-pointer"><input type="radio" name="ctype" value="Chủ nhà / khách lẻ" class="peer sr-only"><span class="inline-flex px-3.5 py-2 rounded-full border border-outline-variant font-label text-label-md text-on-surface-variant peer-checked:bg-primary-container peer-checked:border-primary peer-checked:text-on-surface peer-focus-visible:ring-2 peer-focus-visible:ring-primary">Chủ nhà / khách lẻ</span></label>
                 </div>
               </fieldset>
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
-                <label class="flex flex-col gap-1.5">
-                  <span class="font-label text-label-md text-on-surface">Họ tên</span>
-                  <input name="name" type="text" autocomplete="name" placeholder="Ví dụ: Anh Minh" class="w-full min-h-[44px] px-4 py-2.5 rounded-full border border-outline-variant bg-surface text-body-md text-on-surface placeholder:text-outline focus:border-primary focus:ring-1 focus:ring-primary">
-                </label>
-                <label class="flex flex-col gap-1.5">
-                  <span class="font-label text-label-md text-on-surface">Tỉnh / thành phố</span>
-                  <input name="province" type="text" autocomplete="address-level1" placeholder="Ví dụ: Hà Nội" class="w-full min-h-[44px] px-4 py-2.5 rounded-full border border-outline-variant bg-surface text-body-md text-on-surface placeholder:text-outline focus:border-primary focus:ring-1 focus:ring-primary">
-                </label>
-              </div>
-              <label class="flex flex-col gap-1.5">
-                <span class="font-label text-label-md text-on-surface">Tên cửa hàng / công ty</span>
-                <input name="shop" type="text" autocomplete="organization" placeholder="Không bắt buộc" class="w-full min-h-[44px] px-4 py-2.5 rounded-full border border-outline-variant bg-surface text-body-md text-on-surface placeholder:text-outline focus:border-primary focus:ring-1 focus:ring-primary">
-              </label>
               <button type="submit" class="mt-auto w-full inline-flex items-center justify-center min-h-[48px] px-6 py-2.5 rounded-full bg-primary text-on-primary font-label text-label-lg whitespace-nowrap hover:bg-primary-hover">
                 <span>Gửi yêu cầu báo giá</span>
               </button>

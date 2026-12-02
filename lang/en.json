@@ -983,5 +983,7 @@
     "Trang": "Page",
     "Đọc tiếp": "Read more",
     "Ảnh khối Về Mixiang (cũng hiện ở trang Về Mixiang)": "About Mixiang image (also shown on the About page)",
-    "Để trống = dùng ảnh mặc định. Nên dùng ảnh ngang, tỉ lệ khoảng 4:3.": "Leave empty to use the default image. A landscape image, about 4:3, works best."
+    "Để trống = dùng ảnh mặc định. Nên dùng ảnh ngang, tỉ lệ khoảng 4:3.": "Leave empty to use the default image. A landscape image, about 4:3, works best.",
+    "Email *": "Email *",
+    "Email chưa hợp lệ.": "Invalid email address."
 }
