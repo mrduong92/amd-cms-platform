@@ -66,6 +66,12 @@ class ZaloNotifier
             }
         }
 
+        if (! $dry && ! $bot->enabled() && ! $token) {
+            // Tắt chế độ thử nhưng chưa có khóa nào: không được ghi "dry-run" gây hiểu nhầm là đã chạy thử
+            $status = 'failed';
+            $response = 'Chưa cấu hình ZALO_BOT_TOKEN (hoặc ZALO_OA_TOKEN) trong .env nên không gửi được.';
+        }
+
         ZaloLog::create(['quote_request_id' => $q->id, 'recipient' => $recipient, 'message' => $message, 'status' => $status, 'response' => $response]);
     }
 }
