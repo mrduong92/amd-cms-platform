@@ -3,7 +3,7 @@
 @section('breadcrumb')<li class="breadcrumb-item active">Nhật ký Zalo</li>@endsection
 
 @section('content')
-<p class="text-muted">Chế độ thử (ZALO_DRY_RUN=true) chỉ ghi lại ở đây. Khi có Zalo Bot/OA, cấu hình token trong .env và đặt ZALO_DRY_RUN=false để gửi thật.</p>
+<p class="text-muted">Mọi tin báo yêu cầu mới được ghi lại ở đây: sent = đã gửi, failed = lỗi (xem lý do màu đỏ), dry-run = chế độ thử (ZALO_DRY_RUN=true), chưa gửi thật.</p>
 <div class="card"><ul class="list-group list-group-flush">
   @forelse ($rows as $z)
     <li class="list-group-item">

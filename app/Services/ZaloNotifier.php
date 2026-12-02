@@ -27,7 +27,7 @@ class ZaloNotifier
             if ($bot->enabled() && ! $user->zalo_id) {
                 // Zalo Bot chỉ gửi được tới chat_id đã gắn; không gọi API với giá trị sai.
                 ZaloLog::create(['quote_request_id' => $q->id, 'recipient' => $user->name, 'message' => $message,
-                    'status' => 'failed', 'response' => 'Chưa gắn Zalo: nhân viên cần nhắn bot /noti <số điện thoại>']);
+                    'status' => 'failed', 'response' => 'Chưa gắn Zalo: nhân viên cần nhắn bot /noti <mã> (mã tạo ở Người dùng & Zalo → Tạo mã Zalo)']);
 
                 continue;
             }

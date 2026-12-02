@@ -1,5 +1,7 @@
 # Hướng dẫn sử dụng trang quản trị Mixiang
 
+> Bản có ảnh minh họa: mở `docs/huong-dan/index.html` bằng trình duyệt.
+
 Dành cho Giám đốc và nhân viên Mixiang. Không cần biết lập trình.
 Địa chỉ trang quản trị: **tên-miền/admin** (ví dụ `mixiangpaint.com/admin`). Đăng nhập tại `tên-miền/login`.
 
@@ -9,7 +11,7 @@ Dành cho Giám đốc và nhân viên Mixiang. Không cần biết lập trình
 2. Có 2 vai trò:
    - **Quản trị:** làm được mọi việc, kể cả **Cài đặt** và **Người dùng & Zalo**.
    - **Nhân viên:** xử lý yêu cầu khách và sửa nội dung website; không vào được *Cài đặt* và *Người dùng*.
-3. Quên mật khẩu: bấm "Quên mật khẩu" ở trang đăng nhập, hoặc nhờ quản trị đặt lại ở mục **Người dùng & Zalo**.
+3. Quên mật khẩu: nhờ quản trị đặt lại ở mục **Người dùng & Zalo**.
 4. Bấm tên của bạn ở góc trên bên phải → **Đăng xuất** khi dùng xong, nhất là trên máy dùng chung.
 
 > **Lưu ý khi bàn giao:** đổi ngay mật khẩu mặc định của mọi tài khoản.
@@ -145,11 +147,11 @@ Menu **Cài đặt** chia theo nhóm: tên công ty, MST, **hotline** (nút Gọ
 
 - **Menu "Về Mixiang" và "Liên hệ"** trỏ tới hai trang trong **Trang tĩnh** có slug `ve-mixiang` và `lien-he`. Sửa nội dung (3 ngôn ngữ) ngay trong trang đó; **không đổi slug** vì menu dùng slug để tìm trang. Template "Giới thiệu" tự thêm bảng thông tin công ty; template "Liên hệ" tự thêm thông tin liên hệ, bản đồ và form nhận báo giá.
 - **Footer** lấy từ **Cài đặt**: hàng trên cùng là thông tin công ty (tên, đoạn giới thiệu ở mục Footer, hotline chính và hotline phụ nhiều số cách nhau dấu `|` — mỗi số một dòng bấm gọi được, email, Zalo, địa chỉ, kho, giờ làm việc); hàng dưới gồm Danh mục, Chính sách & Hỗ trợ, Fanpage và Bản đồ; MST nằm ở dòng bản quyền cuối trang.
-- **Fanpage:** nhập link trang ở Cài đặt → Mạng xã hội → Facebook, **dạng `https://www.facebook.com/profile.php?id=...` hoặc `https://www.facebook.com/<tên trang>`** (link dạng `/share/...` không nhúng được). Khung Page plugin tự dựng; muốn tự chọn kiểu hiển thị thì dán mã nhúng vào ô "Facebook Fanpage Embed".
+- **Fanpage:** nhập link trang ở Cài đặt → Mạng xã hội → Facebook, **dạng `https://www.facebook.com/profile.php?id=...` hoặc `https://www.facebook.com/<tên trang>`** (link dạng `/share/...` không nhúng được). Khung Page plugin tự dựng từ link này.
 - **Bản đồ:** tự dựng từ **Địa chỉ kho hàng** (Cài đặt → Liên hệ), không cần dán mã nhúng. Nút "Mở Google Maps" ở footer tự tạo link từ địa chỉ kho; muốn ghim đúng điểm thì dán link chia sẻ của Google Maps vào ô "Link nút Mở Google Maps".
 - **Video thi công:** bấm vào thẻ video sẽ mở cửa sổ phát ngay trên trang (link YouTube, Vimeo, Facebook video/reel hoặc file `.mp4`; reel và YouTube Shorts phát khung dọc). Ở form video, dán link rồi bấm **"Lấy thông tin tự động"**: hệ thống điền thời lượng và tải ảnh bìa (YouTube/Vimeo còn lấy cả tiêu đề; Facebook chỉ gợi ý tiêu đề từ dòng đầu chú thích, cần chỉnh lại). Nếu quên, hệ thống cũng thử lấy khi bấm Lưu. Video riêng tư hoặc bị giới hạn thì Facebook không trả thông tin — khi đó tự chọn ảnh bìa và nhập thời lượng (không bắt buộc).
 - **Chứng chỉ:** menu **Sản phẩm → Chứng chỉ**. Tải nhiều ảnh scan/PDF cùng lúc (tối đa 30 file, mỗi file 12MB), rồi bấm "Sửa" để đặt tên chuẩn 3 ngôn ngữ và thứ tự. Chứng chỉ hiện ở khối "Chứng chỉ & hồ sơ chất lượng" trên trang chủ. Với file **PDF**, chọn thêm **ảnh xem trước** (ảnh chụp trang giấy chứng nhận) ở form Sửa: trang chủ hiện ảnh đó kèm nhãn PDF, khách bấm vào ảnh sẽ xem lớn và có nút "Mở PDF đầy đủ". Không có ảnh xem trước thì hiện biểu tượng PDF.
-- **Đơn tối thiểu (MOQ), chiết khấu, điều kiện công nợ:** Nội dung trang chủ → nhóm "Đại lý — tiêu đề và chính sách" → các ô "Quyền lợi 2/3/5". Các mô tả dưới tiêu đề mục, khối Catalog/MSDS/Chứng chỉ và nhãn dưới banner cũng sửa tại Nội dung trang chủ. Ảnh khối "Về Mixiang" ở trang chủ: Cài đặt → Chung → "Ảnh khối Về Mixiang".
+- **Đơn tối thiểu (MOQ), chiết khấu, điều kiện công nợ:** Nội dung trang chủ → nhóm "Đại lý — tiêu đề và chính sách" → các ô "Quyền lợi 2/3/5". Các mô tả dưới tiêu đề mục, khối Catalog/MSDS/Chứng chỉ và nhãn dưới banner cũng sửa tại Nội dung trang chủ. Ảnh khối "Về Mixiang": Nội dung trang chủ → Mục Về Mixiang → ô ảnh.
 - **Trang chi tiết sản phẩm:** gallery lấy ảnh chính + ảnh phụ của sản phẩm (có nút phóng to, mũi tên, vuốt trên điện thoại). Ô "Quy cách" lấy từ trường quy cách; "Thông số sản phẩm" lấy từ bảng thông số; **mỗi dòng của ô "Hướng dẫn thi công" thành một bước** (đánh số tự động). Hai ô "Giá" và "Giao hàng" và dải 4 điểm mạnh dưới gallery sửa ở Nội dung trang chủ → nhóm "Trang chi tiết sản phẩm". Nút "Nhận báo giá sỉ" thêm sản phẩm với quy cách và số lượng đã chọn rồi mở danh sách báo giá; nút Zalo dùng số Zalo ở Cài đặt (để trống = dùng hotline).
 
 ## Bản đồ: khối trên website → sửa ở đâu
@@ -157,7 +159,7 @@ Menu **Cài đặt** chia theo nhóm: tên công ty, MST, **hotline** (nút Gọ
 | Trên website | Sửa ở menu CMS |
 |---|---|
 | Thanh trên cùng, chữ trên banner, nhãn, các mô tả dưới tiêu đề, khối Đại lý / Quy trình / Về Mixiang / Chứng chỉ, form báo giá | **Trang chủ & menu → Nội dung trang chủ** |
-| Ảnh + chữ banner (slide) | Trang chủ & menu → Banner trang chủ |
+| Ảnh + chữ banner (slide) | Trang chủ & menu → Nội dung trang chủ → Đầu trang (banner) |
 | Menu trên cùng (header) và cột "Chính sách & Hỗ trợ" ở footer | **Trang chủ & menu → Menu header / footer** (kéo thả, tối đa 3 cấp; có sẵn mục "Trang hệ thống") |
 | Video thi công, Đánh giá, Hỏi đáp | Trang chủ & menu → Nội dung trang chủ → các khối Video / Đánh giá / Hỏi đáp |
 | Sản phẩm (kể cả "Nổi bật" ở vòng Orbit), nhóm sản phẩm, tình huống tư vấn | Sản phẩm → Danh sách sản phẩm / Danh mục / Tags & tình huống tư vấn |
