@@ -360,7 +360,7 @@
             <svg class="text-accent-light mt-1" width="64" height="8" viewBox="0 0 64 8" fill="none" aria-hidden="true"><path d="M1 4c5-6 10-6 15 0s10 6 15 0 10-6 15 0 10 6 15 0" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
           </div>
           @php $proc = cl('process'); @endphp
-          <ol class="process-line relative grid grid-cols-1 gap-8 md:gap-4" style="--n:{{ max(count($proc), 1) }}">
+          <ol class="process-line relative grid grid-cols-1 gap-8 md:gap-4 md:[grid-template-columns:repeat(var(--n,5),minmax(0,1fr))]" style="--n:{{ max(count($proc), 1) }}">
             @foreach ($proc as $k0 => $it) @php $k = $k0 + 1; @endphp
             <li class="relative flex md:flex-col items-start md:items-center gap-4 md:gap-3 md:text-center">
               <span class="relative w-[68px] h-[68px] rounded-full {{ $k <= 2 ? 'bg-white text-brand' : 'bg-brand text-white ring-1 ring-white/40' }} flex items-center justify-center shrink-0 shadow-lg">
@@ -645,7 +645,7 @@
       @endpush
       @endif
 
-      <section id="tin-tuc" class="bg-surface pb-section-sm lg:pb-section">
+      <section id="tin-tuc" class="bg-surface py-section-sm lg:py-section">
         <div class="max-w-[1440px] mx-auto px-page-margin flex flex-col gap-gutter-xl">
           <div class="flex flex-wrap items-end justify-between gap-gutter-md">
             <div class="flex flex-col gap-1"><span class="font-label text-[12px] font-bold tracking-[0.18em] uppercase text-primary">{{ ct('h.news.e') }}</span><h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface text-balance">{!! hl(ct('h.news.t')) !!}</h2><svg class="text-primary mt-1" width="64" height="8" viewBox="0 0 64 8" fill="none" aria-hidden="true"><path d="M1 4c5-6 10-6 15 0s10 6 15 0 10-6 15 0 10 6 15 0" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div>
@@ -691,15 +691,25 @@
       var dots = document.querySelectorAll('.hero-dot');
       dots.forEach(function (dot, idx) {
         if (idx === currentSlide) {
-          dot.classList.remove('w-2.5', 'bg-outline/40');
-          dot.classList.add('w-7', 'bg-primary');
+          dot.classList.remove('w-2.5', 'bg-white/40');
+          dot.classList.add('w-7', 'bg-white');
         } else {
-          dot.classList.remove('w-7', 'bg-primary');
-          dot.classList.add('w-2.5', 'bg-outline/40');
+          dot.classList.remove('w-7', 'bg-white');
+          dot.classList.add('w-2.5', 'bg-white/40');
         }
       });
     }
 
+  // Tự chuyển slide mỗi 6 giây; dừng khi rê chuột/focus vào banner, khi tab ẩn, hoặc khi người dùng bật giảm chuyển động
+  (function () {
+    var box = document.getElementById('hero-title') && document.getElementById('hero-title').closest('section');
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches, hold = false, timer = null;
+    if (!box || reduce) return;
+    function tick() { if (!hold && !document.hidden && slides.length > 1) nextSlide(); }
+    timer = setInterval(tick, 6000);
+    ['mouseenter', 'focusin'].forEach(function (e) { box.addEventListener(e, function () { hold = true; }); });
+    ['mouseleave', 'focusout'].forEach(function (e) { box.addEventListener(e, function () { hold = false; }); });
+  })();
   function nextSlide() { goToSlide(currentSlide + 1); }
   function prevSlide() { goToSlide(currentSlide - 1); }
   function goToSlide(index) { if (!slides.length) return; currentSlide = (index + slides.length) % slides.length; renderSlide(); }

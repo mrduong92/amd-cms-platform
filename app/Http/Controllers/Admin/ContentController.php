@@ -54,6 +54,13 @@ class ContentController extends Controller
             Setting::set('content.'.$key, $this->tri($in[$key]) ? json_encode($this->tri($in[$key]), JSON_UNESCAPED_UNICODE) : null);
         }
 
+        // ảnh của khối (vd. about_image): để trống = ảnh mặc định
+        foreach (collect(config('mixiang.content_sections'))->pluck('image')->filter() as $imgKey) {
+            if ($request->has($imgKey)) {
+                Setting::set($imgKey, $this->storagePath(trim((string) $request->input($imgKey))) ?: null);
+            }
+        }
+
         // 2) danh sách lặp
         foreach (config('mixiang.content_lists') as $name => $def) {
             if ($request->boolean('reset.'.str_replace('.', '_', $name))) {

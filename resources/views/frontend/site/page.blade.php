@@ -38,7 +38,14 @@
     </div>
   </div>
   @else
+  @if ($tpl === 'about')
+  <div class="grid lg:grid-cols-12 gap-gutter-xl items-start">
+    <div class="prose-mx lg:col-span-7">{!! $page->t('content') !!}</div>
+    <div class="lg:col-span-5 rounded-2xl overflow-hidden border border-outline-variant bg-surface-container-low"><img src="{{ setting('about_image') ? storage_url(setting('about_image')) : asset('images/mixiang/factory.svg') }}" alt="{{ setting('company_name') }}" class="w-full h-[320px] lg:h-[420px] object-cover"></div>
+  </div>
+  @else
   <div class="prose-mx max-w-[960px]">{!! $page->t('content') !!}</div>
+  @endif
   @if ($tpl === 'about')
   <dl class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md">
     @foreach ([[__('Tên công ty'), setting('company_name')], [__('Mã số thuế'), setting('company_tax_code')], [__('Kho'), setting('contact_warehouse_address')], ['Hotline', $hot->first()]] as [$k, $v])

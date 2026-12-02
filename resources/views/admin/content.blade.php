@@ -53,6 +53,12 @@
               <hr class="my-4">
             @endif
 
+            @if (!empty($sec['image']))
+              <div class="row"><div class="col-md-6">
+                @include('admin.partials.file-picker', ['id' => 'img-'.$sec['id'], 'name' => $sec['image'], 'value' => setting($sec['image']), 'type' => 'image', 'label' => $sec['image_label'] ?? 'Ảnh', 'help' => __('Để trống = dùng ảnh mặc định. Nên dùng ảnh ngang, tỉ lệ khoảng 4:3.')])
+              </div></div>
+            @endif
+
             @php $keys = $sec['keys'] ?? []; @endphp
             @if ($keys)
               <div class="row g-0 column-gap-3">

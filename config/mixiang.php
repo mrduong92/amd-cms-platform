@@ -192,7 +192,7 @@ return [
         ['id' => 'faq', 'title' => 'Mục Hỏi đáp', 'icon' => 'bi-question-circle', 'keys' => ['faq.e', 'faq.t']],
         ['id' => 'news', 'title' => 'Mục Tin tức', 'icon' => 'bi-newspaper', 'keys' => ['h.news.e', 'h.news.t'], 'strip' => true],
         ['id' => 'lead', 'title' => 'Form nhận báo giá', 'icon' => 'bi-telephone-inbound', 'keys' => ['h.lead.e', 'h.lead.t', 'lead.d', 'quote.note'], 'strip' => true],
-        ['id' => 'about', 'title' => 'Mục Về Mixiang', 'icon' => 'bi-building', 'keys' => ['about.eyebrow', 'about.title', 'about.text'], 'lists' => ['about.k']],
+        ['id' => 'about', 'title' => 'Mục Về Mixiang', 'icon' => 'bi-building', 'image' => 'about_image', 'image_label' => 'Ảnh khối Về Mixiang (cũng hiện ở trang Về Mixiang)', 'keys' => ['about.eyebrow', 'about.title', 'about.text'], 'lists' => ['about.k']],
         ['id' => 'product', 'title' => 'Trang chi tiết sản phẩm', 'icon' => 'bi-box-seam', 'keys' => ['pd.price', 'pd.ship'], 'lists' => ['pd.u']],
     ],
 
