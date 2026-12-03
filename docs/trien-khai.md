@@ -76,6 +76,8 @@ Máy local không có HTTPS thì dùng polling: `php artisan zalo:poll` (không 
 - Lưu `.env` ở nơi an toàn riêng (không để chung bản sao lưu công khai).
 
 ## 7. Cập nhật phiên bản
+> Nếu đồng bộ bằng `rsync`, nhớ loại trừ `.env`, `vendor`, `node_modules`, `storage/` **và `public/storage`** (đó là symlink; chép từ máy dev sẽ làm hỏng liên kết trên server). Sửa lại bằng `rm public/storage && php artisan storage:link`.
+
 ```bash
 git pull && composer install --no-dev --optimize-autoloader
 php artisan migrate --force

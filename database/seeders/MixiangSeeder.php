@@ -258,7 +258,7 @@ class MixiangSeeder extends Seeder
             ['products_per_page', '12', 'number', 'general', 'Số sản phẩm mỗi trang (danh sách sản phẩm)', 9],
             ['posts_per_page', '6', 'number', 'general', 'Số bài viết mỗi trang (blog)', 10],
             // --- Giao diện ---
-            ['site_logo', '', 'image', 'appearance', 'Logo vuông / tròn', 1, 'Hiện cạnh chữ MIXIANG ở header và footer khi chưa có logo header. Để trống = vòng tròn chữ "M".'],
+            ['site_logo', is_file($this->assets.'/brand/logo-mixiang-emblem.png') ? 'photos/shares/mixiang/brand/logo-mixiang.png' : '', 'image', 'appearance', 'Logo vuông / tròn', 1, 'Hiện cạnh chữ MIXIANG ở header và footer khi chưa có logo header. Để trống = vòng tròn chữ "M".'],
             ['header_logo', '', 'image', 'appearance', 'Logo header (ảnh ngang)', 2, 'Thay cho cụm "vòng tròn M + chữ MIXIANG" ở header. Nên dùng PNG/SVG nền trong suốt, cao khoảng 44–60px.'],
             ['footer_logo', '', 'image', 'appearance', 'Logo footer', 3, 'Để trống = dùng logo header (hoặc logo vuông). Footer nền xanh đậm nên chọn logo màu sáng.'],
             ['site_favicon', '', 'image', 'appearance', 'Favicon (biểu tượng tab trình duyệt)', 4, 'Ảnh vuông, tối thiểu 64×64px.'],
