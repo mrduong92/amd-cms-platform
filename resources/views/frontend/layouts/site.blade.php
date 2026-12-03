@@ -61,6 +61,8 @@
   <script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init', @json(setting('fb_pixel_id'))); fbq('track', 'PageView');</script>
   @endif
   {!! setting('custom_head_code') !!}
+  @if (request()->query('cdn') === '1' && app()->isLocal())
+  {{-- chỉ để so sánh khi phát triển: bản Tailwind CDN --}}
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
   <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
 globalThis.tailwind = globalThis.tailwind || {};
@@ -145,6 +147,7 @@ globalThis.tailwind.config = {
 };
 if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 </script>
+  @endif
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
   <style>
@@ -432,6 +435,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
   </script>
   @stack('head')
+  @unless (request()->query('cdn') === '1' && app()->isLocal())
+  {{-- Tailwind đã build sẵn; đặt SAU các khối <style> riêng để utility luôn thắng (giống bản CDN) --}}
+  <link rel="stylesheet" href="{{ asset('css/site.css') }}?v={{ @filemtime(public_path('css/site.css')) }}">
+  @endunless
 </head>
 <body class="bg-surface text-on-surface font-body antialiased">
 @if ($gtm)<noscript><iframe src="https://www.googletagmanager.com/ns.html?id={{ $gtm }}" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>@endif
@@ -516,7 +523,51 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <nav aria-label="Điều hướng chính" class="hidden lg:flex items-center justify-between h-[52px] font-label text-[13.5px] font-semibold uppercase tracking-[0.03em]">
           @foreach ($mxNav as $it)
           @php $on = $navOn($it['url']) || collect($it['children'])->contains(fn ($c) => $navOn($c['url'])); @endphp
-          @if ($it['children'])
+          @if ($it['children'] && collect($it['children'])->contains(fn ($c) => !empty($c['products'])))
+          {{-- Mega menu Sản phẩm: cột trái chọn nhóm, cột phải hiện sản phẩm của nhóm --}}
+          <div class="group h-full" data-mega>
+            <a href="{{ $it['url'] }}" class="h-full inline-flex items-center gap-1 border-b-[3px] {{ $on ? 'border-white' : 'border-transparent group-hover:border-white/50' }}" aria-haspopup="true">{{ $it['name'] }}<span class="material-symbols-outlined text-[18px] transition-transform group-hover:rotate-180" aria-hidden="true">expand_more</span></a>
+            <div class="invisible opacity-0 translate-y-1 group-hover:visible group-hover:opacity-100 group-hover:translate-y-0 group-focus-within:visible group-focus-within:opacity-100 group-focus-within:translate-y-0 transition duration-150 absolute left-0 right-0 top-full bg-surface text-on-surface border-t-4 border-accent-light shadow-2xl normal-case tracking-normal font-normal">
+              <div class="max-w-[1440px] mx-auto px-page-margin py-7 grid grid-cols-12 gap-8">
+                <div class="col-span-3 flex flex-col gap-1.5" role="tablist" aria-label="{{ __('Nhóm sản phẩm') }}">
+                  @foreach ($it['children'] as $ci => $c)
+                  <a href="{{ $c['url'] }}" role="tab" data-mega-tab="{{ $ci }}" aria-selected="{{ $ci === 0 ? 'true' : 'false' }}" class="mega-tab flex items-center gap-3 p-2.5 rounded-xl border border-transparent {{ $ci === 0 ? 'bg-brand-soft border-outline-variant' : '' }} hover:bg-brand-soft">
+                    @if ($c['image'])<img src="{{ $c['image'] }}" alt="" loading="lazy" class="w-12 h-12 rounded-lg object-cover bg-surface-container-low shrink-0">@endif
+                    <span class="min-w-0 flex-1"><span class="block font-label text-label-lg text-on-surface leading-tight">{{ $c['name'] }}</span>@if (!empty($c['count']))<span class="block font-label text-label-sm text-on-surface-variant mt-0.5">{{ __(':n sản phẩm', ['n' => $c['count']]) }}</span>@endif</span>
+                    <span class="material-symbols-outlined text-[18px] text-outline" aria-hidden="true">chevron_right</span>
+                  </a>
+                  @endforeach
+                  <div class="mt-3 pt-3 border-t border-outline-variant flex flex-col gap-1">
+                    <a href="{{ route('advisor') }}" class="flex items-center gap-2 px-2.5 py-2 rounded-lg font-label text-label-md text-primary hover:bg-brand-soft"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">tips_and_updates</span>{{ __('Tư vấn theo vấn đề') }}</a>
+                    <a href="{{ route('documents') }}" class="flex items-center gap-2 px-2.5 py-2 rounded-lg font-label text-label-md text-primary hover:bg-brand-soft"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">description</span>Catalog &amp; MSDS</a>
+                  </div>
+                </div>
+                <div class="col-span-9 min-w-0">
+                  @foreach ($it['children'] as $ci => $c)
+                  <div data-mega-pane="{{ $ci }}" role="tabpanel" class="{{ $ci === 0 ? '' : 'hidden' }}">
+                    <div class="flex items-end justify-between gap-4 mb-4">
+                      <p class="font-headline text-[20px] font-extrabold text-on-surface tracking-[-0.01em]">{{ $c['name'] }}</p>
+                      <a href="{{ $c['url'] }}" class="inline-flex items-center gap-1 font-label text-label-md text-primary hover:underline">{{ __('Xem tất cả sản phẩm') }}<span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span></a>
+                    </div>
+                    @if (!empty($c['products']))
+                    <div class="grid grid-cols-4 gap-4">
+                      @foreach ($c['products'] as $p)
+                      <a href="{{ $p['url'] }}" class="group/p flex gap-3 p-2.5 rounded-xl border border-outline-variant hover:border-primary hover:shadow-md transition bg-surface">
+                        <span class="w-[72px] h-[72px] shrink-0 rounded-lg bg-white border border-outline-variant flex items-center justify-center overflow-hidden"><img src="{{ $p['image'] }}" alt="" loading="lazy" class="max-w-full max-h-full object-contain p-1"></span>
+                        <span class="min-w-0 flex flex-col justify-center"><span class="font-label text-[13.5px] leading-snug text-on-surface group-hover/p:text-primary line-clamp-2">{{ $p['name'] }}</span>@if ($p['sizes'])<span class="font-body text-[12px] text-on-surface-variant mt-1 truncate">{{ $p['sizes'] }}</span>@endif</span>
+                      </a>
+                      @endforeach
+                    </div>
+                    @else
+                    <p class="text-on-surface-variant py-6">{{ __('Đang cập nhật sản phẩm.') }}</p>
+                    @endif
+                  </div>
+                  @endforeach
+                </div>
+              </div>
+            </div>
+          </div>
+          @elseif ($it['children'])
           <div class="group relative h-full">
             <a href="{{ $it['url'] }}" class="h-full inline-flex items-center gap-1 border-b-[3px] {{ $on ? 'border-white' : 'border-transparent group-hover:border-white/50' }}">{{ $it['name'] }}<span class="material-symbols-outlined text-[18px]" aria-hidden="true">expand_more</span></a>
             <div class="invisible opacity-0 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100 transition absolute left-0 top-full min-w-[280px] bg-surface text-on-surface rounded-b-xl shadow-xl border border-outline-variant py-2 normal-case tracking-normal font-normal">
@@ -545,6 +596,17 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       </div>
     </header>
     <script>
+      // Mega menu: rê chuột / focus / chạm vào nhóm bên trái thì hiện sản phẩm của nhóm đó
+      (function () {
+        document.querySelectorAll('[data-mega]').forEach(function (root) {
+          var tabs = root.querySelectorAll('[data-mega-tab]'), panes = root.querySelectorAll('[data-mega-pane]');
+          function show(i) {
+            tabs.forEach(function (t) { var on = t.dataset.megaTab === i; t.setAttribute('aria-selected', on); t.classList.toggle('bg-brand-soft', on); t.classList.toggle('border-outline-variant', on); t.classList.toggle('border-transparent', !on); });
+            panes.forEach(function (p) { p.classList.toggle('hidden', p.dataset.megaPane !== i); });
+          }
+          tabs.forEach(function (t) { ['mouseenter', 'focus'].forEach(function (ev) { t.addEventListener(ev, function () { show(t.dataset.megaTab); }); }); });
+        });
+      })();
       (function () { var b = document.getElementById('mnav-btn'), m = document.getElementById('mnav'); if (!b) return; b.addEventListener('click', function () { m.hidden = !m.hidden; b.setAttribute('aria-expanded', !m.hidden); }); })();
     </script>
 

@@ -86,8 +86,14 @@ class MixiangSeeder extends Seeder
         $this->assets = __DIR__.'/mixiang-assets';
 
         // ---- Tài khoản ----
-        User::updateOrCreate(['email' => 'admin@mixiang.vn'], ['name' => 'Quản trị Mixiang', 'password' => 'admin123', 'is_admin' => true, 'role' => 'admin', 'phone' => '0393265582', 'notify_zalo' => true]);
-        User::updateOrCreate(['email' => 'sale@mixiang.vn'], ['name' => 'Sale Mixiang', 'password' => 'sale123', 'is_admin' => true, 'role' => 'staff', 'notify_zalo' => true]);
+        $pwAdmin = env('ADMIN_INITIAL_PASSWORD') ?: \Illuminate\Support\Str::password(14, symbols: false);
+        $pwStaff = env('STAFF_INITIAL_PASSWORD') ?: \Illuminate\Support\Str::password(14, symbols: false);
+        User::updateOrCreate(['email' => 'admin@mixiang.vn'], ['name' => 'Quản trị Mixiang', 'password' => $pwAdmin, 'is_admin' => true, 'role' => 'admin', 'phone' => '0393265582', 'notify_zalo' => true]);
+        User::updateOrCreate(['email' => 'sale@mixiang.vn'], ['name' => 'Sale Mixiang', 'password' => $pwStaff, 'is_admin' => true, 'role' => 'staff', 'notify_zalo' => true]);
+
+        if ($this->command) {
+            $this->command->warn("Tài khoản quản trị: admin@mixiang.vn / {$pwAdmin}   |   nhân viên: sale@mixiang.vn / {$pwStaff}   (ghi lại và đổi sau khi đăng nhập)");
+        }
 
         // ---- Cài đặt ----
         $this->settings();
@@ -168,15 +174,15 @@ class MixiangSeeder extends Seeder
             Video::create(['title' => $v['title'], 'description' => $v['description'], 'duration' => $v['duration'], 'url' => $v['url'], 'image' => $this->store($v['image']), 'sort' => $v['sort']]);
         }
         foreach ($this->data['reviews'] as $r) {
-            Review::create(['author' => $r['author'], 'role' => $r['role'], 'content' => $r['content'], 'rating' => $r['rating'], 'sort' => $r['sort']]);
+            Review::create(['author' => $r['author'], 'role' => $r['role'], 'content' => $r['content'], 'rating' => $r['rating'], 'sort' => $r['sort'], 'is_active' => false]);   // nội dung mẫu: ẩn tới khi Mixiang có đánh giá thật
         }
         foreach ($this->data['faqs'] ?? [] as $f) {
-            \App\Models\Faq::create(['question' => $f['question'], 'answer' => $f['answer'], 'sort' => $f['sort']]);
+            \App\Models\Faq::create(['question' => $f['question'], 'answer' => $f['answer'], 'sort' => $f['sort'], 'is_active' => false]);   // nội dung mẫu: ẩn tới khi Mixiang duyệt
         }
         foreach ($this->data['posts'] as $p) {
             $tr = $this->trans(['title' => $p['title'], 'excerpt' => $p['excerpt'], 'content' => $p['content']]);
             Post::create(['category_id' => $sections[$p['section']]->id ?? null, 'title' => $p['title']['vi'], 'slug' => $p['slug'], 'excerpt' => $p['excerpt']['vi'], 'content' => $p['content']['vi'],
-                'image' => $this->store($p['image']), 'type' => 'news', 'published_at' => $p['published_at'], 'is_active' => true, 'translations' => $tr]);
+                'image' => $this->store($p['image']), 'type' => 'news', 'published_at' => $p['published_at'], 'is_active' => false, 'translations' => $tr]);
         }
 
         Cache::flush();
@@ -207,7 +213,7 @@ class MixiangSeeder extends Seeder
             Setting::set($k, $v);
         }
         // Khóa của CMS gốc không dùng ở website Mixiang: xóa để không gây rối ở màn Cài đặt
-        Setting::whereIn('key', ['home_services_title', 'home_products_title', 'home_news_title', 'home_news_description', 'home_partners_title', 'home_social_title', 'fanpage_embed', 'contact_map_embed', 'social_messenger', 'social_instagram', 'notification_email'])->delete();
+        Setting::whereIn('key', ['home_services_title', 'home_products_title', 'home_news_title', 'home_news_description', 'home_partners_title', 'home_social_title', 'fanpage_embed', 'contact_map_embed', 'social_messenger', 'social_instagram', 'recaptcha_site_key', 'recaptcha_secret_key', 'notification_email'])->delete();
         $new = [
             // [key, value mặc định, kiểu, nhóm, nhãn, thứ tự, mô tả]
             // --- Chung ---

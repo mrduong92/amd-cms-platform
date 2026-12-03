@@ -440,7 +440,7 @@
       <div id="cert-box" hidden class="fixed inset-0 z-[70] bg-black/80 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="cert-box-title">
         <button type="button" data-cert-close aria-label="Đóng" class="absolute top-4 right-4 w-11 h-11 rounded-full bg-white/15 text-white flex items-center justify-center hover:bg-white/25"><span class="material-symbols-outlined" aria-hidden="true">close</span></button>
         <figure class="max-w-[min(92vw,720px)] max-h-[90vh] flex flex-col items-center gap-3">
-          <img id="cert-box-img" src="" alt="" class="max-h-[80vh] w-auto rounded-lg bg-white">
+          <img id="cert-box-img" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="" class="max-h-[80vh] w-auto rounded-lg bg-white">
           <figcaption id="cert-box-title" class="text-white font-title text-title-md text-center"></figcaption>
           <a id="cert-box-pdf" hidden href="#" target="_blank" rel="noopener" class="inline-flex items-center gap-2 min-h-[44px] px-5 rounded-full bg-white text-brand font-label text-label-lg font-bold hover:bg-brand-soft"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">picture_as_pdf</span>{{ __('Mở PDF đầy đủ') }}</a>
         </figure>
@@ -653,6 +653,7 @@
       @endpush
       @endif
 
+      @if ($posts->count())
       <section id="tin-tuc" class="bg-surface py-section-sm lg:py-section">
         <div class="max-w-[1440px] mx-auto px-page-margin flex flex-col gap-gutter-xl">
           <div class="flex flex-wrap items-end justify-between gap-gutter-md">
@@ -677,6 +678,7 @@
           </div>
         </div>
       </section>
+      @endif
 
       <!-- 10. Form nhận báo giá: kèm danh sách sản phẩm đang chọn + ghi chú -->
 @include('frontend.partials.lead-form')

@@ -58,25 +58,46 @@ class AppServiceProvider extends ServiceProvider
     private function nav(string $location, $categories): array
     {
         $items = Menu::where('location', $location)->active()->topLevel()->ordered()->with(['linkable', 'activeChildren.linkable'])->get();
-        $map = function (Menu $m) use (&$map) {
-            $img = $m->link_type === 'product_category' && $m->linkable ? $m->linkable->imageUrl() : null;
+        // Mục dẫn tới nội dung chưa có (chưa có bài viết đã đăng / chưa có hỏi đáp hiển thị) thì ẩn để khách không vào trang trống
+        $hasPosts = \App\Models\Post::active()->published()->exists();
+        $hasFaqs = \App\Models\Faq::where('is_active', true)->exists();
+        $hidden = function (string $url) use ($hasPosts, $hasFaqs): bool {
+            $path = rtrim((string) parse_url($url, PHP_URL_PATH), '/');
+            $frag = (string) parse_url($url, PHP_URL_FRAGMENT);
 
-            return ['name' => $m->display_name, 'url' => $m->computed_url, 'target' => $m->target ?: '_self', 'image' => $img, 'children' => $m->activeChildren->map($map)->values()->all()];
+            return (! $hasPosts && $path === '/tin-tuc') || (! $hasFaqs && $frag === 'hoi-dap');
+        };
+        // Sản phẩm của một nhóm (cho mega menu): tối đa 8 sản phẩm đang bán, kèm tổng số
+        $mega = function (?Category $c): array {
+            if (! $c) {
+                return [];
+            }
+            $q = Product::active()->where('category_id', $c->id);
+
+            return ['count' => (clone $q)->count(), 'products' => $q->orderBy('order')->limit(8)->get()->map(fn (Product $p) => [
+                'name' => $p->t('name'), 'url' => route('product', $p->slug), 'image' => $p->imageUrl(), 'sizes' => implode(' · ', array_slice($p->sizeList(), 0, 3)),
+            ])->all()];
+        };
+        $map = function (Menu $m) use (&$map, $mega) {
+            $isCat = $m->link_type === 'product_category' && $m->linkable;
+            $img = $isCat ? $m->linkable->imageUrl() : null;
+
+            return ['name' => $m->display_name, 'url' => $m->computed_url, 'target' => $m->target ?: '_self', 'image' => $img, 'children' => $m->activeChildren->map($map)->values()->all()] + ($isCat ? $mega($m->linkable) : []);
         };
         if ($items->isNotEmpty()) {
-            return $items->map($map)->values()->all();
+            return $items->map($map)->reject(fn ($i) => $hidden($i['url']))->values()->all();
         }
 
         // Mặc định khi menu trống
         $i = fn (string $n, string $u, array $ch = []) => ['name' => __($n), 'url' => $u, 'target' => '_self', 'image' => null, 'children' => $ch];
         if ($location === 'footer') {
-            return [$i('Về Mixiang', route('about')), $i('Liên hệ', route('contact')), $i('Catalog & MSDS', route('documents')), $i('Hỏi đáp', route('home').'#hoi-dap')];
+            return array_values(array_filter([$i('Về Mixiang', route('about')), $i('Liên hệ', route('contact')), $i('Catalog & MSDS', route('documents')), $hasFaqs ? $i('Hỏi đáp', route('home').'#hoi-dap') : null]));
         }
 
         return [
             $i('Trang chủ', route('home')),
-            $i('Sản phẩm', route('products'), $categories->map(fn ($c) => ['name' => $c->t('name'), 'url' => route('products', ['nhom' => $c->slug]), 'target' => '_self', 'image' => $c->imageUrl(), 'children' => []])->all()),
-            $i('Tư vấn theo vấn đề', route('advisor')), $i('Đại lý', route('home').'#dai-ly'), $i('Tài liệu', route('documents')), $i('Cẩm nang', route('blog')),
+            $i('Sản phẩm', route('products'), $categories->map(fn ($c) => ['name' => $c->t('name'), 'url' => route('products', ['nhom' => $c->slug]), 'target' => '_self', 'image' => $c->imageUrl(), 'children' => []] + $mega($c))->all()),
+            $i('Tư vấn theo vấn đề', route('advisor')), $i('Đại lý', route('home').'#dai-ly'), $i('Tài liệu', route('documents')), ...($hasPosts ? [$i('Cẩm nang', route('blog'))] : []),
             $i('Về Mixiang', route('about')), $i('Liên hệ', route('contact')),
         ];
     }

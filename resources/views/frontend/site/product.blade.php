@@ -202,7 +202,7 @@
     </div>
   </div>
   <div class="relative flex-1 min-h-0 flex items-center justify-center overflow-hidden" id="pd-lb-stage">
-    <img id="pd-lb-img" src="" alt="{{ $name }}" class="max-w-full max-h-full object-contain bg-white rounded-lg transition-transform duration-200 cursor-zoom-in" draggable="false">
+    <img id="pd-lb-img" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="{{ $name }}" class="max-w-full max-h-full object-contain bg-white rounded-lg transition-transform duration-200 cursor-zoom-in" draggable="false">
     @if (count($imgs) > 1)
     <button type="button" id="pd-lb-prev" aria-label="{{ __('Ảnh trước') }}" class="absolute left-3 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-white/15 hover:bg-white/30 text-white flex items-center justify-center"><span class="material-symbols-outlined" aria-hidden="true">chevron_left</span></button>
     <button type="button" id="pd-lb-next" aria-label="{{ __('Ảnh sau') }}" class="absolute right-3 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-white/15 hover:bg-white/30 text-white flex items-center justify-center"><span class="material-symbols-outlined" aria-hidden="true">chevron_right</span></button>
