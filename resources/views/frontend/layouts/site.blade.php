@@ -7,8 +7,7 @@
   @php
     $seoTitle = trim($__env->yieldContent('title')) ?: (setting('seo_meta_title') ?: setting('site_name', 'Mixiang'));
     $seoDesc = trim($__env->yieldContent('description')) ?: (setting('seo_meta_description') ?: setting('site_description'));
-    $seoImg = setting('seo_og_image') ? storage_url(setting('seo_og_image')) : asset('images/mixiang/logo.png');
-    $favicon = setting('site_favicon') ? storage_url(setting('site_favicon')) : asset('images/mixiang/logo.png');
+    $seoImg = setting('seo_og_image') ? storage_url(setting('seo_og_image')) : asset('images/mixiang/og-default.jpg');
     // SEO: mỗi ngôn ngữ một URL (?lang=en|zh; tiếng Việt là URL gốc), canonical tự trỏ đúng bản đang xem; bỏ các tham số lọc/tìm kiếm khỏi canonical
     $seoKeep = collect(request()->query())->only(['nhom', 'muc', 'van-de', 'page'])->all();
     $seoBase = url()->current().(parse_url(url()->current(), PHP_URL_PATH) === null ? '/' : '');
@@ -34,7 +33,7 @@
     ['@type' => 'WebSite', '@id' => url('/').'#site', 'url' => url('/'), 'name' => setting('site_name'), 'inLanguage' => ['vi', 'en', 'zh-CN'],
       'potentialAction' => ['@type' => 'SearchAction', 'target' => url('/san-pham').'?q={search_term_string}', 'query-input' => 'required name=search_term_string']],
   ]], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) !!}</script>
-  <link rel="icon" href="{{ $favicon }}">
+  @include('partials.favicons')
   @if (setting('google_site_verification'))<meta name="google-site-verification" content="{{ setting('google_site_verification') }}">@endif
   @php
     $ga4 = preg_match('/^G-[A-Z0-9]{4,14}$/', (string) setting('ga4_id')) ? setting('ga4_id') : null;

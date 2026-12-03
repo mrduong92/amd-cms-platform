@@ -4,6 +4,7 @@
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="csrf-token" content="{{ csrf_token() }}"><meta name="robots" content="noindex">
   <title>{{ $title ?? __('Đăng nhập') }} — {{ setting('site_name') ?: 'Mixiang' }} CMS</title>
+  @include('partials.favicons')
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script>tailwind.config={theme:{extend:{fontFamily:{sans:['Inter','system-ui','sans-serif']},colors:{brand:'#0F4C81','brand-dark':'#0A3A64','brand-soft':'#F1F6FA'}}}}</script>

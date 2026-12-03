@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>{{ __(trim($__env->yieldContent('title')) ?: 'Dashboard') }} - {{ setting('site_name', 'Mixiang') }} CMS</title>
+    @include('partials.favicons')
 
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">

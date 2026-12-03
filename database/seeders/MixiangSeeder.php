@@ -233,6 +233,12 @@ class MixiangSeeder extends Seeder
             'seo_meta_keywords' => 'sơn chống thấm, vật tư chống thấm, sơn sàn epoxy, keo chống thấm, màng chống thấm, Mixiang',
             'social_tiktok' => '', 'social_youtube' => '',
         ];
+        // Logo khách gửi (biểu tượng tròn): hiện cạnh chữ MIXIANG ở header/footer, trang đăng nhập, trang lỗi
+        $logo = $this->assets.'/brand/logo-mixiang-emblem.png';
+        if (is_file($logo)) {
+            Storage::disk('public')->put('photos/shares/mixiang/brand/logo-mixiang.png', file_get_contents($logo));
+            $values['site_logo'] = 'photos/shares/mixiang/brand/logo-mixiang.png';
+        }
         foreach ($values as $k => $v) {
             Setting::set($k, $v);
         }
