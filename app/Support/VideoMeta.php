@@ -22,7 +22,7 @@ class VideoMeta
     /** @return array{provider:string,title:?string,duration:?string,image:?string,portrait:bool,notes:array<string>} */
     public function fetch(string $url): array
     {
-        $out = ['provider' => '', 'title' => null, 'duration' => null, 'image' => null, 'portrait' => false, 'notes' => []];
+        $out = ['provider' => '', 'title' => null, 'duration' => null, 'image' => null, 'portrait' => false, 'notes' => [], 'url' => null];
         $url = trim($url);
         if (!$this->allowed($url)) {
             $out['notes'][] = 'Link không hợp lệ hoặc không thuộc YouTube / Facebook / Vimeo.';
@@ -31,6 +31,13 @@ class VideoMeta
         }
         $host = parse_url($url, PHP_URL_HOST);
         try {
+            if (preg_match('/(^|\.)facebook\.com$|(^|\.)fb\.watch$/', $host)) {
+                $resolved = $this->resolveShare($url);
+                if ($resolved !== $url) {
+                    $out['notes'][] = 'Đã đổi link chia sẻ Facebook sang link video gốc để phát được trên website.';
+                }
+                $url = $out['url'] = $resolved;
+            }
             if (preg_match('/(^|\.)youtube\.com$|(^|\.)youtu\.be$/', $host)) {
                 $this->youtube($url, $out);
             } elseif (preg_match('/(^|\.)facebook\.com$|(^|\.)fb\.watch$/', $host)) {
@@ -49,6 +56,42 @@ class VideoMeta
     public static function isPortrait(string $url): bool
     {
         return (bool) preg_match('#facebook\.com/reel/|/shorts/#i', $url);
+    }
+
+    /**
+     * Link chia sẻ của Facebook (…/share/r/ID, …/share/v/ID) là link chuyển hướng, khung phát nhúng không mở được.
+     * Đi theo chuyển hướng (tối đa 4 bước, chỉ trong tên miền Facebook) tới link video gốc (…/reel/ID, …/watch/?v=ID).
+     */
+    public function resolveShare(string $url): string
+    {
+        if (! preg_match('#^https://([a-z0-9-]+\.)?facebook\.com/share/(r|v|reel|video)/#i', $url)) {
+            return $url;
+        }
+        $cur = $url;
+        for ($i = 0; $i < 4; $i++) {
+            $r = Http::withoutRedirecting()->timeout(12)->withUserAgent(self::UA_BOT)->get($cur);
+            $loc = $r->header('Location');
+            if (! $r->redirect() || ! $loc) {
+                break;
+            }
+            $next = str_starts_with($loc, 'http') ? $loc : 'https://www.facebook.com'.$loc;
+            if (! $this->allowed($next)) {
+                break;
+            }
+            $cur = $next;
+            if (preg_match('#facebook\.com/(reel/\d+|[^/]+/videos/\d+|watch/?\?v=\d+|video\.php\?v=\d+)#i', $cur)) {
+                break;
+            }
+        }
+        if ($cur === $url) {
+            return $url;
+        }
+        $p = parse_url($cur);
+        $q = [];
+        parse_str($p['query'] ?? '', $q);
+        $keep = isset($q['v']) ? '?v='.preg_replace('/\D/', '', (string) $q['v']) : '';
+
+        return 'https://'.$p['host'].rtrim($p['path'] ?? '', '/').$keep;
     }
 
     private function allowed(string $url): bool

@@ -138,8 +138,11 @@ class ContentController extends Controller
                 }
                 $image = $this->storagePath(trim((string) ($row['image'] ?? '')));
                 $duration = trim((string) ($row['duration'] ?? ''));
-                if ($url !== '' && (!$image || !$duration)) {   // thiếu ảnh bìa / thời lượng thì thử lấy tự động (không báo lỗi nếu không lấy được)
+                if ($url !== '' && (!$image || !$duration || preg_match('#/share/(r|v|reel|video)/#i', $url))) {   // thiếu ảnh bìa / thời lượng, hoặc link chia sẻ Facebook cần đổi sang link gốc
                     $m = app(VideoMeta::class)->fetch($url);
+                    if (!empty($m['url'])) {
+                        $url = $m['url'];
+                    }
                     $image = $image ?: $m['image'];
                     $duration = $duration ?: $m['duration'];
                     if (!$title && !empty($m['title'])) {

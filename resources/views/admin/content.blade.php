@@ -193,6 +193,7 @@
     try {
       var r = await fetch(@json(route('admin.content.video-meta')), { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json', 'X-CSRF-TOKEN': document.querySelector('meta[name=csrf-token]').content }, body: JSON.stringify({ url: url }) });
       var m = await r.json(), got = [];
+      if (m.url && m.url !== url) { it.querySelector('[data-mx-url]').value = m.url; got.push(@json(__('link video gốc'))); }
       if (m.duration) { it.querySelector('[data-mx-dur]').value = m.duration; got.push(@json(__('thời lượng')) + ' ' + m.duration); }
       if (m.image) { var inp = it.querySelector('input[name$="[image]"]'); inp.value = m.image; var pv = document.getElementById(inp.id + '_preview'); if (pv) { pv.src = m.image_url; pv.style.display = ''; } got.push(@json(__('ảnh bìa'))); }
       var t = it.querySelector('[data-lang=vi]'); if (m.title && t && !t.value.trim()) { t.value = m.title; t.dispatchEvent(new Event('input', { bubbles: true })); got.push(@json(__('tiêu đề'))); }
