@@ -44,7 +44,8 @@
               <span class="hero-spark" style="left:52%;--dx:-10px;animation-delay:2.2s" aria-hidden="true"></span>
               <span class="hero-spark" style="left:70%;--dx:20px;animation-delay:3.3s" aria-hidden="true"></span>
               <span class="hero-spark" style="left:86%;--dx:-14px;animation-delay:4.4s" aria-hidden="true"></span>
-              <img id="hero-image" src="{{ $banners[0]->imageUrl() }}" alt="{{ $banners[0]->t('title') }}" class="hero-spin absolute inset-0 w-full h-full rounded-full object-cover ring-[10px] ring-white/25 shadow-2xl">
+              <span class="hero-spin absolute -inset-[4.5%] rounded-full border-2 border-dashed border-white/45" aria-hidden="true"></span>
+              <img id="hero-image" src="{{ $banners[0]->imageUrl() }}" alt="{{ $banners[0]->t('title') }}" class="hero-float absolute inset-0 w-full h-full rounded-full object-cover ring-[10px] ring-white/25 shadow-2xl">
             </div>
             <span class="absolute top-4 left-0 lg:-left-4 inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white text-brand shadow-lg font-label text-label-md font-bold"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">sell</span>{{ ct('usp.1') }}</span>
           </div>

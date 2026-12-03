@@ -226,12 +226,14 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     /* Nút gọi nổi: vòng sóng nháy + chuông rung */
     /* Hero: ảnh tròn xoay chậm như chiếc đĩa, quầng sáng "thở", đốm sáng bay lên */
     .hero-spin { animation: hero-spin 60s linear infinite; }
+    .hero-float { animation: hero-float 7s ease-in-out infinite; }
+    @keyframes hero-float { 0%, 100% { transform: translateY(0) rotate(-1deg); } 50% { transform: translateY(-8px) rotate(1deg); } }
     .hero-glow { background: radial-gradient(closest-side, rgb(255 255 255 / .28), rgb(255 255 255 / 0) 72%); animation: hero-breathe 6s ease-in-out infinite alternate; }
     .hero-spark { position: absolute; bottom: 8%; width: 4px; height: 4px; border-radius: 9999px; background: #fff; opacity: 0; animation: hero-rise 5.5s linear infinite; }
     @keyframes hero-spin { to { transform: rotate(360deg); } }
     @keyframes hero-breathe { from { transform: scale(.92); opacity: .7; } to { transform: scale(1.06); opacity: 1; } }
     @keyframes hero-rise { 0% { transform: translate3d(0,0,0) scale(1); opacity: 0; } 15% { opacity: 1; } 100% { transform: translate3d(var(--dx,0),-240px,0) scale(.3); opacity: 0; } }
-    @media (prefers-reduced-motion: reduce) { .hero-spin, .hero-glow, .hero-spark { animation: none; } }
+    @media (prefers-reduced-motion: reduce) { .hero-spin, .hero-float, .hero-glow, .hero-spark { animation: none; } }
     /* Thẻ sản phẩm: nâng lên, ảnh phóng nhẹ, vệt sáng chạy theo con trỏ */
     .mx-card { position: relative; transition: transform .6s cubic-bezier(.2,.8,.2,1), box-shadow .5s, border-color .3s; }
     .mx-card .mx-img { position: relative; overflow: hidden; height: 232px; }
