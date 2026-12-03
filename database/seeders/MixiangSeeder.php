@@ -25,16 +25,16 @@ use Illuminate\Support\Facades\Storage;
  */
 class MixiangSeeder extends Seeder
 {
-    private array $data;
-    private string $assets;
+    protected array $data;
+    protected string $assets;
 
     /** {vi,en,zh} -> [chuỗi tiếng Việt, translations dạng {"en": {$field: ..}, "zh": {$field: ..}}] */
-    private function split(array $tri, string $field = 'name'): array
+    protected function split(array $tri, string $field = 'name'): array
     {
         return [$tri['vi'] ?? '', ['en' => [$field => $tri['en'] ?? ($tri['vi'] ?? '')], 'zh' => [$field => $tri['zh'] ?? ($tri['vi'] ?? '')]]];
     }
 
-    private function trans(array $fieldsTri): array
+    protected function trans(array $fieldsTri): array
     {
         $out = ['en' => [], 'zh' => []];
         foreach ($fieldsTri as $field => $tri) {
@@ -49,7 +49,7 @@ class MixiangSeeder extends Seeder
     }
 
     /** Ảnh seed: ảnh minh họa tĩnh (/images/mixiang/*) dùng thẳng; ảnh sản phẩm copy vào storage. */
-    private function store(?string $path, string $folder = 'products'): ?string
+    protected function store(?string $path, string $folder = 'products'): ?string
     {
         if (!$path) {
             return null;
@@ -80,10 +80,15 @@ class MixiangSeeder extends Seeder
         return $dest;
     }
 
-    public function run(): void
+    protected function load(): void
     {
         $this->data = json_decode(file_get_contents(__DIR__.'/mixiang-data.json'), true);
         $this->assets = __DIR__.'/mixiang-assets';
+    }
+
+    public function run(): void
+    {
+        $this->load();
 
         // ---- Tài khoản ----
         $pwAdmin = env('ADMIN_INITIAL_PASSWORD') ?: \Illuminate\Support\Str::password(14, symbols: false);
@@ -173,21 +178,40 @@ class MixiangSeeder extends Seeder
         foreach ($this->data['videos'] as $v) {
             Video::create(['title' => $v['title'], 'description' => $v['description'], 'duration' => $v['duration'], 'url' => $v['url'], 'image' => $this->store($v['image']), 'sort' => $v['sort']]);
         }
-        foreach ($this->data['reviews'] as $r) {
-            Review::create(['author' => $r['author'], 'role' => $r['role'], 'content' => $r['content'], 'rating' => $r['rating'], 'sort' => $r['sort'], 'is_active' => false]);   // nội dung mẫu: ẩn tới khi Mixiang có đánh giá thật
-        }
-        foreach ($this->data['faqs'] ?? [] as $f) {
-            \App\Models\Faq::create(['question' => $f['question'], 'answer' => $f['answer'], 'sort' => $f['sort'], 'is_active' => false]);   // nội dung mẫu: ẩn tới khi Mixiang duyệt
-        }
-        foreach ($this->data['posts'] as $p) {
-            $tr = $this->trans(['title' => $p['title'], 'excerpt' => $p['excerpt'], 'content' => $p['content']]);
-            Post::create(['category_id' => $sections[$p['section']]->id ?? null, 'title' => $p['title']['vi'], 'slug' => $p['slug'], 'excerpt' => $p['excerpt']['vi'], 'content' => $p['content']['vi'],
-                'image' => $this->store($p['image']), 'type' => 'news', 'published_at' => $p['published_at'], 'is_active' => false, 'translations' => $tr]);
-        }
+        $this->samples();   // đánh giá, hỏi đáp, bài viết mẫu (bật/tắt bằng MIXIANG_SEED_SAMPLES)
 
         Cache::flush();
 
         $this->menus();
+        \Illuminate\Support\Facades\Cache::flush();
+    }
+
+    /**
+     * Nội dung MẪU để khách hình dung website khi nghiệm thu: đánh giá, hỏi đáp, bài viết (3 ngôn ngữ).
+     * Chạy lại an toàn (cập nhật theo slug / tác giả / câu hỏi). MIXIANG_SEED_SAMPLES=false thì tạo ở trạng thái ẩn.
+     * Nhớ thay bằng nội dung thật của Mixiang trước khi chạy chính thức.
+     */
+    public function samples(): void
+    {
+        $active = filter_var(env('MIXIANG_SEED_SAMPLES', true), FILTER_VALIDATE_BOOL);
+        $extra = json_decode(file_get_contents(__DIR__.'/mixiang-samples.json'), true);
+        $sections = \App\Models\Category::where('type', 'post')->get()->keyBy('slug');
+        $originalCovers = ['cai-tao-phong-tam-khong-duc-pha-voi-son-gach-men' => 'son-doi-mau-gach', 'ban-giao-1200m2-san-epoxy-tu-san-phang-tai-hoai-duc' => 'son-san-epoxy-tu-san-phang', 'phan-biet-keo-pu-668-va-pu-669-khi-bom-xu-ly-nut' => 'keo-pu-668', 'cach-chon-vat-tu-chong-tham-san-thuong' => 'mang-chong-tham-ppe-3-lop'];
+
+        foreach (array_merge($this->data['reviews'], $extra['reviews']) as $r) {
+            Review::updateOrCreate(['author' => $r['author']], ['role' => $r['role'], 'content' => $r['content'], 'rating' => $r['rating'], 'sort' => $r['sort'], 'is_active' => $active]);
+        }
+        foreach (array_merge($this->data['faqs'] ?? [], $extra['faqs']) as $f) {
+            $faq = \App\Models\Faq::all()->first(fn ($x) => ($x->question['vi'] ?? null) === $f['question']['vi']) ?? new \App\Models\Faq;
+            $faq->fill(['question' => $f['question'], 'answer' => $f['answer'], 'sort' => $f['sort'], 'is_active' => $active])->save();
+        }
+        foreach (array_merge($this->data['posts'], $extra['posts']) as $i => $p) {
+            $tr = $this->trans(['title' => $p['title'], 'excerpt' => $p['excerpt'], 'content' => $p['content']]);
+            $cover = $p['cover_product'] ?? ($originalCovers[$p['slug']] ?? null);   // ảnh bìa lấy từ sản phẩm liên quan
+            $image = $cover ? (\App\Models\Product::where('slug', $cover)->value('image') ?: $this->store($p['image'] ?? null)) : $this->store($p['image'] ?? null);
+            Post::updateOrCreate(['slug' => $p['slug']], ['category_id' => $sections[$p['section']]->id ?? null, 'title' => $p['title']['vi'], 'excerpt' => $p['excerpt']['vi'], 'content' => $p['content']['vi'],
+                'image' => $image, 'type' => 'news', 'published_at' => $p['published_at'], 'is_active' => $active, 'translations' => $tr]);
+        }
         \Illuminate\Support\Facades\Cache::flush();
     }
 
@@ -198,7 +222,7 @@ class MixiangSeeder extends Seeder
         $values = [
             'site_name' => 'Mixiang', 'site_description' => 'Nhà máy sản xuất và phân phối sơn, vật tư chống thấm cho đại lý, nhà thầu.',
             'company_name' => 'CÔNG TY TNHH THƯƠNG MẠI MIXIANG', 'contact_phone' => '0393 265 582', 'contact_hotline' => '0393 265 582',
-            'contact_email' => 'contact@mixiang.vn', 'contact_address' => 'LK1-C05 KĐT Splendora An Khánh, Sơn Đồng, Hà Nội',
+            'contact_email' => 'tongkhosonmixiang@gmail.com', 'contact_address' => 'LK1-C05 KĐT Splendora An Khánh, Sơn Đồng, Hà Nội',
             'contact_warehouse_address' => 'LK1-C05 KĐT Splendora An Khánh, Sơn Đồng, Hà Nội', 'contact_working_hours' => '08:00 – 21:00',
             'social_facebook' => 'https://www.facebook.com/profile.php?id=61584317206396',
             'footer_copyright' => '© '.date('Y').' CÔNG TY TNHH THƯƠNG MẠI MIXIANG.',

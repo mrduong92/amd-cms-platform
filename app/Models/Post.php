@@ -21,6 +21,7 @@ class Post extends Model
         'user_id',
         'title',
         'slug',
+        'external_id',
         'excerpt',
         'content',
         'image',

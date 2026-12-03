@@ -33,7 +33,7 @@ php artisan db:seed --force
 ```
 Seed in ra màn hình **mật khẩu ngẫu nhiên** của `admin@mixiang.vn` và `sale@mixiang.vn`: ghi lại ngay, đăng nhập rồi đổi.
 (Muốn tự đặt: điền `ADMIN_INITIAL_PASSWORD`, `STAFF_INITIAL_PASSWORD` trong `.env` trước khi seed.)
-Dữ liệu mẫu (đánh giá, bài viết, hỏi đáp) được seed ở trạng thái **ẩn**, website không hiển thị cho tới khi Mixiang bật/sửa trong CMS.
+Nội dung mẫu (đánh giá, bài viết, hỏi đáp) mặc định **hiển thị** để khách hình dung website khi nghiệm thu; khi chạy chính thức đặt `MIXIANG_SEED_SAMPLES=false` (tạo ở trạng thái ẩn) hoặc ẩn/xoá trong CMS rồi thay bằng nội dung thật. Nạp lại riêng phần mẫu: `php artisan db:seed --class=MixiangSampleContentSeeder`. Có thể nhập bài/video thật từ fanpage: xem `docs/nhap-fanpage.md`.
 
 ### 2.3 Quyền thư mục và liên kết lưu trữ
 ```bash

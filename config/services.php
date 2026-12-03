@@ -45,6 +45,13 @@ return [
         'dry_run' => env('ZALO_DRY_RUN', true),       // true: chỉ ghi nhật ký, không gửi
     ],
 
+    // Facebook Graph API: nhập nội dung fanpage (php artisan fb:import). Token LẤY TỪ QUẢN TRỊ FANPAGE, chỉ để trong .env.
+    'facebook' => [
+        'page_id' => env('FB_PAGE_ID', '61584317206396'),
+        'token' => env('FB_PAGE_TOKEN'),
+        'version' => env('FB_GRAPH_VERSION', 'v23.0'),
+    ],
+
     'google_translate' => ['key' => env('GOOGLE_TRANSLATE_KEY')],
 
 
