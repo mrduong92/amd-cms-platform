@@ -9,6 +9,7 @@ Dành cho người cài đặt hệ thống (AMD hoặc đơn vị vận hành).
 - Tên miền (`mixiangpaint.com`) và chứng chỉ HTTPS (Let's Encrypt). **Bắt buộc HTTPS**: cookie đăng nhập, webhook Zalo, reCAPTCHA/Turnstile đều cần.
 - Không cần Node.js: CSS giao diện khách đã build sẵn ở `public/css/site.css` (xem mục 8).
 - Mẫu cấu hình Nginx: `docker/nginx/conf.d/app.conf` (đặt `client_max_body_size` ≥ 50M để tải PDF chứng chỉ/catalog).
+- Nếu Nginx có khối `location ~* \.(jpg|png|…)$ { try_files $uri =404; }` cho tệp tĩnh, phải thêm **trước** nó: `location ^~ /admin/huong-dan/img/ { try_files $uri /index.php?$query_string; }`. Ảnh trong *Hướng dẫn sử dụng* của CMS do Laravel phục vụ (không có tệp thật trong `public/`), thiếu dòng này ảnh sẽ báo lỗi 404.
 
 ## 2. Cài đặt lần đầu
 
