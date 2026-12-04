@@ -269,8 +269,10 @@
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-gutter-md">
             @foreach (cl('why') as $it)
             <article class="bg-surface rounded-2xl border border-outline-variant p-6 flex flex-col gap-3 shadow-sm hover:shadow-md transition">
-              <span class="w-12 h-12 rounded-xl bg-brand text-white flex items-center justify-center"><span class="material-symbols-outlined" aria-hidden="true">{{ $it['icon'] ?: 'check_circle' }}</span></span>
-              <h3 class="font-title text-title-md text-on-surface">{{ $it['t'] }}</h3>
+              <div class="flex items-center gap-3">
+                <span class="w-12 h-12 shrink-0 rounded-xl bg-brand text-white flex items-center justify-center"><span class="material-symbols-outlined" aria-hidden="true">{{ $it['icon'] ?: 'check_circle' }}</span></span>
+                <h3 class="font-title text-title-md text-on-surface">{{ $it['t'] }}</h3>
+              </div>
               <p class="text-body-md text-on-surface-variant">{{ $it['d'] }}</p>
             </article>
             @endforeach
