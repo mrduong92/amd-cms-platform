@@ -395,16 +395,14 @@
           <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md">
             <!-- Catalog -->
             <article class="bg-surface rounded-2xl border border-outline-variant p-5 flex flex-col gap-3">
-              <span class="w-11 h-11 rounded-xl bg-primary-container text-primary flex items-center justify-center"><span class="material-symbols-outlined" aria-hidden="true">menu_book</span></span>
-              <h3 class="font-title text-title-md text-on-surface">{{ ct('docs.catalog.t') }}</h3>
+              <div class="flex items-center gap-3"><span class="w-11 h-11 shrink-0 rounded-xl bg-primary-container text-primary flex items-center justify-center"><span class="material-symbols-outlined" aria-hidden="true">menu_book</span></span><h3 class="font-title text-title-md text-on-surface">{{ ct('docs.catalog.t') }}</h3></div>
               <p class="text-body-md text-on-surface-variant flex-1">{{ ct('docs.catalog.d', ['n' => $mxProducts->count()]) }}</p>
               <a href="#" id="doc-catalog" class="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 rounded-full bg-primary text-on-primary font-label text-label-lg hover:bg-primary-hover"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">download</span>Tải catalog (PDF)</a>
             </article>
 
             <!-- MSDS theo sản phẩm -->
             <article class="bg-surface rounded-2xl border border-outline-variant p-5 flex flex-col gap-3">
-              <span class="w-11 h-11 rounded-xl bg-primary-container text-primary flex items-center justify-center"><span class="material-symbols-outlined" aria-hidden="true">health_and_safety</span></span>
-              <h3 class="font-title text-title-md text-on-surface">{{ ct('docs.msds.t') }}</h3>
+              <div class="flex items-center gap-3"><span class="w-11 h-11 shrink-0 rounded-xl bg-primary-container text-primary flex items-center justify-center"><span class="material-symbols-outlined" aria-hidden="true">health_and_safety</span></span><h3 class="font-title text-title-md text-on-surface">{{ ct('docs.msds.t') }}</h3></div>
               <p class="text-body-md text-on-surface-variant">{{ ct('docs.msds.d') }}</p>
               <label class="sr-only" for="msds-pick">Chọn sản phẩm</label>
               <select id="msds-pick" class="w-full h-11 pl-4 pr-9 rounded-full border border-outline-variant bg-surface text-body-md focus:border-primary focus:ring-1 focus:ring-primary"></select>
@@ -413,8 +411,7 @@
 
             <!-- Hướng dẫn thi công -->
             <article class="bg-surface rounded-2xl border border-outline-variant p-5 flex flex-col gap-3">
-              <span class="w-11 h-11 rounded-xl bg-primary-container text-primary flex items-center justify-center"><span class="material-symbols-outlined" aria-hidden="true">construction</span></span>
-              <h3 class="font-title text-title-md text-on-surface">{{ ct('docs.guide.t') }}</h3>
+              <div class="flex items-center gap-3"><span class="w-11 h-11 shrink-0 rounded-xl bg-primary-container text-primary flex items-center justify-center"><span class="material-symbols-outlined" aria-hidden="true">construction</span></span><h3 class="font-title text-title-md text-on-surface">{{ ct('docs.guide.t') }}</h3></div>
               <p class="text-body-md text-on-surface-variant flex-1">{{ ct('docs.guide.d') }}</p>
               <a href="#video-thi-cong" class="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 rounded-full border border-outline-variant text-on-surface font-label text-label-lg hover:border-primary"><span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">play_circle</span>Xem video thi công</a>
             </article>

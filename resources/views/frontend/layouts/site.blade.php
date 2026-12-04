@@ -446,11 +446,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 <div class="min-h-screen flex flex-col">
     <!-- Tầng 1: thanh thông tin -->
     <div class="bg-brand-dark text-white">
-      <div class="max-w-[1440px] mx-auto px-page-margin py-1.5 flex items-center justify-between gap-4 text-[13px]">
-        <p class="hidden md:block truncate text-white/85">{!! hl(ct('top.msg'), 'font-bold text-white') !!}</p>
-        <div class="flex items-center gap-3 ml-auto">
-          <a href="tel:{{ hotline_tel() }}" class="hidden sm:inline-flex items-center gap-1.5 text-white/90 hover:text-white"><span class="material-symbols-outlined text-[16px]" aria-hidden="true">call</span><span class="tabular-nums">{{ __('Hotline') }}: <b>{{ setting('contact_hotline') ?: setting('contact_phone') }}</b></span></a>
-          @if (!empty($mxCatalog))<a href="{{ $mxCatalog }}" target="_blank" rel="noopener" class="hidden sm:inline-flex items-center gap-1.5 min-h-[30px] px-3 rounded-full border border-white/25 bg-white/10 hover:bg-white/20 font-label text-label-md"><span class="material-symbols-outlined text-[16px]" aria-hidden="true">download</span>Catalogue</a>@endif
+      <div class="max-w-[1440px] mx-auto px-page-margin py-1.5 flex flex-wrap md:flex-nowrap items-center justify-between gap-x-4 gap-y-1 text-[13px]">
+        <p class="order-2 md:order-none w-full md:w-auto text-center md:text-left truncate text-[12px] md:text-[13px] text-white/85">{!! hl(ct('top.msg'), 'font-bold text-white') !!}</p>
+        <div class="order-1 md:order-none w-full md:w-auto flex items-center justify-between md:justify-end gap-2 sm:gap-3 md:ml-auto">
+          <a href="tel:{{ hotline_tel() }}" class="inline-flex items-center gap-1.5 text-white/90 hover:text-white"><span class="material-symbols-outlined text-[16px]" aria-hidden="true">call</span><span class="tabular-nums whitespace-nowrap"><span class="hidden md:inline">{{ __('Hotline') }}: </span><b>{{ setting('contact_hotline') ?: setting('contact_phone') }}</b></span></a>
+          @if (!empty($mxCatalog))<a href="{{ $mxCatalog }}" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 min-h-[30px] px-3 rounded-full border border-white/25 bg-white/10 hover:bg-white/20 font-label text-label-md"><span class="material-symbols-outlined text-[16px]" aria-hidden="true">download</span>Catalogue</a>@endif
           <!-- Language select (dropdown) -->
           <div class="relative" id="lang-box">
             <button type="button" id="lang-btn" aria-haspopup="listbox" aria-expanded="false" aria-label="Chọn ngôn ngữ" class="inline-flex items-center gap-1.5 min-h-[30px] pl-2 pr-1.5 rounded-full border border-white/25 bg-white/10 font-label text-label-md text-white hover:bg-white/20">
@@ -486,13 +486,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
     <!-- Tầng 2: logo, tìm kiếm, hotline, báo giá -->
     <div class="bg-surface border-b border-outline-variant">
-      <div class="max-w-[1440px] mx-auto px-page-margin py-3 flex items-center gap-4 lg:gap-6">
-        <a href="{{ route('home') }}" class="flex items-center gap-2.5 shrink-0" aria-label="Mixiang">
+      <div class="max-w-[1440px] mx-auto px-page-margin py-2.5 sm:py-3 flex items-center justify-between gap-2 sm:gap-4 lg:gap-6">
+        <a href="{{ route('home') }}" class="flex items-center gap-2 sm:gap-2.5 min-w-0 shrink" aria-label="Mixiang">
           @if (setting('header_logo'))
-          <img src="{{ storage_url(setting('header_logo')) }}" alt="{{ setting('company_name') }}" class="h-11 sm:h-[52px] w-auto max-w-[240px] object-contain">
+          <img src="{{ storage_url(setting('header_logo')) }}" alt="{{ setting('company_name') }}" class="h-10 sm:h-[52px] w-auto max-w-[150px] sm:max-w-[240px] object-contain">
           @else
-          @if (setting('site_logo'))<img src="{{ storage_url(setting('site_logo')) }}" alt="{{ setting('company_name') }}" class="w-11 h-11 rounded-full object-contain bg-white">@else<span class="w-11 h-11 rounded-full bg-on-surface text-surface flex items-center justify-center font-display text-title-md">M</span>@endif
-          <span class="flex flex-col leading-none"><span class="font-display text-[18px] sm:text-[20px] font-extrabold tracking-widest text-on-surface">MIXIANG</span><span class="font-label text-[10px] tracking-wide text-on-surface-variant mt-1">{{ __('Sơn & vật tư chống thấm') }}</span></span>
+          @if (setting('site_logo'))<img src="{{ storage_url(setting('site_logo')) }}" alt="{{ setting('company_name') }}" class="w-10 h-10 sm:w-11 sm:h-11 rounded-full object-contain bg-white">@else<span class="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-on-surface text-surface flex items-center justify-center font-display text-title-md">M</span>@endif
+          <span class="flex flex-col leading-none"><span class="font-display text-[17px] sm:text-[20px] font-extrabold tracking-wider sm:tracking-widest text-on-surface">MIXIANG</span><span class="hidden sm:block font-label text-[10px] tracking-wide text-on-surface-variant mt-1">{{ __('Sơn & vật tư chống thấm') }}</span></span>
           @endif
         </a>
         <form action="{{ route('products') }}" method="GET" role="search" class="flex-1 min-w-0 hidden md:flex items-center h-12 pl-4 pr-1.5 rounded-full border border-outline-variant bg-surface-container-low focus-within:border-primary focus-within:bg-surface">
@@ -501,11 +501,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <button type="submit" class="h-9 px-5 rounded-full bg-brand text-white font-label text-label-md hover:bg-brand-dark">{{ __('Tìm kiếm') }}</button>
         </form>
         <div class="flex items-center gap-2 shrink-0">
-          <a href="{{ route('quote') }}" onclick="event.preventDefault();mxOpenQuote()" aria-label="Danh sách báo giá" class="inline-flex items-center gap-2 min-h-[44px] px-3.5 py-2 rounded-full bg-surface-container-low text-on-surface hover:bg-primary-container">
+          <a href="{{ route('quote') }}" onclick="event.preventDefault();mxOpenQuote()" aria-label="Danh sách báo giá" class="inline-flex items-center gap-1.5 sm:gap-2 min-h-[44px] px-2.5 sm:px-3.5 py-2 rounded-full bg-surface-container-low text-on-surface hover:bg-primary-container">
             <span class="material-symbols-outlined text-[20px] text-primary" aria-hidden="true">shopping_cart</span>
             <span id="quote-count-badge" class="inline-flex items-center justify-center min-w-6 h-6 px-1.5 rounded-full bg-primary text-on-primary font-label text-label-sm tabular-nums">0</span>
           </a>
-          <a href="{{ $h }}#lien-he" class="hidden sm:inline-flex items-center justify-center min-h-[48px] px-7 rounded-full bg-brand text-white font-label text-label-lg whitespace-nowrap shadow-md hover:bg-brand-dark">{{ __('Nhận báo giá') }}</a>
+          <a href="{{ $h }}#lien-he" class="inline-flex items-center justify-center min-h-[44px] sm:min-h-[48px] px-3 sm:px-7 rounded-full bg-brand text-white font-label text-label-md sm:text-label-lg whitespace-nowrap shadow-md hover:bg-brand-dark">{{ __('Nhận báo giá') }}</a>
         </div>
       </div>
     </div>
@@ -584,14 +584,41 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           @endforeach
         </nav>
         <!-- Mobile -->
-        <div class="lg:hidden flex items-center justify-between h-12">
-          <button type="button" id="mnav-btn" aria-expanded="false" aria-controls="mnav" class="inline-flex items-center gap-2 font-label text-[13.5px] font-semibold uppercase tracking-[0.03em]"><span class="material-symbols-outlined" aria-hidden="true">menu</span>Menu</button>
-          <form action="{{ route('products') }}" method="GET" role="search" class="flex items-center h-9 pl-3 pr-1 rounded-full bg-white/15"><input type="search" name="q" placeholder="{{ __('Tìm sản phẩm') }}" aria-label="{{ __('Tìm sản phẩm') }}" class="w-32 bg-transparent border-0 focus:ring-0 p-0 text-[14px] text-white placeholder:text-white/70"><button class="w-8 h-8 flex items-center justify-center" aria-label="{{ __('Tìm kiếm') }}"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">search</span></button></form>
+        <div class="lg:hidden flex items-center h-12">
+          <button type="button" id="mnav-btn" aria-expanded="false" aria-controls="mnav" class="inline-flex items-center gap-1.5 shrink-0 min-h-[44px] font-label text-[13.5px] font-semibold uppercase tracking-[0.03em]"><span class="material-symbols-outlined" aria-hidden="true">menu</span>Menu</button>
+          <form action="{{ route('products') }}" method="GET" role="search" class="flex flex-1 min-w-0 ml-3 items-center h-9 pl-3 pr-1 rounded-full bg-white/15"><input type="search" name="q" placeholder="{{ __('Tìm sản phẩm') }}" aria-label="{{ __('Tìm sản phẩm') }}" class="w-full min-w-0 bg-transparent border-0 focus:ring-0 p-0 text-[14px] text-white placeholder:text-white/70"><button class="w-8 h-8 flex items-center justify-center" aria-label="{{ __('Tìm kiếm') }}"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">search</span></button></form>
+          <a href="tel:{{ hotline_tel() }}" aria-label="{{ __('Hotline') }}" class="ml-2 w-9 h-9 shrink-0 inline-flex items-center justify-center rounded-full bg-white/15"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">call</span></a>
         </div>
-        <div id="mnav" hidden class="lg:hidden pb-3 grid gap-1 font-label text-[13.5px] font-semibold uppercase tracking-[0.03em]">
+        <div id="mnav" hidden class="lg:hidden pb-3 max-h-[calc(100vh-7rem)] overflow-y-auto font-label text-[13.5px] font-semibold uppercase tracking-[0.03em]">
           @foreach ($mxNav as $it)
-          <a href="{{ $it['url'] }}" target="{{ $it['target'] }}" class="py-2.5 border-t border-white/15">{{ $it['name'] }}</a>
-          @foreach ($it['children'] as $c)<a href="{{ $c['url'] }}" class="py-2.5 border-t border-white/15 pl-4 font-normal normal-case">{{ $c['name'] }}</a>@endforeach
+          @if ($it['children'])
+          <details class="border-t border-white/15 group/m">
+            <summary class="flex items-center justify-between py-3 cursor-pointer list-none [&::-webkit-details-marker]:hidden">{{ $it['name'] }}<span class="material-symbols-outlined transition group-open/m:rotate-180" aria-hidden="true">expand_more</span></summary>
+            <div class="pb-2 grid gap-1">
+              @foreach ($it['children'] as $c)
+              @if (!empty($c['products']))
+              <details class="rounded-xl bg-white/10 group/c">
+                <summary class="flex items-center justify-between px-3 py-2.5 cursor-pointer list-none normal-case font-semibold [&::-webkit-details-marker]:hidden">{{ $c['name'] }}<span class="material-symbols-outlined text-[20px] transition group-open/c:rotate-180" aria-hidden="true">expand_more</span></summary>
+                <div class="px-2 pb-2 grid gap-1.5">
+                  @foreach ($c['products'] as $p)
+                  <a href="{{ $p['url'] }}" class="flex items-center gap-3 p-1.5 rounded-lg bg-white text-on-surface normal-case">
+                    <span class="w-12 h-12 shrink-0 rounded-md border border-outline-variant flex items-center justify-center overflow-hidden"><img src="{{ $p['image'] }}" alt="" loading="lazy" class="max-w-full max-h-full object-contain"></span>
+                    <span class="min-w-0"><span class="block text-[13.5px] leading-snug font-medium line-clamp-2">{{ $p['name'] }}</span>@if ($p['sizes'])<span class="block text-[12px] font-normal text-on-surface-variant truncate">{{ $p['sizes'] }}</span>@endif</span>
+                  </a>
+                  @endforeach
+                  <a href="{{ $c['url'] }}" class="px-2 py-2 text-center rounded-lg border border-white/40 normal-case">{{ __('Xem tất cả sản phẩm') }} →</a>
+                </div>
+              </details>
+              @else
+              <a href="{{ $c['url'] }}" class="px-3 py-2.5 rounded-xl bg-white/10 normal-case font-semibold">{{ $c['name'] }}</a>
+              @endif
+              @endforeach
+              <a href="{{ $it['url'] }}" class="px-3 py-2 normal-case underline underline-offset-2">{{ __('Xem tất cả sản phẩm') }}</a>
+            </div>
+          </details>
+          @else
+          <a href="{{ $it['url'] }}" target="{{ $it['target'] }}" class="block py-3 border-t border-white/15">{{ $it['name'] }}</a>
+          @endif
           @endforeach
         </div>
       </div>
